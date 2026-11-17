@@ -11,7 +11,7 @@ Uso:
   python3 scripts/estado.py listar [--estado E] [--prioridad P] [--sin-cv] [--json]
   python3 scripts/estado.py existe <texto>          # deduplicación por url/empresa/cargo
   python3 scripts/estado.py mover <id> <estado> [--cv RUTA] [--prep RUTA]
-                                  [--material RUTA] [--motivo TXT] [--nota TXT] [--forzar]
+                                  [--material RUTA] [--angulo A] [--motivo TXT] [--nota TXT] [--forzar]
 
 Códigos de salida: 0 OK, 1 errores de validación / uso, 2 lock ocupado.
 """
@@ -505,6 +505,11 @@ def cmd_mover(args) -> int:
           print(f"Error: {campo} apunta a archivo inexistente '{ruta}'")
           return 1
         meta[campo] = ruta
+    if args.angulo:
+      if args.angulo not in ANGULOS:
+        print(f"Error: angulo '{args.angulo}' inválido; usa {list(ANGULOS)}")
+        return 1
+      meta["angulo"] = args.angulo
     if args.estado in REQUIERE_CV and not meta.get("cv"):
       print(f"Error: '{args.estado}' requiere CV; pasa --cv cvs-generados/.../cv-....md")
       return 1
@@ -547,6 +552,7 @@ def main() -> int:
   pm.add_argument("--cv")
   pm.add_argument("--prep")
   pm.add_argument("--material", help="ruta a postulaciones/material/<id>.md")
+  pm.add_argument("--angulo", help="finops | devsecops | secops-siem | ai-automation | base")
   pm.add_argument("--motivo")
   pm.add_argument("--nota")
   pm.add_argument("--forzar", action="store_true")

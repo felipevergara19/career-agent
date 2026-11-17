@@ -99,6 +99,8 @@ def formatear(ev: dict) -> list[str]:
   elif t == "tool_call" and ev.get("subtype") == "started":  # Cursor
     call = ev.get("tool_call") or {}
     for nombre, cuerpo in call.items():
+      if not nombre.endswith("ToolCall"):  # metadatos: toolCallId, startedAtMs, hooks…
+        continue
       args = cuerpo.get("args") if isinstance(cuerpo, dict) else cuerpo
       out.append(f"🔧 {nombre.replace('ToolCall', '')}: {_resumen_args(args)}")
   elif t == "result":

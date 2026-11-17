@@ -143,7 +143,8 @@ generado: 'YYYY-MM-DD'
 ```bash
 python3 scripts/estado.py mover <id-oferta> cv_generado \
   --cv cvs-generados/YYYY-MM-DD/cv-felipe-vergara-<slug>.md \
-  --material postulaciones/material/<id-oferta>.md
+  --material postulaciones/material/<id-oferta>.md \
+  --angulo <finops|devsecops|secops-siem|ai-automation>
 python3 scripts/estado.py validar && python3 scripts/estado.py sincronizar
 ```
 Resumen final: oferta, ángulo elegido, top 5 keywords espejadas, ruta del `.pdf`/`.html` y link de postulación (`url` de la ficha).

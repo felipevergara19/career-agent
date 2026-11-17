@@ -1,0 +1,452 @@
+{
+  "ultima_actualizacion": "2026-11-16",
+  "ofertas": [
+    {
+      "id": "OF-013",
+      "fecha": "2026-11-16",
+      "empresa": "Aloware",
+      "cargo": "Automation & Data Operations Engineer (n8n + AI + Python)",
+      "portal": "LinkedIn Jobs / Built In (Remote LatAm)",
+      "url": "https://www.linkedin.com/company/aloware/jobs/",
+      "modalidad": "100% Remoto (Latinoamérica - Horario EST/PST)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,000 - $4,500 USD/mes",
+      "match_score": 95,
+      "prioridad": "🟢 Calce Real 1-3 años (🔥 Prioridad #1)",
+      "estado": "CV Generado",
+      "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.html",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "n8n",
+        "Python",
+        "AI / LLMs",
+        "Data Operations",
+        "Contact Center / VoIP SaaS",
+        "REST APIs",
+        "Webhooks"
+      ],
+      "brechas": [],
+      "notas": "Calce Real (1-3 años): No exige 5 años de DevOps; pide 1-3 años armando flujos n8n + Python + IA en una empresa de telefonía cloud (igual a Colektia)."
+    },
+    {
+      "id": "OF-005",
+      "fecha": "2026-11-16",
+      "empresa": "Wazuh (Oficial)",
+      "cargo": "Support Engineer / Cloud Operations Engineer (Wazuh SIEM, Linux & AWS)",
+      "portal": "Wazuh Official Careers / LinkedIn",
+      "url": "https://wazuh.com/careers/",
+      "modalidad": "100% Remoto (Latinoamérica / Global)",
+      "idioma": "Inglés (C1) y Español",
+      "salario": "$2,800 - $4,200 USD/mes",
+      "match_score": 93,
+      "prioridad": "🟢 Calce Real 1-3 años (🔥 Prioridad Alta)",
+      "estado": "CV Generado",
+      "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS Cloud",
+      "keywords": [
+        "Wazuh SIEM/XDR",
+        "Linux Administration",
+        "Docker",
+        "TCP/IP & Firewalls",
+        "Python & Bash",
+        "English C1 Enterprise Support"
+      ],
+      "brechas": [],
+      "notas": "Calce Real (1-3 años): Postular al rol de Support Engineer / Cloud Ops (NO al de Senior DevOps de 5+ años). Tus 2 años con Wazuh en Colektia + 2 años de soporte bilingüe en Trollbox + Inglés C1 calzan al 100%."
+    },
+    {
+      "id": "OF-007",
+      "fecha": "2026-11-16",
+      "empresa": "NeuronHire / NILO Brands",
+      "cargo": "AI Automation Engineer (n8n, Python & LLM Workflows — 1-3 yrs)",
+      "portal": "NeuronHire / LinkedIn / Indeed LatAm",
+      "url": "https://www.neuronhire.com/",
+      "modalidad": "100% Remoto (Latinoamérica - Horario EST)",
+      "idioma": "Inglés (C1)",
+      "salario": "$2,800 - $4,200 USD/mes",
+      "match_score": 91,
+      "prioridad": "🟢 Calce Real 1-3 años (🔥 Prioridad Alta)",
+      "estado": "CV Generado",
+      "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.html",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "n8n Workflows",
+        "Python",
+        "OpenAI GPT-4o / Gemini",
+        "RAG",
+        "REST APIs",
+        "Webhooks",
+        "Airtable"
+      ],
+      "brechas": [],
+      "notas": "Calce Real (1-3 años): Evalúan prueba práctica de n8n + Python + APIs + LLMs, donde ya tienes experiencia real en producción en Colektia."
+    },
+    {
+      "id": "OF-008",
+      "fecha": "2026-11-16",
+      "empresa": "Aligned Technology Group",
+      "cargo": "FinOps Analyst / Cloud Cost Optimization Engineer (AWS)",
+      "portal": "Indeed / FinOps Weekly",
+      "url": "https://www.alignedtg.com/",
+      "modalidad": "100% Remoto (Americas / EST)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,000 - $4,200 USD/mes",
+      "match_score": 89,
+      "prioridad": "🟢 Calce Real 1-3 años (🔥 Prioridad Alta)",
+      "estado": "CV Generado",
+      "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "FinOps Analyst",
+        "AWS Cost Explorer",
+        "AWS CUR",
+        "Savings Plans",
+        "Right-sizing",
+        "SQL / Python",
+        "English C1"
+      ],
+      "brechas": [],
+      "notas": "Calce Real (1-3 años): Como FinOps Analyst / Specialist no te exigen 5 años armando K8s desde cero, sino analizar Cost Explorer/CUR, proponer right-sizing (-50% ElastiCache, -$700/mes EKS) y negociar Savings Plans."
+    },
+    {
+      "id": "OF-014",
+      "fecha": "2026-11-16",
+      "empresa": "FinOps Weekly (Cliente Partner)",
+      "cargo": "Remote FinOps Engineer / Cloud Cost Specialist (AWS)",
+      "portal": "LinkedIn Jobs Chile / LatAm",
+      "url": "https://www.linkedin.com/jobs/view/4487021551",
+      "modalidad": "100% Remoto (Chile / Latinoamérica)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,000 - $4,500 USD/mes",
+      "match_score": 88,
+      "prioridad": "🟢 Calce Real 1-3 años (🔥 Prioridad Alta)",
+      "estado": "CV Generado",
+      "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "FinOps",
+        "Cloud Cost Optimization",
+        "AWS Cost Explorer",
+        "AWS CUR",
+        "Rightsizing",
+        "Savings Plans",
+        "Python"
+      ],
+      "brechas": [
+        "Certificación FOCP (rendir en dic 2026)"
+      ],
+      "notas": "Calce Real: Enfocada en optimización de costos en AWS (donde tus métricas reales en Colektia + FOCP pesan más que años de DevOps tradicional)."
+    },
+    {
+      "id": "OF-004",
+      "fecha": "2026-11-16",
+      "empresa": "DaCodes / Darwoft",
+      "cargo": "Mid-Level DevOps & Cloud Security Engineer (AWS)",
+      "portal": "LinkedIn / Workable / RemoteFront",
+      "url": "https://dacodes.com/careers",
+      "modalidad": "100% Remoto (Chile / Colombia / México)",
+      "idioma": "Inglés y Español",
+      "salario": "$2.500.000 - $3.200.000 CLP líquidos/mes",
+      "match_score": 86,
+      "prioridad": "🟢 Calce Real Mid-Level (🔥 Prioridad Alta)",
+      "estado": "CV Generado",
+      "cv_usado": "cvs-generados/base/cv-felipe-vergara-finops-devsecops-en.html",
+      "angulo_cv": "CV Maestro Base (Híbrido AWS + FinOps + SecOps)",
+      "keywords": [
+        "AWS (IAM, EC2, S3, EKS, Lambda)",
+        "Terraform básico/intermedio",
+        "CI/CD (GitHub Actions)",
+        "Docker",
+        "CloudWatch",
+        "Python"
+      ],
+      "brechas": [
+        "Práctica fluida en Terraform y CI/CD"
+      ],
+      "notas": "Calce Real: Vacante explícitamente Mid-Level (no Senior ni Lead) abierta a Chile, ideal como primer salto salarial a $2.5M-$3.2M CLP."
+    },
+    {
+      "id": "OF-011",
+      "fecha": "2026-11-16",
+      "empresa": "UBQ Group / Niuro",
+      "cargo": "SOC / Cloud Security & SecOps Engineer (SIEM, EDR & AWS)",
+      "portal": "Get on Board / LinkedIn Chile",
+      "url": "https://www.niuro.io/",
+      "modalidad": "100% Remoto desde Chile",
+      "idioma": "Inglés (C1) y Español",
+      "salario": "$2.500.000 - $3.500.000 CLP ($2,800 - $3,800 USD)",
+      "match_score": 85,
+      "prioridad": "🟢 Calce Real 2-3 años SecOps (🔥 Prioridad Alta)",
+      "estado": "CV Generado",
+      "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS Cloud",
+      "keywords": [
+        "SIEM (Wazuh)",
+        "EDR/XDR (Bitdefender)",
+        "Incident Triage (incident.io)",
+        "AWS GuardDuty & IAM",
+        "Phishing & Vulnerability Management"
+      ],
+      "brechas": [],
+      "notas": "Calce Real: Aquí no te evalúan como DevOps puro de 6 meses, sino por tus 2 años completos en Ciberseguridad/SecOps en Colektia + 2 años en seguridad/fraude en Trollbox."
+    },
+    {
+      "id": "OF-012",
+      "fecha": "2026-11-16",
+      "empresa": "Dynamic Devs / FullStack Labs",
+      "cargo": "Junior-Mid AI & Automation Engineer (Python, LLMs & RAG)",
+      "portal": "LinkedIn Chile / Trabajo.org",
+      "url": "https://www.fullstack.com/careers",
+      "modalidad": "100% Remoto desde Chile",
+      "idioma": "Inglés (C1)",
+      "salario": "$2,600 - $3,800 USD/mes",
+      "match_score": 83,
+      "prioridad": "🟢 Calce Real 1-3 años (🔥 Prioridad Alta)",
+      "estado": "CV Generado",
+      "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.html",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "Python",
+        "LLMs (GPT-4o, Gemini, Claude)",
+        "RAG (Slack Bot)",
+        "n8n",
+        "AWS"
+      ],
+      "brechas": [
+        "Bases de datos vectoriales dedicadas"
+      ],
+      "notas": "Calce Real: En IA Generativa y RAG casi nadie tiene más de 2 años de experiencia real; tus proyectos en Colektia compiten de igual a igual."
+    },
+    {
+      "id": "OF-001",
+      "fecha": "2026-11-16",
+      "empresa": "Rackspace Technology",
+      "cargo": "Cloud FinOps & AWS Cost Optimization Engineer (Mid/Senior)",
+      "portal": "Rackspace Careers / LinkedIn",
+      "url": "https://jobs.rackspace.com/",
+      "modalidad": "100% Remoto (Americas)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,500 - $5,000 USD/mes",
+      "match_score": 74,
+      "prioridad": "⚠️ Stretch / Desafío (Pide 3-4+ años Cloud/FinOps)",
+      "estado": "CV Generado",
+      "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "Cloud FinOps",
+        "AWS CUR",
+        "Cost Explorer",
+        "Rightsizing",
+        "Savings Plans"
+      ],
+      "brechas": [
+        "Pide 3-4+ años de experiencia formal en Cloud/FinOps"
+      ],
+      "notas": "Recalibrada a 74/100 (Stretch): El stack calza 90%, pero piden más años de experiencia formal en Cloud. Vale la pena postular cuando tengas FOCP aprobada."
+    },
+    {
+      "id": "OF-002",
+      "fecha": "2026-11-16",
+      "empresa": "Zazz.io",
+      "cargo": "DevSecOps Engineer (AWS, Terraform & IAM)",
+      "portal": "LinkedIn / Jobgether",
+      "url": "https://www.zazz.io/careers",
+      "modalidad": "100% Remoto (US Contractor)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,200 - $4,800 USD/mes",
+      "match_score": 70,
+      "prioridad": "⚠️ Stretch / Desafío (Pide 3-5+ años DevOps/Terraform)",
+      "estado": "CV Generado",
+      "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-zazz-devsecops-aws.html",
+      "angulo_cv": "Ángulo 2: DevSecOps, AWS IAM, SIEM & Event-Driven Security",
+      "keywords": [
+        "AWS IAM",
+        "Terraform fuerte",
+        "SOC 2",
+        "Security Monitoring"
+      ],
+      "brechas": [
+        "Exige 3-5+ años escribiendo Terraform en producción sin asistencia"
+      ],
+      "notas": "Recalibrada a 70/100 (Stretch): Con 6 meses en DevOps, la exigencia fuerte de Terraform puede ser un filtro en entrevista técnica."
+    },
+    {
+      "id": "OF-003",
+      "fecha": "2026-11-16",
+      "empresa": "Bluelight Consulting",
+      "cargo": "Senior DevOps / SRE / DevSecOps Engineer (AWS)",
+      "portal": "LinkedIn LatAm / Remote.com",
+      "url": "https://bluelight.co/careers",
+      "modalidad": "100% Remoto (LatAm)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,500 - $5,000 USD/mes",
+      "match_score": 66,
+      "prioridad": "⚠️ Stretch / Desafío (Pide 5+ años DevOps/SRE)",
+      "estado": "Evaluada",
+      "cv_usado": "cvs-generados/base/cv-felipe-vergara-finops-devsecops-en.html",
+      "angulo_cv": "CV Maestro Base",
+      "keywords": [
+        "AWS",
+        "Terraform Modules/State",
+        "RDS Multi-AZ",
+        "SLOs / Error Budgets"
+      ],
+      "brechas": [
+        "Pide 5+ años en DevOps/SRE y diseño Multi-AZ (actualmente en 🔴)"
+      ],
+      "notas": "Recalibrada a 66/100 (Stretch): Te pasa en años de experiencia como DevOps/SRE."
+    },
+    {
+      "id": "DESC-002",
+      "fecha": "2026-11-16",
+      "empresa": "CR Software LLC",
+      "cargo": "Lead Cloud Engineer (AWS & AI-Driven Infra)",
+      "portal": "LinkedIn Jobs Chile",
+      "url": "N/A (Descartada por Seniority)",
+      "modalidad": "100% Remoto",
+      "idioma": "Inglés (C1)",
+      "salario": "$4,500+ USD/mes",
+      "match_score": 0,
+      "prioridad": "Descartada (❌ Exceso de Seniority: Rol Lead)",
+      "estado": "Descartado / Rechazado",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "N/A",
+      "keywords": ["Lead Cloud Architect", "Multi-Region AWS"],
+      "brechas": ["Exige haber sido Tech Lead / Senior Cloud Architect por 5-7+ años"],
+      "notas": "Descartada por filtro de Seniority: nunca has tenido cargo Lead y llevas 6 meses en DevOps."
+    },
+    {
+      "id": "DESC-003",
+      "fecha": "2026-11-16",
+      "empresa": "Sezzle",
+      "cargo": "Senior Software Engineer, Security Platform (6+ yrs & Golang)",
+      "portal": "Greenhouse / LinkedIn Chile",
+      "url": "N/A (Descartada por Seniority)",
+      "modalidad": "100% Remoto",
+      "idioma": "Inglés (C1)",
+      "salario": "$4,500+ USD/mes",
+      "match_score": 0,
+      "prioridad": "Descartada (❌ Exceso de Seniority: 6+ años + Golang)",
+      "estado": "Descartado / Rechazado",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "N/A",
+      "keywords": ["Golang", "6+ years Software/Security Engineering", "Kafka/NATS"],
+      "brechas": ["Pide 6+ años de experiencia e ingeniería de software en Golang"],
+      "notas": "Descartada por filtro de Seniority: exige 6+ años y dominio de Golang."
+    },
+    {
+      "id": "DESC-004",
+      "fecha": "2026-11-16",
+      "empresa": "Lifted (An Upwork Company™)",
+      "cargo": "Senior FinOps Data Engineer (5+ yrs Data Eng + Spark/Scala)",
+      "portal": "SmartRecruiters / LinkedIn Chile",
+      "url": "N/A (Descartada por Seniority)",
+      "modalidad": "100% Remoto",
+      "idioma": "Inglés (C1)",
+      "salario": "$4,500+ USD/mes",
+      "match_score": 0,
+      "prioridad": "Descartada (❌ Exceso de Seniority: Senior Data Eng + Spark/Scala)",
+      "estado": "Descartado / Rechazado",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "N/A",
+      "keywords": ["Spark", "Scala", "Senior Data Engineering ETL"],
+      "brechas": ["Pide ser Senior Data Engineer con Spark y Scala"],
+      "notas": "Descartada por filtro de Seniority y stack Big Data (Spark/Scala)."
+    },
+    {
+      "id": "DESC-001",
+      "fecha": "2026-11-16",
+      "empresa": "Empleo Seguro (Empresa TI Local)",
+      "cargo": "DevSecOps Engineer - AWS, IaC, Security & Observability",
+      "portal": "LinkedIn Chile / JobLeads",
+      "url": "N/A (Descartada por modalidad)",
+      "modalidad": "Híbrido en Santiago (3x2)",
+      "idioma": "Español",
+      "salario": "No especificado",
+      "match_score": 0,
+      "prioridad": "Descartada (❌ No es 100% remota)",
+      "estado": "Descartado / Rechazado",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "N/A",
+      "keywords": ["AWS", "IaC"],
+      "brechas": [],
+      "notas": "Descartada automáticamente por exigir asistencia presencial 2 días a la semana en Santiago."
+    }
+  ],
+  "radar_skills": [
+    {
+      "skill": "Python, Bash & REST APIs / Webhooks (Automation)",
+      "categoria": "Scripting & Automation",
+      "nivel_actual": "🟢 Autónomo (2 años en Colektia)",
+      "frecuencia": 11,
+      "porcentaje": "100%",
+      "empresas": ["Aloware", "Wazuh", "NeuronHire", "Aligned Tech", "FinOps Weekly", "DaCodes", "UBQ/Niuro", "Dynamic Devs"],
+      "accion_recomendada": "Es tu mayor puente: compensa tus 6 meses de DevOps con tus 2 años automatizando en Python, n8n y APIs."
+    },
+    {
+      "skill": "Wazuh SIEM, EDR (Bitdefender) & Respuesta a Incidentes (incident.io)",
+      "categoria": "Ciberseguridad / SecOps",
+      "nivel_actual": "🟢 Autónomo (2 años en Colektia + 2 en Trollbox)",
+      "frecuencia": 5,
+      "porcentaje": "45%",
+      "empresas": ["Wazuh Oficial", "UBQ/Niuro", "Zazz.io"],
+      "accion_recomendada": "En roles de SecOps / SIEM / Support Engineer NO eres Junior de 6 meses: tienes 2+ años reales en Colektia más 2 en Trollbox."
+    },
+    {
+      "skill": "AI Automation: n8n, LLMs (GPT-4o / Gemini) & RAG",
+      "categoria": "AI & Workflow Automation",
+      "nivel_actual": "🟢 Autónomo (Producción real en Colektia)",
+      "frecuencia": 4,
+      "porcentaje": "36%",
+      "empresas": ["Aloware", "NeuronHire/NILO", "Dynamic Devs"],
+      "accion_recomendada": "En este nicho NADIE tiene 5 años de experiencia porque la tecnología es nueva; aquí compites de igual a igual por $3,000-$4,500 USD."
+    },
+    {
+      "skill": "Cloud FinOps (AWS Cost Explorer, CUR, DuckDB, Right-Sizing)",
+      "categoria": "FinOps (Analyst / Specialist)",
+      "nivel_actual": "🟢 Autónomo + FOCP en diciembre",
+      "frecuencia": 5,
+      "porcentaje": "45%",
+      "empresas": ["Aligned Tech", "FinOps Weekly", "Rackspace"],
+      "accion_recomendada": "Postular a cargos 'FinOps Analyst / Cloud Cost Specialist' (1-3 años) en vez de 'Senior Cloud Architect'."
+    },
+    {
+      "skill": "Terraform & Kubernetes (EKS) en Producción",
+      "categoria": "DevOps / Infraestructura (6 meses de exp.)",
+      "nivel_actual": "🟡 En consolidación (6 meses)",
+      "frecuencia": 6,
+      "porcentaje": "55%",
+      "empresas": ["DaCodes (Mid)", "Rackspace (Stretch)", "Zazz (Stretch)", "Bluelight (Stretch)"],
+      "accion_recomendada": "Para roles DevOps puros, apuntar a vacantes Junior/Mid (1-3 años como DaCodes) mientras consolidas Terraform y SAA-C03."
+    }
+  ],
+  "efectividad_portales": [
+    {
+      "portal": "Roles 1-3 años en Nichos donde YA tienes 2+ años (AI/n8n, SecOps/Wazuh, FinOps Analyst)",
+      "vistas": 8,
+      "validas": 8,
+      "descartadas": 0,
+      "promedio_match": 89,
+      "roles": "Aloware (n8n+AI), Wazuh Support/Cloud Ops, NeuronHire, Aligned FinOps Analyst, DaCodes Mid, UBQ/Niuro SecOps",
+      "evaluacion": "Aquí NO te piden 5 años de DevOps y tu experiencia real de 2024-2026 en Colektia calza al 100%."
+    },
+    {
+      "portal": "Roles Stretch (Piden 3-5 años en DevOps/Cloud)",
+      "vistas": 3,
+      "validas": 3,
+      "descartadas": 0,
+      "promedio_match": 70,
+      "roles": "Rackspace, Zazz.io, Bluelight",
+      "evaluacion": "Postular solo como intento secundario; piden más años de Terraform/DevOps de los que llevas hoy."
+    },
+    {
+      "portal": "Roles Descartados por Exceso de Seniority (Lead / Staff / 6+ años) o Híbridos",
+      "vistas": 4,
+      "validas": 0,
+      "descartadas": 4,
+      "promedio_match": 0,
+      "roles": "CR Software (Lead), Sezzle (6+ yrs Golang), Lifted (Senior Spark/Scala), Empleo Seguro (Híbrido)",
+      "evaluacion": "Filtrados automáticamente para no hacerte perder tiempo en procesos donde piden 6+ años o ser Lead."
+    }
+  ]
+}

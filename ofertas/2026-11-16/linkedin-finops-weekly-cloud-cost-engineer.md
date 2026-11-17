@@ -1,3 +1,38 @@
+---
+tipo: oferta
+id: 2026-11-16--linkedin-finops-weekly-cloud-cost-engineer
+legacy_id: OF-014
+empresa: FinOps Weekly (Cliente Partner)
+cargo: Remote FinOps Engineer / Cloud Cost Specialist (AWS)
+url: https://www.linkedin.com/jobs/view/4487021551
+portal: LinkedIn Jobs Chile / LatAm
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto (Chile / Latinoamérica)
+idioma: Inglés (C1)
+salario: $3,000 - $4,500 USD/mes
+match_score: 88
+prioridad: alta
+estado: cv_generado
+angulo: finops
+cv: cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.md
+motivo_descarte: null
+keywords:
+- FinOps
+- Cloud Cost Optimization
+- AWS Cost Explorer
+- AWS CUR
+- Rightsizing
+- Savings Plans
+- Python
+brechas:
+- Certificación FOCP (rendir en dic 2026)
+notas: 'Calce Real: Enfocada en optimización de costos en AWS (donde tus métricas reales en Colektia + FOCP pesan más que años de DevOps tradicional).'
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # FinOps Weekly (Partner Client) — Remote FinOps Engineer (Cloud Cost Optimization)
 
 - **Fecha de captura:** 2026-11-16
@@ -6,7 +41,7 @@
 - **Modalidad y Ubicación:** 100% Remoto (Abierto a residentes en **Chile y Latinoamérica**)
 - **Idioma requerido:** Inglés (C1)
 - **Rango salarial estimado:** $3,500 – $5,200 USD/mes
-- **Match Score:** **93/100** (🔥 **Prioridad Alta — Oferta Directa de LinkedIn Jobs**)
+- **Match Score:** **88/100** *(recalibrado por seniority; original 93)* (🔥 **Prioridad Alta — Oferta Directa de LinkedIn Jobs**)
 
 ---
 

@@ -1,3 +1,36 @@
+---
+tipo: oferta
+id: 2026-11-16--rackspace-cloud-finops-engineer
+legacy_id: OF-001
+empresa: Rackspace Technology
+cargo: Cloud FinOps & AWS Cost Optimization Engineer (Mid/Senior)
+url: https://jobs.rackspace.com/
+portal: Rackspace Careers / LinkedIn
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto (Americas)
+idioma: Inglés (C1)
+salario: $3,500 - $5,000 USD/mes
+match_score: 74
+prioridad: stretch
+estado: cv_generado
+angulo: finops
+cv: cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.md
+motivo_descarte: null
+keywords:
+- Cloud FinOps
+- AWS CUR
+- Cost Explorer
+- Rightsizing
+- Savings Plans
+brechas:
+- Pide 3-4+ años de experiencia formal en Cloud/FinOps
+notas: 'Recalibrada a 74/100 (Stretch): El stack calza 90%, pero piden más años de experiencia formal en Cloud. Vale la pena postular cuando tengas FOCP aprobada.'
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # Rackspace Technology — Cloud FinOps & AWS Cost Optimization Engineer
 
 - **Fecha de captura:** 2026-11-16
@@ -6,7 +39,7 @@
 - **Modalidad y Ubicación:** 100% Remoto (LatAm / Americas — Compatible con huso horario CLT/EST)
 - **Idioma requerido:** Inglés (C1 fluido para trato con clientes e ingeniería)
 - **Rango salarial estimado:** $3,500 – $5,200 USD/mes (equivalente ~$3.3M – $4.9M CLP)
-- **Match Score:** **92/100** (🔥 **Prioridad Alta**)
+- **Match Score:** **74/100** *(recalibrado por seniority; original 92)* (🔥 **Prioridad Alta**)
 
 ---
 

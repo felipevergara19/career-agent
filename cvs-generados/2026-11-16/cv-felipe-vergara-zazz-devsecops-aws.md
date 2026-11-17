@@ -1,3 +1,11 @@
+---
+tipo: cv
+angulo: devsecops
+idioma: en
+base: false
+generado: '2026-11-16'
+---
+
 # FELIPE VERGARA PEÑALOZA
 **DevSecOps & AWS Cloud Security Engineer | AWS IAM, Terraform, SIEM & Automated Incident Response**
 Santiago, Chile (100% Remote — US EST/CST Aligned) | Bilingual English (C1) & Spanish (Native)

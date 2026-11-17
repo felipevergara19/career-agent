@@ -1,3 +1,11 @@
+---
+tipo: cv
+angulo: secops-siem
+idioma: en
+base: false
+generado: '2026-11-16'
+---
+
 # FELIPE VERGARA PEÑALOZA
 **Cloud SecOps & SIEM Engineer (Wazuh / OpenSearch / AWS) | Linux Hardening, Threat Detection & Python Automation**
 Santiago, Chile (100% Remote / Global Mobility) | Bilingual English (C1) & Spanish (Native)

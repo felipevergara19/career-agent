@@ -1,3 +1,11 @@
+---
+tipo: cv
+angulo: finops
+idioma: en
+base: false
+generado: '2026-11-16'
+---
+
 # FELIPE VERGARA PEÑALOZA
 **Cloud FinOps & AWS Cost Optimization Engineer | AWS CUR, Right-Sizing & FinOps Automation (Python / Terraform)**
 Santiago, Chile (100% Remote — Americas / EST / CLT) | Bilingual English (C1) & Spanish (Native)

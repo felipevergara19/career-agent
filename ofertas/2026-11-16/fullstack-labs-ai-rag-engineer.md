@@ -1,3 +1,36 @@
+---
+tipo: oferta
+id: 2026-11-16--fullstack-labs-ai-rag-engineer
+legacy_id: OF-012
+empresa: Dynamic Devs / FullStack Labs
+cargo: Junior-Mid AI & Automation Engineer (Python, LLMs & RAG)
+url: https://www.fullstack.com/careers
+portal: LinkedIn Chile / Trabajo.org
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto desde Chile
+idioma: Inglés (C1)
+salario: $2,600 - $3,800 USD/mes
+match_score: 83
+prioridad: alta
+estado: cv_generado
+angulo: ai-automation
+cv: cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.md
+motivo_descarte: null
+keywords:
+- Python
+- LLMs (GPT-4o, Gemini, Claude)
+- RAG (Slack Bot)
+- n8n
+- AWS
+brechas:
+- Bases de datos vectoriales dedicadas
+notas: 'Calce Real: En IA Generativa y RAG casi nadie tiene más de 2 años de experiencia real; tus proyectos en Colektia compiten de igual a igual.'
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # FullStack Labs / Dynamic Devs — AI & Automation Engineer (Python, LLMs & RAG)
 
 - **Fecha de captura:** 2026-11-16

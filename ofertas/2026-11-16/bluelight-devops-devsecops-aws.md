@@ -1,3 +1,35 @@
+---
+tipo: oferta
+id: 2026-11-16--bluelight-devops-devsecops-aws
+legacy_id: OF-003
+empresa: Bluelight Consulting
+cargo: Senior DevOps / SRE / DevSecOps Engineer (AWS)
+url: https://bluelight.co/careers
+portal: LinkedIn LatAm / Remote.com
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto (LatAm)
+idioma: Inglés (C1)
+salario: $3,500 - $5,000 USD/mes
+match_score: 66
+prioridad: stretch
+estado: evaluada
+angulo: base
+cv: cvs-generados/base/cv-felipe-vergara-finops-devsecops-en.md
+motivo_descarte: null
+keywords:
+- AWS
+- Terraform Modules/State
+- RDS Multi-AZ
+- SLOs / Error Budgets
+brechas:
+- Pide 5+ años en DevOps/SRE y diseño Multi-AZ (actualmente en 🔴)
+notas: 'Recalibrada a 66/100 (Stretch): Te pasa en años de experiencia como DevOps/SRE.'
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # Bluelight Consulting — DevOps / DevSecOps Engineer (AWS & FinOps Mindset)
 
 - **Fecha de captura:** 2026-11-16
@@ -6,7 +38,7 @@
 - **Modalidad y Ubicación:** 100% Remoto desde Latinoamérica (Central & South America)
 - **Idioma requerido:** Inglés (B2/C1 fluido)
 - **Rango salarial estimado:** $3,500 – $5,000 USD/mes (Full-time Contractor en USD)
-- **Match Score:** **82/100** (🔥 **Prioridad Alta**)
+- **Match Score:** **66/100** *(recalibrado por seniority; original 82)* (🔥 **Prioridad Alta**)
 
 ---
 

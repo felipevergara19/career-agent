@@ -1,3 +1,11 @@
+---
+tipo: cv
+angulo: base
+idioma: en
+base: true
+generado: '2026-11-16'
+---
+
 # FELIPE VERGARA PEÑALOZA
 **Cloud FinOps & DevSecOps Engineer | AWS Cost Optimization, IAM & Automation (Python / AI)**
 Santiago, Chile (100% Remote / Global Mobility — CLT / EST / CST) | Bilingual English (C1) & Spanish (Native)

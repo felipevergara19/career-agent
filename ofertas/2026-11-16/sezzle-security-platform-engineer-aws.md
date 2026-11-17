@@ -1,3 +1,34 @@
+---
+tipo: oferta
+id: 2026-11-16--sezzle-security-platform-engineer-aws
+legacy_id: DESC-003
+empresa: Sezzle
+cargo: Senior Software Engineer, Security Platform (6+ yrs & Golang)
+url: https://boards.greenhouse.io/sezzle
+portal: Greenhouse / LinkedIn Chile
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto
+idioma: Inglés (C1)
+salario: $4,500+ USD/mes
+match_score: 88
+prioridad: descartada
+estado: descartada
+angulo: null
+cv: null
+motivo_descarte: 'Descartada (❌ Exceso de Seniority: 6+ años + Golang)'
+keywords:
+- Golang
+- 6+ years Software/Security Engineering
+- Kafka/NATS
+brechas:
+- Pide 6+ años de experiencia e ingeniería de software en Golang
+notas: 'Descartada por filtro de Seniority: exige 6+ años y dominio de Golang.'
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # Sezzle — Senior Security Engineer: Detection, Response & Platform (AWS)
 
 - **Fecha de captura:** 2026-11-16

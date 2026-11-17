@@ -1,3 +1,37 @@
+---
+tipo: oferta
+id: 2026-11-16--dacodes-mid-devops-aws
+legacy_id: OF-004
+empresa: DaCodes / Darwoft
+cargo: Mid-Level DevOps & Cloud Security Engineer (AWS)
+url: https://dacodes.com/careers
+portal: LinkedIn / Workable / RemoteFront
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto (Chile / Colombia / México)
+idioma: Inglés y Español
+salario: $2.500.000 - $3.200.000 CLP líquidos/mes
+match_score: 86
+prioridad: alta
+estado: cv_generado
+angulo: base
+cv: cvs-generados/base/cv-felipe-vergara-finops-devsecops-en.md
+motivo_descarte: null
+keywords:
+- AWS (IAM, EC2, S3, EKS, Lambda)
+- Terraform básico/intermedio
+- CI/CD (GitHub Actions)
+- Docker
+- CloudWatch
+- Python
+brechas:
+- Práctica fluida en Terraform y CI/CD
+notas: 'Calce Real: Vacante explícitamente Mid-Level (no Senior ni Lead) abierta a Chile, ideal como primer salto salarial a $2.5M-$3.2M CLP.'
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # DaCodes — Mid-Level DevOps & Cloud Security Engineer (AWS)
 
 - **Fecha de captura:** 2026-11-16
@@ -6,7 +40,7 @@
 - **Modalidad y Ubicación:** 100% Remoto (Abierto explícitamente a residentes en **Chile**, Colombia y México)
 - **Idioma requerido:** Inglés (B2/C1) y Español
 - **Rango salarial estimado:** $2.600.000 – $3.400.000 CLP líquidos/mes (~$2,800 – $3,600 USD/mes)
-- **Match Score:** **78/100** (✅ **Prioridad Media-Alta — Excelente escalón de transición Fase 1**)
+- **Match Score:** **86/100** *(recalibrado por seniority; original 78)* (✅ **Prioridad Media-Alta — Excelente escalón de transición Fase 1**)
 
 ---
 

@@ -1,3 +1,35 @@
+---
+tipo: oferta
+id: 2026-11-16--zazz-devsecops-engineer-aws
+legacy_id: OF-002
+empresa: Zazz.io
+cargo: DevSecOps Engineer (AWS, Terraform & IAM)
+url: https://www.zazz.io/careers
+portal: LinkedIn / Jobgether
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto (US Contractor)
+idioma: Inglés (C1)
+salario: $3,200 - $4,800 USD/mes
+match_score: 70
+prioridad: stretch
+estado: cv_generado
+angulo: devsecops
+cv: cvs-generados/2026-11-16/cv-felipe-vergara-zazz-devsecops-aws.md
+motivo_descarte: null
+keywords:
+- AWS IAM
+- Terraform fuerte
+- SOC 2
+- Security Monitoring
+brechas:
+- Exige 3-5+ años escribiendo Terraform en producción sin asistencia
+notas: 'Recalibrada a 70/100 (Stretch): Con 6 meses en DevOps, la exigencia fuerte de Terraform puede ser un filtro en entrevista técnica.'
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # Zazz.io — DevSecOps Engineer (AWS, Terraform & IAM Compliance)
 
 - **Fecha de captura:** 2026-11-16
@@ -6,7 +38,7 @@
 - **Modalidad y Ubicación:** 100% Remoto (Contractor Global / LatAm para clientes en EE.UU.)
 - **Idioma requerido:** Inglés (C1)
 - **Rango salarial estimado:** $3,200 – $4,800 USD/mes (Contractor en USD)
-- **Match Score:** **86/100** (🔥 **Prioridad Alta**)
+- **Match Score:** **70/100** *(recalibrado por seniority; original 86)* (🔥 **Prioridad Alta**)
 
 ---
 

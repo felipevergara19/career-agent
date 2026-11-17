@@ -1,3 +1,35 @@
+---
+tipo: oferta
+id: 2026-11-16--niuro-cybersecurity-engineer-aws
+legacy_id: OF-011
+empresa: UBQ Group / Niuro
+cargo: SOC / Cloud Security & SecOps Engineer (SIEM, EDR & AWS)
+url: https://www.niuro.io/
+portal: Get on Board / LinkedIn Chile
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto desde Chile
+idioma: Inglés (C1) y Español
+salario: $2.500.000 - $3.500.000 CLP ($2,800 - $3,800 USD)
+match_score: 85
+prioridad: alta
+estado: cv_generado
+angulo: secops-siem
+cv: cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.md
+motivo_descarte: null
+keywords:
+- SIEM (Wazuh)
+- EDR/XDR (Bitdefender)
+- Incident Triage (incident.io)
+- AWS GuardDuty & IAM
+- Phishing & Vulnerability Management
+brechas: []
+notas: 'Calce Real: Aquí no te evalúan como DevOps puro de 6 meses, sino por tus 2 años completos en Ciberseguridad/SecOps en Colektia + 2 años en seguridad/fraude en Trollbox.'
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # Niuro — Cybersecurity & Cloud Security Engineer (AWS & Incident Response)
 
 - **Fecha de captura:** 2026-11-16

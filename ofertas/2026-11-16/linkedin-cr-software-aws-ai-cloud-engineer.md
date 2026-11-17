@@ -1,3 +1,33 @@
+---
+tipo: oferta
+id: 2026-11-16--linkedin-cr-software-aws-ai-cloud-engineer
+legacy_id: DESC-002
+empresa: CR Software LLC
+cargo: Lead Cloud Engineer (AWS & AI-Driven Infra)
+url: https://www.linkedin.com/jobs/search/?keywords=CR%20Software%20AWS%20Cloud%20Engineer&location=Chile&f_WT=2
+portal: LinkedIn Jobs Chile
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto
+idioma: Inglés (C1)
+salario: $4,500+ USD/mes
+match_score: 86
+prioridad: descartada
+estado: descartada
+angulo: null
+cv: null
+motivo_descarte: 'Descartada (❌ Exceso de Seniority: Rol Lead)'
+keywords:
+- Lead Cloud Architect
+- Multi-Region AWS
+brechas:
+- Exige haber sido Tech Lead / Senior Cloud Architect por 5-7+ años
+notas: 'Descartada por filtro de Seniority: nunca has tenido cargo Lead y llevas 6 meses en DevOps.'
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # CR Software LLC — Lead / Senior Cloud Engineer (AWS & AI-Driven Infrastructure)
 
 - **Fecha de captura:** 2026-11-16

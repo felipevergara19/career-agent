@@ -1,3 +1,36 @@
+---
+tipo: oferta
+id: 2026-11-16--wazuh-cloud-devops-secops-engineer
+legacy_id: OF-005
+empresa: Wazuh (Oficial)
+cargo: Support Engineer / Cloud Operations Engineer (Wazuh SIEM, Linux & AWS)
+url: https://wazuh.com/careers/
+portal: Wazuh Official Careers / LinkedIn
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto (Latinoamérica / Global)
+idioma: Inglés (C1) y Español
+salario: $2,800 - $4,200 USD/mes
+match_score: 93
+prioridad: alta
+estado: cv_generado
+angulo: secops-siem
+cv: cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.md
+motivo_descarte: null
+keywords:
+- Wazuh SIEM/XDR
+- Linux Administration
+- Docker
+- TCP/IP & Firewalls
+- Python & Bash
+- English C1 Enterprise Support
+brechas: []
+notas: 'Calce Real (1-3 años): Postular al rol de Support Engineer / Cloud Ops (NO al de Senior DevOps de 5+ años). Tus 2 años con Wazuh en Colektia + 2 años de soporte bilingüe en Trollbox + Inglés C1 calzan al 100%.'
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # Wazuh (Official) — Cloud DevOps / Support & Detection Engineer (SIEM & AWS)
 
 - **Fecha de captura:** 2026-11-16
@@ -6,7 +39,7 @@
 - **Modalidad y Ubicación:** 100% Remoto (Latinoamérica / Global)
 - **Idioma requerido:** Inglés (C1 fluido) y Español
 - **Rango salarial estimado:** $3,200 – $5,000 USD/mes (Contractor en USD)
-- **Match Score:** **95/100** (🔥 **Prioridad Máxima — Calce Directo de Producto**)
+- **Match Score:** **93/100** *(recalibrado por seniority; original 95)* (🔥 **Prioridad Máxima — Calce Directo de Producto**)
 
 ---
 

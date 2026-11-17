@@ -1,3 +1,31 @@
+---
+tipo: oferta
+id: 2026-11-16--niuro-aws-cloudops-cost-engineer
+legacy_id: null
+empresa: Niuro
+cargo: Senior AWS Infrastructure / CloudOps Engineer (Cost & AI Focus)
+url: https://www.niuro.io/
+portal: Get on Board / FindJobIT Chile
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto desde Chile / Latinoamérica (Horario EST)
+idioma: Inglés (C1) y Español
+salario: $3,500 - $5,000 USD/mes
+match_score: 87
+prioridad: stretch
+estado: evaluada
+angulo: secops-siem
+cv: null
+motivo_descarte: null
+revisar: 'Oferta huérfana: no figuraba en tracker ni historial. Título ''Senior'' → prioridad ''stretch'' provisional; re-evaluar seniority con la rúbrica vigente.'
+keywords: []
+brechas: []
+notas: ''
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # Niuro — Senior AWS Infrastructure / CloudOps Engineer (Cost & AI Focus)
 
 - **Fecha de captura:** 2026-11-16

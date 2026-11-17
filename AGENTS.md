@@ -1,36 +1,142 @@
 # Career Agent System — Felipe Vergara Peñaloza
 
-Este repositorio contiene el ecosistema de **3 agentes especializados** de carrera profesional para **Felipe Vergara Peñaloza** (*Cloud FinOps & DevSecOps Engineer*).
+Sistema multi-agente de carrera profesional para **Felipe Vergara Peñaloza** (*Cloud FinOps & DevSecOps Engineer*).
+Este archivo es la **única fuente de verdad** para reglas globales y protocolo. Lo leen todas las herramientas:
+
+| Herramienta | Cómo carga este archivo | Roles / comandos |
+| :--- | :--- | :--- |
+| Google Antigravity | `GEMINI.md` y `.antigravity/rules.md` → symlink a `AGENTS.md` | Skills en `.agents/skills/`, workflows en `.agent/workflows/` |
+| Claude Code | `CLAUDE.md` importa `@AGENTS.md` | `.claude/skills/` (symlinks), `.claude/agents/`, `.claude/commands/` |
+| Gemini CLI (vía Herdr) | `.gemini/settings.json` → `context.fileName: AGENTS.md` | `.gemini/commands/*.toml` |
+| Cursor | `AGENTS.md` nativo + `.cursor/rules/career-agent.mdc` (symlink) | `.cursor/commands` → symlink a `.claude/commands` |
+
+**Regla de oro:** la lógica de negocio de cada rol vive **solo** en `.agents/skills/<rol>/SKILL.md`. Los subagentes, comandos y workflows de cada herramienta son envoltorios de pocas líneas que apuntan a ese archivo. Si cambias un procedimiento, cámbialo ahí; nunca en un envoltorio.
 
 ---
 
-## Arquitectura de Carpetas y Memoria Compartida
+## 1. Estructura
 
-- [perfil/perfil-maestro.md](file:///home/felipe/repos/career-agent/perfil/perfil-maestro.md): Fuente de verdad única con el stack técnico (🟢/🟡/🔴), logros cuantificables (*Impact Log*), certificaciones (FOCP, AWS SAA-C03) e idiomas (Inglés C1 / Español nativo).
-- [perfil/preferencias.md](file:///home/felipe/repos/career-agent/perfil/preferencias.md): Filtros no negociables (100% remoto, rol IC, metas salariales de $2.5M–$3.2M CLP y $3,000–$5,500 USD) y rúbrica de puntaje de ofertas (0–100 pts).
-- `ofertas/YYYY-MM-DD/`: Ofertas laborales encontradas, filtradas y evaluadas diariamente.
-- `cvs-generados/YYYY-MM-DD/`: CVs adaptados a medida para cada oferta (en formato `.md`, `.html` y `.pdf` optimizado para ATS).
-- [postulaciones/tracker.md](file:///home/felipe/repos/career-agent/postulaciones/tracker.md): Tablero maestro de postulaciones, estados, KPIs de conversión y aprendizajes de entrevistas.
-- [postulaciones/mejoras-perfil.md](file:///home/felipe/repos/career-agent/postulaciones/mejoras-perfil.md): Radar de mejora continua (hitos de certificaciones, backlog técnico convertible en logros de CV y brechas detectadas en el mercado).
-
----
-
-## Los 3 Agentes del Sistema (`.agents/skills/`)
-
-1. **Agente Buscador de Ofertas (`buscador-ofertas`)** — [SKILL.md](file:///home/felipe/repos/career-agent/.agents/skills/buscador-ofertas/SKILL.md)
-   - Rastrea LinkedIn, Get on Board, Indeed/Glassdoor/Laborum/Bumeran, portales remotos globales y páginas de AWS Premier Partners.
-   - Evalúa cada oferta con la rúbrica de 0 a 100 puntos y guarda las que obtienen **>= 65 pts** en `ofertas/YYYY-MM-DD/`.
-2. **Agente Especialista y Adaptador de CV (`adaptador-cv`)** — [SKILL.md](file:///home/felipe/repos/career-agent/.agents/skills/adaptador-cv/SKILL.md)
-   - Toma el Perfil Maestro y la oferta objetivo, reordena el *Impact Log* según el ángulo de la vacante (*FinOps*, *DevSecOps* o *AWS Cloud/Automation*), optimiza keywords para ATS y genera el CV en `.md`, `.html` y `.pdf` dentro de `cvs-generados/`.
-3. **Agente de Perfil y Seguimiento (`perfil-tracker`)** — [SKILL.md](file:///home/felipe/repos/career-agent/.agents/skills/perfil-tracker/SKILL.md)
-   - Lleva la cuenta de todas las postulaciones en `postulaciones/tracker.md`, detecta brechas técnicas repetidas en el mercado y actualiza `perfil/perfil-maestro.md` con nuevos logros cuantificables.
+| Ruta | Contenido |
+| :--- | :--- |
+| [perfil/perfil-maestro.md](perfil/perfil-maestro.md) | Stack (🟢/🟡/🔴), *Impact Log*, certificaciones, idiomas. Única fuente para redactar CVs. |
+| [perfil/preferencias.md](perfil/preferencias.md) | Filtros duros, metas salariales y **rúbrica de puntaje 0–100**. |
+| `ofertas/YYYY-MM-DD/<empresa-slug>-<rol-slug>.md` | Una ficha por oferta. **Su frontmatter YAML es el estado canónico de esa oferta.** |
+| `cvs-generados/YYYY-MM-DD/cv-felipe-vergara-<slug>.{md,html,pdf}` | CVs adaptados. `cvs-generados/base/` = CV maestro. |
+| `entrevistas/<id-oferta>.md` | Guías de preparación de entrevista. |
+| [postulaciones/tracker.md](postulaciones/tracker.md) | Tablero **generado** (no editar a mano). |
+| `postulaciones/estado-postulaciones.csv` | Índice plano **generado** de todas las ofertas y su etapa. |
+| [postulaciones/mejoras-perfil.md](postulaciones/mejoras-perfil.md) | Radar de mejora continua (certificaciones, backlog, brechas de mercado). |
+| `postulaciones/datos-historial.json` | `ofertas` = **generado**; `radar_skills` y `efectividad_portales` = escritos por `perfil-tracker`. |
+| `postulaciones/*.xlsx`, `ofertas-y-postulaciones.csv`, `radar-mercado-skills.csv` | **Generados**. |
+| [scripts/estado.py](scripts/estado.py) | Motor de estado: `validar`, `sincronizar`, `listar`, `existe`, `mover`. |
 
 ---
 
-## Flujo de Ejecución Diaria ("Corrida Diaria")
+## 2. Protocolo multi-agente (contrato obligatorio)
 
-Cuando el usuario pida **"Ejecuta la corrida diaria"** (o cuando se dispare la automatización programada):
-1. Activa `perfil-tracker` para verificar el estado actual en `postulaciones/tracker.md` y `perfil/perfil-maestro.md`.
-2. Activa `buscador-ofertas` para buscar vacantes nuevas 100% remotas publicadas en las últimas 24–72 horas, descartar duplicados y guardar las mejores en `ofertas/YYYY-MM-DD/`.
-3. Para cada oferta con **Match Score >= 80 pts (🔥 Prioridad Alta)**, activa automáticamente `adaptador-cv` para generar el CV adaptado en `cvs-generados/YYYY-MM-DD/` y ejecutar `.agents/skills/adaptador-cv/scripts/render_cv.py`.
-4. Actualiza `postulaciones/tracker.md` y `postulaciones/mejoras-perfil.md`, y entrega a Felipe un resumen ejecutivo con links directos para postular en 1 clic.
+### 2.1 Fuente de verdad e ID
+- Cada oferta es **un archivo**; su frontmatter manda. Todo lo demás se regenera con `python3 scripts/estado.py sincronizar`.
+- **ID determinista** = `<carpeta-fecha>--<nombre-archivo-sin-.md>` (ej. `2026-11-16--aloware-automation-n8n-ai-engineer`). Nunca inventes IDs correlativos (`OF-0XX`); `legacy_id` existe solo para ofertas antiguas.
+- Slugs: minúsculas, `a-z0-9` y guiones, sin tildes.
+
+### 2.2 Frontmatter de una oferta
+
+```yaml
+---
+tipo: oferta
+id: 2026-11-16--empresa-rol
+legacy_id: null
+empresa: Empresa
+cargo: Título exacto del rol
+url: https://...            # link directo para postular
+portal: LinkedIn / Get on Board / Careers
+fecha_captura: '2026-11-16' # = carpeta
+modalidad: 100% Remoto (LatAm / EST)
+idioma: Inglés (C1)
+salario: $3,000 - $4,000 USD/mes   # o "Sueldo por confirmar"
+match_score: 85             # entero 0–100 (null solo si descartada sin evaluar)
+prioridad: alta             # alta (>=80) | media (65–79) | stretch | descartada
+estado: evaluada            # ver 2.3
+angulo: finops              # finops | devsecops | secops-siem | ai-automation | base | null
+cv: null                    # ruta al .md del CV asignado
+motivo_descarte: null       # obligatorio si estado = descartada
+keywords: []
+brechas: []
+notas: ''
+fecha_postulacion: null     # se completa al pasar a postulado
+actualizado: '2026-11-16'
+# opcionales: prep_entrevista (ruta), revisar (texto de alerta)
+---
+```
+
+Frontmatter de un CV: `tipo: cv`, `angulo`, `idioma: en|es`, `base: true|false`, `generado: 'YYYY-MM-DD'`. `render_cv.py` lo omite al renderizar.
+
+### 2.3 Estados y transiciones
+
+```
+evaluada ──► cv_generado ──► postulado ──► entrevista_hr ──► entrevista_tecnica ──► oferta
+    │             │              │                │                    │
+    └─────────────┴──────────────┴────► descartada (nosotros) / rechazada (la empresa)
+```
+- Cambia estados **solo** con `python3 scripts/estado.py mover <id|legacy_id> <estado> [--cv RUTA] [--prep RUTA] [--motivo TXT] [--nota TXT]`. El script valida la transición, completa `fecha_postulacion` y usa un lock.
+- `cv_generado` en adelante exige `cv`. `descartada` exige `motivo_descarte`.
+
+### 2.4 Propiedad de archivos (quién escribe qué)
+
+| Archivo | Escribe | Los demás |
+| :--- | :--- | :--- |
+| `ofertas/<fecha>/*.md` (crear) | `buscador-ofertas` | Solo cambian estado vía `estado.py mover` |
+| `cvs-generados/**` | `adaptador-cv` | Lectura |
+| `entrevistas/**` | `preparador-entrevistas` | Lectura |
+| `perfil/*.md`, `postulaciones/mejoras-perfil.md`, `datos-historial.json` (`radar_skills`, `efectividad_portales`) | `perfil-tracker` | Lectura; proponen cambios en su resumen final |
+| `tracker.md`, `estado-postulaciones.csv`, `datos-historial.json` (`ofertas`), XLSX/CSV | **Nadie a mano** → `estado.py sincronizar` | — |
+
+### 2.5 Reglas de concurrencia (varios agentes en paralelo, p. ej. paneles de Herdr)
+1. Antes de crear una oferta, deduplica: `python3 scripts/estado.py existe "<url o empresa>"`.
+2. Un agente = un conjunto de archivos propios. Nunca edites un archivo cuyo dueño es otro rol.
+3. Los CVs nuevos se nombran por oferta (`cv-felipe-vergara-<slug-oferta>.md`), así dos `adaptador-cv` en paralelo nunca chocan. Reutilizar un CV existente = solo apuntarlo con `--cv`, sin modificarlo.
+4. `estado.py mover` y `sincronizar` toman un lock (`.locks/estado.lock`). Si devuelven código 2, reintenta.
+5. **Definición de terminado de cualquier etapa:** `python3 scripts/estado.py validar` sin errores → `python3 scripts/estado.py sincronizar`.
+
+---
+
+## 3. Roles (`.agents/skills/`)
+
+| Rol | Skill | Entrada | Salida | Estado que deja |
+| :--- | :--- | :--- | :--- | :--- |
+| Buscador / Analista de ofertas | [buscador-ofertas](.agents/skills/buscador-ofertas/SKILL.md) | `perfil/*`, `estado-postulaciones.csv` · (modo puntual: URL o texto) | `ofertas/<hoy>/<slug>.md` | `evaluada` o `descartada` |
+| Adaptador de CV | [adaptador-cv](.agents/skills/adaptador-cv/SKILL.md) | ID de oferta + `perfil-maestro.md` | `cvs-generados/<hoy>/cv-...{md,html,pdf}` | `cv_generado` |
+| Preparador de entrevistas | [preparador-entrevistas](.agents/skills/preparador-entrevistas/SKILL.md) | ID de oferta + su CV + perfil | `entrevistas/<id>.md` | (no cambia estado; agrega `prep_entrevista`) |
+| Perfil y seguimiento | [perfil-tracker](.agents/skills/perfil-tracker/SKILL.md) | Novedades de Felipe, todas las ofertas | Perfil, mejoras, radar, sincronización | `postulado`, `entrevista_*`, `oferta`, `rechazada` |
+
+### Comandos (mismos nombres en todas las herramientas)
+
+| Comando | Rol | Qué hace |
+| :--- | :--- | :--- |
+| `/buscar` | buscador-ofertas | Búsqueda diaria completa |
+| `/analizar <url o texto>` | buscador-ofertas (modo puntual) | Evalúa una sola oferta con la rúbrica y la registra |
+| `/adaptar-cv <id>` | adaptador-cv | Genera CV adaptado para una oferta |
+| `/entrevista <id>` | preparador-entrevistas | Guía de preparación de entrevista |
+| `/tracker [novedad]` | perfil-tracker | Registra novedades, revisa follow-ups y sincroniza |
+| `/corrida-diaria` | todos | Flujo completo (sección 4) |
+
+---
+
+## 4. Corrida diaria
+
+Cuando Felipe pida **"Ejecuta la corrida diaria"** o `/corrida-diaria`:
+1. **perfil-tracker** (Flujo A): `estado.py validar`, revisa follow-ups (>7 días en `postulado`) y pendientes `revisar`.
+2. **buscador-ofertas**: busca vacantes 100% remotas de las últimas 24–72 h, deduplica con `estado.py existe` y crea fichas en `ofertas/<hoy>/`.
+3. **adaptador-cv** para cada oferta `prioridad: alta` sin CV (`estado.py listar --prioridad alta --sin-cv`). Puede correr en paralelo, una oferta por agente.
+4. **perfil-tracker** (Flujo B): actualiza brechas de mercado y `radar_skills`; luego `estado.py sincronizar`.
+5. Entrega a Felipe un resumen ejecutivo: ofertas nuevas por prioridad, CVs generados, follow-ups pendientes y links directos para postular.
+
+---
+
+## 5. Reglas globales
+- **Veracidad estricta:** ningún agente inventa experiencia, métricas, años ni certificaciones fuera de `perfil/perfil-maestro.md`.
+- Usa rutas **relativas** al repo en todos los archivos (nada de `file:///home/...`).
+- Herramientas web: usa la herramienta de búsqueda/lectura web que exponga tu entorno (Antigravity `search_web`, Claude Code `WebSearch`/`WebFetch`, Gemini CLI `google_web_search`/`web_fetch`).
+- Datos personales (teléfono, email) viven solo en `perfil/perfil-maestro.md`, `postulaciones/mejoras-perfil.md` y los CVs. Este repo no tiene remote; no lo publiques sin revisarlo.
+- Aplican además las reglas del workspace en `../AGENTS.md`: léelo al iniciar si tu herramienta no lo cargó (Gemini CLI y Antigravity se detienen en la raíz git de este repo). Resumen: sin credenciales de Colektia, nunca leer `.env` ni `~/.ssh`.
+- Versionado: trabaja en ramas `feat/...` / `fix/...` y haz commit al final de cada corrida.

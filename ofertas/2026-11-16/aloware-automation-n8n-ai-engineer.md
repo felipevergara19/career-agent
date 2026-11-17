@@ -1,3 +1,37 @@
+---
+tipo: oferta
+id: 2026-11-16--aloware-automation-n8n-ai-engineer
+legacy_id: OF-013
+empresa: Aloware
+cargo: Automation & Data Operations Engineer (n8n + AI + Python)
+url: https://www.linkedin.com/company/aloware/jobs/
+portal: LinkedIn Jobs / Built In (Remote LatAm)
+fecha_captura: '2026-11-16'
+modalidad: 100% Remoto (Latinoamérica - Horario EST/PST)
+idioma: Inglés (C1)
+salario: $3,000 - $4,500 USD/mes
+match_score: 95
+prioridad: alta
+estado: cv_generado
+angulo: ai-automation
+cv: cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.md
+motivo_descarte: null
+keywords:
+- n8n
+- Python
+- AI / LLMs
+- Data Operations
+- Contact Center / VoIP SaaS
+- REST APIs
+- Webhooks
+brechas: []
+notas: 'Calce Real (1-3 años): No exige 5 años de DevOps; pide 1-3 años armando flujos n8n + Python + IA en una empresa de telefonía cloud (igual a Colektia).'
+fecha_postulacion: null
+actualizado: '2026-11-16'
+---
+
+> **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.
+
 # Aloware — Automation & Data Operations Engineer (n8n + AI + Python)
 
 - **Fecha de captura:** 2026-11-16
@@ -6,7 +40,7 @@
 - **Modalidad y Ubicación:** 100% Remoto (Latinoamérica — Huso horario EST/PST)
 - **Idioma requerido:** Inglés (C1)
 - **Rango salarial estimado:** $3,500 – $5,000 USD/mes
-- **Match Score:** **96/100** (🔥 **Prioridad Máxima — Calce de Industria VoIP/Contact Center + Stack Exacto**)
+- **Match Score:** **95/100** *(recalibrado por seniority; original 96)* (🔥 **Prioridad Máxima — Calce de Industria VoIP/Contact Center + Stack Exacto**)
 
 ---
 

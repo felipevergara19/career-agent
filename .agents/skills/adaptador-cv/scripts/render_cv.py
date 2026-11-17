@@ -126,6 +126,16 @@ def inline_format(text: str) -> str:
   return text
 
 
+def strip_frontmatter(md_text: str) -> str:
+  """Quita el bloque YAML inicial (--- ... ---) que usa el protocolo multi-agente."""
+  if not md_text.startswith("---\n"):
+    return md_text
+  end = md_text.find("\n---\n", 4)
+  if end == -1:
+    raise ValueError("Frontmatter YAML sin cierre '---'")
+  return md_text[end + 5:].lstrip("\n")
+
+
 def markdown_to_html(md_text: str) -> str:
   lines = md_text.splitlines()
   html_lines = []
@@ -238,7 +248,11 @@ def main():
     print(f"Error: No existe el archivo {md_path}")
     sys.exit(1)
 
-  md_text = md_path.read_text(encoding="utf-8")
+  try:
+    md_text = strip_frontmatter(md_path.read_text(encoding="utf-8"))
+  except ValueError as exc:
+    print(f"Error en {md_path}: {exc}")
+    sys.exit(1)
   html_content = markdown_to_html(md_text)
 
   html_path = md_path.with_suffix(".html")

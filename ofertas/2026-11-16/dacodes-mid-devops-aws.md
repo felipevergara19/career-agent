@@ -13,8 +13,8 @@ salario: $2.500.000 - $3.200.000 CLP líquidos/mes
 match_score: 86
 prioridad: alta
 estado: cv_generado
-angulo: base
-cv: cvs-generados/base/cv-felipe-vergara-finops-devsecops-en.md
+angulo: devsecops
+cv: cvs-generados/2026-11-17/cv-felipe-vergara-dacodes-mid-devops-aws.md
 motivo_descarte: null
 keywords:
 - AWS (IAM, EC2, S3, EKS, Lambda)
@@ -25,9 +25,12 @@ keywords:
 - Python
 brechas:
 - Práctica fluida en Terraform y CI/CD
-notas: 'Calce Real: Vacante explícitamente Mid-Level (no Senior ni Lead) abierta a Chile, ideal como primer salto salarial a $2.5M-$3.2M CLP.'
+notas: 'Calce Real: Vacante explícitamente Mid-Level (no Senior ni Lead) abierta a Chile, ideal como primer salto salarial a $2.5M-$3.2M CLP.
+
+  [2026-11-17] Ángulo corregido tras CV dedicado (demo multi-agente)'
 fecha_postulacion: null
-actualizado: '2026-11-16'
+actualizado: '2026-11-17'
+material: postulaciones/material/2026-11-16--dacodes-mid-devops-aws.md
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

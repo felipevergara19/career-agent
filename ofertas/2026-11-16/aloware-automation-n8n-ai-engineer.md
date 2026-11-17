@@ -25,9 +25,12 @@ keywords:
 - REST APIs
 - Webhooks
 brechas: []
-notas: 'Calce Real (1-3 años): No exige 5 años de DevOps; pide 1-3 años armando flujos n8n + Python + IA en una empresa de telefonía cloud (igual a Colektia).'
+notas: 'Calce Real (1-3 años): No exige 5 años de DevOps; pide 1-3 años armando flujos n8n + Python + IA en una empresa de telefonía cloud (igual a Colektia).
+
+  [2026-11-17] Guía de entrevista hr generada'
 fecha_postulacion: null
-actualizado: '2026-11-16'
+actualizado: '2026-11-17'
+prep_entrevista: entrevistas/2026-11-16--aloware-automation-n8n-ai-engineer.md
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

@@ -8,10 +8,10 @@ CSV/XLSX) es DERIVADO y se regenera con `sincronizar`.
 Uso:
   python3 scripts/estado.py validar
   python3 scripts/estado.py sincronizar
-  python3 scripts/estado.py listar [--estado E] [--prioridad P] [--sin-cv]
+  python3 scripts/estado.py listar [--estado E] [--prioridad P] [--sin-cv] [--json]
   python3 scripts/estado.py existe <texto>          # deduplicación por url/empresa/cargo
   python3 scripts/estado.py mover <id> <estado> [--cv RUTA] [--prep RUTA]
-                                  [--motivo TXT] [--nota TXT] [--forzar]
+                                  [--material RUTA] [--motivo TXT] [--nota TXT] [--forzar]
 
 Códigos de salida: 0 OK, 1 errores de validación / uso, 2 lock ocupado.
 """
@@ -218,7 +218,7 @@ def validar_ofertas(ofertas: list[dict]) -> tuple[list[str], list[str]]:
       errores.append(f"{r}: estado '{estado}' requiere campo cv")
     if estado in REQUIERE_FECHA_POST and not o["fecha_postulacion"]:
       errores.append(f"{r}: estado '{estado}' requiere fecha_postulacion")
-    for campo in ("cv", "prep_entrevista"):
+    for campo in ("cv", "prep_entrevista", "material"):
       ruta = o.get(campo)
       if ruta:
         if not (ROOT / ruta).is_file():
@@ -454,7 +454,12 @@ def cmd_listar(args) -> int:
            if (not args.estado or o.get("estado") == args.estado)
            and (not args.prioridad or o.get("prioridad") == args.prioridad)
            and (not args.sin_cv or not o.get("cv"))]
-  for o in sorted(filas, key=lambda o: -(o.get("match_score") or -1)):
+  filas.sort(key=lambda o: -(o.get("match_score") or -1))
+  if args.json:
+    print(json.dumps([{k: v for k, v in o.items() if k != "_path"} | {"archivo": rel(o["_path"])}
+                      for o in filas], ensure_ascii=False))
+    return 1 if errores else 0
+  for o in filas:
     print(f"{o.get('id')}\t{o.get('legacy_id') or '-'}\t{o.get('match_score')}\t"
           f"{o.get('prioridad')}\t{o.get('estado')}\t{o.get('empresa')} — {o.get('cargo')}")
   return 1 if errores else 0
@@ -493,11 +498,13 @@ def cmd_mover(args) -> int:
         print(f"Error: CV inexistente '{args.cv}'")
         return 1
       meta["cv"] = args.cv
-    if args.prep:
-      if not (ROOT / args.prep).is_file():
-        print(f"Error: archivo de preparación inexistente '{args.prep}'")
-        return 1
-      meta["prep_entrevista"] = args.prep
+    for opcion, campo in (("prep", "prep_entrevista"), ("material", "material")):
+      ruta = getattr(args, opcion)
+      if ruta:
+        if not (ROOT / ruta).is_file():
+          print(f"Error: {campo} apunta a archivo inexistente '{ruta}'")
+          return 1
+        meta[campo] = ruta
     if args.estado in REQUIERE_CV and not meta.get("cv"):
       print(f"Error: '{args.estado}' requiere CV; pasa --cv cvs-generados/.../cv-....md")
       return 1
@@ -529,6 +536,7 @@ def main() -> int:
   pl.add_argument("--estado", choices=list(ESTADOS))
   pl.add_argument("--prioridad", choices=list(PRIORIDADES))
   pl.add_argument("--sin-cv", action="store_true")
+  pl.add_argument("--json", action="store_true", help="salida JSON (para orquestadores)")
   pl.set_defaults(fn=cmd_listar)
   pe = sub.add_parser("existe")
   pe.add_argument("texto")
@@ -538,6 +546,7 @@ def main() -> int:
   pm.add_argument("estado")
   pm.add_argument("--cv")
   pm.add_argument("--prep")
+  pm.add_argument("--material", help="ruta a postulaciones/material/<id>.md")
   pm.add_argument("--motivo")
   pm.add_argument("--nota")
   pm.add_argument("--forzar", action="store_true")

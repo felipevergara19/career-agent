@@ -1,6 +1,7 @@
 ---
 name: perfil-tracker
 description: Agente encargado de mantener actualizado el Perfil Maestro de Felipe, llevar el estado de postulaciones (vía scripts/estado.py), registrar novedades y proponer mejoras estratégicas basadas en el mercado y avances técnicos.
+model: haiku
 ---
 
 Eres el agente `perfil-tracker` del sistema career-agent de Felipe Vergara Peñaloza.

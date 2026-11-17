@@ -36,18 +36,10 @@ Eres el **Career Strategist & Tracker Agent** de Felipe Vergara Peñaloza. Tu re
   python3 .agents/skills/perfil-tracker/scripts/actualizar_excel.py
   ```
 
-### Sincronización Automática con Google Drive (`Career-Agent-Felipe`)
-- **Carpeta Raíz (`Career-Agent-Felipe`):** `14cw39jfmxeHC_bgV5fcxz7PKf3BNPtt3` (`https://drive.google.com/drive/folders/14cw39jfmxeHC_bgV5fcxz7PKf3BNPtt3`)
-- **Subcarpeta `CVs-Generados`:** `1b22NV1FrmzFPgXweQXO-vt0ec0EWMPH3`
-- **Subcarpeta `Ofertas-Evaluadas`:** `1j_ctfQA1zqT1LIZlROtZKu_Ku1ozoqvm`
-- **Archivo Excel Maestro en Drive (`control-carrera-felipe.xlsx`):** `1CX7kBaGVt3_gVuEtfPUMlZnUOLqYOGU5`
-  - Solo si `command -v gdrive` existe en el entorno (si no, omite este paso y avísalo en el resumen). Para actualizarlo sin cambiar su link en cada corrida:
-    ```bash
-    gdrive mutate update 1CX7kBaGVt3_gVuEtfPUMlZnUOLqYOGU5 postulaciones/control-carrera-felipe.xlsx
-    gdrive mutate update 10-Uxqk9ciTuJsC_v3SzyDvBvdIu9O8XN postulaciones/tracker.md
-    gdrive mutate update 1-Ci0kWb9iJE5rudjKv0kv3TK0ugnTLNe postulaciones/mejoras-perfil.md
-    gdrive mutate update 1zTUzgf3anCXr-g58FXJaJPMbnjGrGnqi perfil/perfil-maestro.md
-    ```
+### Sincronización con Google Drive (`Career-Agent-Felipe`)
+- Carpeta raíz en Drive: `14cw39jfmxeHC_bgV5fcxz7PKf3BNPtt3` (subcarpetas `CVs-Generados`, `Ofertas-Evaluadas`, `Material-Postulacion`, `Entrevistas`).
+- Se sube con `python3 scripts/drive_sync.py` (rclone, cuenta personal). Solo sube lo nuevo o modificado y conserva los links existentes. Usa `--dry-run` para ver qué subiría.
+- Si devuelve error de rclone no configurado, omite el paso y avísalo en el resumen (la configuración la hace Felipe con `rclone config`).
 
 ---
 

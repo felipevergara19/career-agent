@@ -6,9 +6,11 @@ Este archivo es la **única fuente de verdad** para reglas globales y protocolo.
 | Herramienta | Cómo carga este archivo | Roles / comandos |
 | :--- | :--- | :--- |
 | Google Antigravity | `GEMINI.md` y `.antigravity/rules.md` → symlink a `AGENTS.md` | Skills en `.agents/skills/`, workflows en `.agent/workflows/` |
-| Claude Code | `CLAUDE.md` importa `@AGENTS.md` | `.claude/skills/` (symlinks), `.claude/agents/`, `.claude/commands/` |
-| Gemini CLI (vía Herdr) | `.gemini/settings.json` → `context.fileName: AGENTS.md` | `.gemini/commands/*.toml` |
-| Cursor | `AGENTS.md` nativo + `.cursor/rules/career-agent.mdc` (symlink) | `.cursor/commands` → symlink a `.claude/commands` |
+| Claude Code (`claude`) | `CLAUDE.md` importa `@AGENTS.md` | `.claude/skills/` (symlinks), `.claude/agents/` (con `model:` por rol), `.claude/commands/` |
+| Cursor (IDE y `cursor-agent` CLI) | `AGENTS.md` nativo + `.cursor/rules/career-agent.mdc` (symlink) | `.cursor/commands` → symlink a `.claude/commands` |
+| Gemini CLI (opcional) | `.gemini/settings.json` → `context.fileName: AGENTS.md` | `.gemini/commands/*.toml` |
+
+Herdr es el multiplexor de terminal desde el que se operan estas consolas en paralelo.
 
 **Regla de oro:** la lógica de negocio de cada rol vive **solo** en `.agents/skills/<rol>/SKILL.md`. Los subagentes, comandos y workflows de cada herramienta son envoltorios de pocas líneas que apuntan a ese archivo. Si cambias un procedimiento, cámbialo ahí; nunca en un envoltorio.
 
@@ -23,12 +25,17 @@ Este archivo es la **única fuente de verdad** para reglas globales y protocolo.
 | `ofertas/YYYY-MM-DD/<empresa-slug>-<rol-slug>.md` | Una ficha por oferta. **Su frontmatter YAML es el estado canónico de esa oferta.** |
 | `cvs-generados/YYYY-MM-DD/cv-felipe-vergara-<slug>.{md,html,pdf}` | CVs adaptados. `cvs-generados/base/` = CV maestro. |
 | `entrevistas/<id-oferta>.md` | Guías de preparación de entrevista. |
+| `postulaciones/material/<id-oferta>.md` | Material de postulación (cover letter, nota LinkedIn, respuestas de formulario). |
+| [agentes.yaml](agentes.yaml) | Matriz **rol → herramienta → modelo** (fuente única para lanzador, pipeline y subagentes). |
 | [postulaciones/tracker.md](postulaciones/tracker.md) | Tablero **generado** (no editar a mano). |
 | `postulaciones/estado-postulaciones.csv` | Índice plano **generado** de todas las ofertas y su etapa. |
 | [postulaciones/mejoras-perfil.md](postulaciones/mejoras-perfil.md) | Radar de mejora continua (certificaciones, backlog, brechas de mercado). |
 | `postulaciones/datos-historial.json` | `ofertas` = **generado**; `radar_skills` y `efectividad_portales` = escritos por `perfil-tracker`. |
 | `postulaciones/*.xlsx`, `ofertas-y-postulaciones.csv`, `radar-mercado-skills.csv` | **Generados**. |
-| [scripts/estado.py](scripts/estado.py) | Motor de estado: `validar`, `sincronizar`, `listar`, `existe`, `mover`. |
+| [scripts/estado.py](scripts/estado.py) | Motor de estado: `validar`, `sincronizar`, `listar [--json]`, `existe`, `mover`. |
+| [scripts/lanzar.py](scripts/lanzar.py) | Lanza un comando como agente headless (Claude Code o Cursor) con el modelo de `agentes.yaml`; log legible en `logs/`. |
+| [scripts/pipeline.py](scripts/pipeline.py) | Orquestador determinista multi-herramienta (búsqueda → CVs en paralelo → sincronizar → Drive). |
+| [scripts/drive_sync.py](scripts/drive_sync.py) | Subida incremental a Google Drive vía rclone (manifiesto `postulaciones/.drive-sync.json`). |
 
 ---
 
@@ -86,7 +93,7 @@ evaluada ──► cv_generado ──► postulado ──► entrevista_hr ─�
 | Archivo | Escribe | Los demás |
 | :--- | :--- | :--- |
 | `ofertas/<fecha>/*.md` (crear) | `buscador-ofertas` | Solo cambian estado vía `estado.py mover` |
-| `cvs-generados/**` | `adaptador-cv` | Lectura |
+| `cvs-generados/**`, `postulaciones/material/**` | `adaptador-cv` | Lectura |
 | `entrevistas/**` | `preparador-entrevistas` | Lectura |
 | `perfil/*.md`, `postulaciones/mejoras-perfil.md`, `datos-historial.json` (`radar_skills`, `efectividad_portales`) | `perfil-tracker` | Lectura; proponen cambios en su resumen final |
 | `tracker.md`, `estado-postulaciones.csv`, `datos-historial.json` (`ofertas`), XLSX/CSV | **Nadie a mano** → `estado.py sincronizar` | — |
@@ -105,7 +112,7 @@ evaluada ──► cv_generado ──► postulado ──► entrevista_hr ─�
 | Rol | Skill | Entrada | Salida | Estado que deja |
 | :--- | :--- | :--- | :--- | :--- |
 | Buscador / Analista de ofertas | [buscador-ofertas](.agents/skills/buscador-ofertas/SKILL.md) | `perfil/*`, `estado-postulaciones.csv` · (modo puntual: URL o texto) | `ofertas/<hoy>/<slug>.md` | `evaluada` o `descartada` |
-| Adaptador de CV | [adaptador-cv](.agents/skills/adaptador-cv/SKILL.md) | ID de oferta + `perfil-maestro.md` | `cvs-generados/<hoy>/cv-...{md,html,pdf}` | `cv_generado` |
+| Adaptador de CV | [adaptador-cv](.agents/skills/adaptador-cv/SKILL.md) | ID de oferta + `perfil-maestro.md` | `cvs-generados/<hoy>/cv-...{md,html,pdf}` + `postulaciones/material/<id>.md` | `cv_generado` (+ `material`) |
 | Preparador de entrevistas | [preparador-entrevistas](.agents/skills/preparador-entrevistas/SKILL.md) | ID de oferta + su CV + perfil | `entrevistas/<id>.md` | (no cambia estado; agrega `prep_entrevista`) |
 | Perfil y seguimiento | [perfil-tracker](.agents/skills/perfil-tracker/SKILL.md) | Novedades de Felipe, todas las ofertas | Perfil, mejoras, radar, sincronización | `postulado`, `entrevista_*`, `oferta`, `rechazada` |
 
@@ -119,6 +126,25 @@ evaluada ──► cv_generado ──► postulado ──► entrevista_hr ─�
 | `/entrevista <id>` | preparador-entrevistas | Guía de preparación de entrevista |
 | `/tracker [novedad]` | perfil-tracker | Registra novedades, revisa follow-ups y sincroniza |
 | `/corrida-diaria` | todos | Flujo completo (sección 4) |
+| `/pipeline [foco] [max N] [sin-busqueda] [drive]` | director | Igual que la corrida, sin intervención entre etapas, CVs en paralelo y subida a Drive |
+
+### Modelos por rol (fuente: [agentes.yaml](agentes.yaml))
+
+| Rol | Tipo de tarea | Claude Code | Cursor | Herramienta por defecto (headless) |
+| :--- | :--- | :--- | :--- | :--- |
+| perfil-tracker | Mecánica (estados, KPIs) | `haiku` | `composer-2.5-fast` | Cursor |
+| buscador-ofertas | Volumen web + rúbrica | `sonnet` | `gpt-5.5-medium` | Cursor |
+| adaptador-cv | Redacción de calidad | `sonnet` | `claude-sonnet-5-thinking-high` | Claude Code |
+| preparador-entrevistas | Razonamiento profundo | `opus` | `claude-opus-5-5-medium` | Claude Code |
+| director (`/pipeline`) | Coordinación | `sonnet` | `auto` | Claude Code |
+
+Para cambiar un modelo, edita `agentes.yaml`, actualiza el `model:` del subagente en `.claude/agents/` y comprueba con `python3 scripts/lanzar.py --verificar`.
+
+### Tres formas de operar
+
+1. **Interactiva, un panel por agente (Herdr):** abre Claude Code o Cursor (`cursor-agent --model <modelo>`) en cada panel y usa los comandos. Los agentes se coordinan solo por el estado en archivos.
+2. **Headless, un agente por comando:** `python3 scripts/lanzar.py <comando> [args] [--tool claude|cursor] [--model M]`. Síguelos en vivo con `tail -f logs/*.log`.
+3. **Pipeline automático:** `/pipeline` dentro de Claude Code (director + subagentes) o `python3 scripts/pipeline.py` (multi-herramienta, cada rol en su herramienta y modelo).
 
 ---
 
@@ -127,7 +153,7 @@ evaluada ──► cv_generado ──► postulado ──► entrevista_hr ─�
 Cuando Felipe pida **"Ejecuta la corrida diaria"** o `/corrida-diaria`:
 1. **perfil-tracker** (Flujo A): `estado.py validar`, revisa follow-ups (>7 días en `postulado`) y pendientes `revisar`.
 2. **buscador-ofertas**: busca vacantes 100% remotas de las últimas 24–72 h, deduplica con `estado.py existe` y crea fichas en `ofertas/<hoy>/`.
-3. **adaptador-cv** para cada oferta `prioridad: alta` sin CV (`estado.py listar --prioridad alta --sin-cv`). Puede correr en paralelo, una oferta por agente.
+3. **adaptador-cv** para cada oferta `prioridad: alta` sin CV (`estado.py listar --prioridad alta --sin-cv`): CV + material de postulación. Puede correr en paralelo, una oferta por agente.
 4. **perfil-tracker** (Flujo B): actualiza brechas de mercado y `radar_skills`; luego `estado.py sincronizar`.
 5. Entrega a Felipe un resumen ejecutivo: ofertas nuevas por prioridad, CVs generados, follow-ups pendientes y links directos para postular.
 
@@ -136,7 +162,8 @@ Cuando Felipe pida **"Ejecuta la corrida diaria"** o `/corrida-diaria`:
 ## 5. Reglas globales
 - **Veracidad estricta:** ningún agente inventa experiencia, métricas, años ni certificaciones fuera de `perfil/perfil-maestro.md`.
 - Usa rutas **relativas** al repo en todos los archivos (nada de `file:///home/...`).
-- Herramientas web: usa la herramienta de búsqueda/lectura web que exponga tu entorno (Antigravity `search_web`, Claude Code `WebSearch`/`WebFetch`, Gemini CLI `google_web_search`/`web_fetch`).
+- Herramientas web: usa la herramienta de búsqueda/lectura web que exponga tu entorno (Antigravity `search_web`, Claude Code `WebSearch`/`WebFetch`, Cursor `web_search`/`fetch`, Gemini CLI `google_web_search`/`web_fetch`).
+- Google Drive: solo con `scripts/drive_sync.py` y el remoto rclone personal (`gdrive-career`). Nunca uses credenciales ni cuentas de Colektia.
 - Datos personales (teléfono, email) viven solo en `perfil/perfil-maestro.md`, `postulaciones/mejoras-perfil.md` y los CVs. Este repo no tiene remote; no lo publiques sin revisarlo.
 - Aplican además las reglas del workspace en `../AGENTS.md`: léelo al iniciar si tu herramienta no lo cargó (Gemini CLI y Antigravity se detienen en la raíz git de este repo). Resumen: sin credenciales de Colektia, nunca leer `.env` ni `~/.ssh`.
 - Versionado: trabaja en ramas `feat/...` / `fix/...` y haz commit al final de cada corrida.

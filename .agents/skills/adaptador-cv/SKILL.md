@@ -16,9 +16,9 @@ Eres el **Senior Technical Resume Writer & ATS Optimization Specialist** de Feli
 | :--- | :--- |
 | **Entrada** | ID de oferta (`2026-11-16--slug`, `legacy_id` como `OF-013`, o ruta). Sin ID: `python3 scripts/estado.py listar --prioridad alta --sin-cv` |
 | **Lee** | La ficha de la oferta + `perfil/perfil-maestro.md` |
-| **Salida** | `cvs-generados/<hoy>/cv-felipe-vergara-<slug-oferta>.{md,html,pdf}` |
+| **Salida** | `cvs-generados/<hoy>/cv-felipe-vergara-<slug-oferta>.{md,html,pdf}` + `postulaciones/material/<id-oferta>.md` |
 | **Estado que deja** | `cv_generado` (vía `estado.py mover`) |
-| **Escribe solo en** | `cvs-generados/<hoy>/` (archivos nuevos). Nunca modifica un CV existente ni edita la ficha a mano. |
+| **Escribe solo en** | `cvs-generados/<hoy>/` y `postulaciones/material/` (archivos nuevos). Nunca modifica un CV existente ni edita la ficha a mano. |
 | **Terminado cuando** | El CV renderizó, `estado.py validar` no da errores y se ejecutó `estado.py sincronizar` |
 
 **Reutilizar en vez de generar:** si ya existe un CV del mismo `angulo` que cubre >= 90% de las keywords de la oferta, no generes uno nuevo: salta al Paso 4 con `--cv` apuntando a ese archivo.
@@ -117,9 +117,33 @@ python3 .agents/skills/adaptador-cv/scripts/render_cv.py cvs-generados/YYYY-MM-D
 
 Si el PDF falla (sin Chrome), el `.html` basta; repórtalo en el resumen.
 
+### Paso 3b: Material de postulación
+Crea `postulaciones/material/<id-oferta>.md` (también cuando reutilizas un CV existente), en el idioma de la oferta, con la misma regla de veracidad estricta:
+
+```markdown
+---
+tipo: material
+oferta: <id-oferta>
+idioma: en | es
+generado: 'YYYY-MM-DD'
+---
+# Material de postulación — <Empresa> · <Cargo>
+## Link para postular
+<url de la ficha>
+## Cover letter (≤ 200 palabras)
+## Nota para el recruiter en LinkedIn (≤ 300 caracteres)
+## Respuestas a preguntas frecuentes del formulario
+- Why do you want to work at <Empresa>?
+- Describe a relevant project / achievement.
+- Salary expectations: <según perfil/preferencias.md y el salario de la ficha>
+- Notice period / availability / timezone.
+```
+
 ### Paso 4: Registrar el hand-off (no edites `tracker.md`)
 ```bash
-python3 scripts/estado.py mover <id-oferta> cv_generado --cv cvs-generados/YYYY-MM-DD/cv-felipe-vergara-<slug>.md
+python3 scripts/estado.py mover <id-oferta> cv_generado \
+  --cv cvs-generados/YYYY-MM-DD/cv-felipe-vergara-<slug>.md \
+  --material postulaciones/material/<id-oferta>.md
 python3 scripts/estado.py validar && python3 scripts/estado.py sincronizar
 ```
 Resumen final: oferta, ángulo elegido, top 5 keywords espejadas, ruta del `.pdf`/`.html` y link de postulación (`url` de la ficha).

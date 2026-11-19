@@ -11,11 +11,11 @@ modalidad: 100% Remoto Global ("Home based - Worldwide" en +80 países, Chile el
 idioma: Inglés (C1)
 salario: $3,500 - $5,500 USD/mes
 match_score: 83
-prioridad: alta
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: secops-siem
-cv: null
-motivo_descarte: null
+cv: cvs-generados/2026-11-19/cv-felipe-vergara-canonical-cloud-security-hardening-worldwide.md
+motivo_descarte: Descartada por proceso de postulación excesivamente burocrático y baja agilidad de selección
 keywords:
 - Linux Security Hardening
 - AWS Cloud Infrastructure
@@ -23,9 +23,9 @@ keywords:
 - Worldwide Remote
 brechas:
 - Proceso de selección largo de Canonical (ensayo escrito + múltiples entrevistas)
-notas: 'Canonical contrata explícitamente bajo la etiqueta "Home based - Worldwide" en Chile y +80 países, con fuerte foco en Linux, seguridad y nube.'
+notas: Canonical contrata explícitamente bajo la etiqueta "Home based - Worldwide" en Chile y +80 países, con fuerte foco en Linux, seguridad y nube.
 fecha_postulacion: null
-actualizado: '2026-11-18'
+actualizado: '2026-11-19'
 ---
 
 # Canonical — Cloud & Security Hardening Engineer (Home Based — Worldwide)

@@ -11,11 +11,11 @@ modalidad: 100% Remoto (LatAm)
 idioma: Inglés (C1)
 salario: $3,500 - $5,000 USD/mes
 match_score: 66
-prioridad: stretch
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: base
 cv: cvs-generados/base/cv-felipe-vergara-finops-devsecops-en.md
-motivo_descarte: null
+motivo_descarte: Descartada por el usuario en revisión de postulación
 keywords:
 - AWS
 - Terraform Modules/State
@@ -25,7 +25,7 @@ brechas:
 - Pide 5+ años en DevOps/SRE y diseño Multi-AZ (actualmente en 🔴)
 notas: 'Recalibrada a 66/100 (Stretch): Te pasa en años de experiencia como DevOps/SRE.'
 fecha_postulacion: null
-actualizado: '2026-11-16'
+actualizado: '2026-11-19'
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

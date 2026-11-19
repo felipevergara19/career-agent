@@ -12,9 +12,9 @@ idioma: Inglés (C1)
 salario: Sueldo por confirmar (USD competitivo)
 match_score: 88
 prioridad: alta
-estado: evaluada
+estado: postulado
 angulo: ai-automation
-cv: null
+cv: cvs-generados/2026-11-19/cv-felipe-vergara-taskenzo-ai-implementation-automation-engineer.md
 motivo_descarte: null
 keywords:
 - AI implementation
@@ -32,9 +32,9 @@ keywords:
 brechas:
 - n8n, Python y LLM agents figuran como nice-to-have, no como core requerido
 - posible foco en sales operations o real estate
-notas: 'Oferta publicada el 2026-11-17; full-time remoto LATAM para compañía US vía Purple, con pago competitivo en USD.'
-fecha_postulacion: null
-actualizado: '2026-11-17'
+notas: Oferta publicada el 2026-11-17; full-time remoto LATAM para compañía US vía Purple, con pago competitivo en USD.
+fecha_postulacion: '2026-11-19'
+actualizado: '2026-11-19'
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`).

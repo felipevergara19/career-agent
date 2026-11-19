@@ -12,7 +12,7 @@ idioma: Inglés y Español
 salario: $2.500.000 - $3.200.000 CLP líquidos/mes
 match_score: 86
 prioridad: alta
-estado: cv_generado
+estado: postulado
 angulo: devsecops
 cv: cvs-generados/2026-11-17/cv-felipe-vergara-dacodes-mid-devops-aws.md
 motivo_descarte: null
@@ -28,8 +28,8 @@ brechas:
 notas: 'Calce Real: Vacante explícitamente Mid-Level (no Senior ni Lead) abierta a Chile, ideal como primer salto salarial a $2.5M-$3.2M CLP.
 
   [2026-11-17] Ángulo corregido tras CV dedicado (demo multi-agente)'
-fecha_postulacion: null
-actualizado: '2026-11-17'
+fecha_postulacion: '2026-11-19'
+actualizado: '2026-11-19'
 material: postulaciones/material/2026-11-16--dacodes-mid-devops-aws.md
 ---
 

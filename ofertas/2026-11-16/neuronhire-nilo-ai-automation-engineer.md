@@ -12,7 +12,7 @@ idioma: Inglés (C1)
 salario: $2,800 - $4,200 USD/mes
 match_score: 91
 prioridad: alta
-estado: cv_generado
+estado: postulado
 angulo: ai-automation
 cv: cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.md
 motivo_descarte: null
@@ -26,8 +26,8 @@ keywords:
 - Airtable
 brechas: []
 notas: 'Calce Real (1-3 años): Evalúan prueba práctica de n8n + Python + APIs + LLMs, donde ya tienes experiencia real en producción en Colektia.'
-fecha_postulacion: null
-actualizado: '2026-11-16'
+fecha_postulacion: '2026-11-19'
+actualizado: '2026-11-19'
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

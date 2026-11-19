@@ -12,7 +12,7 @@ idioma: Inglés (C1) y Español
 salario: $2,800 - $4,200 USD/mes
 match_score: 93
 prioridad: alta
-estado: cv_generado
+estado: postulado
 angulo: secops-siem
 cv: cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.md
 motivo_descarte: null
@@ -25,8 +25,8 @@ keywords:
 - English C1 Enterprise Support
 brechas: []
 notas: 'Calce Real (1-3 años): Postular al rol de Support Engineer / Cloud Ops (NO al de Senior DevOps de 5+ años). Tus 2 años con Wazuh en Colektia + 2 años de soporte bilingüe en Trollbox + Inglés C1 calzan al 100%.'
-fecha_postulacion: null
-actualizado: '2026-11-16'
+fecha_postulacion: '2026-11-19'
+actualizado: '2026-11-19'
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

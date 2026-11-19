@@ -11,11 +11,11 @@ modalidad: 100% Remoto (Async / Global & LatAm)
 idioma: Inglés (C1)
 salario: $2,800 - $4,200 USD/mes
 match_score: 94
-prioridad: alta
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: secops-siem
-cv: null
-motivo_descarte: null
+cv: cvs-generados/2026-11-19/cv-felipe-vergara-wazuguardix-wazuh-implementation-detection-engineer.md
+motivo_descarte: Descartada por el usuario en revisión de postulación
 keywords:
 - Wazuh SIEM
 - OpenSearch
@@ -29,9 +29,9 @@ keywords:
 brechas:
 - Reglas Sigma y Suricata IDS deseables para el rol de Detection Engineer
 - Microsoft Sentinel (KQL) opcional en clientes híbridos
-notas: 'MSSP 100% remoto y asíncrono especializado en Wazuh. No exige 5+ años de DevOps y ofrece tiempo de estudio pagado y patrocinio de certificaciones.'
+notas: MSSP 100% remoto y asíncrono especializado en Wazuh. No exige 5+ años de DevOps y ofrece tiempo de estudio pagado y patrocinio de certificaciones.
 fecha_postulacion: null
-actualizado: '2026-11-18'
+actualizado: '2026-11-19'
 ---
 
 # WazuGuardix — Wazuh Implementation & Detection Engineer (SOC / SIEM)

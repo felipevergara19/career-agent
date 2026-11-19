@@ -11,11 +11,11 @@ modalidad: 100% Remoto (Chile, México, Colombia, Argentina → Clientes EE.UU.)
 idioma: Inglés (C1)
 salario: $5,000 - $9,100 USD/mes ($60,000 - $110,000 USD/año)
 match_score: 88
-prioridad: alta
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: ai-automation
-cv: null
-motivo_descarte: null
+cv: cvs-generados/2026-11-19/cv-felipe-vergara-mismo-nearshore-python-ai-workflow-engineer.md
+motivo_descarte: Descartada por el usuario en revisión de postulación
 keywords:
 - Python Workflow Automation
 - Event-Driven Data Pipelines
@@ -24,9 +24,9 @@ keywords:
 - AWS Cloud Services (Lambda, EventBridge, SNS, S3)
 brechas:
 - Algunos proyectos usan Apache Airflow o Celery además de n8n y EventBridge
-notas: '100% remoto abierto a Chile, México, Colombia y Argentina para empresas tecnológicas de EE.UU., con foco en automatización de flujos en Python, arquitecturas event-driven e integración de endpoints de IA.'
+notas: 100% remoto abierto a Chile, México, Colombia y Argentina para empresas tecnológicas de EE.UU., con foco en automatización de flujos en Python, arquitecturas event-driven e integración de endpoints de IA.
 fecha_postulacion: null
-actualizado: '2026-11-18'
+actualizado: '2026-11-19'
 ---
 
 # Mismo — Remote Python & AI Workflow Automation Engineer (Americas)

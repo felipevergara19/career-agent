@@ -11,11 +11,11 @@ modalidad: 100% Remoto desde Chile
 idioma: Inglés (C1) y Español
 salario: $2.500.000 - $3.500.000 CLP ($2,800 - $3,800 USD)
 match_score: 85
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: secops-siem
 cv: cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.md
-motivo_descarte: null
+motivo_descarte: Descartada por el usuario en revisión de postulación
 keywords:
 - SIEM (Wazuh)
 - EDR/XDR (Bitdefender)
@@ -25,7 +25,7 @@ keywords:
 brechas: []
 notas: 'Calce Real: Aquí no te evalúan como DevOps puro de 6 meses, sino por tus 2 años completos en Ciberseguridad/SecOps en Colektia + 2 años en seguridad/fraude en Trollbox.'
 fecha_postulacion: null
-actualizado: '2026-11-16'
+actualizado: '2026-11-19'
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

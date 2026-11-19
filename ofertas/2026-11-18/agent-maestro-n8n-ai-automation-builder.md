@@ -11,11 +11,11 @@ modalidad: 100% Remoto (EE.UU., Canadá y Latinoamérica — Work from Anywhere)
 idioma: Inglés (C1)
 salario: $4,000 - $7,500 USD/mes ($50 - $95 USD/hr contractor)
 match_score: 93
-prioridad: alta
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: ai-automation
 cv: null
-motivo_descarte: null
+motivo_descarte: No aplica para puestos en Chile (portal genérico y n8n puro sin AWS/FinOps)
 keywords:
 - n8n Multi-Step Workflows
 - Python Scripting
@@ -25,9 +25,9 @@ keywords:
 - AI Agents
 brechas:
 - Ninguna brecha técnica; 100% alineado con tu experiencia en Colektia
-notas: '100% remoto para toda América (EE.UU., Canadá, México, Colombia, Argentina, Chile) trabajando desde cualquier lugar. Cero Kubernetes; 100% enfocado en flujos avanzados de n8n + Python + LLMs.'
+notas: 100% remoto para toda América (EE.UU., Canadá, México, Colombia, Argentina, Chile) trabajando desde cualquier lugar. Cero Kubernetes; 100% enfocado en flujos avanzados de n8n + Python + LLMs.
 fecha_postulacion: null
-actualizado: '2026-11-18'
+actualizado: '2026-11-19'
 ---
 
 # Agent Maestro Network — n8n & AI Automation Builder (Python & LLM Workflows)

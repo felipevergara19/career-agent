@@ -1,29 +1,51 @@
 ---
 tipo: material
 oferta: 2026-11-16--dacodes-mid-devops-aws
-idioma: en
-generado: '2026-11-17'
+idioma: es
+generado: '2026-11-19'
 ---
-# Material de postulación — DaCodes / Darwoft · Mid-Level DevOps & Cloud Security Engineer (AWS)
+
+# Material de Postulación — DaCodes · Mid-Level DevOps Engineer (AWS) – LATAM
+
 ## Link para postular
-https://dacodes.com/careers
-## Cover letter (≤ 200 palabras)
-Dear DaCodes team,
+https://apply.workable.com/dacodes/
 
-I'm a bilingual (English C1) DevOps & Cloud Security Engineer based in Chile, applying for the Mid-Level DevOps & Cloud Security Engineer role.
+## Cover Letter (Adaptada para DaCodes)
 
-At Colektia I govern AWS IAM under least privilege (Boto3/AWS CLI, KMS, STS), provision infrastructure with Terraform, and built an event-driven incident-response flow (CloudWatch and GuardDuty → EventBridge → SNS → incident.io) that other engineering teams adopted. I also run containerized workloads with Docker and EKS, and use GitHub Actions in daily delivery.
+Estimado equipo de Selección y Tecnología en **DaCodes**,
 
-I pair security work with cost discipline: I cut Amazon ElastiCache costs by ~50% and saved ~$700 USD/month on EKS by right-sizing and tuning autoscaling. I'm still growing in deep Terraform and CI/CD practice, and I'm eager to deepen it on client projects.
+Les escribo con gran entusiasmo para presentar mi postulación al rol de **Mid-Level DevOps Engineer (AWS)**. He seguido de cerca el impacto de DaCodes impulsando la transformación digital para clientes en LATAM y Estados Unidos, y me identifico plenamente con su cultura de innovación, agilidad y trabajo en equipo multidisciplinario.
 
-Comfortable in English and Spanish with US and LatAm clients, I would love to bring this mix of AWS security, automation and cost awareness to DaCodes.
+Actualmente me desempeño como **DevSecOps & Cloud Engineer en Colektia**, administrando y optimizando cargas de trabajo en producción sobre **Amazon Web Services (AWS)**. Mi experiencia práctica cubre directamente los pilares técnicos clave que describen en su vacante:
 
-Best regards,
-Felipe Vergara Peñaloza
-## Nota para el recruiter en LinkedIn (≤ 300 caracteres)
-Hi! I'm an AWS DevOps & Cloud Security Engineer (IAM, Terraform, EKS, GuardDuty/CloudWatch automation; English C1) based in Chile. Applying to your Mid-Level DevOps & Cloud Security role. I'd love to connect. Thanks!
-## Respuestas a preguntas frecuentes del formulario
-- **Why do you want to work at DaCodes?** Nearshore projects for US and LatAm clients let me apply AWS security and DevOps skills in varied environments, using my English C1, and grow in Terraform and CI/CD at Mid-Level scope.
-- **Describe a relevant project / achievement.** Built an event-driven incident-response architecture (CloudWatch/GuardDuty → EventBridge → SNS → incident.io with Slack on-call routing), adopted across engineering teams; also cut ElastiCache costs ~50% and EKS ~$700 USD/month.
-- **Salary expectations:** CLP $2.500.000 – $3.200.000 líquidos/mes (rango de la oferta; meta a 12 meses del perfil).
-- **Notice period / availability / timezone:** Confirmar con Felipe antes de enviar. Zona horaria: Chile (CLT), con disponibilidad de alineación EST/CST.
+1. **Infraestructura Cloud en AWS:** Administración diaria de **EC2, S3, IAM, VPC, RDS y CloudWatch**, junto con servicios avanzados como **EKS, ECS/Fargate y Lambda**. Aplico rigurosamente el principio de mínimo privilegio en IAM (políticas delimitadas por ARN/prefijos, KMS y STS) y optimización de redes mediante **VPC Endpoints** para eliminar costos innecesarios de NAT Gateway.
+2. **Infraestructura como Código (IaC) y Automatización:** Aprovisionamiento y versionado de infraestructura con **Terraform**, complementado con scripting continuo en **Python (Boto3) y Bash** para automatizar tareas operativas y reducir el trabajo manual.
+3. **CI/CD y Contenedores:** Gestión de pipelines con **GitHub Actions**, empaquetado y ejecución de servicios en **Docker** y escaneo de vulnerabilidades en imágenes antes del despliegue.
+4. **Monitoreo, Alertas y FinOps:** Diseñé un flujo event-driven de respuesta a incidentes integrando **CloudWatch Alarms y GuardDuty hacia EventBridge, SNS e incident.io**, logrando visibilidad en tiempo real para ingeniería. Además, aporto una sólida mentalidad de eficiencia de costos (FinOps Certified Practitioner), habiendo reducido un **~50% de costos en ElastiCache** y **~$700 USD/mes en EKS** mediante análisis de telemetría y right-sizing.
+
+Cuento con un nivel de **inglés C1 bilingüe fluido**, lo que me permite colaborar sin fricción con clientes internacionales y equipos distribuidos. Me entusiasma la oportunidad de aportar mi proactividad, disciplina operativa y pasión por la automatización como un nuevo **#DaCoder**.
+
+Agradezco de antemano su tiempo y consideración, y quedo a su entera disposición para conversar en una entrevista sobre cómo puedo sumar valor inmediato a sus proyectos.
+
+Atentamente,  
+**Felipe Vergara Peñaloza**  
+*Ingeniero DevSecOps & Cloud AWS*
+
+---
+
+## Respuestas a las Preguntas Específicas del Formulario de DaCodes
+
+### 1. ¿Cual es tu rango de expectativa salarial ? (en MXN si eres mexicano y en USD extranjero)
+`3000` *(o $3,000 USD/mes)*
+
+### 2. ¿Hablas ingles?
+`Sí, cuento con nivel C1 Avanzado / Bilingüe certificado (fluido en negociaciones técnicas, reuniones con clientes y documentación en inglés).`
+
+### 3. ¿Cuántos años de experiencia profesional tienes en DevOps y administración de infraestructura en AWS?
+`Cuento con 3 años de experiencia profesional enfocada en DevOps, administración y seguridad de infraestructura en AWS (con más de 4 años totales en soporte de sistemas y operaciones tecnológicas).`
+
+### 4. ¿Con cuáles de los siguientes servicios AWS tienes experiencia práctica: EC2, S3, IAM, VPC, RDS y CloudWatch?
+`Tengo experiencia práctica y en producción con todos los servicios mencionados: EC2, S3, IAM (least privilege, KMS, STS), VPC (subredes, VPC Endpoints), RDS y CloudWatch (métricas, logs, Container Insights y alarmas). Adicionalmente cuento con experiencia operativa en EKS, ECS/Fargate, Lambda, GuardDuty y EventBridge.`
+
+### 5. ¿Tienes experiencia creando y administrando infraestructura como código (IaC) con Terraform o AWS CloudFormation?
+`Sí, tengo experiencia práctica creando, estructurando y administrando infraestructura como código (IaC) principalmente con Terraform (módulos, estado, provisionamiento de servidores, redes y observabilidad en AWS) y automatización complementaria con Python (Boto3) y Bash.`

@@ -69,8 +69,8 @@
       "idioma": "Inglés (C1)",
       "salario": "$3,500 - $5,000 USD/mes",
       "match_score": 66,
-      "prioridad": "⚠️ Stretch",
-      "estado": "🔍 Evaluada",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/base/cv-felipe-vergara-finops-devsecops-en.html",
       "angulo_cv": "CV Maestro Base",
       "keywords": [
@@ -97,7 +97,7 @@
       "salario": "$2.500.000 - $3.200.000 CLP líquidos/mes",
       "match_score": 86,
       "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "estado": "🚀 Postulado",
       "cv_usado": "cvs-generados/2026-11-17/cv-felipe-vergara-dacodes-mid-devops-aws.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
@@ -258,7 +258,7 @@
       "salario": "$2,800 - $4,200 USD/mes",
       "match_score": 91,
       "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "estado": "🚀 Postulado",
       "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.html",
       "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
       "keywords": [
@@ -314,8 +314,8 @@
       "idioma": "Inglés (C1) y Español",
       "salario": "$2.500.000 - $3.500.000 CLP ($2,800 - $3,800 USD)",
       "match_score": 85,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.html",
       "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
       "keywords": [
@@ -395,7 +395,7 @@
       "salario": "$2,800 - $4,200 USD/mes",
       "match_score": 93,
       "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "estado": "🚀 Postulado",
       "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.html",
       "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
       "keywords": [
@@ -483,8 +483,8 @@
       "salario": "Sueldo por confirmar (USD competitivo)",
       "match_score": 88,
       "prioridad": "🔥 Prioridad Alta",
-      "estado": "🔍 Evaluada",
-      "cv_usado": "Ninguno",
+      "estado": "🚀 Postulado",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-taskenzo-ai-implementation-automation-engineer.html",
       "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
       "keywords": [
         "AI implementation",
@@ -518,8 +518,8 @@
       "idioma": "Inglés (C1)",
       "salario": "$4,000 - $7,500 USD/mes ($50 - $95 USD/hr contractor)",
       "match_score": 93,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "🔍 Evaluada",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "Ninguno",
       "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
       "keywords": [
@@ -667,9 +667,9 @@
       "idioma": "Inglés (C1)",
       "salario": "$3,500 - $5,500 USD/mes",
       "match_score": 83,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "🔍 Evaluada",
-      "cv_usado": "Ninguno",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-canonical-cloud-security-hardening-worldwide.html",
       "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
       "keywords": [
         "Linux Security Hardening",
@@ -1015,9 +1015,9 @@
       "idioma": "Inglés (C1)",
       "salario": "$5,000 - $9,100 USD/mes ($60,000 - $110,000 USD/año)",
       "match_score": 88,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "🔍 Evaluada",
-      "cv_usado": "Ninguno",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-mismo-nearshore-python-ai-workflow-engineer.html",
       "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
       "keywords": [
         "Python Workflow Automation",
@@ -1276,9 +1276,9 @@
       "idioma": "Inglés (C1)",
       "salario": "$2,800 - $4,200 USD/mes",
       "match_score": 94,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "🔍 Evaluada",
-      "cv_usado": "Ninguno",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-wazuguardix-wazuh-implementation-detection-engineer.html",
       "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
       "keywords": [
         "Wazuh SIEM",
@@ -1422,6 +1422,410 @@
       "notas": "Link directo en Workable."
     },
     {
+      "id": "2026-11-19--ashby-senior-devsecops-engineer",
+      "id_protocolo": "2026-11-19--ashby-senior-devsecops-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Ashby",
+      "cargo": "Senior DevSecOps Engineer",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/ashby/78dc4099-949f-4503-a881-3a0c6f01e6b4",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-ashby-senior-devsecops-engineer.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "devsecops"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--ashby-senior-security-platform-engineer-secure-delivery",
+      "id_protocolo": "2026-11-19--ashby-senior-security-platform-engineer-secure-delivery",
+      "fecha": "2026-11-19",
+      "empresa": "Ashby",
+      "cargo": "Senior Security Platform Engineer - Secure Delivery",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/ashby/ae8fee4d-fd75-40c8-a049-6557384b15e0",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-ashby-senior-security-platform-engineer-secure-delivery.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--ashby-staff-platform-engineer-americas",
+      "id_protocolo": "2026-11-19--ashby-staff-platform-engineer-americas",
+      "fecha": "2026-11-19",
+      "empresa": "Ashby",
+      "cargo": "Staff Platform Engineer - Americas",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/ashby/0f5dbf59-687b-4d88-88a7-73ee0a66b48d",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--ashby-staff-platform-engineer-eu",
+      "id_protocolo": "2026-11-19--ashby-staff-platform-engineer-eu",
+      "fecha": "2026-11-19",
+      "empresa": "Ashby",
+      "cargo": "Staff Platform Engineer - EU",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--ashby-staff-platform-engineer-uk",
+      "id_protocolo": "2026-11-19--ashby-staff-platform-engineer-uk",
+      "fecha": "2026-11-19",
+      "empresa": "Ashby",
+      "cargo": "Staff Platform Engineer - UK",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/ashby/ae720f13-ad8b-4fdd-a8c3-5625bdc83a33",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--bc-tecnologia-devops-senior-aws",
+      "id_protocolo": "2026-11-19--bc-tecnologia-devops-senior-aws",
+      "fecha": "2026-11-19",
+      "empresa": "BC Tecnología",
+      "cargo": "DevOps Senior – AWS (LATAM)",
+      "portal": "Get on Board",
+      "url": "https://www.getonbrd.com/jobs/devops-senior-aws-latam-bc-tecnologia-remote",
+      "modalidad": "100% Remoto (Chile)",
+      "idioma": "Español",
+      "salario": "$3,000,000 CLP líquidos/mes",
+      "match_score": 90,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🚀 Postulado",
+      "cv_usado": "cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "aws",
+        "devops",
+        "finops",
+        "ci-cd",
+        "docker",
+        "kubernetes",
+        "devsecops"
+      ],
+      "brechas": [],
+      "notas": "Postulación enviada vía Get on Board.\n[2026-11-19] Postulación enviada vía Get on Board"
+    },
+    {
+      "id": "2026-11-19--canonical-associate-linux-support-engineer-worldwide",
+      "id_protocolo": "2026-11-19--canonical-associate-linux-support-engineer-worldwide",
+      "fecha": "2026-11-19",
+      "empresa": "Canonical",
+      "cargo": "Associate Linux Support Engineer (Home based — Worldwide)",
+      "portal": "Greenhouse (Canonical)",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6448444",
+      "modalidad": "100% Remoto Global (Home based — Worldwide)",
+      "idioma": "Inglés (C1)",
+      "salario": ",800 - ,200 USD/mes (5,000 - 0,000 USD/año)",
+      "match_score": 90,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-canonical-associate-linux-support-engineer-worldwide.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "Linux Troubleshooting",
+        "Ubuntu Administration",
+        "Bash / Python",
+        "Cloud Computing Concepts",
+        "SLA Support"
+      ],
+      "brechas": [],
+      "notas": "Calce directo de entrada a Canonical: soporte de sistemas Linux Ubuntu, virtualización y scripting."
+    },
+    {
+      "id": "2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "id_protocolo": "2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "fecha": "2026-11-19",
+      "empresa": "Canonical",
+      "cargo": "Cloud Support Engineer (Home based — Worldwide)",
+      "portal": "Greenhouse (Canonical)",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/2456563",
+      "modalidad": "100% Remoto Global (Home based — Worldwide)",
+      "idioma": "Inglés (C1)",
+      "salario": ",500 - ,500 USD/mes (5,000 - 5,000 USD/año)",
+      "match_score": 92,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-canonical-cloud-support-engineer-worldwide.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "Linux / Ubuntu Server",
+        "Cloud Support",
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Troubleshooting",
+        "Bash / Python",
+        "Observability"
+      ],
+      "brechas": [],
+      "notas": "Excelente calce (#1 en Canonical): Soporte de incidentes de infraestructura cloud y Linux en entornos empresariales globales."
+    },
+    {
+      "id": "2026-11-19--canonical-engineering-manager-for-iam-identity-and-access-ma",
+      "id_protocolo": "2026-11-19--canonical-engineering-manager-for-iam-identity-and-access-ma",
+      "fecha": "2026-11-19",
+      "empresa": "Canonical",
+      "cargo": "Engineering Manager for IAM (Identity and Access Management)",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5869156",
+      "modalidad": "100% Remoto (Home Based - Americas; Home based - EMEA)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-canonical-engineering-manager-for-iam-identity-and-access-ma.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "iam"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--canonical-kernel-build-automation-engineer-ubuntu-linux",
+      "id_protocolo": "2026-11-19--canonical-kernel-build-automation-engineer-ubuntu-linux",
+      "fecha": "2026-11-19",
+      "empresa": "Canonical",
+      "cargo": "Kernel Build Automation Engineer - Ubuntu Linux",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7334725",
+      "modalidad": "100% Remoto (Home based - EMEA)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-canonical-kernel-build-automation-engineer-ubuntu-linux.html",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "automation engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--canonical-linux-cryptography-and-security-engineer",
+      "id_protocolo": "2026-11-19--canonical-linux-cryptography-and-security-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Canonical",
+      "cargo": "Linux Cryptography and Security Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/4717512",
+      "modalidad": "100% Remoto (Home based - Worldwide)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-canonical-linux-cryptography-and-security-engineer.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "security engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--canonical-maas-data-center-infrastructure-engineer-toronto-a",
+      "id_protocolo": "2026-11-19--canonical-maas-data-center-infrastructure-engineer-toronto-a",
+      "fecha": "2026-11-19",
+      "empresa": "Canonical",
+      "cargo": "MAAS Data Center Infrastructure Engineer (Toronto area)",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6177790",
+      "modalidad": "100% Remoto (Office Based - Toronto, Canada)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-canonical-maas-data-center-infrastructure-engineer-toronto-a.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "infrastructure engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--canonical-ubuntu-security-engineer",
+      "id_protocolo": "2026-11-19--canonical-ubuntu-security-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Canonical",
+      "cargo": "Ubuntu Security Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/2925180",
+      "modalidad": "100% Remoto (Home based - Worldwide)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-canonical-ubuntu-security-engineer.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "security engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--caylent-senior-platform-engineer",
+      "id_protocolo": "2026-11-19--caylent-senior-platform-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Caylent",
+      "cargo": "Senior Platform Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/caylent/jobs/6232043004",
+      "modalidad": "100% Remoto (Mexico)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-caylent-senior-platform-engineer.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--caylent-senior-security-engineer",
+      "id_protocolo": "2026-11-19--caylent-senior-security-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Caylent",
+      "cargo": "Senior Security Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/caylent/jobs/6203646004",
+      "modalidad": "100% Remoto (ARGENTINA)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-caylent-senior-security-engineer.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "security engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "id_protocolo": "2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "fecha": "2026-11-19",
+      "empresa": "Dirección ChileCompra",
+      "cargo": "Ingeniero(a) DevOps",
+      "portal": "Get on Board",
+      "url": "https://www.getonbrd.com/jobs/ingeniero-a-devops-direccion-chilecompra-santiago-a4a3",
+      "modalidad": "Híbrido (Santiago Centro, 2 días presencial/semana)",
+      "idioma": "Español",
+      "salario": "$3,397,000 CLP bruto/mes",
+      "match_score": 86,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "📄 CV Generado",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-chilecompra-ingeniero-devops-calidad-gasto.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "devops",
+        "cloud",
+        "aws",
+        "gcp",
+        "azure",
+        "ci-cd",
+        "iac",
+        "observabilidad",
+        "ciberseguridad",
+        "optimizacion-gasto"
+      ],
+      "brechas": [
+        "Modalidad híbrida (requiere 2 días en oficina en Santiago)"
+      ],
+      "notas": "Programa de Mejora de la Calidad del Gasto en las Compras Públicas (Mercado Público). Renta líquida aproximada ~2.7M CLP. Contrato a honorarios hasta diciembre 2027 (extensible a 2028). Postulaciones abiertas hasta el 30 de noviembre a las 07:00 hrs."
+    },
+    {
       "id": "2026-11-19--clara-security-engineer-early-career",
       "id_protocolo": "2026-11-19--clara-security-engineer-early-career",
       "fecha": "2026-11-19",
@@ -1457,6 +1861,224 @@
       "notas": "Calce 1:1 en seniority (1-2 años Early Career) y stack real de Colektia: AWS GuardDuty, IAM, CloudTrail, Cloudflare y respuesta a incidentes con incident.io."
     },
     {
+      "id": "2026-11-19--cloudflare-iam-security-engineer",
+      "id_protocolo": "2026-11-19--cloudflare-iam-security-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Cloudflare",
+      "cargo": "IAM Security Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8157997?gh_jid=8157997",
+      "modalidad": "100% Remoto (Hybrid)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-cloudflare-iam-security-engineer.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "iam",
+        "security engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--cloudflare-network-security-engineer",
+      "id_protocolo": "2026-11-19--cloudflare-network-security-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Cloudflare",
+      "cargo": "Network Security Engineer ",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8159206?gh_jid=8159206",
+      "modalidad": "100% Remoto (Hybrid)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-cloudflare-network-security-engineer.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "security engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--cloudflare-product-security-engineer",
+      "id_protocolo": "2026-11-19--cloudflare-product-security-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Cloudflare",
+      "cargo": "Product Security Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8102768?gh_jid=8102768",
+      "modalidad": "100% Remoto (Hybrid)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-cloudflare-product-security-engineer.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "security engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--cloudflare-security-engineer-iam",
+      "id_protocolo": "2026-11-19--cloudflare-security-engineer-iam",
+      "fecha": "2026-11-19",
+      "empresa": "Cloudflare",
+      "cargo": "Security Engineer (IAM)",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8124227?gh_jid=8124227",
+      "modalidad": "100% Remoto (In-Office)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-cloudflare-security-engineer-iam.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "iam",
+        "security engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--cloudflare-senior-forward-deployed-infrastructure-engineer",
+      "id_protocolo": "2026-11-19--cloudflare-senior-forward-deployed-infrastructure-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Cloudflare",
+      "cargo": "Senior Forward Deployed Infrastructure Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8256332?gh_jid=8256332",
+      "modalidad": "100% Remoto (Hybrid)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-cloudflare-senior-forward-deployed-infrastructure-engineer.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "infrastructure engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--cloudflare-senior-infrastructure-engineer-storage-platform",
+      "id_protocolo": "2026-11-19--cloudflare-senior-infrastructure-engineer-storage-platform",
+      "fecha": "2026-11-19",
+      "empresa": "Cloudflare",
+      "cargo": "Senior Infrastructure Engineer, Storage Platform",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/7629805?gh_jid=7629805",
+      "modalidad": "100% Remoto (In-Office)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-cloudflare-senior-infrastructure-engineer-storage-platform.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "infrastructure engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--cloudflare-senior-product-security-engineer",
+      "id_protocolo": "2026-11-19--cloudflare-senior-product-security-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Cloudflare",
+      "cargo": "Senior Product Security Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8079931?gh_jid=8079931",
+      "modalidad": "100% Remoto (Hybrid)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-cloudflare-senior-product-security-engineer.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "security engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--datadog-enterprise-automation-engineer",
+      "id_protocolo": "2026-11-19--datadog-enterprise-automation-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Datadog",
+      "cargo": "Enterprise Automation Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://careers.datadoghq.com/detail/8404061/?gh_jid=8404061",
+      "modalidad": "100% Remoto (New York, New York, USA)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-datadog-enterprise-automation-engineer.html",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "automation engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--datadog-product-solutions-architect-finops",
+      "id_protocolo": "2026-11-19--datadog-product-solutions-architect-finops",
+      "fecha": "2026-11-19",
+      "empresa": "Datadog",
+      "cargo": "Product Solutions Architect - FinOps",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://careers.datadoghq.com/detail/8259180/?gh_jid=8259180",
+      "modalidad": "100% Remoto (Boston, Massachusetts, USA; Chicago, Illinois, USA; Denver, Colorado, USA; New York, New York, USA; San Francisco, California, USA)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "finops"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
       "id": "2026-11-19--delinea-senior-cloud-engineer-governance",
       "id_protocolo": "2026-11-19--delinea-senior-cloud-engineer-governance",
       "fecha": "2026-11-19",
@@ -1485,6 +2107,179 @@
         "Nivel Senior 5+ años"
       ],
       "notas": "Registrada como descartada tras verificar elegibilidad geográfica en AshbyHQ."
+    },
+    {
+      "id": "2026-11-19--dynamic-devs-devops-engineer",
+      "id_protocolo": "2026-11-19--dynamic-devs-devops-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Dynamic Devs",
+      "cargo": "DevOps Engineer",
+      "portal": "Get on Board",
+      "url": "https://www.getonbrd.com/jobs/devops-engineer-dynamic-devs-santiago-0675",
+      "modalidad": "Híbrido (Santiago, Chile)",
+      "idioma": "Español",
+      "salario": "$3,000,000 CLP líquidos/mes",
+      "match_score": 84,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🚀 Postulado",
+      "cv_usado": "cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "aws",
+        "devops",
+        "terraform",
+        "ci-cd",
+        "docker",
+        "observabilidad"
+      ],
+      "brechas": [
+        "Modalidad híbrida en Santiago"
+      ],
+      "notas": "Postulación enviada vía Get on Board.\n[2026-11-19] Postulación enviada vía Get on Board"
+    },
+    {
+      "id": "2026-11-19--elastic-aws-alliance-director-emea",
+      "id_protocolo": "2026-11-19--elastic-aws-alliance-director-emea",
+      "fecha": "2026-11-19",
+      "empresa": "Elastic",
+      "cargo": "AWS Alliance Director — EMEA",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8121350&gh_jid=8121350",
+      "modalidad": "100% Remoto (United Kingdom)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "aws"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--elastic-aws-partner-development-manager-north-america",
+      "id_protocolo": "2026-11-19--elastic-aws-partner-development-manager-north-america",
+      "fecha": "2026-11-19",
+      "empresa": "Elastic",
+      "cargo": "AWS Partner Development Manager - North America",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8211919&gh_jid=8211919",
+      "modalidad": "100% Remoto (United States)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-elastic-aws-partner-development-manager-north-america.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "aws"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--elastic-senior-security-specialist-solutions-architect-siem",
+      "id_protocolo": "2026-11-19--elastic-senior-security-specialist-solutions-architect-siem",
+      "fecha": "2026-11-19",
+      "empresa": "Elastic",
+      "cargo": "Senior Security Specialist Solutions Architect- SIEM",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8156268&gh_jid=8156268",
+      "modalidad": "100% Remoto (The Netherlands)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "siem"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--elastic-senior-software-engineer-iam-control-plane-platform",
+      "id_protocolo": "2026-11-19--elastic-senior-software-engineer-iam-control-plane-platform",
+      "fecha": "2026-11-19",
+      "empresa": "Elastic",
+      "cargo": "Senior Software Engineer - IAM - Control Plane - Platform",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8108689&gh_jid=8108689",
+      "modalidad": "100% Remoto (United States)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-elastic-senior-software-engineer-iam-control-plane-platform.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "iam"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--elastic-software-engineering-manager-iam-team-control-plane",
+      "id_protocolo": "2026-11-19--elastic-software-engineering-manager-iam-team-control-plane",
+      "fecha": "2026-11-19",
+      "empresa": "Elastic",
+      "cargo": "Software Engineering Manager - IAM Team - Control Plane - Platform",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8301329&gh_jid=8301329",
+      "modalidad": "100% Remoto (Spain)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-elastic-software-engineering-manager-iam-team-control-plane.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "iam"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--elastic-sr-salesforce-devops-engineer",
+      "id_protocolo": "2026-11-19--elastic-sr-salesforce-devops-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Elastic",
+      "cargo": "Sr. Salesforce DevOps Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8207939&gh_jid=8207939",
+      "modalidad": "100% Remoto (United States)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-elastic-sr-salesforce-devops-engineer.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "devops"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
     },
     {
       "id": "2026-11-19--escala-24x7-specialist-devsecops-aws",
@@ -1523,6 +2318,126 @@
         "Expectativa de 3-5+ años en DevOps/DevSecOps y sin foco explícito en FinOps"
       ],
       "notas": "AWS Premier Partner líder en LatAm con contratación remota en Chile. Clasificada como Stretch (70/100) por exigencia fuerte en Terraform avanzado, AWS CodePipeline y SAST en CI/CD."
+    },
+    {
+      "id": "2026-11-19--gitlab-cloud-platform-engineer",
+      "id_protocolo": "2026-11-19--gitlab-cloud-platform-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Gitlab",
+      "cargo": "Cloud Platform Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8889193002",
+      "modalidad": "100% Remoto (Remote, Canada; Remote, United States)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-gitlab-cloud-platform-engineer.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--gitlab-senior-backend-engineer-core-devops",
+      "id_protocolo": "2026-11-19--gitlab-senior-backend-engineer-core-devops",
+      "fecha": "2026-11-19",
+      "empresa": "Gitlab",
+      "cargo": "Senior Backend Engineer, Core DevOps",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8689243002",
+      "modalidad": "100% Remoto (Remote, United Kingdom)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-gitlab-senior-backend-engineer-core-devops.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "devops"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--gitlab-senior-backend-engineer-core-devops-artifact-central",
+      "id_protocolo": "2026-11-19--gitlab-senior-backend-engineer-core-devops-artifact-central",
+      "fecha": "2026-11-19",
+      "empresa": "Gitlab",
+      "cargo": "Senior Backend Engineer, Core DevOps: Artifact Central",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8687958002",
+      "modalidad": "100% Remoto (Remote, United States)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-gitlab-senior-backend-engineer-core-devops-artifact-central.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "devops"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--gitlab-senior-cx-platform-engineer",
+      "id_protocolo": "2026-11-19--gitlab-senior-cx-platform-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Gitlab",
+      "cargo": "Senior CX Platform Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8871406002",
+      "modalidad": "100% Remoto (Remote, Canada; Remote, United States)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-gitlab-senior-cx-platform-engineer.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--gitlab-staff-backend-engineer-core-devops-ci-cd-artifact-man",
+      "id_protocolo": "2026-11-19--gitlab-staff-backend-engineer-core-devops-ci-cd-artifact-man",
+      "fecha": "2026-11-19",
+      "empresa": "Gitlab",
+      "cargo": "Staff Backend Engineer, Core DevOps: CI/CD Artifact Management (PST)",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8689236002",
+      "modalidad": "100% Remoto (Remote, United States)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "devops"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
     },
     {
       "id": "2026-11-19--global66-cybersecurity-engineer-blue-team",
@@ -1582,6 +2497,30 @@
       "notas": "Link directo en Greenhouse para Remote Latin America."
     },
     {
+      "id": "2026-11-19--modal-infrastructure-security-engineer",
+      "id_protocolo": "2026-11-19--modal-infrastructure-security-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Modal",
+      "cargo": "Infrastructure Security Engineer",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/modal/8de60620-09bf-4905-910f-a290814a29ee",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-modal-infrastructure-security-engineer.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "security engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
       "id": "2026-11-19--monato-finops-analyst-fintech",
       "id_protocolo": "2026-11-19--monato-finops-analyst-fintech",
       "fecha": "2026-11-19",
@@ -1609,6 +2548,54 @@
       "notas": "Descartada tras verificar descripción real del puesto para no contaminar el pipeline con roles de operaciones bancarias."
     },
     {
+      "id": "2026-11-19--n8n-sr-security-engineer-remote-europe",
+      "id_protocolo": "2026-11-19--n8n-sr-security-engineer-remote-europe",
+      "fecha": "2026-11-19",
+      "empresa": "N8n",
+      "cargo": "Sr Security Engineer | Remote | Europe",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/n8n/49e569f0-503e-4e42-a1ba-7e63684e90d3",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-n8n-sr-security-engineer-remote-europe.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "security engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--n8n-staff-platform-engineer-agentic-engineering",
+      "id_protocolo": "2026-11-19--n8n-staff-platform-engineer-agentic-engineering",
+      "fecha": "2026-11-19",
+      "empresa": "N8n",
+      "cargo": "Staff Platform Engineer, Agentic Engineering",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/n8n/24ad7d68-fac9-476c-b9fa-3410d73a6d7d",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
       "id": "2026-11-19--nclouds-cloud-security-engineer-aws",
       "id_protocolo": "2026-11-19--nclouds-cloud-security-engineer-aws",
       "fecha": "2026-11-19",
@@ -1620,8 +2607,8 @@
       "idioma": "Inglés (C1)",
       "salario": "$3,200 - $4,800 USD/mes (Sueldo por confirmar)",
       "match_score": 79,
-      "prioridad": "✅ Prioridad Media",
-      "estado": "🔍 Evaluada",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "Ninguno",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
@@ -1648,6 +2635,155 @@
       "notas": "AWS Premier Tier Services Partner con vacante Cloud Security Engineer abierta en JazzHR. Calce técnico muy alto en AWS multi-cuenta, GuardDuty, WAF y Bitdefender EDR; se clasifica en media (79/100) por expectativa de 3-5 años y brecha en Terraform/Intune."
     },
     {
+      "id": "2026-11-19--perplexity-member-of-technical-staff-ai-infrastructure-engin",
+      "id_protocolo": "2026-11-19--perplexity-member-of-technical-staff-ai-infrastructure-engin",
+      "fecha": "2026-11-19",
+      "empresa": "Perplexity",
+      "cargo": "Member of Technical Staff (AI Infrastructure Engineer)",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/perplexity/60deb376-51b5-46c6-9e17-55377a5ef34e",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "infrastructure engineer"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--perplexity-member-of-technical-staff-backend-infrastructure",
+      "id_protocolo": "2026-11-19--perplexity-member-of-technical-staff-backend-infrastructure",
+      "fecha": "2026-11-19",
+      "empresa": "Perplexity",
+      "cargo": "Member of Technical Staff (Backend/Infrastructure Engineer, Search)",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/perplexity/dd80ab52-34bd-42af-aa5e-6283b7e6c194",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "infrastructure engineer"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--perplexity-member-of-technical-staff-enterprise-security-eng",
+      "id_protocolo": "2026-11-19--perplexity-member-of-technical-staff-enterprise-security-eng",
+      "fecha": "2026-11-19",
+      "empresa": "Perplexity",
+      "cargo": "Member of Technical Staff (Enterprise Security Engineer)",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/perplexity/4c316774-abea-47d9-b681-5fdc005e4229",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "security engineer"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--perplexity-member-of-technical-staff-offensive-security-engi",
+      "id_protocolo": "2026-11-19--perplexity-member-of-technical-staff-offensive-security-engi",
+      "fecha": "2026-11-19",
+      "empresa": "Perplexity",
+      "cargo": "Member of Technical Staff (Offensive Security Engineer)",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/perplexity/69fd6a56-0050-44f7-9ed2-2c3a7320908d",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "security engineer"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--perplexity-member-of-technical-staff-search-core-devops-engi",
+      "id_protocolo": "2026-11-19--perplexity-member-of-technical-staff-search-core-devops-engi",
+      "fecha": "2026-11-19",
+      "empresa": "Perplexity",
+      "cargo": "Member of Technical Staff (Search Core DevOps Engineer)",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/perplexity/739411fa-6580-4c8b-9960-035d5fa3c00e",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "devops"
+      ],
+      "brechas": [
+        "Seniority alto / verificar requerimientos de años"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--smu-analista-finops-cloud",
+      "id_protocolo": "2026-11-19--smu-analista-finops-cloud",
+      "fecha": "2026-11-19",
+      "empresa": "SMU S.A.",
+      "cargo": "Analista FinOps Cloud",
+      "portal": "Laborum",
+      "url": "https://www.laborum.cl/empleos/analista-finops-smu-1116641575.html",
+      "modalidad": "Híbrido / Presencial (Santiago, Chile)",
+      "idioma": "Español",
+      "salario": "$3,000,000 CLP líquidos/mes",
+      "match_score": 91,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🚀 Postulado",
+      "cv_usado": "cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "finops",
+        "cloud-cost-management",
+        "aws",
+        "gcp",
+        "python",
+        "sql",
+        "presupuestos",
+        "forecast"
+      ],
+      "brechas": [],
+      "notas": "Postulación enviada vía Laborum con respuestas de formulario sobre FOCP y ahorro cloud.\n[2026-11-19] Postulación enviada vía Laborum con respuestas de formulario sobre FOCP y ahorro cloud"
+    },
+    {
       "id": "2026-11-19--sophos-ai-and-automation-engineer",
       "id_protocolo": "2026-11-19--sophos-ai-and-automation-engineer",
       "fecha": "2026-11-19",
@@ -1659,8 +2795,8 @@
       "idioma": "Inglés (C1)",
       "salario": "$3,500 - $5,500 USD/mes",
       "match_score": 82,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-sophos-ai-and-automation-engineer.html",
       "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
       "keywords": [
@@ -1702,6 +2838,417 @@
       "notas": "Registrada como descartada para monitoreo de mercado FinOps en LatAm y evitar re-evaluación."
     },
     {
+      "id": "2026-11-19--supabase-ai-platform-engineer",
+      "id_protocolo": "2026-11-19--supabase-ai-platform-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Supabase",
+      "cargo": "AI Platform Engineer",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/supabase/3b5d54ca-741b-45ac-bd3f-31605a0d3541",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-supabase-ai-platform-engineer.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--supabase-aws-partner-marketing-manager",
+      "id_protocolo": "2026-11-19--supabase-aws-partner-marketing-manager",
+      "fecha": "2026-11-19",
+      "empresa": "Supabase",
+      "cargo": "AWS Partner Marketing Manager",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/supabase/8e4ddc16-6308-432a-acea-55709c15ddc7",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-supabase-aws-partner-marketing-manager.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "aws"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--supabase-cloud-platform-engineer",
+      "id_protocolo": "2026-11-19--supabase-cloud-platform-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Supabase",
+      "cargo": "Cloud Platform Engineer",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/supabase/5d09daeb-2d7e-42de-9151-81a1341195c4",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-supabase-cloud-platform-engineer.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--supabase-finops-data-engineer",
+      "id_protocolo": "2026-11-19--supabase-finops-data-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Supabase",
+      "cargo": "FinOps Data Engineer ",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/supabase/73ddf93b-fe0c-455d-ba27-cdde0d3fb94f",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🚀 Postulado",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-supabase-finops-data-engineer.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "finops"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--supabase-finops-engineer",
+      "id_protocolo": "2026-11-19--supabase-finops-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Supabase",
+      "cargo": "FinOps Engineer ",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/supabase/fab1525f-3d89-4d1c-9094-84d21647415e",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-supabase-finops-engineer.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "finops"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--supabase-platform-engineer-compute",
+      "id_protocolo": "2026-11-19--supabase-platform-engineer-compute",
+      "fecha": "2026-11-19",
+      "empresa": "Supabase",
+      "cargo": "Platform Engineer - Compute",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/supabase/6b314e83-6617-49fc-8c73-021ebae9a757",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-supabase-platform-engineer-compute.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--supabase-platform-engineer-compute-capacity",
+      "id_protocolo": "2026-11-19--supabase-platform-engineer-compute-capacity",
+      "fecha": "2026-11-19",
+      "empresa": "Supabase",
+      "cargo": "Platform Engineer - Compute Capacity",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/supabase/4eb14408-51e6-4c58-812a-3782d5c0b045",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-supabase-platform-engineer-compute-capacity.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--supabase-platform-engineer-edge-networking",
+      "id_protocolo": "2026-11-19--supabase-platform-engineer-edge-networking",
+      "fecha": "2026-11-19",
+      "empresa": "Supabase",
+      "cargo": "Platform Engineer, Edge & Networking",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/supabase/6c9de03c-e289-4612-9045-492985d0274b",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-supabase-platform-engineer-edge-networking.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--supabase-platform-engineer-managed-postgres",
+      "id_protocolo": "2026-11-19--supabase-platform-engineer-managed-postgres",
+      "fecha": "2026-11-19",
+      "empresa": "Supabase",
+      "cargo": "Platform Engineer, Managed Postgres",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/supabase/9073c0cd-2545-473a-b2ac-63e4615c69b5",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-supabase-platform-engineer-managed-postgres.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--supabase-storage-platform-engineer",
+      "id_protocolo": "2026-11-19--supabase-storage-platform-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Supabase",
+      "cargo": "Storage Platform Engineer",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-supabase-storage-platform-engineer.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--truelogic-devops-engineer-open-application",
+      "id_protocolo": "2026-11-19--truelogic-devops-engineer-open-application",
+      "fecha": "2026-11-19",
+      "empresa": "Truelogic",
+      "cargo": "DevOps Engineer - Open Application",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/truelogic/df72bf39-0baf-4a6e-b1a5-c4e4a3599124",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-truelogic-devops-engineer-open-application.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "devops"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--truelogic-devops-security-engineer-entertainment",
+      "id_protocolo": "2026-11-19--truelogic-devops-security-engineer-entertainment",
+      "fecha": "2026-11-19",
+      "empresa": "Truelogic",
+      "cargo": "DevOps & Security Engineer - Entertainment",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/truelogic/81adff4b-a446-4977-949b-413d8bdb8af1",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-truelogic-devops-security-engineer-entertainment.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "devops",
+        "security engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta",
+      "id_protocolo": "2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta",
+      "fecha": "2026-11-19",
+      "empresa": "Truelogic",
+      "cargo": "Mid-Level DevOps Engineer - Global Strategy Consultancy (LATAM)",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/truelogic/b352a260-abed-42b0-83ee-2c502c76ed79",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🚀 Postulado",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-truelogic-mid-level-devops-engineer-global-strategy-consulta.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "devops"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--truelogic-senior-devops-engineer-advertising-industry",
+      "id_protocolo": "2026-11-19--truelogic-senior-devops-engineer-advertising-industry",
+      "fecha": "2026-11-19",
+      "empresa": "Truelogic",
+      "cargo": "Senior DevOps Engineer - Advertising Industry",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/truelogic/1f841bb4-d1a3-47f0-8597-d3169cb2195f",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-truelogic-senior-devops-engineer-advertising-industry.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "devops"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--truelogic-senior-devops-engineer-cloud-infrastructure-engine",
+      "id_protocolo": "2026-11-19--truelogic-senior-devops-engineer-cloud-infrastructure-engine",
+      "fecha": "2026-11-19",
+      "empresa": "Truelogic",
+      "cargo": "Senior DevOps Engineer / Cloud Infrastructure Engineer - Cybersecurity",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/truelogic/69465965-65c9-41d3-b6ca-8013712ed077",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-truelogic-senior-devops-engineer-cloud-infrastructure-engine.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "infrastructure engineer",
+        "devops"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--truelogic-senior-devops-platform-engineer-fintech-company-hy",
+      "id_protocolo": "2026-11-19--truelogic-senior-devops-platform-engineer-fintech-company-hy",
+      "fecha": "2026-11-19",
+      "empresa": "Truelogic",
+      "cargo": "Senior DevOps / Platform Engineer – Fintech Company (Hybrid, 3 days, New York)",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/truelogic/6aa3ba6d-388d-48ae-817f-65b0f5e09236",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-truelogic-senior-devops-platform-engineer-fintech-company-hy.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "devops",
+        "platform engineer"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
+      "id": "2026-11-19--truelogic-senior-full-stack-engineer-typescript-ai-automatio",
+      "id_protocolo": "2026-11-19--truelogic-senior-full-stack-engineer-typescript-ai-automatio",
+      "fecha": "2026-11-19",
+      "empresa": "Truelogic",
+      "cargo": "Senior Full-Stack Engineer (TypeScript/AI Automation) - Real Estate - LATAM",
+      "portal": "ATS Oficial (Ashby)",
+      "url": "https://jobs.ashbyhq.com/truelogic/53c2731f-8bb9-47ab-8a93-6849ff435ae7",
+      "modalidad": "100% Remoto (Remoto)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 85,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-truelogic-senior-full-stack-engineer-typescript-ai-automatio.html",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "ai automation"
+      ],
+      "brechas": [
+        "Ninguna excluyente identificada"
+      ],
+      "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
+    },
+    {
       "id": "2026-11-19--vtex-platform-engineer-cloud-governance",
       "id_protocolo": "2026-11-19--vtex-platform-engineer-cloud-governance",
       "fecha": "2026-11-19",
@@ -1738,6 +3285,40 @@
       "notas": "Excelente intersección temática (Cloud Cost/FinOps en AWS + Gobernanza + Agentes de IA) y 100% remoto elegible para Chile (#LI-Remote). Clasificada como Stretch (71/100) por seniority Senior Software Engineer."
     },
     {
+      "id": "2026-11-19--wazuguardix-cloud-security-engineer",
+      "id_protocolo": "2026-11-19--wazuguardix-cloud-security-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "WazuGuardix",
+      "cargo": "Cloud Security Engineer",
+      "portal": "WazuGuardix Careers",
+      "url": "https://wazuguardix.com/careers",
+      "modalidad": "100% Remoto (Async / Work from Anywhere - Global)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 84,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-wazuguardix-cloud-security-engineer.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "AWS",
+        "Azure",
+        "GCP",
+        "Terraform",
+        "CSPM",
+        "Cloud Log Onboarding (SOC / Wazuh)",
+        "Posture Check Automation",
+        "Cloud Workload Security"
+      ],
+      "brechas": [
+        "Multi-cloud Azure y GCP (experiencia verificada de Felipe centrada en AWS)",
+        "Terraform avanzado para seguridad multi-cloud e IAM (en Colektia su IAM/VPC ha sido vía consola, AWS CLI y Boto3)",
+        "Herramientas CSPM dedicadas",
+        "Sin foco explícito en FinOps / optimización de costos cloud"
+      ],
+      "notas": "Vacante publicada en wazuguardix.com/careers (Remote Full-time, Async, Work from anywhere, sin restricción geográfica). Comparada con Wazuh Implementation & Detection Engineer (94/100), alinea mejor con trayectoria Cloud/AWS Security, pero tiene más brechas (Azure/GCP, Terraform multi-cloud, CSPM) y no menciona FinOps."
+    },
+    {
       "id": "2026-11-19--wbl-cyber-security-analyst-cloud-logs",
       "id_protocolo": "2026-11-19--wbl-cyber-security-analyst-cloud-logs",
       "fecha": "2026-11-19",
@@ -1764,6 +3345,37 @@
         "Confirmar elegibilidad contractual desde Chile en el formulario de Workable"
       ],
       "notas": "Link directo en Workable. Calce directo con tu experiencia en Wazuh SIEM, Bitdefender EDR, Action1, Fleet y GuardDuty."
+    },
+    {
+      "id": "2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "id_protocolo": "2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "fecha": "2026-11-19",
+      "empresa": "WiTi",
+      "cargo": "DevOps / Plataforma Senior (DevSecOps & FinOps)",
+      "portal": "Get on Board",
+      "url": "https://www.getonbrd.com/jobs/devops-plataforma-senior-devsecops-finops-witi-remote",
+      "modalidad": "100% Remoto (LatAm / coordinado con Chile, valoran Santiago)",
+      "idioma": "Español (Inglés técnico B1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 93,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🚀 Postulado",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-witi-devops-plataforma-devsecops-finops.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "finops",
+        "devsecops",
+        "aws",
+        "github-actions",
+        "kubernetes",
+        "cloud cost optimization",
+        "vulnerability-management",
+        "cost explorer"
+      ],
+      "brechas": [
+        "Piden 5+ años de experiencia total en DevOps/Plataforma/SRE (Felipe tiene 2+ años con dedicación exclusiva y certificación FOCP, compensable con calce exacto en FinOps y DevSecOps)"
+      ],
+      "notas": "Rol transversal para células de retail media e IA de uno de los mayores grupos de retail de Chile/región. Dueño de costos cloud (FinOps), seguridad en ciclo CI/CD y AWS. Exigen o valoran certificación FinOps Foundation (Felipe tiene FOCP).\n[2026-11-19] Postulación enviada vía Get on Board con respuestas de formulario"
     },
     {
       "id": "2026-11-19--worldvia-devsecops-aws-platform-engineer",

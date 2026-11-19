@@ -11,11 +11,11 @@ modalidad: 100% Remoto (Latinoamérica — Horario US)
 idioma: Inglés (C1)
 salario: $3,200 - $4,800 USD/mes (Sueldo por confirmar)
 match_score: 79
-prioridad: media
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: devsecops
 cv: null
-motivo_descarte: null
+motivo_descarte: Descartada por el usuario en revisión de postulación
 keywords:
 - AWS Premier Partner
 - AWS Organizations
@@ -35,7 +35,7 @@ brechas:
 - Pide nivel mid-to-senior (3-5 años) con Terraform/CloudFormation y Policy-as-Code (Checkov/OPA)
 - Menciona ecosistema Microsoft (Intune, Entra ID, Sentinel) y auditoría formal SOC 2
 - No incluye FinOps de manera explícita en el scope del rol
-notas: 'AWS Premier Tier Services Partner con vacante Cloud Security Engineer abierta en JazzHR. Calce técnico muy alto en AWS multi-cuenta, GuardDuty, WAF y Bitdefender EDR; se clasifica en media (79/100) por expectativa de 3-5 años y brecha en Terraform/Intune.'
+notas: AWS Premier Tier Services Partner con vacante Cloud Security Engineer abierta en JazzHR. Calce técnico muy alto en AWS multi-cuenta, GuardDuty, WAF y Bitdefender EDR; se clasifica en media (79/100) por expectativa de 3-5 años y brecha en Terraform/Intune.
 fecha_postulacion: null
 actualizado: '2026-11-19'
 ---

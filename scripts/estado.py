@@ -241,7 +241,7 @@ def validar_ofertas(ofertas: list[dict]) -> tuple[list[str], list[str]]:
         avisos.append(f"{r}: misma URL que {urls[url]} (¿duplicado o URL genérica?)")
       urls[url] = r
 
-  for cv in sorted(CVS_DIR.glob("*/*.md")):
+  for cv in sorted(CVS_DIR.glob("*/cv-*.md")):
     r = rel(cv)
     try:
       meta, _ = leer_frontmatter(cv)

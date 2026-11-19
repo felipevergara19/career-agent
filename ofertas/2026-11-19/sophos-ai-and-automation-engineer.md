@@ -11,11 +11,11 @@ modalidad: 100% Remoto (Global / Verificar región en Ashby)
 idioma: Inglés (C1)
 salario: $3,500 - $5,500 USD/mes
 match_score: 82
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-automation
 cv: cvs-generados/2026-11-19/cv-felipe-vergara-sophos-ai-and-automation-engineer.md
-motivo_descarte: null
+motivo_descarte: Descartada por el usuario en revisión de postulación
 keywords:
 - Python Automation Workflows
 - AI & Performance Measurement

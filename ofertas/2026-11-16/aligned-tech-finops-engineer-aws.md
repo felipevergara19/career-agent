@@ -11,11 +11,11 @@ modalidad: 100% Remoto (Americas / EST)
 idioma: Inglés (C1)
 salario: $3,000 - $4,200 USD/mes
 match_score: 89
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: finops
 cv: cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.md
-motivo_descarte: null
+motivo_descarte: Remoto restringido al país (US-only o Spain/EU-only con residencia fiscal local); Felipe requiere 100% Remoto Global / Work from Anywhere contratando desde Chile o LatAm.
 keywords:
 - FinOps Analyst
 - AWS Cost Explorer
@@ -27,7 +27,7 @@ keywords:
 brechas: []
 notas: 'Calce Real (1-3 años): Como FinOps Analyst / Specialist no te exigen 5 años armando K8s desde cero, sino analizar Cost Explorer/CUR, proponer right-sizing (-50% ElastiCache, -$700/mes EKS) y negociar Savings Plans.'
 fecha_postulacion: null
-actualizado: '2026-11-16'
+actualizado: '2026-11-18'
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

@@ -1,53 +1,48 @@
 # Radar de Mejora Continua del Perfil y Portafolio
 
 > **Gestionado por el agente `perfil-tracker`.**
-> Este archivo conecta el trabajo diario, estudio y certificaciones de Felipe con el impacto directo en su empleabilidad y salario objetivo ($2.5M–$3.2M CLP -> $5,000+ USD/mes).
+> Actualizado el `2026-11-18` con las cifras reales confirmadas por Felipe y los dos informes de auditoría FinOps (*Cuenta Principal ~$34.8k/mes* y *Cuenta Secundaria*).
 
 ---
 
-## 1. Hitos de Certificación (Prioridad Crítica para el CV)
+## 1. Hitos de Certificación
 
 | Certificación | Estado Actual | Meta de Cierre | Impacto en Postulaciones | Acciones Pendientes |
 | :--- | :--- | :--- | :--- | :--- |
-| **FinOps Certified Practitioner (FOCP)** | 🟢 Listo para rendir (Simulacros: 80% y 100%) | **Antes de Navidad 2026** (PSI Bridge) | Desbloquea filtro ATS inmediato para roles *Cloud FinOps Engineer* en EE.UU. y AWS Partners (ej. **Rackspace, Caylent, CloudHesive**). | 1. Agendar fecha exacta en PSI Bridge.<br>2. Apenas se apruebe, actualizar `perfil/perfil-maestro.md` con credencial/badge URL. |
-| **AWS Certified Solutions Architect – Associate (SAA-C03)** | 🟡 En preparación (>50% avance) | **Enero – Febrero 2027** | Valida formalmente diseño de arquitectura AWS (VPC, High Availability, IaC) ante reclutadores que ven título 2026. | 1. Completar simulacros de Tutorials Dojo.<br>2. Reforzar laboratorios prácticos de VPC, Multi-AZ y Terraform. |
+| **FinOps Certified Practitioner (FOCP)** | ✅ **CERTIFICADO OBTENIDO (2026-11-17)** | **Completado** (Nov 2026) | Valida formalmente tus auditorías reales de costos en AWS (~$2,500/mes en Savings Plans, ~$2,800/mes en Athena/S3, -40% en logs y -50% en ElastiCache). | 1. Subir credencial/badge a LinkedIn.<br>2. Agregar `FOCP Certified` al titular de LinkedIn. |
+| **AWS Certified Solutions Architect – Associate (SAA-C03)** | 🟡 En preparación (>50% avance) | **Enero – Febrero 2027** | Es la certificación con **mayor retorno en Chile y LatAm** y cierra tu brecha 🔴 de *Alta Disponibilidad y Arquitectura desde cero*. | 1. No declararla "en curso" en CVs donde no haya fecha de examen.<br>2. Completar práctica de Multi-AZ, VPC y exámenes de Tutorials Dojo. |
 
 ---
 
-## 2. Datos de Contacto y CVs Previos (Sincronizados desde Google Drive ✅)
+## 2. Cifras Reales Confirmadas (Ya integradas en `perfil-maestro.md` ✅)
 
-Sincronizado automáticamente desde `CV Felipe_Vergara EN` y `CV Felipe_Vergara ES` en tu Google Drive:
-- [x] **Correo electrónico profesional:** `felipe.vergara19@gmail.com`
-- [x] **Número telefónico:** `+56 9 5254 8117`
-- [x] **URL de LinkedIn:** `https://www.linkedin.com/in/felipevergarap`
-- [x] **URL de GitHub:** `https://github.com/felipevergara19`
-- [x] **Educación y Certificaciones previas:** UNAB (2023–2026), EATRI (2015–2019), INACAP (2010–2014) + Google Cybersecurity, Google Data Analytics e IBM AI Developer.
-
----
-
-## 3. Evolución del Trabajo Actual en Nuevos "Bullets" de Alto Impacto
-
-El agente `perfil-tracker` te consultará periódicamente por el avance de tu backlog técnico actual en Colektia para transformarlo en nuevos logros cuantificables en el CV:
-
-- [ ] **Hardening P0 de Wazuh 4.14.10:** Rotación de credenciales internas, deshabilitación de `PasswordAuthentication` SSH y aseguramiento del puerto 1515 (`use_password=yes`).
-  - *Cómo se verá en el CV al cerrarse:* `"Executed zero-downtime identity and transport hardening across Wazuh SIEM infrastructure, enforcing SSH key-only authentication and authenticated agent enrollment across ~100 endpoints."`
-- [ ] **Migración de Configuración Manual de Linode a IaC (Git):**
-  - *Cómo se verá en el CV al cerrarse:* `"Codified legacy manual SIEM host configurations into version-controlled Infrastructure as Code, eliminating configuration drift and reducing disaster recovery time."`
-- [ ] **Triaje Automatizado vía API de Wazuh (`localhost:55000`) y Mejora de SCA (>51%):**
-  - *Cómo se verá en el CV al cerrarse:* `"Engineered automated Python remediation and triage against the Wazuh REST API for ~99 endpoints, raising Security Configuration Assessment (SCA) compliance scores from 51% to [X]%."`
+- [x] **Escala de AWS / IAM:** **4 cuentas AWS** y **~75 usuarios** administrados (IAM gestionado por consola/CLI/Boto3; sin pasar a IaC todavía).
+- [x] **Volumen del Sistema de QA de Llamadas con IA (`n8n + Python + GPT-4o`):** Evaluación automatizada de hasta **~10,000 llamadas diarias** hacia dashboards de BI.
+- [x] **Monitoreo de Troncales SIP (`Terraform + Ansible + CloudWatch + incident.io`):** **1 troncal en producción** monitoreada extremo a extremo con arquitectura escalable lista para crecer según necesidad.
+- [x] **Campañas de Ethical Phishing:** **2 campañas ejecutadas** a **~100 colaboradores cada vez**.
+- [x] **Ahorros y Proyectos Reales de FinOps (Confirmados y Ejecutados 100% por Felipe):**
+  - **~$24,000+ USD/año** en plan de reducción de costos ejecutado.
+  - **$2,500 USD/mes de ahorro continuo (100% propio)** con la renovación optimizada de *AWS Savings Plans / Commitments* (superando los ~$2,000 USD/mes del plan anterior) + evaluación y negociación en inglés con partners de facturación (*Pump, Blocks, Frust*).
+  - **~40% de reducción en costos de logs (CloudWatch / FluentBit / Lambdas):** Eliminación de pods rotos (`heplify-server`), filtrado de ruido y retención de 30 días.
+  - **Eliminación de procesos/tasks ECS Fargate perdidos en loop infinito + Creación de VPC Endpoints en producción (`ECR API/DKR`, `S3 Gateway`, `Secrets Manager`, `CloudWatch Logs`)** que generaban ~22 TB/mes de tráfico por NAT Gateway.
+  - **−50% en instancia Amazon ElastiCache (`r6g.xlarge → r6g.large`)** y eliminación de volúmenes **EBS huérfanos**.
+  - *(Nota sobre Athena/S3 Data Lake: Felipe realizó el diagnóstico de causa raíz y entregó las recomendaciones técnicas al equipo, pero no se ejecutó el cambio por priorización de otros temas).*
 
 ---
 
-## 4. Brechas de Mercado Detectadas en Ofertas (Corrida 2026-11-16)
+## 3. Regla de Limpieza y Veracidad (Cosas que NO se deben poner en CVs ni LinkedIn)
 
-El análisis de las primeras **4 ofertas remotas reales** (*Rackspace, Zazz.io, Bluelight Consulting, DaCodes*) revela 3 patrones clave donde un pequeño ajuste multiplica tus probabilidades de entrevista:
+Confirmado por Felipe el `2026-11-18`:
+1. ❌ **NO incluir Plan de QA Automatizado de 6 fases (Pytest, Playwright, Newman, Checkov, DORA) ni CodeRabbit/Trivy en CodeBuild:** Quedó solo en concepto/propuesta y nunca se ejecutó ninguna fase.
+2. ❌ **NO declarar IAM como IaC ni despliegues de EKS por namespace en producción:** IAM sigue siendo manual y para EKS solo se crearon políticas IAM relacionadas.
+3. ❌ **NO incluir gobernanza de AWS MCP Server:** Tema aún no trabajado en la práctica.
 
-1. **Terraform (Módulos + Remote State en S3) — Presente en 4/4 ofertas (100%):**
-   - *Diagnóstico:* En casi todas las vacantes de DevSecOps y FinOps en AWS piden Terraform para aplicar guardrails de etiquetas (*tagging*) o políticas IAM.
-   - *Acción recomendada:* Aprovechar la tarea P0 de tu backlog (migrar configuraciones manuales a IaC en Git) o crear un módulo limpio en tu repositorio que despliegue la arquitectura `GuardDuty -> EventBridge -> SNS -> incident.io` en Terraform. Así podrás defender Terraform en entrevistas usando un sistema que tú mismo ya diseñaste en producción.
-2. **Mapeo de Controles Técnicos a Compliance (SOC 2) — Presente en 2/4 ofertas US Remote (*Zazz.io, Bluelight*):**
-   - *Diagnóstico:* Las consultoras de EE.UU. buscan ingenieros que entiendan que **IAM Least Privilege**, **FIM en Wazuh** y **Retención de 365 días en OpenSearch** son evidencia directa de auditoría **SOC 2**.
-   - *Acción aplicada hoy:* El agente `adaptador-cv` ya incorporó este lenguaje de cumplimiento (*Audit-ready compliance controls / 365d retention*) en tu CV para Zazz.io.
-3. **Visibilidad de Costos en Kubernetes (Kubecost / OpenCost) — Frecuente en roles Senior FinOps (*Rackspace*):**
-   - *Diagnóstico:* Ya lograste un ahorro real de **~$700 USD/mes en Amazon EKS**.
-   - *Acción recomendada:* Familiarizarte conceptualmente con **OpenCost / Kubecost** y la especificación **FOCUS (FinOps Open Cost and Usage Specification)** para complementar tu dominio práctico de AWS CUR + DuckDB.
+---
+
+## 4. Proyectos en Ejecución Actual (Para destacar como "Trabajo Reciente / En Curso" en Entrevistas)
+
+- **Seguridad de Correo, Borde (WAF), SFTPGo y OAuth Delegado (Sep–Nov 2026):**
+  - Rotación **DKIM de 1024 a 2048 bits en AWS SES** (cerrando hallazgo de Bitsight) + DNS en Cloudflare (`DNS only`) y **SPF/DKIM** en Mailgun.
+  - Detección de **AWS WAF con 0 reglas** y aplicación de **Cloudflare Transform Rules**.
+  - **SFTPGo** detrás de un **AWS NLB** con restricción de IP y **Proxy Protocol**.
+  - Camino de verificación **OAuth de Google (CASA / `gmail.send`)** y **Microsoft Graph (`Mail.Send`)** para envío de correos desde cuentas de clientes.

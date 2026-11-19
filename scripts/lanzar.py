@@ -172,7 +172,12 @@ def ejecutar(comando: str, argumentos: str = "", herramienta: str | None = None,
 def verificar() -> int:
   cfg = cargar_config()
   errores = 0
+  agy_validos = {"flash_lite", "flash", "pro", "inherit"}
   for rol, datos in cfg["roles"].items():
+    agy_model = (datos.get("modelos") or {}).get("antigravity")
+    if agy_model is not None and agy_model not in agy_validos:
+      print(f"[ERROR] agentes.yaml → roles.{rol}.modelos.antigravity='{agy_model}' inválido (usa {sorted(agy_validos)})")
+      errores += 1
     agente = ROOT / ".claude" / "agents" / f"{rol}.md"
     if not agente.exists():
       continue

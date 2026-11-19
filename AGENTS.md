@@ -33,8 +33,10 @@ Herdr es el multiplexor de terminal desde el que se operan estas consolas en par
 | `postulaciones/datos-historial.json` | `ofertas` = **generado**; `radar_skills` y `efectividad_portales` = escritos por `perfil-tracker`. |
 | `postulaciones/*.xlsx`, `ofertas-y-postulaciones.csv`, `radar-mercado-skills.csv` | **Generados**. |
 | [scripts/estado.py](scripts/estado.py) | Motor de estado: `validar`, `sincronizar`, `listar [--json]`, `existe`, `mover`. |
+| [scripts/rastrear_ats.py](scripts/rastrear_ats.py) | Rastreador directo a 0 tokens contra APIs públicas de ATS (Greenhouse, Ashby, Lever) usando [perfil/empresas-target.yaml](perfil/empresas-target.yaml). |
+| [scripts/ensamblar_cv.py](scripts/ensamblar_cv.py) | Ensamblador determinista de CVs a 0 tokens por ángulo + render HTML/PDF. |
 | [scripts/lanzar.py](scripts/lanzar.py) | Lanza un comando como agente headless (Claude Code o Cursor) con el modelo de `agentes.yaml`; log legible en `logs/`. |
-| [scripts/pipeline.py](scripts/pipeline.py) | Orquestador determinista multi-herramienta (búsqueda → CVs en paralelo → sincronizar → Drive). |
+| [scripts/pipeline.py](scripts/pipeline.py) | Orquestador determinista multi-herramienta (0 tokens por defecto; `--web`/`--llm-cv` para LLMs → sincronizar → Drive). |
 | [scripts/drive_sync.py](scripts/drive_sync.py) | Subida incremental a Google Drive vía rclone (manifiesto `postulaciones/.drive-sync.json`). |
 
 ---
@@ -130,21 +132,36 @@ evaluada ──► cv_generado ──► postulado ──► entrevista_hr ─�
 
 ### Modelos por rol (fuente: [agentes.yaml](agentes.yaml))
 
-| Rol | Tipo de tarea | Claude Code | Cursor | Herramienta por defecto (headless) |
-| :--- | :--- | :--- | :--- | :--- |
-| perfil-tracker | Mecánica (estados, KPIs) | `haiku` | `composer-2.5-fast` | Cursor |
-| buscador-ofertas | Volumen web + rúbrica | `sonnet` | `gpt-5.5-medium` | Cursor |
-| adaptador-cv | Redacción de calidad | `sonnet` | `claude-sonnet-5-thinking-high` | Claude Code |
-| preparador-entrevistas | Razonamiento profundo | `opus` | `claude-opus-5-5-medium` | Claude Code |
-| director (`/pipeline`) | Coordinación | `sonnet` | `auto` | Claude Code |
+| Rol | Tipo de tarea | Antigravity (`invoke_subagent`) | Claude Code | Cursor | Herramienta por defecto (headless) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| perfil-tracker | Mecánica (estados, KPIs) | `flash_lite` | `haiku` | `composer-2.5-fast` | Cursor |
+| buscador-ofertas | Volumen web + rúbrica | `flash` | `sonnet` | `gpt-5.5-medium` | Cursor |
+| adaptador-cv | Redacción ATS / material | `flash` *(o `pro` si se pide)* | `sonnet` | `claude-sonnet-5-thinking-high` | Claude Code |
+| preparador-entrevistas | Razonamiento profundo | `pro` | `opus` | `claude-opus-5-5-medium` | Claude Code |
+| director (`/pipeline`) | Orquestación | `inherit` (sesión principal) | `sonnet` | `auto` | Claude Code |
 
-Para cambiar un modelo, edita `agentes.yaml`, actualiza el `model:` del subagente en `.claude/agents/` y comprueba con `python3 scripts/lanzar.py --verificar`.
+Para cambiar un modelo, edita `agentes.yaml`, actualiza el `model:` del subagente en `.claude/agents/` (si aplica a Claude) y comprueba con `python3 scripts/lanzar.py --verificar`.
+
+### Modo Orquestador en Google Antigravity (eficiencia y control de costos)
+
+Cuando se opera desde **Google Antigravity**, la sesión principal actúa **exclusivamente como Orquestador (`director`)** siguiendo esta jerarquía de costo:
+
+1. **Nivel 0 — Scripts deterministas (0 tokens, siempre primero):**
+   - Validación/movimiento/sincronización: `python3 scripts/estado.py ...`
+   - Rastreo directo de ATS oficiales: `python3 scripts/rastrear_ats.py --buscar --crear-ofertas`
+   - Ensamblado estándar de CVs: `python3 scripts/ensamblar_cv.py --oferta <id>`
+2. **Nivel 1 — Subagentes más baratos (`invoke_subagent` con `Model` de `agentes.yaml`):**
+   - Cuando una tarea requiere razonamiento LLM (búsqueda web abierta, evaluación con rúbrica, personalización profunda de CV + material, actualización de brechas/radar o preparación de entrevistas), el orquestador **NO** la ejecuta en su propio contexto caro: delega en un subagente usando `invoke_subagent` (`TypeName: "self"`, `Model` exacto de `agentes.yaml → roles.<rol>.modelos.antigravity`).
+   - Cada subagente lee `.agents/skills/<rol>/SKILL.md`, respeta la propiedad de archivos (§2.4), ejecuta su trabajo y responde al orquestador con un resumen estructurado.
+   - Si hay varias tareas independientes (p. ej. 2–3 CVs en paralelo), el orquestador puede lanzar varios subagentes simultáneos (`flash`) y luego consolidar con `estado.py validar && estado.py sincronizar`.
+3. **Nivel 2 — Modelo del orquestador (solo coordinación y síntesis):**
+   - El orquestador decide qué etapa correr, valida los hand-offs, resuelve bloqueos y entrega el resumen ejecutivo final a Felipe.
 
 ### Tres formas de operar
 
-1. **Interactiva, un panel por agente (Herdr):** abre Claude Code o Cursor (`cursor-agent --model <modelo>`) en cada panel y usa los comandos. Los agentes se coordinan solo por el estado en archivos.
-2. **Headless, un agente por comando:** `python3 scripts/lanzar.py <comando> [args] [--tool claude|cursor] [--model M]`. Síguelos en vivo con `tail -f logs/*.log`.
-3. **Pipeline automático:** `/pipeline` dentro de Claude Code (director + subagentes) o `python3 scripts/pipeline.py` (multi-herramienta, cada rol en su herramienta y modelo).
+1. **Orquestador en Antigravity (recomendado para uso diario):** pides la tarea en la sesión principal; el orquestador ejecuta primero los scripts a 0 tokens y delega cada rol LLM en subagentes con el tier definido en `agentes.yaml → modelos.antigravity`.
+2. **Interactiva por paneles (Herdr) o Headless:** `python3 scripts/lanzar.py <comando> [args] [--tool claude|cursor] [--model M]`. Síguelos en vivo con `tail -f logs/*.log`.
+3. **Pipeline automático CLI:** `python3 scripts/pipeline.py` (0 tokens por defecto; agrega `--web` y/o `--llm-cv` para incluir agentes externos).
 
 ---
 

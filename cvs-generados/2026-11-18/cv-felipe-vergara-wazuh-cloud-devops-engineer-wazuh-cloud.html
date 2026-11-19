@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CV - Felipe Vergara Peñaloza</title>
+<style>
+@page {
+    size: A4;
+    margin: 14mm 16mm 14mm 16mm;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Calibri', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.38;
+    color: #111827;
+    margin: 0;
+    padding: 24px 36px;
+    max-width: 840px;
+    margin-left: auto;
+    margin-right: auto;
+    background: #ffffff;
+}
+.no-print-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 9.5pt;
+}
+.no-print-bar button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.no-print-bar button:hover {
+    background: #1d4ed8;
+}
+@media print {
+    body {
+        padding: 0;
+        max-width: none;
+    }
+    .no-print-bar {
+        display: none !important;
+    }
+}
+h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0 0 2px 0;
+    color: #0f172a;
+    text-transform: uppercase;
+}
+h2 {
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #0f172a;
+    border-bottom: 1.5px solid #1e293b;
+    padding-bottom: 2px;
+    margin: 12px 0 6px 0;
+}
+h3 {
+    font-size: 10.8pt;
+    font-weight: 700;
+    margin: 8px 0 2px 0;
+    color: #111827;
+}
+p {
+    margin: 3px 0 6px 0;
+}
+ul {
+    margin: 4px 0 8px 0;
+    padding-left: 18px;
+}
+li {
+    margin-bottom: 3.5px;
+}
+hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    margin: 8px 0;
+}
+strong {
+    font-weight: 700;
+}
+em {
+    font-style: italic;
+    color: #334155;
+}
+a {
+    color: #0f172a;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="no-print-bar">
+  <span><strong>Vista previa CV ATS</strong> — Al imprimir, desmarca "Encabezados y pies de página"</span>
+  <button onclick="window.print()">📄 Guardar como PDF</button>
+</div>
+<h1>FELIPE VERGARA PEÑALOZA</h1>
+<p><strong>Cloud DevOps & SecOps Engineer | AWS, Linux, Python, Bash, Docker, Ansible & Wazuh SIEM/OpenSearch</strong><br>
+Santiago, Chile (100% Remote / Work from Anywhere — CLT / EST / UTC-3) | Bilingual English (C1) & Spanish (Native)<br>
+<a href="mailto:felipe.vergara19@gmail.com">felipe.vergara19@gmail.com</a> | +56 9 5254 8117 | <a href="https://www.linkedin.com/in/felipevergarap">linkedin.com/in/felipevergarap</a> | <a href="https://github.com/felipevergara19">github.com/felipevergara19</a></p>
+<hr>
+<h2>PROFESSIONAL SUMMARY</h2>
+<p>Bilingual (EN/ES C1) <strong>Cloud DevOps & SecOps Engineer</strong> with hands-on production experience operating <strong>AWS cloud infrastructure</strong>, <strong>Linux environments</strong>, <strong>Python & Bash automation</strong>, <strong>Docker/containerized workloads</strong>, and <strong>Wazuh SIEM/XDR + OpenSearch/Elasticsearch</strong>. Proven track record building scalable <strong>monitoring, alerting, and automated incident response systems</strong> (`Terraform + Ansible + CloudWatch + EventBridge + SNS → incident.io`), troubleshooting high-impact container and networking incidents on AWS (ECS Fargate, ECR, EKS, VPC Endpoints), and administering/hardening <strong>Wazuh 4.14.10 + OpenSearch</strong> in production (cutting disk saturation from <strong>~111 GB down to ~30%</strong>). Combines deep IT security fundamentals with <strong>FinOps Certified Practitioner (FOCP)</strong> cloud efficiency discipline to keep cloud services reliable, secure, and cost-effective.</p>
+<h2>CORE TECHNICAL SKILLS</h2>
+<ul>
+<li><strong>AWS Cloud & Networking:</strong> AWS Organizations (4-Account Governance, ~75 Users), IAM & IAM Identity Center, EC2, EKS (IAM, Pod/Log Troubleshooting), ECS/Fargate, ECR, VPC & VPC Endpoints (`ECR API/DKR`, `S3`, `Secrets Manager`, `CloudWatch Logs`), NLB (Proxy Protocol), CloudWatch, EventBridge, SNS, GuardDuty, S3, Lambda, ElastiCache, EBS, RDS (MySQL), Secrets Manager, KMS, SES, CloudTrail.</li>
+<li><strong>Linux, Containers & Orchestration:</strong> Linux Server Administration & Hardening (`systemd` timers, `rsyslog`, `logrotate`, UFW, SSH, OpenSSL), Docker, Kubernetes (Amazon EKS operational troubleshooting), <strong>Ansible</strong>, <strong>Terraform</strong>, <strong>Git & GitHub</strong>.</li>
+<li><strong>Scripting, Automation & Monitoring/Alerting:</strong> <strong>Python</strong> (Boto3, REST APIs, Operational & Cost Automation), <strong>Bash Scripting</strong>, CloudWatch Custom Metrics & Alarms, EventBridge Scheduler, <strong>incident.io</strong> Automated On-Call Routing, Prometheus, Grafana, FluentBit, n8n & LLM Workflow Automation.</li>
+<li><strong>Wazuh, Elasticsearch/OpenSearch & IT Security:</strong> <strong>Wazuh SIEM/XDR (4.14.x — Manager, Indexer, Dashboard, ~100 Agents, Custom XML Rules `100100–100350`, FIM, SCA, Vulnerability Detection)</strong>, <strong>OpenSearch / Elasticsearch</strong> (Index State Management — ISM 30d Hot / 365d Closed), Bitdefender (EDR/XDR), Action1 (MDM/RMM), Fleet (osquery), pfSense (VPN/Firewall), Cloudflare WAF/DNS, AWS WAF, Email Security (2048-bit DKIM, SPF).</li>
+</ul>
+<h2>PROFESSIONAL EXPERIENCE</h2>
+<h3><strong>Colektia</strong> — <em>DevSecOps & Cloud FinOps Engineer (AWS & Infrastructure Automation)</em></h3>
+<p><em>Santiago, Chile (100% Remote — Operations across Chile, Mexico & Peru) | May 2026 – Present</em></p>
+<ul>
+<li><strong>Built scalable production monitoring, alerting, and automated incident response on AWS:</strong> engineered a 5-component availability system using <strong>Terraform, Ansible, Linux (`systemd` timers), Bash, CloudWatch Custom Metrics, EventBridge Scheduler, and SNS → incident.io</strong> (auto-opening Major incidents after 5 min downtime, auto-closing on recovery, and suppressing planned night-shutdown noise); the zero-Lambda `Alarm → SNS → incident.io` pattern was adopted across engineering teams.</li>
+<li><strong>Implemented a scalable AWS security alerting pipeline (`GuardDuty → EventBridge → SNS with KMS → incident.io`):</strong> routed tagged security findings directly to Security on-call workflows and investigated active GuardDuty C&C/phishing DNS alerts by correlating pfSense VPN logs, EDR telemetry, and `pfBlockerNG` blocks.</li>
+<li><strong>Diagnosed and resolved a critical AWS container & networking incident (+145.8% cost/traffic anomaly):</strong> correlated CloudWatch, CloudTrail (`GetDownloadUrlForLayer`), DynamoDB, and Cost Explorer via AWS CLI/Python to terminate <strong>31 stuck ECS Fargate tasks (4 vCPU / 30 GB)</strong> in an infinite retry loop and deployed production <strong>VPC Endpoints (`ECR API/DKR`, `S3 Gateway`, `Secrets Manager`, `CloudWatch Logs`)</strong>, eliminating <strong>~22 TB/month</strong> of NAT Gateway data transfer.</li>
+<li><strong>Optimized Kubernetes (EKS), FluentBit, CloudWatch, and AWS resource efficiency:</strong> audited 2,154 GB/month of CloudWatch log ingestion, removed `CrashLoopBackOff` pods (`heplify-server`), enforced 30-day retention policies (<strong>~40% reduction in logging volume/cost</strong>), right-sized <strong>Amazon ElastiCache by 50% (`r6g.xlarge → r6g.large`)</strong>, cleaned up orphaned EBS volumes, and secured <strong>~$2,500 USD/month</strong> in recurring Compute Savings Plans.</li>
+<li><strong>Administered multi-account AWS environments, Linux services, and edge security:</strong> managed <strong>4 AWS accounts and ~75 users</strong> (custom least-privilege IAM policies for EKS/CodeBuild, DynamoDB, Glue, and SES), operated Linux SIP servers (<strong>Asterisk/Kamailio</strong> with <strong>Terraform & Ansible</strong>) and <strong>SFTPGo</strong> behind an <strong>AWS NLB</strong> with IP restrictions and Proxy Protocol, rotated <strong>2048-bit DKIM</strong> in AWS SES/Cloudflare, and audited Cloudflare vs. AWS WAF rules.</li>
+</ul>
+<h3><strong>Colektia</strong> — <em>Cybersecurity, SIEM (Wazuh) & Automation Engineer</em></h3>
+<p><em>Santiago, Chile (100% Remote) | 2024 – Apr 2026</em></p>
+<ul>
+<li><strong>Administered, upgraded, and hardened production Wazuh (4.14.10) & OpenSearch/Elasticsearch on Linux and Docker:</strong> led end-to-end upgrades across Wazuh Manager, OpenSearch Indexer, Dashboard, SSL/TLS certificates, and ~100 endpoint agents, authoring custom XML detection rules (`100100–100350`) and enabling real-time File Integrity Monitoring (FIM).</li>
+<li><strong>Cut Wazuh / OpenSearch storage saturation from ~111 GB down to ~30% (~70% reduction):</strong> implemented <strong>OpenSearch Index State Management (ISM — 30-day hot / 365-day closed)</strong> policies, `rsyslog` pre-filtering, and `logrotate`, and eradicated a persistent containerized cryptomining threat (<em>devil-miner</em>) by locking down internal services and enforcing UFW rules.</li>
+<li><strong>Established triangulated vulnerability & patch compliance and automated operations with Python/Bash:</strong> cross-validated OS patching and CVE mitigation across <strong>Wazuh, Action1, and Fleet (Linux/macOS)</strong>, executed 2 corporate ethical phishing campaigns (~100 users each), and built a production <strong>Python, n8n & LLM (GPT-4o)</strong> automation pipeline evaluating up to <strong>~10,000 daily calls</strong> into BI dashboards.</li>
+</ul>
+<h3><strong>Trollbox Agency</strong> — <em>Support & Security Escalation Specialist (Crypto Exchange)</em></h3>
+<p><em>100% Remote | 2021 – 2023</em></p>
+<ul>
+<li>Provided bilingual (EN/ES) technical operations support, security incident triage, fraud escalation, and 2FA/MFA compliance guidance for international users and operations teams in a 100% remote environment.</li>
+</ul>
+<h2>EDUCATION & CERTIFICATIONS</h2>
+<ul>
+<li><strong>Certifications:</strong> <strong>FinOps Certified Practitioner (FOCP)</strong> — <em>FinOps Foundation / Linux Foundation (Certified, Nov 2026)</em> | <strong>Google Cybersecurity Certificate</strong> | <strong>Google Data Analytics Certificate</strong> | <strong>IBM AI Developer Certificate</strong></li>
+<li><strong>B.S. in Computer & Information Engineering (Ingeniería en Computación e Informática)</strong> — Universidad Andrés Bello (UNAB), May 2026</li>
+<li><strong>B.A. in English–Spanish Translation & Interpreting</strong> — Instituto Profesional EATRI (2015 – 2019)</li>
+<li><strong>Programming Analyst Diploma (Analista Programador)</strong> — INACAP (2010 – 2014)</li>
+<li><strong>Languages:</strong> <strong>English (C1 Certified — Fluent in live technical collaboration, documentation & mentoring)</strong>, <strong>Spanish (Native)</strong></li>
+</ul>
+</body>
+</html>

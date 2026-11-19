@@ -11,11 +11,11 @@ modalidad: 100% Remoto (US Contractor)
 idioma: Inglés (C1)
 salario: $3,200 - $4,800 USD/mes
 match_score: 70
-prioridad: stretch
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: devsecops
 cv: cvs-generados/2026-11-16/cv-felipe-vergara-zazz-devsecops-aws.md
-motivo_descarte: null
+motivo_descarte: Oferta cerrada (redirige a portal general)
 keywords:
 - AWS IAM
 - Terraform fuerte
@@ -25,7 +25,7 @@ brechas:
 - Exige 3-5+ años escribiendo Terraform en producción sin asistencia
 notas: 'Recalibrada a 70/100 (Stretch): Con 6 meses en DevOps, la exigencia fuerte de Terraform puede ser un filtro en entrevista técnica.'
 fecha_postulacion: null
-actualizado: '2026-11-16'
+actualizado: '2026-11-19'
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

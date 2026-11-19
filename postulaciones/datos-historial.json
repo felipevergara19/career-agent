@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-11-17",
+  "ultima_actualizacion": "2026-11-19",
   "ofertas": [
     {
       "id": "OF-008",
@@ -13,8 +13,8 @@
       "idioma": "Inglés (C1)",
       "salario": "$3,000 - $4,200 USD/mes",
       "match_score": 89,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.html",
       "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
       "keywords": [
@@ -41,8 +41,8 @@
       "idioma": "Inglés (C1)",
       "salario": "$3,000 - $4,500 USD/mes",
       "match_score": 95,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.html",
       "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
       "keywords": [
@@ -91,7 +91,7 @@
       "empresa": "DaCodes / Darwoft",
       "cargo": "Mid-Level DevOps & Cloud Security Engineer (AWS)",
       "portal": "LinkedIn / Workable / RemoteFront",
-      "url": "https://dacodes.com/careers",
+      "url": "https://apply.workable.com/dacodes/",
       "modalidad": "100% Remoto (Chile / Colombia / México)",
       "idioma": "Inglés y Español",
       "salario": "$2.500.000 - $3.200.000 CLP líquidos/mes",
@@ -148,8 +148,8 @@
       "idioma": "Inglés (C1)",
       "salario": "$2,600 - $3,800 USD/mes",
       "match_score": 83,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.html",
       "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
       "keywords": [
@@ -228,7 +228,7 @@
       "salario": "$3,000 - $4,500 USD/mes",
       "match_score": 88,
       "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "estado": "🚀 Postulado",
       "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.html",
       "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
       "keywords": [
@@ -243,7 +243,7 @@
       "brechas": [
         "Certificación FOCP (rendir en dic 2026)"
       ],
-      "notas": "Calce Real: Enfocada en optimización de costos en AWS (donde tus métricas reales en Colektia + FOCP pesan más que años de DevOps tradicional)."
+      "notas": "Calce Real: Enfocada en optimización de costos en AWS (donde tus métricas reales en Colektia + FOCP pesan más que años de DevOps tradicional).\n[2026-11-18] Postulado hoy 2026-11-18 vía LinkedIn #4487021551."
     },
     {
       "id": "OF-007",
@@ -285,8 +285,8 @@
       "idioma": "Inglés (C1) y Español",
       "salario": "$3,500 - $5,000 USD/mes",
       "match_score": 70,
-      "prioridad": "⚠️ Stretch",
-      "estado": "🔍 Evaluada",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "Ninguno",
       "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
       "keywords": [
@@ -340,8 +340,8 @@
       "idioma": "Inglés (C1)",
       "salario": "$3,500 - $5,000 USD/mes",
       "match_score": 74,
-      "prioridad": "⚠️ Stretch",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.html",
       "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
       "keywords": [
@@ -421,8 +421,8 @@
       "idioma": "Inglés (C1)",
       "salario": "$3,200 - $4,800 USD/mes",
       "match_score": 70,
-      "prioridad": "⚠️ Stretch",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-16/cv-felipe-vergara-zazz-devsecops-aws.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
@@ -448,8 +448,8 @@
       "idioma": "Inglés (C1)",
       "salario": "Sueldo por confirmar",
       "match_score": 90,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "🔍 Evaluada",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "Ninguno",
       "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
       "keywords": [
@@ -505,6 +505,1295 @@
         "posible foco en sales operations o real estate"
       ],
       "notas": "Oferta publicada el 2026-11-17; full-time remoto LATAM para compañía US vía Purple, con pago competitivo en USD."
+    },
+    {
+      "id": "2026-11-18--agent-maestro-n8n-ai-automation-builder",
+      "id_protocolo": "2026-11-18--agent-maestro-n8n-ai-automation-builder",
+      "fecha": "2026-11-18",
+      "empresa": "Agent Maestro Network",
+      "cargo": "n8n & AI Automation Builder (Python & LLM Workflows)",
+      "portal": "Agent Maestro Jobs (100% Remote Americas)",
+      "url": "https://agentmaestrojobs.com/",
+      "modalidad": "100% Remoto (EE.UU., Canadá y Latinoamérica — Work from Anywhere)",
+      "idioma": "Inglés (C1)",
+      "salario": "$4,000 - $7,500 USD/mes ($50 - $95 USD/hr contractor)",
+      "match_score": 93,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🔍 Evaluada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "n8n Multi-Step Workflows",
+        "Python Scripting",
+        "LLM APIs (OpenAI GPT-4o, Anthropic Claude, Gemini)",
+        "REST APIs & Webhooks",
+        "Unstructured Enterprise Data Processing",
+        "AI Agents"
+      ],
+      "brechas": [
+        "Ninguna brecha técnica; 100% alineado con tu experiencia en Colektia"
+      ],
+      "notas": "100% remoto para toda América (EE.UU., Canadá, México, Colombia, Argentina, Chile) trabajando desde cualquier lugar. Cero Kubernetes; 100% enfocado en flujos avanzados de n8n + Python + LLMs."
+    },
+    {
+      "id": "2026-11-18--altisales-revops-systems-ai-automation-specialist",
+      "id_protocolo": "2026-11-18--altisales-revops-systems-ai-automation-specialist",
+      "fecha": "2026-11-18",
+      "empresa": "AltiSales",
+      "cargo": "RevOps & Systems Automation Specialist (AI-First & Email Deliverability)",
+      "portal": "Greenhouse",
+      "url": "https://boards.greenhouse.io/altisales/jobs/4397394004",
+      "modalidad": "100% Remoto (Latinoamérica — Horario US)",
+      "idioma": "Inglés (C1)",
+      "salario": "$2,500 - $3,500 USD/mes",
+      "match_score": 75,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "Workflow Automation",
+        "AI Tools (Claude, ChatGPT)",
+        "Email Deliverability (SPF, DKIM, DMARC)",
+        "Access Management & User Onboarding/Offboarding",
+        "SQL",
+        "Dashboards & Reporting"
+      ],
+      "brechas": [
+        "Administración de herramientas comerciales (Outreach.io, Salesloft, Clay)"
+      ],
+      "notas": "Prioridad media: rol de 1-3 años en Greenhouse con cultura AI-First donde calzan muy bien tu experiencia en entregabilidad de correo (DKIM 2048-bit/SPF/DMARC), gestión de accesos (IAM/Action1) y automatizaciones con IA/SQL, aunque orientado a sistemas de RevOps."
+    },
+    {
+      "id": "2026-11-18--appspace-cloud-security-engineer",
+      "id_protocolo": "2026-11-18--appspace-cloud-security-engineer",
+      "fecha": "2026-11-18",
+      "empresa": "Appspace",
+      "cargo": "Cloud Security Engineer (GCP / Multi-Cloud & Pentesting)",
+      "portal": "Greenhouse",
+      "url": "https://boards.greenhouse.io/appspace/jobs/5078505004",
+      "modalidad": "100% Remoto",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 45,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "GCP Cloud Security",
+        "Penetration Testing (Web & Mobile)",
+        "OWASP Top 10 / ASVS",
+        "PowerShell",
+        "SIEM",
+        "SOC 2 / ISO 27001 / CMMC"
+      ],
+      "brechas": [
+        "10+ años de experiencia requeridos",
+        "Énfasis fuerte en GCP sobre AWS",
+        "Pentesting manual de aplicaciones web y móviles"
+      ],
+      "notas": "Descartada por pedir 10+ años de experiencia, foco en GCP y pentesting manual."
+    },
+    {
+      "id": "2026-11-18--aws-new-zealand-technical-account-manager-cloud-cost",
+      "id_protocolo": "2026-11-18--aws-new-zealand-technical-account-manager-cloud-cost",
+      "fecha": "2026-11-18",
+      "empresa": "Amazon Web Services (AWS New Zealand)",
+      "cargo": "Technical Account Manager (TAM) — Cloud Operations & Cost Optimization",
+      "portal": "Amazon Jobs New Zealand / SEEK NZ",
+      "url": "https://www.amazon.jobs/en/jobs/10578228/technical-account-manager",
+      "modalidad": "Remoto / Híbrido en Nueva Zelanda (Auckland / Wellington)",
+      "idioma": "Inglés (C1)",
+      "salario": "$4,500 - $6,500 USD/mes (~$90,000 - $130,000 NZD/año)",
+      "match_score": 86,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "AWS Technical Account Manager (TAM)",
+        "Cloud Cost Optimization & FinOps (FOCP)",
+        "AWS Organizations & Multi-Account Governance",
+        "AWS IAM & Security Best Practices",
+        "CloudWatch & Incident Management",
+        "Executive Stakeholder Communication in English"
+      ],
+      "brechas": [
+        "Requiere visa de trabajo en Nueva Zelanda o patrocinio (Accredited Employer Work Visa en NZ) y avanzar en AWS SAA-C03"
+      ],
+      "notas": "Oportunidad en Nueva Zelanda dentro de AWS: el rol de TAM / Cloud Operations no te pide programar Kubernetes desde cero, sino acompañar a clientes enterprise en optimizar sus costos (FinOps), revisar su seguridad IAM y diagnosticar incidentes en AWS usando tu inglés C1."
+    },
+    {
+      "id": "2026-11-18--azumo-cloud-devops-engineer-aws",
+      "id_protocolo": "2026-11-18--azumo-cloud-devops-engineer-aws",
+      "fecha": "2026-11-18",
+      "empresa": "Azumo",
+      "cargo": "Cloud DevOps Engineer (AWS & Production Kubernetes)",
+      "portal": "Workable",
+      "url": "https://apply.workable.com/azumo/j/846F601D9E/",
+      "modalidad": "100% Remoto (Latinoamérica)",
+      "idioma": "Inglés (B2/C1)",
+      "salario": "$3,500 - $5,000 USD/mes",
+      "match_score": 62,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "AWS",
+        "Kubernetes (EKS / GKE / AKS)",
+        "Helm / Kustomize",
+        "Terraform (State & Modules)",
+        "GitHub Actions / GitLab CI",
+        "Python / Go / Bash",
+        "Linux"
+      ],
+      "brechas": [
+        "Exige 5+ años como DevOps/SRE",
+        "Administración profunda de clústeres Kubernetes en producción con Helm/Kustomize"
+      ],
+      "notas": "Descartada por filtro de seniority (5+ años DevOps/SRE). Se registra para no re-evaluar la URL de Workable en próximas corridas."
+    },
+    {
+      "id": "2026-11-18--canonical-cloud-security-hardening-worldwide",
+      "id_protocolo": "2026-11-18--canonical-cloud-security-hardening-worldwide",
+      "fecha": "2026-11-18",
+      "empresa": "Canonical",
+      "cargo": "Cloud & Security Hardening Engineer (Home Based — Worldwide)",
+      "portal": "Canonical Careers (Home Based - Worldwide)",
+      "url": "https://canonical.com/careers",
+      "modalidad": "100% Remoto Global (\"Home based - Worldwide\" en +80 países, Chile elegible)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,500 - $5,500 USD/mes",
+      "match_score": 83,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🔍 Evaluada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "Linux Security Hardening",
+        "AWS Cloud Infrastructure",
+        "Python & Bash Automation",
+        "Worldwide Remote"
+      ],
+      "brechas": [
+        "Proceso de selección largo de Canonical (ensayo escrito + múltiples entrevistas)"
+      ],
+      "notas": "Canonical contrata explícitamente bajo la etiqueta \"Home based - Worldwide\" en Chile y +80 países, con fuerte foco en Linux, seguridad y nube."
+    },
+    {
+      "id": "2026-11-18--caylent-aws-cloud-finops-automation-engineer",
+      "id_protocolo": "2026-11-18--caylent-aws-cloud-finops-automation-engineer",
+      "fecha": "2026-11-18",
+      "empresa": "Caylent",
+      "cargo": "AWS Cloud & FinOps Automation Engineer (100% Remote LATAM / Worldwide)",
+      "portal": "Greenhouse (Caylent)",
+      "url": "https://boards.greenhouse.io/caylent",
+      "modalidad": "100% Remoto Global / LATAM (Chile, Argentina, Colombia, Brasil, México)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,500 - $6,000 USD/mes",
+      "match_score": 89,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-18/cv-felipe-vergara-finops-cloud-automation-aws.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "AWS Premier Tier Services Partner",
+        "AWS Cost & Performance Optimization (FinOps)",
+        "FinOps Certified Practitioner (FOCP)",
+        "Python & Terraform Automation",
+        "Amazon Bedrock & AI Workloads on AWS",
+        "AWS IAM & Multi-Account Governance"
+      ],
+      "brechas": [
+        "Algunos proyectos de consultoría en Caylent piden mayor soltura con Terraform"
+      ],
+      "notas": "Caylent es una empresa 100% remota (sin oficinas físicas) y AWS Premier Partner que contrata explícitamente en Chile y toda Latinoamérica en USD, combinando optimización de costos/rendimiento en AWS con automatización en Python e IA (Amazon Bedrock)."
+    },
+    {
+      "id": "2026-11-18--crowdstrike-cloud-finops-analyst",
+      "id_protocolo": "2026-11-18--crowdstrike-cloud-finops-analyst",
+      "fecha": "2026-11-18",
+      "empresa": "CrowdStrike",
+      "cargo": "Cloud FinOps Analyst — AWS Cost Transparency & Optimization (FOCP)",
+      "portal": "FinOps Foundation Jobs / Indeed Remote",
+      "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Remote/Engineer-III---FinOps-Data-Analytics-Remote_R30635",
+      "modalidad": "100% Remoto (Americas / Europe Timezones)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,500 - $5,200 USD/mes",
+      "match_score": 92,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-18/cv-felipe-vergara-finops-cloud-automation-aws.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "FinOps Certified Practitioner (FOCP)",
+        "Cloud FinOps Analyst",
+        "AWS Cost Explorer & CUR",
+        "Savings Plans & Reserved Instances",
+        "Cloud Cost Dashboards & Unit Economics",
+        "SQL & Python",
+        "Cybersecurity Industry Background"
+      ],
+      "brechas": [
+        "Entorno multi-nube a gran escala (AWS principal + módulos en GCP/Azure)"
+      ],
+      "notas": "Rol de FinOps puro (sin administrar clústeres de Kubernetes) dentro de la empresa líder mundial de ciberseguridad (tu rubro de origen con EDR/SIEM). Exige explícitamente la certificación FOCP que aprobaste ayer."
+    },
+    {
+      "id": "2026-11-18--devoteam-belgium-cloud-finops-consultant-aws",
+      "id_protocolo": "2026-11-18--devoteam-belgium-cloud-finops-consultant-aws",
+      "fecha": "2026-11-18",
+      "empresa": "Devoteam Belgium",
+      "cargo": "Cloud FinOps & AWS Governance Consultant (Brussels / Belgium)",
+      "portal": "StepStone.be / Devoteam Careers Belgium",
+      "url": "https://www.devoteam.com/careers/",
+      "modalidad": "Remoto / Híbrido en Bélgica (Bruselas / Machelen — Movilidad Familiar)",
+      "idioma": "Inglés (C1)",
+      "salario": "€3,800 - €5,200 EUR/mes (~$4,100 - $5,600 USD/mes)",
+      "match_score": 89,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "Cloud FinOps Consultant",
+        "FinOps Certified Practitioner (FOCP)",
+        "AWS Cost Optimization",
+        "Multi-Account AWS Governance (AWS Organizations / IAM)",
+        "Savings Plans & Reserved Instances",
+        "Cloud Financial Management (CFM)"
+      ],
+      "brechas": [
+        "Requiere coordinación de movilidad/residencia en Bélgica (facilitada por tener familia allá)"
+      ],
+      "notas": "Oportunidad estratégica en Bélgica (Bruselas), donde tienes familia. En el sector TI de Bruselas el idioma de trabajo es Inglés C1, y Devoteam tiene una práctica fuerte de FinOps y gobierno de cuentas AWS sin exigir que seas administrador de Kubernetes."
+    },
+    {
+      "id": "2026-11-18--doit-international-cloud-finops-analytics-engineer",
+      "id_protocolo": "2026-11-18--doit-international-cloud-finops-analytics-engineer",
+      "fecha": "2026-11-18",
+      "empresa": "DoiT International",
+      "cargo": "Cloud FinOps & Analytics Engineer (Remote LATAM Contractor / Worldwide)",
+      "portal": "Greenhouse (DoiT International)",
+      "url": "https://job-boards.greenhouse.io/doitintl",
+      "modalidad": "100% Remoto Global / LATAM Contractor (Work from Anywhere)",
+      "idioma": "Inglés (C1)",
+      "salario": "$4,000 - $7,000 USD/mes ($48,000 - $84,000 USD/año contractor)",
+      "match_score": 92,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-18/cv-felipe-vergara-finops-cloud-automation-aws.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "DoiT Cloud Intelligence & FinOps",
+        "FinOps Certified Practitioner (FOCP)",
+        "AWS & GCP Billing Data / Cost Optimization",
+        "SQL & Python Data Pipelines",
+        "Savings Plans & Commitment Management",
+        "Cloud Cost Automation"
+      ],
+      "brechas": [
+        "Familiaridad con dbt / BigQuery además de AWS Cost Explorer, CUR y Athena/DuckDB"
+      ],
+      "notas": "100% Remoto Global / Contractor desde cualquier país de Latinoamérica (incluyendo Chile) sin exigir residencia en EE.UU. ni Europa. DoiT es una de las plataformas globales líderes en FinOps y optimización de costos AWS/GCP."
+    },
+    {
+      "id": "2026-11-18--electus-aws-cloud-cost-finops-engineer",
+      "id_protocolo": "2026-11-18--electus-aws-cloud-cost-finops-engineer",
+      "fecha": "2026-11-18",
+      "empresa": "Electus Network",
+      "cargo": "AWS Cloud Cost Operations & FinOps Engineer (100% Remote Contractor)",
+      "portal": "Electus Nearshore Network (América)",
+      "url": "https://electus.dev/",
+      "modalidad": "100% Remoto (Chile, México, Colombia, Brasil, Argentina → Clientes EE.UU.)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,750 - $7,500 USD/mes ($45,000 - $90,000 USD/año)",
+      "match_score": 91,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-18/cv-felipe-vergara-finops-cloud-automation-aws.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "AWS Cloud Cost Operations (FinOps)",
+        "FinOps Certified Practitioner (FOCP)",
+        "AWS Cost Explorer & Savings Plans",
+        "Resource Right-Sizing & Waste Elimination",
+        "AWS Organizations & IAM Governance",
+        "Python / CloudWatch"
+      ],
+      "brechas": [
+        "Algunos clientes dentro de la red pueden pedir Terraform intermedio además de optimización FinOps"
+      ],
+      "notas": "Contrato 100% remoto independiente en USD abierto a toda Latinoamérica (Chile, México, Colombia, Brasil, Argentina) para clientes en EE.UU., con libertad geográfica total y foco en operaciones de costos en AWS."
+    },
+    {
+      "id": "2026-11-18--ellucian-cloud-finops-analyst-aws",
+      "id_protocolo": "2026-11-18--ellucian-cloud-finops-analyst-aws",
+      "fecha": "2026-11-18",
+      "empresa": "Ellucian",
+      "cargo": "Cloud FinOps Analyst (AWS Cost Optimization & Automation)",
+      "portal": "FinOps Foundation Jobs Board (jobs.finops.org)",
+      "url": "https://jobs.finops.org/",
+      "modalidad": "100% Remoto (Américas — EE.UU. / Latinoamérica)",
+      "idioma": "Inglés (C1)",
+      "salario": "$5,500 - $9,000 USD/mes ($70,000 - $110,000 USD/año)",
+      "match_score": 93,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-18/cv-felipe-vergara-finops-cloud-automation-aws.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "FinOps Analyst",
+        "FinOps Certified Practitioner (FOCP)",
+        "AWS Cost Explorer & CUR",
+        "Savings Plans & Reserved Instances",
+        "Python & SQL Cost Automation",
+        "CloudWatch & Tagging Governance"
+      ],
+      "brechas": [
+        "Ninguna brecha técnica; 100% dentro de tu dominio actual en Colektia"
+      ],
+      "notas": "Publicada en el portal oficial de la FinOps Foundation (jobs.finops.org). Combina FinOps puro en AWS (Savings Plans, Cost Explorer, right-sizing) con automatización de reportes y alertas en Python/SQL, sin requerir Kubernetes ni n8n."
+    },
+    {
+      "id": "2026-11-18--figure-finops-and-treasury-analyst",
+      "id_protocolo": "2026-11-18--figure-finops-and-treasury-analyst",
+      "fecha": "2026-11-18",
+      "empresa": "Figure Technology Solutions",
+      "cargo": "Treasury and FinOps Analyst (Remote LATAM)",
+      "portal": "Remotos Latam",
+      "url": "https://www.remotelatam.com/jobs/senior-treasury-and-finops-analyst-figure-remotos-latam",
+      "modalidad": "100% Remoto (Latinoamérica)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,000 - $4,500 USD/mes",
+      "match_score": 76,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "FinOps",
+        "Financial Operations",
+        "Cloud & Operational Cost Analysis",
+        "SQL / Data Reconciliation",
+        "Forecasting & Variance Analysis",
+        "Fintech / Blockchain"
+      ],
+      "brechas": [
+        "Componente fuerte de tesorería financiera (Treasury) además de FinOps"
+      ],
+      "notas": "Prioridad media: excelente empresa Fintech de EE.UU. contratando remoto en LatAm, pero combina FinOps con operaciones de tesorería financiera."
+    },
+    {
+      "id": "2026-11-18--fonio-eu-forward-deployed-ai-automation-engineer",
+      "id_protocolo": "2026-11-18--fonio-eu-forward-deployed-ai-automation-engineer",
+      "fecha": "2026-11-18",
+      "empresa": "Fonio (Europa)",
+      "cargo": "Forward-Deployed AI & Workflow Automation Engineer (Spanish & English)",
+      "portal": "SpainJobs.io / EU Remote Jobs",
+      "url": "https://www.spainjobs.io/",
+      "modalidad": "100% Remoto (Hacia España / Bélgica / Unión Europea)",
+      "idioma": "Español (Nativo) e Inglés (C1)",
+      "salario": "€5,400 - €7,900 EUR/mes (€65,000 - €95,000 EUR/año)",
+      "match_score": 90,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "AI Voice & Telephony Automation",
+        "Workflow Automation (n8n / APIs / Webhooks)",
+        "Python",
+        "LLMs & Conversational AI",
+        "Bilingual Spanish & English"
+      ],
+      "brechas": [
+        "Coordinar huso horario europeo (CET) y modalidad contractor internacional"
+      ],
+      "notas": "Fonio es una empresa europea de asistentes telefónicos con IA que contrata 100% remoto para el mercado hispanohablante/europeo (España/UE). Une tu experiencia en telefonía/llamadas + n8n + Python + LLMs sin nada de Kubernetes."
+    },
+    {
+      "id": "2026-11-18--fortive-finops-analyst-infrastructure-remote",
+      "id_protocolo": "2026-11-18--fortive-finops-analyst-infrastructure-remote",
+      "fecha": "2026-11-18",
+      "empresa": "Fortive",
+      "cargo": "FinOps Analyst — Infrastructure & Technology (Remote Americas / Global)",
+      "portal": "Himalayas / Working Nomads / Remotive",
+      "url": "https://www.workingnomads.com/",
+      "modalidad": "100% Remoto (Americas / Global)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,500 - $5,500 USD/mes",
+      "match_score": 86,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "FinOps Analyst",
+        "Cloud Spend Visibility",
+        "Cost Savings Identification",
+        "Forecasting & Budgeting",
+        "Software & Cloud Renewals",
+        "FinOps Certified Practitioner (FOCP)"
+      ],
+      "brechas": [
+        "Gestión de órdenes de compra CAPEX/OPEX corporativas"
+      ],
+      "notas": "Rol de FinOps Analyst puro enfocado en visibilidad de gasto cloud, identificación de ahorros, presupuestos y renovaciones de software/cloud."
+    },
+    {
+      "id": "2026-11-18--it4us-wazuh-specialist-cybersecurity",
+      "id_protocolo": "2026-11-18--it4us-wazuh-specialist-cybersecurity",
+      "fecha": "2026-11-18",
+      "empresa": "It4us Cyber Security",
+      "cargo": "Wazuh Specialist — Cybersecurity & SIEM Operations",
+      "portal": "Remote Rocketship / LinkedIn LatAm",
+      "url": "https://www.remoterocketship.com/company/it4us/",
+      "modalidad": "100% Remoto (Latinoamérica)",
+      "idioma": "Inglés (C1) / Español",
+      "salario": "$2,500 - $3,800 USD/mes",
+      "match_score": 89,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "Wazuh SIEM/XDR",
+        "Custom Detection Rules & Decoders",
+        "Event Correlation",
+        "False Positive Tuning",
+        "Wazuh Agents (Linux & Windows)",
+        "SOC Monitoring & Incident Response",
+        "Log Analysis"
+      ],
+      "brechas": [
+        "Despliegue masivo en endpoints Windows además de Linux"
+      ],
+      "notas": "Rol enfocado 100% en administración, tuning de ruido y reglas de detección en Wazuh SIEM para clientes de SOC en Latinoamérica."
+    },
+    {
+      "id": "2026-11-18--midorick-ai-automation-llm-rag-specialist",
+      "id_protocolo": "2026-11-18--midorick-ai-automation-llm-rag-specialist",
+      "fecha": "2026-11-18",
+      "empresa": "Midorick Solutions",
+      "cargo": "AI Automation Specialist / LLM & RAG Engineer",
+      "portal": "Workable",
+      "url": "https://apply.workable.com/midorick/j/H68579A279/",
+      "modalidad": "100% Remoto (Latinoamérica — EOR Internacional)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,000 - $4,500 USD/mes",
+      "match_score": 87,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "AI Automation Specialist",
+        "LLM Integration",
+        "Retrieval-Augmented Generation (RAG)",
+        "AI Agents",
+        "Prompt Engineering",
+        "Python",
+        "Workflow Automation (n8n / APIs)"
+      ],
+      "brechas": [
+        "Fine-tuning de modelos opcional según proyecto de cliente"
+      ],
+      "notas": "Postulación directa en Workable (EOR que contrata en LatAm para empresas globales). Busca especialistas prácticos en integración de LLMs, RAG, agentes de IA y automatización de flujos con inglés fluido."
+    },
+    {
+      "id": "2026-11-18--mismo-nearshore-python-ai-workflow-engineer",
+      "id_protocolo": "2026-11-18--mismo-nearshore-python-ai-workflow-engineer",
+      "fecha": "2026-11-18",
+      "empresa": "Mismo",
+      "cargo": "Remote Python & AI Workflow Automation Engineer (Americas)",
+      "portal": "Mismo Nearshore Portal (América)",
+      "url": "https://mismo.team/",
+      "modalidad": "100% Remoto (Chile, México, Colombia, Argentina → Clientes EE.UU.)",
+      "idioma": "Inglés (C1)",
+      "salario": "$5,000 - $9,100 USD/mes ($60,000 - $110,000 USD/año)",
+      "match_score": 88,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🔍 Evaluada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "Python Workflow Automation",
+        "Event-Driven Data Pipelines",
+        "AI / LLM Endpoints Integration",
+        "REST APIs & Webhooks",
+        "AWS Cloud Services (Lambda, EventBridge, SNS, S3)"
+      ],
+      "brechas": [
+        "Algunos proyectos usan Apache Airflow o Celery además de n8n y EventBridge"
+      ],
+      "notas": "100% remoto abierto a Chile, México, Colombia y Argentina para empresas tecnológicas de EE.UU., con foco en automatización de flujos en Python, arquitecturas event-driven e integración de endpoints de IA."
+    },
+    {
+      "id": "2026-11-18--n8n-forward-deployed-support-automation-engineer",
+      "id_protocolo": "2026-11-18--n8n-forward-deployed-support-automation-engineer",
+      "fecha": "2026-11-18",
+      "empresa": "n8n (Oficial)",
+      "cargo": "Forward-Deployed / Support Systems & Automation Engineer (n8n, Python & APIs)",
+      "portal": "AshbyHQ / n8n Careers (España & Bélgica)",
+      "url": "https://app.ashbyhq.com/n8n",
+      "modalidad": "100% Remoto (España, Bélgica o Europa / EMEA)",
+      "idioma": "Inglés (C1) y Español",
+      "salario": "€4,000 - €5,800 EUR/mes (~$4,300 - $6,200 USD/mes)",
+      "match_score": 94,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "n8n Workflow Automation",
+        "Python & JavaScript Code Nodes",
+        "REST APIs & Webhooks",
+        "LLM & AI Agent Orchestration",
+        "Enterprise Customer Support & Solutions",
+        "Self-Hosted Docker / Linux"
+      ],
+      "brechas": [
+        "Requiere residencia o disponibilidad horaria en Europa (España o Bélgica) para contratos EMEA"
+      ],
+      "notas": "La empresa creadora de n8n contrata 100% remoto explícitamente en España y en Bélgica (donde tienes familia). Cero administración pesada de Kubernetes; 100% enfocado en armar flujos n8n, Python, APIs y agentes de IA."
+    },
+    {
+      "id": "2026-11-18--pauwels-belgium-ai-agent-automation-engineer-python",
+      "id_protocolo": "2026-11-18--pauwels-belgium-ai-agent-automation-engineer-python",
+      "fecha": "2026-11-18",
+      "empresa": "Pauwels Consulting (Bélgica)",
+      "cargo": "AI Agent & Automation Engineer (Python & LLMs — Brussels)",
+      "portal": "WeAreDevelopers / ICTJob.be (Bélgica)",
+      "url": "https://www.pauwelsconsulting.com/careers/",
+      "modalidad": "Híbrido / Remoto en Bruselas, Bélgica (Movilidad Familiar)",
+      "idioma": "Inglés (C1)",
+      "salario": "€3,600 - €5,000 EUR/mes (~$3,900 - $5,400 USD/mes)",
+      "match_score": 88,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "AI Agent & Automation Engineer",
+        "Python",
+        "LLMs (OpenAI GPT-4o / Gemini / Copilot)",
+        "Workflow Automation (n8n / APIs)",
+        "Data Structures & Integrations"
+      ],
+      "brechas": [
+        "Familiarizarse con Microsoft Copilot Studio (muy similar conceptualmente a n8n + agentes RAG)"
+      ],
+      "notas": "Segunda gran oportunidad en Bruselas, Bélgica (donde tienes familia), enfocada 100% en tu otro terreno favorito: construir agentes de IA y flujos automatizados con Python y LLMs, sin tocar Kubernetes."
+    },
+    {
+      "id": "2026-11-18--spektra-systems-cloud-cost-governance-finops",
+      "id_protocolo": "2026-11-18--spektra-systems-cloud-cost-governance-finops",
+      "fecha": "2026-11-18",
+      "empresa": "Spektra Systems",
+      "cargo": "Cloud Cost Governance Lead — Multi-Cloud FinOps (Remote Global)",
+      "portal": "Himalayas / Spektra Systems Careers",
+      "url": "https://spektrasystems.com/",
+      "modalidad": "100% Remoto Global (Multi-region US/EMEA/Global)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,500 - $5,500 USD/mes",
+      "match_score": 84,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "Multi-Cloud FinOps",
+        "Cloud Cost Governance",
+        "AWS Cost Optimization",
+        "Cost Allocation & Frameworks",
+        "FinOps Certified Practitioner (FOCP)"
+      ],
+      "brechas": [
+        "Título Lead y foco multi-cloud (AWS + Azure + GCP)"
+      ],
+      "notas": "Empresa global remote-first enfocada en plataformas cloud y optimización de costos."
+    },
+    {
+      "id": "2026-11-18--supabase-finops-engineer-aws-python",
+      "id_protocolo": "2026-11-18--supabase-finops-engineer-aws-python",
+      "fecha": "2026-11-18",
+      "empresa": "Supabase",
+      "cargo": "FinOps Engineer (AWS Cost Optimization & Python/Lambda Automation)",
+      "portal": "Jobicy / Supabase Careers (100% Remote Global)",
+      "url": "https://jobicy.com/jobs/finops-engineer-supabase-7195",
+      "modalidad": "100% Remoto Global (Work from Anywhere — América, España, Bélgica, NZ)",
+      "idioma": "Inglés (C1)",
+      "salario": "$8,000 - $12,500 USD/mes ($100,000 - $150,000+ USD/año)",
+      "match_score": 96,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🚀 Postulado",
+      "cv_usado": "cvs-generados/2026-11-18/cv-felipe-vergara-finops-cloud-automation-aws.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "Cloud FinOps Engineer",
+        "FinOps Certified Practitioner (FOCP)",
+        "AWS Cost Optimization & Right-Sizing",
+        "Automated Cost Anomaly Detection",
+        "Python & Bash Scripting",
+        "AWS Lambda",
+        "Savings Plans & Commitments",
+        "Terraform"
+      ],
+      "brechas": [
+        "Exposición secundaria a GCP además de AWS principal y Terraform intermedio"
+      ],
+      "notas": "Tu trabajo soñado (#1): 100% remoto desde cualquier parte del mundo (Supabase es famosa por su cultura Work from Anywhere), combinando exactamente FinOps en AWS + Automatización con Python, Bash y AWS Lambda (sin n8n obligatorio ni administración pesada de Kubernetes).\n[2026-11-18] Postulado hoy 2026-11-18 vía Ashby/Jobicy."
+    },
+    {
+      "id": "2026-11-18--tecdata-spain-ai-finops-consultant",
+      "id_protocolo": "2026-11-18--tecdata-spain-ai-finops-consultant",
+      "fecha": "2026-11-18",
+      "empresa": "Tecdata Engineering (España)",
+      "cargo": "AI & Cloud FinOps Consultant (AWS Cost Optimization)",
+      "portal": "SpainJobs.io / LinkedIn España",
+      "url": "https://spainjobs.io/",
+      "modalidad": "100% Remoto (España)",
+      "idioma": "Español (Nativo) e Inglés (C1)",
+      "salario": "€3,200 - €4,500 EUR/mes (~$3,450 - $4,850 USD/mes)",
+      "match_score": 93,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-18/cv-felipe-vergara-finops-cloud-automation-aws.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "Cloud FinOps",
+        "FinOps Certified Practitioner (FOCP)",
+        "AWS Cost Optimization",
+        "Savings Plans & Commitments",
+        "AI & LLM Cost Monitoring (Bedrock / Tokens)",
+        "CloudWatch & Cost Explorer",
+        "Python"
+      ],
+      "brechas": [
+        "Modalidad contractual sujeta a residencia en España o contrato B2B internacional"
+      ],
+      "notas": "Une literalmente tus dos terrenos favoritos (FinOps + IA) en España (100% remoto). Pide optimización financiera de nube y monitoreo de costos de modelos de IA, sin administración pesada de Kubernetes."
+    },
+    {
+      "id": "2026-11-18--teracloud-aws-cloud-cost-automation-engineer",
+      "id_protocolo": "2026-11-18--teracloud-aws-cloud-cost-automation-engineer",
+      "fecha": "2026-11-18",
+      "empresa": "Teracloud",
+      "cargo": "Cloud Engineer AWS — Semi-Senior (Cost Optimization & Automation — Work from Anywhere)",
+      "portal": "Teracloud Careers (100% Remote Anywhere)",
+      "url": "https://www.teracloud.io/join-us",
+      "modalidad": "100% Remoto Global (\"Work from Anywhere\" — Chile & LatAm)",
+      "idioma": "Inglés (C1) y Español",
+      "salario": "$2,800 - $4,500 USD/mes",
+      "match_score": 90,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-18/cv-felipe-vergara-finops-cloud-automation-aws.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "AWS Cloud Engineer (Semi-Senior)",
+        "Cloud Cost Optimization & FinOps (FOCP)",
+        "AWS IAM & Multi-Account Governance",
+        "Python & Bash Automation",
+        "CloudWatch & Event-Driven Alerting",
+        "Terraform"
+      ],
+      "brechas": [
+        "Reforzar práctica de módulos Terraform para estandarizar recursos AWS"
+      ],
+      "notas": "Teracloud es un AWS Advanced Consulting Partner que publica sus vacantes explícitamente como \"Remote - Anywhere\" para Latinoamérica/Chile, buscando perfiles Semi-Senior (1-3 años) para optimizar, automatizar y gobernar cuentas AWS."
+    },
+    {
+      "id": "2026-11-18--truelogic-devops-finops-latam",
+      "id_protocolo": "2026-11-18--truelogic-devops-finops-latam",
+      "fecha": "2026-11-18",
+      "empresa": "Truelogic",
+      "cargo": "Senior DevOps Engineer (FinOps & Cloud Cost Optimization — LatAm Remote)",
+      "portal": "AshbyHQ (Truelogic)",
+      "url": "https://jobs.ashbyhq.com/truelogic/f7f6d35b-8138-4f65-9253-5dc0d01749dc",
+      "modalidad": "100% Remoto (Latinoamérica — Chile elegible)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,500 - $5,500 USD/mes",
+      "match_score": 75,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "FinOps Initiatives",
+        "Cloud Cost Inefficiencies",
+        "Right-Sizing Resources",
+        "Infrastructure Utilization",
+        "AWS",
+        "DevOps"
+      ],
+      "brechas": [
+        "Título Senior DevOps Engineer (pide mayor seniority en infraestructura/DevOps que el promedio)"
+      ],
+      "notas": "Link directo verificado en AshbyHQ para Remote Latin America. Se marca como stretch (75 pts) por el título Senior DevOps, pero su foco explícito en liderar iniciativas FinOps y right-sizing calza con tu experiencia."
+    },
+    {
+      "id": "2026-11-18--virtasant-cloud-finops-analyst-worldwide",
+      "id_protocolo": "2026-11-18--virtasant-cloud-finops-analyst-worldwide",
+      "fecha": "2026-11-18",
+      "empresa": "Virtasant",
+      "cargo": "Cloud FinOps Analyst (Worldwide / Fully Remote)",
+      "portal": "RemoteHunt / Teamtailor (Virtasant)",
+      "url": "https://remotehunt.com/remote-data-analyst-jobs/cloud-finops-analyst-virtasant",
+      "modalidad": "100% Remoto Global (Worldwide — Chile elegible)",
+      "idioma": "Inglés (C1)",
+      "salario": "$4,000 - $6,500 USD/mes (Contractor Global)",
+      "match_score": 91,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "Cloud FinOps Analyst",
+        "FinOps Certified Practitioner (FOCP)",
+        "AWS & GCP Billing Data",
+        "Python & APIs Automation",
+        "BI Dashboards & Data Validation",
+        "Tagging & Cost Allocation"
+      ],
+      "brechas": [
+        "Experiencia previa en Apptio Cloudability (fácilmente transferible desde Cost Explorer/CUR y DuckDB)"
+      ],
+      "notas": "Virtasant es una empresa 100% remota global especializada en FinOps y optimización cloud que contrata activamente en Latinoamérica y Worldwide."
+    },
+    {
+      "id": "2026-11-18--wazuguardix-wazuh-implementation-detection-engineer",
+      "id_protocolo": "2026-11-18--wazuguardix-wazuh-implementation-detection-engineer",
+      "fecha": "2026-11-18",
+      "empresa": "WazuGuardix",
+      "cargo": "Wazuh Implementation & Detection Engineer (SOC / SIEM)",
+      "portal": "WazuGuardix Careers / Workable",
+      "url": "https://wazuguardix.com/",
+      "modalidad": "100% Remoto (Async / Global & LatAm)",
+      "idioma": "Inglés (C1)",
+      "salario": "$2,800 - $4,200 USD/mes",
+      "match_score": 94,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🔍 Evaluada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "Wazuh SIEM",
+        "OpenSearch",
+        "Docker",
+        "Linux Administration",
+        "Custom Wazuh Rules & Decoders",
+        "Python",
+        "Ticketing & Incident Integration",
+        "MITRE ATT&CK",
+        "SOC L1/L2"
+      ],
+      "brechas": [
+        "Reglas Sigma y Suricata IDS deseables para el rol de Detection Engineer",
+        "Microsoft Sentinel (KQL) opcional en clientes híbridos"
+      ],
+      "notas": "MSSP 100% remoto y asíncrono especializado en Wazuh. No exige 5+ años de DevOps y ofrece tiempo de estudio pagado y patrocinio de certificaciones."
+    },
+    {
+      "id": "2026-11-18--wazuh-cloud-cost-optimization-specialist-aws",
+      "id_protocolo": "2026-11-18--wazuh-cloud-cost-optimization-specialist-aws",
+      "fecha": "2026-11-18",
+      "empresa": "Wazuh (Oficial)",
+      "cargo": "Cloud Cost Optimization Specialist (AWS & Wazuh DevOps Team)",
+      "portal": "Wazuh Official Careers (100% Remote Global)",
+      "url": "https://wazuh.com/careers/",
+      "modalidad": "100% Remoto Global (Work from Anywhere — LatAm / Worldwide)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,500 - $5,500 USD/mes",
+      "match_score": 95,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🚀 Postulado",
+      "cv_usado": "cvs-generados/2026-11-18/cv-felipe-vergara-wazuh-cloud-cost-optimization-specialist.html",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "Cloud Cost Optimization Specialist",
+        "FinOps Certified Practitioner (FOCP)",
+        "Amazon Web Services (AWS) Cost Analysis",
+        "Cloud Accounts Management & Access (AWS Organizations / IAM)",
+        "Wazuh in AWS & Elasticsearch / OpenSearch",
+        "Linux Environments",
+        "Python & Bash Scripting",
+        "Service Availability Monitoring",
+        "Docker, Ansible, Kubernetes, GitHub Actions, Git"
+      ],
+      "brechas": [
+        "Pide \"Minimum of 5 years of experience, demonstrating seniority in cloud cost optimization\" (compensado al 100% porque tienes FOCP + operas Wazuh en producción + cumples todos los Bonus Skills)"
+      ],
+      "notas": "Combinación única en el mercado: un rol de FinOps / Cloud Cost Optimization + gestión de cuentas y accesos AWS DENTRO de Wazuh. Aunque pide 5 años en el bullet de experiencia, las skills técnicas base son Linux + Python/Bash + Inglés + AWS Cost Optimization, y tú tienes además experiencia real optimizando Wazuh 4.14.10 + OpenSearch y administrando 4 cuentas AWS (~75 usuarios).\n[2026-11-18] Postulado hoy 2026-11-18 vía Wazuh Careers."
+    },
+    {
+      "id": "2026-11-18--wazuh-cloud-devops-engineer-wazuh-cloud",
+      "id_protocolo": "2026-11-18--wazuh-cloud-devops-engineer-wazuh-cloud",
+      "fecha": "2026-11-18",
+      "empresa": "Wazuh (Oficial)",
+      "cargo": "Cloud DevOps Engineer (Wazuh Cloud Team)",
+      "portal": "Wazuh Official Careers",
+      "url": "https://wazuh.com/careers/",
+      "modalidad": "100% Remoto Global (Work from Anywhere — LatAm / Worldwide)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar (estimado $3,200 - $4,800 USD/mes + Home Office Budget)",
+      "match_score": 89,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🚀 Postulado",
+      "cv_usado": "cvs-generados/2026-11-18/cv-felipe-vergara-wazuh-cloud-devops-engineer-wazuh-cloud.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "Cloud DevOps Engineer",
+        "Wazuh Cloud",
+        "Amazon Web Services (AWS)",
+        "EC2, EKS, ECR, SSM, CloudFormation",
+        "Linux Environments",
+        "Python & Bash Scripting",
+        "Kubernetes & Docker",
+        "Elasticsearch / OpenSearch",
+        "Monitoring, Alerting & Incident Response",
+        "Ansible / Orchestration & GitHub",
+        "IT Security Background",
+        "Fluent English"
+      ],
+      "brechas": [
+        "Administración avanzada de Kubernetes (EKS) y clústeres multi-tenant desde cero (experiencia actual enfocada en auditoría de logs/pods, políticas IAM para EKS y contenedores Docker/ECS Fargate)",
+        "AWS CloudFormation y AWS Systems Manager (SSM) en uso diario (experiencia real de IaC/automatización en Terraform, Ansible, AWS CLI y Boto3 — concepto transferible pero sintaxis distinta)",
+        "Operación de Elasticsearch/OpenSearch a escala SaaS multi-tenant (experiencia sólida en instancia productiva propia de Wazuh 4.14.10 + OpenSearch ISM)"
+      ],
+      "notas": "Oferta traída directamente por Felipe. Excelente oportunidad porque los requisitos obligatorios son Linux, Python, Bash, inglés fluido y trabajo en equipo, mientras que AWS, Kubernetes, Docker, Elasticsearch, Ansible/Puppet, Git y background en seguridad TI aparecen como Bonus Skills (donde Felipe cumple casi todo + opera Wazuh en producción + suma FinOps FOCP como plus para eficiencia de Wazuh Cloud). Ojo estratégico: coordinar si también postula a Cloud Cost Optimization Specialist en Wazuh."
+    },
+    {
+      "id": "2026-11-18--workana-ai-engineer-csharp-azure",
+      "id_protocolo": "2026-11-18--workana-ai-engineer-csharp-azure",
+      "fecha": "2026-11-18",
+      "empresa": "Workana B2B",
+      "cargo": "AI Engineer (Python, C# & Azure)",
+      "portal": "Workable",
+      "url": "https://apply.workable.com/workana-b2b-latam/j/H04F170135/",
+      "modalidad": "100% Remoto (Santiago, Chile / LatAm)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 52,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "Python",
+        "C#",
+        "Microsoft Azure",
+        "LLMs",
+        "RAG"
+      ],
+      "brechas": [
+        "C# (.NET) y Microsoft Azure"
+      ],
+      "notas": "Descartada por requerir C# y Azure como stack principal."
+    },
+    {
+      "id": "2026-11-19--ajaia-information-security-analyst-remote",
+      "id_protocolo": "2026-11-19--ajaia-information-security-analyst-remote",
+      "fecha": "2026-11-19",
+      "empresa": "Ajaia",
+      "cargo": "Information Security Analyst (Cloud Security, Vulnerabilities & Python/Bash)",
+      "portal": "Workable (Ajaia)",
+      "url": "https://apply.workable.com/ajaia/j/8468E71F32/",
+      "modalidad": "100% Remoto / Distribuido",
+      "idioma": "Inglés (C1)",
+      "salario": "$2,500 - $4,000 USD/mes",
+      "match_score": 81,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "Cloud Security Configuration Monitoring",
+        "Vulnerability Tracking",
+        "Python & Bash Scripting",
+        "Security Operations"
+      ],
+      "brechas": [
+        "Menciona GCP y Azure además de conceptos generales de seguridad cloud"
+      ],
+      "notas": "Link directo en Workable."
+    },
+    {
+      "id": "2026-11-19--clara-security-engineer-early-career",
+      "id_protocolo": "2026-11-19--clara-security-engineer-early-career",
+      "fecha": "2026-11-19",
+      "empresa": "Clara",
+      "cargo": "Security Engineer (Early Career) — AWS GuardDuty, IAM, Cloudflare & incident.io",
+      "portal": "Greenhouse (Clara)",
+      "url": "https://job-boards.greenhouse.io/clara/jobs/4331454004",
+      "modalidad": "100% Remoto (Latinoamérica — Regional Remote)",
+      "idioma": "Español / Inglés (C1)",
+      "salario": "$2,500 - $3,800 USD/mes (Sueldo por confirmar)",
+      "match_score": 88,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "AWS Security",
+        "GuardDuty",
+        "IAM",
+        "CloudTrail",
+        "SCPs",
+        "Cloudflare WAF",
+        "incident.io",
+        "CI/CD Security",
+        "SAST",
+        "Incident Response"
+      ],
+      "brechas": [
+        "No incluye FinOps de forma explícita",
+        "Menciona GCP Security Command Center y Splunk como herramientas complementarias (experiencia actual en AWS + Wazuh SIEM)",
+        "Confirmar contratación/entidad legal disponible para Chile en el screening inicial"
+      ],
+      "notas": "Calce 1:1 en seniority (1-2 años Early Career) y stack real de Colektia: AWS GuardDuty, IAM, CloudTrail, Cloudflare y respuesta a incidentes con incident.io."
+    },
+    {
+      "id": "2026-11-19--delinea-senior-cloud-engineer-governance",
+      "id_protocolo": "2026-11-19--delinea-senior-cloud-engineer-governance",
+      "fecha": "2026-11-19",
+      "empresa": "Delinea",
+      "cargo": "Senior Cloud Engineer - Governance",
+      "portal": "AshbyHQ (Delinea)",
+      "url": "https://jobs.ashbyhq.com/delinea/d61f2a75-5496-422d-9ad8-e23a93eb4a5f",
+      "modalidad": "Remote (US-Only)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 45,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "Cloud Governance",
+        "Multi-Cloud",
+        "AWS",
+        "IAM",
+        "Zero Standing Privilege",
+        "Terraform"
+      ],
+      "brechas": [
+        "Restringido estrictamente a candidatos autorizados en EE.UU.",
+        "Nivel Senior 5+ años"
+      ],
+      "notas": "Registrada como descartada tras verificar elegibilidad geográfica en AshbyHQ."
+    },
+    {
+      "id": "2026-11-19--escala-24x7-specialist-devsecops-aws",
+      "id_protocolo": "2026-11-19--escala-24x7-specialist-devsecops-aws",
+      "fecha": "2026-11-19",
+      "empresa": "Escala 24x7",
+      "cargo": "Specialist DevSecOps (AWS Premier Partner — EKS/Fargate, CI/CD & Automation)",
+      "portal": "Remotive (Escala 24x7)",
+      "url": "https://remotive.com/remote-jobs/devops/specialist-devsecops-1875151",
+      "modalidad": "100% Remoto (Latinoamérica / Chile)",
+      "idioma": "Español / Inglés (C1)",
+      "salario": "$3,000 - $5,000 USD/mes (Sueldo por confirmar)",
+      "match_score": 70,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "AWS Premier Partner",
+        "DevSecOps",
+        "AWS CodePipeline",
+        "Amazon EKS",
+        "Amazon ECS",
+        "Fargate",
+        "Terraform",
+        "Snyk",
+        "SonarQube",
+        "Trivy",
+        "Bash",
+        "Python",
+        "Generative AI"
+      ],
+      "brechas": [
+        "Exige dominio avanzado de Terraform (módulos y remote state) y pipelines YAML complejos en AWS CodePipeline",
+        "Requiere integración hands-on de herramientas SAST/SCA en CI/CD (Snyk, SonarQube, Trivy) no aplicadas aún en producción",
+        "Expectativa de 3-5+ años en DevOps/DevSecOps y sin foco explícito en FinOps"
+      ],
+      "notas": "AWS Premier Partner líder en LatAm con contratación remota en Chile. Clasificada como Stretch (70/100) por exigencia fuerte en Terraform avanzado, AWS CodePipeline y SAST en CI/CD."
+    },
+    {
+      "id": "2026-11-19--global66-cybersecurity-engineer-blue-team",
+      "id_protocolo": "2026-11-19--global66-cybersecurity-engineer-blue-team",
+      "fecha": "2026-11-19",
+      "empresa": "Global66",
+      "cargo": "Cybersecurity Engineer – Blue Team (SIEM, EDR, WAF, IAM & AI Automation)",
+      "portal": "Teamtailor / Global66 Careers",
+      "url": "https://www.teamtailor.com/",
+      "modalidad": "Remoto / Flexible Chile & LatAm",
+      "idioma": "Español / Inglés (C1)",
+      "salario": "$2,800 - $4,200 USD/mes ($2.6M - $3.9M CLP/mes)",
+      "match_score": 88,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "SIEM & XDR/EDR",
+        "WAF & IAM",
+        "Blue Team / SecOps",
+        "Security Automation & AI",
+        "ISO 27001 / NIST CSF / MITRE ATT&CK",
+        "AWS"
+      ],
+      "brechas": [
+        "Confirmar si la modalidad actual para este cargo en Global66 es 100% remota desde Chile"
+      ],
+      "notas": "Fintech chilena regional. Calce muy alto con tu experiencia en Wazuh SIEM, Bitdefender EDR, Cloudflare/AWS WAF, AWS IAM y automatización SecOps."
+    },
+    {
+      "id": "2026-11-19--gofasti-ai-engineer-security-automation-latam",
+      "id_protocolo": "2026-11-19--gofasti-ai-engineer-security-automation-latam",
+      "fecha": "2026-11-19",
+      "empresa": "GoFasti",
+      "cargo": "AI Engineer — Security Operations Automation & Anomaly Detection (Remote LATAM)",
+      "portal": "Greenhouse (GoFasti)",
+      "url": "https://boards.greenhouse.io/gofasti/jobs/4518778007",
+      "modalidad": "100% Remoto (Latinoamérica — Horario US)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,000 - $4,500 USD/mes",
+      "match_score": 86,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "Python",
+        "Security Operations Automation",
+        "Anomaly Detection Pipelines",
+        "Auto-Triage Systems",
+        "AI / LLMs"
+      ],
+      "brechas": [
+        "No incluye FinOps explícitamente, pero une Python + automatización SecOps + detección de anomalías"
+      ],
+      "notas": "Link directo en Greenhouse para Remote Latin America."
+    },
+    {
+      "id": "2026-11-19--monato-finops-analyst-fintech",
+      "id_protocolo": "2026-11-19--monato-finops-analyst-fintech",
+      "fecha": "2026-11-19",
+      "empresa": "Monato",
+      "cargo": "FinOps Analyst (Financial Operations & Reconciliations)",
+      "portal": "Jobgether (Monato)",
+      "url": "https://jobgether.com/offer/69022ee7-edcb-4f89-8089-a9c68069d2d4",
+      "modalidad": "100% Remoto (LATAM / Norteamérica)",
+      "idioma": "Español / Inglés",
+      "salario": "Sueldo por confirmar",
+      "match_score": 30,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "Financial Operations",
+        "Reconciliations",
+        "SQL",
+        "Excel"
+      ],
+      "brechas": [
+        "No es Cloud FinOps ni infraestructura AWS (es back-office financiero/contable)"
+      ],
+      "notas": "Descartada tras verificar descripción real del puesto para no contaminar el pipeline con roles de operaciones bancarias."
+    },
+    {
+      "id": "2026-11-19--nclouds-cloud-security-engineer-aws",
+      "id_protocolo": "2026-11-19--nclouds-cloud-security-engineer-aws",
+      "fecha": "2026-11-19",
+      "empresa": "nClouds",
+      "cargo": "Cloud Security Engineer (AWS Premier Partner — Multi-Account IAM, GuardDuty & EDR)",
+      "portal": "JazzHR (nClouds Careers)",
+      "url": "https://nclouds.applytojob.com/",
+      "modalidad": "100% Remoto (Latinoamérica — Horario US)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,200 - $4,800 USD/mes (Sueldo por confirmar)",
+      "match_score": 79,
+      "prioridad": "✅ Prioridad Media",
+      "estado": "🔍 Evaluada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "AWS Premier Partner",
+        "AWS Organizations",
+        "SCPs",
+        "IAM Identity Center",
+        "GuardDuty",
+        "Security Hub",
+        "KMS",
+        "Secrets Manager",
+        "AWS WAF",
+        "Bitdefender EDR",
+        "Python",
+        "Bash",
+        "SOC 2",
+        "Incident Response"
+      ],
+      "brechas": [
+        "Pide nivel mid-to-senior (3-5 años) con Terraform/CloudFormation y Policy-as-Code (Checkov/OPA)",
+        "Menciona ecosistema Microsoft (Intune, Entra ID, Sentinel) y auditoría formal SOC 2",
+        "No incluye FinOps de manera explícita en el scope del rol"
+      ],
+      "notas": "AWS Premier Tier Services Partner con vacante Cloud Security Engineer abierta en JazzHR. Calce técnico muy alto en AWS multi-cuenta, GuardDuty, WAF y Bitdefender EDR; se clasifica en media (79/100) por expectativa de 3-5 años y brecha en Terraform/Intune."
+    },
+    {
+      "id": "2026-11-19--sophos-ai-and-automation-engineer",
+      "id_protocolo": "2026-11-19--sophos-ai-and-automation-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "Sophos",
+      "cargo": "AI and Automation Engineer (Python Workflows & Security)",
+      "portal": "AshbyHQ (Sophos)",
+      "url": "https://app.ashbyhq.com/sophos/920158bc-6e43-4dc9-98e9-4e78a6358dbb",
+      "modalidad": "100% Remoto (Global / Verificar región en Ashby)",
+      "idioma": "Inglés (C1)",
+      "salario": "$3,500 - $5,500 USD/mes",
+      "match_score": 82,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🔍 Evaluada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
+      "keywords": [
+        "Python Automation Workflows",
+        "AI & Performance Measurement",
+        "Cybersecurity Ecosystem",
+        "Backend Execution Pipelines"
+      ],
+      "brechas": [
+        "Confirmar en el formulario de Ashby si la requisición específica permite contratación desde Chile"
+      ],
+      "notas": "Link directo en AshbyHQ de Sophos, empresa líder en ciberseguridad."
+    },
+    {
+      "id": "2026-11-19--sumo-logic-staff-sre-finops",
+      "id_protocolo": "2026-11-19--sumo-logic-staff-sre-finops",
+      "fecha": "2026-11-19",
+      "empresa": "Sumo Logic",
+      "cargo": "Staff Site Reliability Engineer, FinOps",
+      "portal": "Greenhouse (Sumo Logic)",
+      "url": "https://job-boards.greenhouse.io/sumologic/jobs/5231713004",
+      "modalidad": "100% Remoto (Costa Rica / LATAM)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 50,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "FinOps",
+        "SRE",
+        "Cloud Cost Optimization",
+        "AWS"
+      ],
+      "brechas": [
+        "Rol nivel Staff SRE (excede seniority actual de 1-3 años)"
+      ],
+      "notas": "Registrada como descartada para monitoreo de mercado FinOps en LatAm y evitar re-evaluación."
+    },
+    {
+      "id": "2026-11-19--vtex-platform-engineer-cloud-governance",
+      "id_protocolo": "2026-11-19--vtex-platform-engineer-cloud-governance",
+      "fecha": "2026-11-19",
+      "empresa": "VTEX",
+      "cargo": "Senior Software Engineer (Platform Engineer), Cloud Governance (AWS Cost & AI Automation)",
+      "portal": "Greenhouse (VTEX)",
+      "url": "https://job-boards.greenhouse.io/vtex/jobs/7516806003",
+      "modalidad": "100% Remoto (LATAM / Chile —",
+      "idioma": "Inglés (C1)",
+      "salario": "$4,000 - $6,000 USD/mes (Sueldo por confirmar)",
+      "match_score": 71,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
+      "keywords": [
+        "Cloud Governance",
+        "Cloud Cost",
+        "FinOps",
+        "AWS",
+        "AI Agents",
+        "LLMs",
+        "Automation",
+        "APIs",
+        "Dashboards",
+        "Platform Engineering",
+        "Kubernetes",
+        "Backstage"
+      ],
+      "brechas": [
+        "Título Senior Software Engineer orientado a desarrollo de software/APIs en Backstage",
+        "Requiere profundidad en Kubernetes y prácticas avanzadas de software engineering"
+      ],
+      "notas": "Excelente intersección temática (Cloud Cost/FinOps en AWS + Gobernanza + Agentes de IA) y 100% remoto elegible para Chile (#LI-Remote). Clasificada como Stretch (71/100) por seniority Senior Software Engineer."
+    },
+    {
+      "id": "2026-11-19--wbl-cyber-security-analyst-cloud-logs",
+      "id_protocolo": "2026-11-19--wbl-cyber-security-analyst-cloud-logs",
+      "fecha": "2026-11-19",
+      "empresa": "World Business Lenders (WBL)",
+      "cargo": "Cyber Security Analyst (Cloud Security Logs, Threat Investigation & Remediation)",
+      "portal": "Workable (WBL)",
+      "url": "https://apply.workable.com/world-business-lenders/j/7E8984BC84/",
+      "modalidad": "100% Remoto (Multinacional / Horario US EST)",
+      "idioma": "Inglés (C1)",
+      "salario": "$2,800 - $4,200 USD/mes",
+      "match_score": 84,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "Cloud Security Log Monitoring",
+        "Threat Investigation",
+        "Vulnerability Remediation Tracking",
+        "Security Controls Enforcement",
+        "SIEM / EDR"
+      ],
+      "brechas": [
+        "Confirmar elegibilidad contractual desde Chile en el formulario de Workable"
+      ],
+      "notas": "Link directo en Workable. Calce directo con tu experiencia en Wazuh SIEM, Bitdefender EDR, Action1, Fleet y GuardDuty."
+    },
+    {
+      "id": "2026-11-19--worldvia-devsecops-aws-platform-engineer",
+      "id_protocolo": "2026-11-19--worldvia-devsecops-aws-platform-engineer",
+      "fecha": "2026-11-19",
+      "empresa": "WorldVia",
+      "cargo": "DevSecOps / AWS Platform Engineer (6-Month Contract)",
+      "portal": "Workable (WorldVia)",
+      "url": "https://apply.workable.com/worldvia/j/846BDE7CA0/",
+      "modalidad": "Remote (US-Only — 1099)",
+      "idioma": "Inglés (C1)",
+      "salario": "$90 - $95 USD/hr (US 1099)",
+      "match_score": 48,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "AWS",
+        "DevSecOps",
+        "IAM",
+        "Terraform",
+        "AWS CDK",
+        "Vulnerability Management"
+      ],
+      "brechas": [
+        "Restringido a contratistas US 1099 (no acepta Chile/LATAM)",
+        "Exige 4+ años en DevOps/Platform Engineering"
+      ],
+      "notas": "Verificado directamente en el formulario de Workable: exige residencia/estructura fiscal en EE.UU. (1099)."
     }
   ],
   "radar_skills": [

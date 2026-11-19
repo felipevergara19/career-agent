@@ -1,7 +1,8 @@
 # Perfil Maestro — Felipe Vergara Peñaloza
 
-> **Fuente de verdad única para los agentes `buscador-ofertas`, `adaptador-cv` y `perfil-tracker`.**
-> Sincronizado con NotebookLM + CVs de Google Drive (`CV Felipe_Vergara EN` y `CV Felipe_Vergara ES`).
+> **Fuente de verdad única para los agentes `buscador-ofertas`, `adaptador-cv`, `preparador-entrevistas` y `perfil-tracker`.**
+> **Regla de Veracidad Estricta:** Este documento contiene **únicamente** lo que Felipe ha ejecutado o está ejecutando realmente en producción, validado directamente con él y con sus dos informes técnicos de auditoría FinOps (*Cuenta Principal ~$34.7k/mes* y *Cuenta Secundaria*).
+> - **NO incluir nunca en CVs:** Plan de QA de 6 fases, CodeRabbit/Gitleaks/Semgrep en CI/CD, despliegues de EKS por namespace en CodeBuild, IAM en Terraform/IaC ni AWS MCP Server (fueron conceptos o propuestas no aplicadas).
 
 ---
 
@@ -15,81 +16,112 @@
 - **GitHub:** `https://github.com/felipevergara19`
 - **Idiomas:**
   - **Español:** Nativo
-  - **Inglés:** **C1 Certificado y fluido en entorno real** (Título profesional de Traductor-Intérprete en EATRI + negociación directa de contratos con proveedores en vivo, entrevistas técnicas y documentación de arquitectura)
+  - **Inglés:** **C1 Certificado y fluido en entorno real** (Título profesional de Traductor-Intérprete en EATRI + reuniones y negociaciones técnicas en vivo en inglés con partners de facturación AWS como Pump, Blocks y Frust)
 
 ---
 
 ## 2. Posicionamiento Estratégico y Titulares (Headlines)
 
-- **Titular Principal (EN):**
-  `Cloud FinOps & DevSecOps Engineer | AWS Cost Optimization, IAM & Automation (Python / AI) | Bilingual EN/ES`
-- **Titular Alternativo FinOps (EN):**
-  `Cloud FinOps Engineer | AWS CUR, DuckDB, Cost Optimization & FinOps for AI | DevSecOps Background`
-- **Titular Alternativo DevSecOps / Cloud Security (EN):**
-  `DevSecOps & Cloud Security Engineer | AWS IAM, GuardDuty, Event-Driven Incident Response & SIEM (Wazuh)`
-- **Objetivo de Carrera:**
-  Consolidar transición hacia **Senior / Staff / Lead Cloud FinOps & DevSecOps Engineer (IC)** combinando ingeniería de datos de costos (AWS CUR + DuckDB), seguridad de identidades y perímetro (IAM / SIEM), e ingeniería de automatización agéntica con IA.
+- **Titular Principal LinkedIn / CV General (EN):**
+  `Cloud FinOps & DevSecOps Engineer (FOCP Certified) | AWS Cost Optimization, IAM, Security & AI Automation (n8n, Python, LLMs) | Bilingual EN/ES (C1)`
+- **Titular Especializado FinOps & Cloud (EN):**
+  `FinOps Certified Practitioner (FOCP) & AWS Cloud Engineer | Cloud Cost Optimization (~$24k+/yr), Multi-Account AWS Governance & Python/AI Automation`
+- **Titular Especializado SecOps / SIEM & Cloud Security (EN):**
+  `Cloud Security & SecOps Engineer | AWS IAM, GuardDuty, Wazuh SIEM, Automated Incident Response (incident.io) & Email/Edge Security`
 
 ---
 
-## 3. Experiencia Profesional e Impact Log Completo
+## 3. Experiencia Profesional e Impact Log Verificado
 
-### **Colektia** — *DevSecOps & Cloud FinOps Engineer*
-- **Periodo:** 2024 – Presente | Santiago, Chile (100% Remoto, Rol IC)
-- **Stack Tecnológico:** AWS (IAM, Cost Explorer, CUR, CloudTrail, S3, EKS, ECS/Fargate, ElastiCache, Lambda, CloudWatch, Container Insights, GuardDuty, EventBridge, SNS, Secrets Manager, ECR, SES, RDS, DynamoDB, VPC, WorkSpaces, Athena, Glue), DuckDB, Python (Boto3), Bash, Terraform, Docker, Wazuh 4.14.10 (SIEM), OpenSearch, Bitdefender (EDR/XDR), Action1 (MDM/RMM), Fleet, Prometheus, Grafana, FluentBit, Trivy, Linode, Cloudflare, incident.io, Airtable, Slack, GitHub Actions, n8n, LLMs (GPT-4o, Gemini, Claude, RAG).
-
-#### A. FinOps & Cloud Cost Optimization (Impacto Cuantificable)
-- **Reducción del ~50% en costos de Amazon ElastiCache:** Ejecutó análisis profundo de uso real de CPU/memoria y *right-sizing* de nodos con cero impacto en rendimiento.
-- **Ahorro de ~$700 USD/mes (~$8,400 USD/año) en Amazon EKS:** Diagnosticó *cost drivers* correlacionando **Cost Explorer, CloudWatch/Container Insights y CloudTrail**, identificando tareas/pods y *node pools* sobredimensionados y ajustando parámetros de autoescalado.
-- **Reducción de costos de transferencia de red (NAT Gateway):** Diseñó e implementó **VPC Endpoints** tras análisis previo de tráfico y costos para eliminar cargos innecesarios de procesamiento NAT.
-- **Analítica local de AWS CUR a $0 USD de cómputo en nube:** Diseñó consultas de auditoría sobre archivos del *Cost and Usage Report (CUR)* en S3 utilizando **DuckDB local (`httpfs`)** con particionado estricto y Python.
-- **Optimización de AWS Lambda y CloudWatch Logs:** Redujo el volumen de logging en las funciones Lambda más costosas, disminuyendo directamente los gigabytes procesados y almacenados.
-- **Gobernanza financiera y negociación con proveedores:** Contribuyó al análisis y decisión de un **AWS Savings Plan a 3 años**, evaluó modelos de TCO (Self-Hosted vs. SaaS) y coordinó directamente con proveedores en inglés.
-
-#### B. Observabilidad, Confiabilidad & Respuesta a Incidentes (Event-Driven)
-- **Arquitectura transversal de gestión automática de incidentes:** Construyó un flujo *end-to-end* de monitoreo y respuesta (*CloudWatch Alarms* y hallazgos de *Amazon GuardDuty* → *EventBridge* → *Amazon SNS* → **incident.io** con apertura/cierre automático de incidentes y ruteo *on-call* en Slack) que fue adoptado transversalmente por otros equipos de ingeniería.
-- **Automatización de Postmortems y Métricas de Incidentes:** Automatizó la sincronización de incidentes desde **incident.io hacia Airtable** vía Webhooks y APIs REST para reportería y análisis postmortem.
-- **Stack de Observabilidad Cloud y Contenedores:** Analizó observabilidad y costos en EKS mediante CloudWatch Container Insights e implementó stacks de monitoreo con **Prometheus, Grafana, FluentBit y Trivy**.
-
-#### C. Cloud Security, IAM & Hardening de SIEM / Endpoints
-- **Gobernanza AWS IAM bajo mínimo privilegio:** Administró accesos programáticamente vía AWS CLI y Boto3 (Python), creando roles y afinando políticas basadas en perfiles/recursos delimitadas por ARN/prefijo, políticas de bucket vs. identidad, KMS y credenciales temporales STS.
-- **Administración de Stack Corporativo SecOps:** Gestionó y afinó **Wazuh 4.14.10 (SIEM)**, **Bitdefender (EDR/XDR)**, **Action1 (MDM/RMM)**, **Fleet** y el aprovisionamiento seguro de **AWS WorkSpaces**.
-- **Respuesta a incidente crítico y erradicación de malware:** Detectó y erradicó malware de criptominería (*devil-miner*) persistido en `ossec.conf` dentro de infraestructura Docker en Linode.
-- **Modernización de Wazuh 4.14.10 y recuperación de disco (~111 GB a ~30%):** Ejecutó el upgrade integral de Manager, Indexer, Dashboard y agentes, corrigió certificados SSL, aplicó políticas ISM en OpenSearch (30 días *hot* / 365 días cerrados), implementó pre-filtrado en `rsyslog` y `logrotate`, firewall UFW, monitoreo FIM en tiempo real y reglas custom (`100100–100350`).
-
-#### D. Infraestructura como Código (IaC), IA & Automatización
-- **Infraestructura como Código (Terraform):** Aprovisionó servidor de telefonía SIP (Kamailio/VoIP) y su monitoreo mediante **Terraform**, además de seguridad de correo (DKIM 2048-bit en AWS SES, SPF/DMARC en Mailgun y DNS en Cloudflare).
-- **Sistemas de QA y Asistentes RAG con IA Generativa:** Construyó un sistema automatizado de QA con **n8n, Python y GPT-4o** para analizar transcripciones de llamadas hacia Airtable/BI, y desarrolló un **chatbot RAG interno en Slack con Gemini** acotado a documentación interna para prevenir alucinaciones.
-- **Gobernanza Agéntica Local (`agent-skills`):** Empaquetó procedimientos operativos de FinOps, SecOps y DevOps en skills ejecutables (`finops-cur-anomaly-detector`, `wazuh-hardening-and-audit`, `wazuh-noise-and-retention-tuner`, `secops-k8s-pr-auditor`, `devops-incident-triage`).
+### **Colektia** *(Fintech de cobranzas con operación en Chile, México y Perú)*
+- **Etapa 2 (Actual):** **DevSecOps & Cloud FinOps Engineer** *(Mayo 2026 – Presente; oficializado Julio 2026 | 100% Remoto)*
+- **Etapa 1:** **Cybersecurity, AI & Automation Engineer** *(2024 – Abril 2026 | 100% Remoto)*
 
 ---
 
-### **Experiencia Previa (Con fechas e instituciones reales)**
+#### A. FinOps y Optimización de Costos en AWS (FOCP Certified — El Diferencial Estrella)
+*Administra y audita el gasto de una organización AWS de **4 cuentas** (cuenta principal de ~$34,800 USD/mes y cuentas secundarias), ejecutando planes de reducción de costos con **~USD 24,000+/año en ahorros directos y **$2,500 USD/mes en compromisos financieros**:*
 
+- **Renovación y Optimización de AWS Savings Plans ($2,500 USD/mes de ahorro continuo — 100% liderado por Felipe):**
+  - Lideró de punta a punta el análisis y contratación de los nuevos *Compute Savings Plans* tras el vencimiento de los compromisos anteriores, logrando un plan más eficiente que **ahorra ~$2,500 USD mensuales** (superando los ~$2,000 USD/mes que ahorraban antes, con 99.3% de utilización).
+  - Evaluó y comparó en inglés a 3 **partners de facturación AWS** (*Pump vs. Blocks vs. Frust*), desarmando el modelo de retención de descuentos por volumen, riesgos de migración de commitments y propiedad de la organización AWS para la decisión de la jefatura.
+- **Ejecución de Plan de Reducción de Costos e Higiene Cloud (~$24,000+ USD/año proyectados):**
+  - **Caza de Procesos Zombie en ECS Fargate y Creación de VPC Endpoints:** Investigó una escalada de costos de **+145.8%** en la cuenta secundaria (ECS +627% y NAT Gateway +107% procesando ~22 TB/mes con picos de 1.07 TB/día). Rastreó vía Cost Explorer, CloudWatch y CloudTrail **31 tasks Fargate (4 vCPU / 30 GB) en loop infinito** por falta de timeout y descargas de imágenes ECR (~785 MB) pasando por NAT Gateway; **mató los procesos perdidos/zombie y creó los VPC Endpoints en producción (`ECR API`, `ECR DKR`, `S3 Gateway`, `Secrets Manager` y `CloudWatch Logs`)**.
+  - **Reducción de ~40% en Costos de Logs (CloudWatch / FluentBit / Lambda):** Auditó la ingesta de CloudWatch Logs (2,154 GB/mes), eliminó pods en *CrashLoopBackOff* (`heplify-server` en `dev`), filtró ruido de ingesta y aplicó políticas de retención de 30 días, reduciendo el volumen y gasto de logs en **~40%**.
+  - **Right-Sizing de Amazon ElastiCache (−50%):** Confirmó mediante métricas que el clúster Redis principal (`cache.r6g.xlarge`) usaba máximo 33% de su RAM (8.7 GB de 26 GB, `Evictions = 0`) y **redujo la instancia a la mitad (`r6g.large`)** sin degradar rendimiento.
+  - **Limpieza de EBS y Recursos Huérfanos:** Eliminó volúmenes **EBS huérfanos** (con snapshot previo) y auditó Elastic IPs inactivas, NAT Gateways ociosos y 137 secretos en Secrets Manager.
+  - **Diagnóstico Arquitectónico de Costos (Athena / S3 Data Lake / Bedrock):** Diagnosticó mediante Cost Explorer y CloudTrail que el gasto de S3 en el Data Lake provenía de millones de `GET` requests de queries de **Amazon Athena** sobre tablas sin particionar (entregando las recomendaciones de particionamiento y límites `BytesScannedCutoffPerQuery` al equipo de datos), y evaluó oportunidades de ahorro en **Amazon Bedrock** (Llama 3.3 70B vs. 8B).
+
+---
+
+#### B. Administración AWS Multi-Cuenta, IAM y Gobierno de Accesos
+- **Gobernanza de 4 Cuentas AWS y ~75 Usuarios:** Administra a diario **AWS Organizations**, **IAM Identity Center** y **AWS IAM** para ~75 usuarios (gestión manual por consola y AWS CLI / scripts Boto3).
+- **Diseño de Políticas IAM de Mínimo Privilegio a Medida por Equipo:**
+  - *DynamoDB (Big Data):* Lectura y escritura acotada a una sola tabla de producción, prohibiendo `Scan` y `DeleteItem` y recomendando *Point-in-Time Recovery (PITR)*.
+  - *AWS Glue / Data Lake:* Creación y actualización de tablas y particiones limitada a una base específica del catálogo.
+  - *AWS SES:* Envío permitido únicamente desde dirección y dominio autorizados (`ses:FromAddress`).
+  - *Kubernetes (EKS) & CI/CD:* Creación de políticas IAM (`eks:DescribeCluster` y permisos asociados) para acceso de roles de CodeBuild hacia el clúster EKS.
+  - *Usuarios, MFA y RDS:* Alta de usuarios con contraseña temporal y MFA obligatorio (`aws:MultiFactorAuthPresent`), diagnóstico de errores `AccessDenied` cross-account por ARN, permisos diferenciados con `GRANT` en **MySQL (RDS)** (solo lectura en `prod`, lectura/escritura en `dev`) y gestión de certificados SSL/PFX con `OpenSSL` en Secrets Manager.
+
+---
+
+#### C. Observabilidad, SRE y Respuesta Automatizada a Incidentes
+- **Monitoreo Automatizado de Troncales SIP (`Terraform + Ansible + CloudWatch + incident.io`, Jul 2026):**
+  - Diseñó e implementó un sistema escalable en 5 piezas (actualmente monitoreando **1 troncal crítica en producción**, listo para escalar a más troncales según necesidad):
+    1. Script recolector en el host (`systemd timer`) que consulta cada 30s `pjsip show contacts` en **Asterisk** (sin publicar falsos `0` si el comando no responde).
+    2. Publica métrica propia `TrunkReachable` (`1` o `0`) en **CloudWatch**.
+    3. Alarma de CloudWatch tras 5 minutos continuos en `0`.
+    4. Integración directa **CloudWatch Alarm → Amazon SNS → incident.io** (sin Lambda intermedia), abriendo incidente *Major* y cerrándolo automáticamente al recuperarse.
+    5. **EventBridge Scheduler** que activa/desactiva las acciones de la alarma según la ventana horaria del servidor (07:50 a 18:10) para no alertar durante el apagado nocturno planificado.
+  - El patrón arquitectónico (`Alarma → SNS compartido → incident.io`) fue adoptado por otros equipos de la empresa.
+- **Pipeline Escalable de Alertas de Seguridad (`GuardDuty → EventBridge → SNS → incident.io`, Nov 2026):**
+  - Enrutó hallazgos de **Amazon GuardDuty** vía **EventBridge** y **SNS** (con *access policy* y llave **KMS**) hacia **incident.io**, con una arquitectura por fuente etiquetada para el equipo de Seguridad.
+
+---
+
+#### D. Seguridad Operativa (SecOps), Correo, Borde (WAF) y OAuth (En Ejecución Activa)
+- **Endurecimiento de Correo, Borde (WAF), SFTPGo y Cumplimiento OAuth (Trabajo Actual — Sep/Nov 2026):**
+  - *Correo (SES / Mailgun / Cloudflare):* Rotación de llaves **DKIM de 1024 a 2048 bits en AWS SES (Easy DKIM)** publicada en Cloudflare en modo `DNS only` (cerrando hallazgo externo de **Bitsight** y requisito de clientes), y configuración de **SPF/DKIM** en **Mailgun**.
+  - *WAF y Borde:* Auditoría de **Cloudflare WAF vs. AWS WAF** (detectando Web ACLs de AWS WAF con **0 reglas** que existían pero no protegían) y aplicación de **Transform Rules** en Cloudflare para cabeceras HTTP de seguridad.
+  - *SFTP Seguro:* Operación de **SFTPGo** detrás de un **AWS Network Load Balancer (NLB)** con restricción de IP por usuario y **Proxy Protocol** para conservar la IP real del cliente.
+  - *Verificación OAuth Delegado:* Liderando el proceso de cumplimiento y verificación de **Google (Gmail API — scope sensible `gmail.send` y evaluación de seguridad CASA)** y **Microsoft (Graph API — `Mail.Send` y verificación de publisher)** para envío de correos desde cuentas de clientes.
+- **Stack Corporativo SecOps, Investigación y Phishing Ético (2024 – Presente):**
+  - Administración de **Wazuh (SIEM)**, **Bitdefender (EDR/XDR)**, **Action1 (MDM/RMM)**, **Fleet (osquery)** y **pfSense (VPN/Firewall)**.
+  - Investigación de alertas GuardDuty (C&C y phishing DNS sobre VPN pfSense), cruzando logs de pfSense, EDR y bloqueo en `pfBlockerNG`.
+  - Definición de auditoría triangulada de parches combinando **Action1** (KB instalado), **Wazuh** (mitigación de CVEs) y **Fleet** (validación en Linux/macOS).
+  - Ejecución técnica de **2 campañas de Ethical Phishing (~100 colaboradores por campaña)** con análisis de resultados y remediación.
+
+---
+
+#### E. Automatización con IA Aplicada y Telefonía/VoIP
+- **Sistema de QA de Llamadas con IA en Producción (~10,000 llamadas diarias evaluadas):**
+  - Construyó un sistema automatizado con **n8n, Python y LLMs (GPT-4o)** que llegó a procesar y evaluar **~10,000 llamadas de cobranza diarias**, convirtiendo las transcripciones en evaluaciones estructuradas para dashboards de Business Intelligence (BI) y reemplazando la revisión manual.
+- **Prototipo de Asistente Interno con RAG:**
+  - Prototipo funcional con **Google Gemini** acotado a la documentación corporativa para evitar alucinaciones *(presentar siempre como prototipo)*.
+- **Operación de Telefonía/VoIP:**
+  - **Asterisk / PJSIP y Kamailio** (servidor SIP con Terraform y Ansible), **Twilio** (Verified Caller IDs, trunks, portabilidad, WhatsApp), **DIDWW** (DIDs), **Voximplant** y **WhatsApp Business API (Meta)**.
+
+---
+
+### **Experiencia Previa**
 - **Support & Security Escalation Specialist (Crypto Exchange)** — *Trollbox Agency | 2021 – 2023 | 100% Remoto*
-  - Soporte bilingüe (EN/ES) en exchange de criptomonedas, gestionando escalamientos de fraude, reporte de vulnerabilidades y seguridad de cuentas (2FA/MFA y compliance).
+  - Soporte bilingüe (EN/ES) en exchange de criptomonedas, gestionando escalamientos de fraude, vulnerabilidades y seguridad de cuentas (2FA/MFA).
 - **Technical Translator & Localization Specialist** — *Freelance | 2019 – 2023 | 100% Remoto*
-  - Traducción y localización técnica bilingüe (EN ↔ ES) para productos digitales y documentación de equipos de ingeniería remotos.
+  - Traducción técnica EN ↔ ES para productos digitales.
 - **IT Support & Junior Developer** — *Prosud S.A. | 2013 – 2014 | Santiago, Chile*
-  - Desarrollo de herramientas internas en PHP y SQL Server y soporte TI.
+  - Soporte TI y desarrollo de herramientas internas en PHP y SQL Server.
 
 ---
 
-## 4. Educación
+## 4. Educación y Certificaciones
 
-- **Ingeniería en Computación e Informática (B.S. in Computer & Information Engineering)** — *Universidad Andrés Bello (UNAB)* (2023 – Mayo 2026)
-- **Traducción e Interpretación Inglés–Español (B.A. in Translation & Interpreting)** — *Instituto Profesional EATRI* (2015 – 2019)
-- **Analista Programador (Programming Analyst Diploma)** — *INACAP* (2010 – 2014)
+### Educación
+- **Ingeniería en Computación e Informática** — *Universidad Andrés Bello (UNAB)* (Titulación: Mayo 2026)
+- **Traducción e Interpretación Inglés–Español** — *Instituto Profesional EATRI* (2015 – 2019)
+- **Analista Programador** — *INACAP* (2010 – 2014)
 
----
-
-## 5. Certificaciones
-
-### Certificaciones Obtenidas
+### Certificaciones Vigentes
+- **FinOps Certified Practitioner (FOCP)** — *FinOps Foundation / Linux Foundation* (**Certificado obtenido — Noviembre 2026**)
 - **Google Cybersecurity Certificate** — Google
 - **Google Data Analytics Certificate** — Google
 - **IBM AI Developer Certificate** — IBM
-
-### Certificaciones Cloud & FinOps en Curso (Prioridad Estratégica)
-- **FinOps Certified Practitioner (FOCP)** — *FinOps Foundation / Linux Foundation* (Curso completado; simulacros oficiales aprobados al 80% y 100%; examen agendado Dic 2026).
-- **AWS Certified Solutions Architect – Associate (SAA-C03)** — *Amazon Web Services* (En preparación avanzada >50%, proyectado Ene–Feb 2027).

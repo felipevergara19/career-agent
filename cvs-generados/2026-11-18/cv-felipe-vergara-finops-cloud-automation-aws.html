@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CV - Felipe Vergara Peñaloza</title>
+<style>
+@page {
+    size: A4;
+    margin: 14mm 16mm 14mm 16mm;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Calibri', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.38;
+    color: #111827;
+    margin: 0;
+    padding: 24px 36px;
+    max-width: 840px;
+    margin-left: auto;
+    margin-right: auto;
+    background: #ffffff;
+}
+.no-print-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 9.5pt;
+}
+.no-print-bar button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.no-print-bar button:hover {
+    background: #1d4ed8;
+}
+@media print {
+    body {
+        padding: 0;
+        max-width: none;
+    }
+    .no-print-bar {
+        display: none !important;
+    }
+}
+h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0 0 2px 0;
+    color: #0f172a;
+    text-transform: uppercase;
+}
+h2 {
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #0f172a;
+    border-bottom: 1.5px solid #1e293b;
+    padding-bottom: 2px;
+    margin: 12px 0 6px 0;
+}
+h3 {
+    font-size: 10.8pt;
+    font-weight: 700;
+    margin: 8px 0 2px 0;
+    color: #111827;
+}
+p {
+    margin: 3px 0 6px 0;
+}
+ul {
+    margin: 4px 0 8px 0;
+    padding-left: 18px;
+}
+li {
+    margin-bottom: 3.5px;
+}
+hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    margin: 8px 0;
+}
+strong {
+    font-weight: 700;
+}
+em {
+    font-style: italic;
+    color: #334155;
+}
+a {
+    color: #0f172a;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="no-print-bar">
+  <span><strong>Vista previa CV ATS</strong> — Al imprimir, desmarca "Encabezados y pies de página"</span>
+  <button onclick="window.print()">📄 Guardar como PDF</button>
+</div>
+<h1>FELIPE VERGARA PEÑALOZA</h1>
+<p><strong>FinOps Certified Practitioner (FOCP) | Cloud FinOps & AWS Cost Automation Engineer (Python / AWS)</strong><br>
+Santiago, Chile (100% Remote / Work from Anywhere — CLT / EST / CET) | Bilingual English (C1) & Spanish (Native)<br>
+<a href="mailto:felipe.vergara19@gmail.com">felipe.vergara19@gmail.com</a> | +56 9 5254 8117 | <a href="https://www.linkedin.com/in/felipevergarap">linkedin.com/in/felipevergarap</a> | <a href="https://github.com/felipevergara19">github.com/felipevergara19</a></p>
+<hr>
+<h2>PROFESSIONAL SUMMARY</h2>
+<p>Bilingual (EN/ES C1) <strong>Cloud FinOps & AWS Automation Engineer</strong> (<strong>FinOps Certified Practitioner — FOCP</strong>) managing multi-account AWS financial governance (<strong>4 AWS accounts, ~75 users</strong>), root-cause cost diagnostics, and automated cloud operations. Proven track record <strong>saving ~$2,500 USD/month through optimized AWS Compute Savings Plans</strong> (at 99.3% utilization), eliminating infinite-loop ECS Fargate tasks and deploying <strong>VPC Endpoints</strong> to stop ~22 TB/month of NAT Gateway traffic, <strong>cutting CloudWatch/Lambda logging costs by ~40%</strong>, and <strong>reducing Amazon ElastiCache instance spend by 50%</strong>. Combines hands-on AWS cost engineering with Python/Bash automation, event-driven alerting, and AI/LLM cost optimization (<strong>FinOps for AI</strong>).</p>
+<h2>CORE FINOPS & CLOUD AUTOMATION SKILLS</h2>
+<ul>
+<li><strong>Cloud FinOps & Financial Governance (FOCP Certified):</strong> AWS Cost Explorer (Daily Granularity & Usage-Type Reconciliation), AWS Cost and Usage Report (CUR), AWS Compute Savings Plans & Commitment Portfolio Optimization, Resource Right-Sizing (ElastiCache, ECS Fargate, EKS, Lambda, EBS), Data Transfer & NAT Gateway Optimization (VPC Endpoints), S3 Bucket Access Pattern & Storage Lifecycle Analysis, Tagging / Cost Attribution (Showback/Chargeback), Working Knowledge of GCP FinOps Mechanics (GCP Billing Reports / BigQuery Export & Committed Use Discounts — CUDs), FinOps for AI (Amazon Bedrock LLM Sizing & Token Cost Governance).</li>
+<li><strong>AWS Multi-Account & Security Governance:</strong> AWS Organizations (4-Account Structure), AWS IAM & IAM Identity Center (~75 Users, Custom Least-Privilege Policies for DynamoDB, Glue, SES, EKS), Amazon CloudTrail (Root-Cause Cost & API Auditing), Amazon CloudWatch, Amazon EventBridge, Amazon SNS, Amazon GuardDuty, AWS Secrets Manager, S3, Athena, RDS (MySQL).</li>
+<li><strong>Automation, Scripting & Tooling:</strong> Python (Boto3, Automated Cost & Operational Scripts), Bash, SQL (DuckDB / Athena), AWS Lambda, Terraform & Ansible, Event-Driven Alerting (`CloudWatch / GuardDuty → EventBridge → SNS → incident.io`), BI & Documentation (Dashboards, Notion, Linear, Slack).</li>
+</ul>
+<h2>PROFESSIONAL EXPERIENCE</h2>
+<h3><strong>Colektia</strong> — <em>DevSecOps & Cloud FinOps Engineer</em></h3>
+<p><em>Santiago, Chile (100% Remote — Operations in Chile, Mexico & Peru) | May 2026 – Present</em></p>
+<ul>
+<li><strong>Secured ~$2,500 USD/month in recurring AWS Compute Savings Plan savings</strong> (up from ~$2,000/month under expiring commitments while maintaining <strong>99.3% utilization</strong>), and led the technical/financial evaluation of 3 AWS billing partners in English (analyzing volume-discount retention, commitment ownership, and migration risks).</li>
+<li><strong>Investigated and resolved a +145.8% secondary AWS account cost spike</strong> by correlating <strong>Cost Explorer, CloudWatch, DynamoDB, and CloudTrail (`GetDownloadUrlForLayer`)</strong>: discovered and terminated <strong>31 stuck ECS Fargate tasks (4 vCPU / 30 GB)</strong> in an infinite retry loop and deployed production <strong>VPC Endpoints (`ECR API/DKR`, `S3 Gateway`, `Secrets Manager`, `CloudWatch Logs`)</strong> to eliminate ~22 TB/month of NAT Gateway data-processing charges.</li>
+<li><strong>Reduced CloudWatch, FluentBit, and AWS Lambda logging expenditure by ~40%</strong> after auditing 2,154 GB/month of log ingestion: removed crashing dev pods (`heplify-server`), filtered noisy container logs, enforced 30-day retention policies on legacy log groups, and flagged verbose debug logging across high-volume Lambdas (>228M monthly invocations).</li>
+<li><strong>Cut Amazon ElastiCache instance costs by 50% (`cache.r6g.xlarge → cache.r6g.large`)</strong> after verifying 33% peak memory utilization (8.7 GB of 26 GB) and zero evictions, and cleaned up <strong>orphaned EBS volumes</strong> (with pre-deletion snapshots), idle Elastic IPs, and inactive Secrets Manager secrets.</li>
+<li><strong>Delivered root-cause FinOps diagnostics for Data Lake & AI workloads:</strong> identified that high Amazon S3 Data Lake costs stemmed from unpartitioned <strong>Amazon Athena</strong> queries (~5.8B daily `GET` requests) and evaluated <strong>Amazon Bedrock</strong> batch inference costs (proposing migration from Llama 3.3 70B to Llama 3.1 8B for ~86% cost reduction).</li>
+<li><strong>Administer 4 AWS accounts and ~75 users</strong> via AWS Organizations and IAM Identity Center, authoring custom least-privilege IAM policies per team (DynamoDB, Glue, SES, EKS), and built reusable event-driven alerting pipelines (<strong>CloudWatch / GuardDuty → EventBridge → SNS → incident.io</strong>) and <strong>Terraform + Ansible</strong> SIP trunk availability monitoring.</li>
+</ul>
+<h3><strong>Colektia</strong> — <em>Cybersecurity, AI & Automation Engineer</em></h3>
+<p><em>Santiago, Chile (100% Remote) | 2024 – Apr 2026</em></p>
+<ul>
+<li><strong>Built a production AI Call Quality Assurance (QA) automation pipeline</strong> using <strong>Python, n8n, and LLMs (GPT-4o)</strong> capable of evaluating <strong>~10,000 daily collection calls</strong> into structured Business Intelligence (BI) dashboards, replacing manual call reviews, and prototyped an internal RAG assistant with Google Gemini.</li>
+<li><strong>Managed the corporate SecOps stack (Wazuh SIEM, Bitdefender EDR, Action1 MDM, Fleet osquery, pfSense VPN):</strong> defined triangulated patch compliance evidence across Action1, Wazuh, and Fleet, and executed <strong>2 corporate Ethical Phishing campaigns (~100 employees each)</strong>.</li>
+</ul>
+<h3><strong>Trollbox Agency</strong> — <em>Support & Security Escalation Specialist (Crypto Exchange)</em></h3>
+<p><em>100% Remote | 2021 – 2023</em></p>
+<ul>
+<li>Delivered bilingual (EN/ES) technical operations, fraud escalation, and account security compliance (2FA/MFA) for a cryptocurrency exchange.</li>
+</ul>
+<h2>EDUCATION & CERTIFICATIONS</h2>
+<ul>
+<li><strong>Certifications:</strong> <strong>FinOps Certified Practitioner (FOCP)</strong> — <em>FinOps Foundation / Linux Foundation (Certified, Nov 2026)</em> | <strong>Google Data Analytics Certificate</strong> | <strong>Google Cybersecurity Certificate</strong> | <strong>IBM AI Developer Certificate</strong></li>
+<li><strong>B.S. in Computer & Information Engineering (Ingeniería en Computación e Informática)</strong> — Universidad Andrés Bello (UNAB), May 2026</li>
+<li><strong>B.A. in English–Spanish Translation & Interpreting</strong> — Instituto Profesional EATRI (2015 – 2019)</li>
+<li><strong>Programming Analyst Diploma (Analista Programador)</strong> — INACAP (2010 – 2014)</li>
+<li><strong>Languages:</strong> <strong>English (C1 Certified — Fluent in live vendor negotiations & executive reporting)</strong>, <strong>Spanish (Native)</strong></li>
+</ul>
+</body>
+</html>

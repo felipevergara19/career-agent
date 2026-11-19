@@ -12,7 +12,7 @@ idioma: Inglés (C1)
 salario: $3,000 - $4,500 USD/mes
 match_score: 88
 prioridad: alta
-estado: cv_generado
+estado: postulado
 angulo: finops
 cv: cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.md
 motivo_descarte: null
@@ -26,9 +26,11 @@ keywords:
 - Python
 brechas:
 - Certificación FOCP (rendir en dic 2026)
-notas: 'Calce Real: Enfocada en optimización de costos en AWS (donde tus métricas reales en Colektia + FOCP pesan más que años de DevOps tradicional).'
-fecha_postulacion: null
-actualizado: '2026-11-16'
+notas: 'Calce Real: Enfocada en optimización de costos en AWS (donde tus métricas reales en Colektia + FOCP pesan más que años de DevOps tradicional).
+
+  [2026-11-18] Postulado hoy 2026-11-18 vía LinkedIn #4487021551.'
+fecha_postulacion: '2026-11-18'
+actualizado: '2026-11-18'
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

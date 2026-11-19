@@ -56,6 +56,13 @@ Ubica la ficha (`python3 scripts/estado.py existe "<id o empresa>"` muestra la r
   - *Ángulo C — AWS Cloud / Platform & Automation:* Balancear logros de infraestructura AWS (EKS, ElastiCache, Lambda, EventBridge), optimización de costos y automatización con Python, Terraform y agentes de IA (n8n / LLMs).
 
 ### Paso 2: Generar el CV en Markdown
+> **Modo Rápido / Cero Tokens (Recomendado):** Puedes ensamblar el CV adaptado de forma determinista y compilar el HTML/PDF inmediatamente con:
+> ```bash
+> python3 scripts/ensamblar_cv.py --oferta <id-oferta>
+> ```
+> Esto selecciona el headline, summary y orden de bullets óptimos para el ángulo de la vacante, genera el Markdown y compila HTML/PDF con `render_cv.py` en 1 segundo a costo **0 tokens**.
+
+Si se requiere redacción personalizada manual por LLM:
 Crea el archivo `cvs-generados/YYYY-MM-DD/cv-felipe-vergara-<slug-de-la-oferta>.md` (mismo slug que el archivo de la oferta → nunca choca con otro agente en paralelo). Empieza con el frontmatter del protocolo (lo omite `render_cv.py`):
 
 ```yaml
@@ -99,7 +106,7 @@ Chile (100% Remote / Global Mobility) | Bilingual English (C1) & Spanish (Native
 - **[Logro #6]**
 
 ## CERTIFICATIONS & CONTINUOUS TRAINING
-- **FinOps Certified Practitioner (FOCP)** — FinOps Foundation *(Exam Scheduled — Q4 2026)*
+- **FinOps Certified Practitioner (FOCP)** — FinOps Foundation / Linux Foundation *(Certified — Nov 2026)*
 - **AWS Certified Solutions Architect – Associate (SAA-C03)** — Amazon Web Services *(In Preparation — Q1 2027)*
 
 ## EDUCATION & LANGUAGES

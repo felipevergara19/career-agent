@@ -46,5 +46,5 @@ Bilingual (EN/ES C1) **Cloud SecOps, SIEM & DevSecOps Engineer** with deep hands
 - **B.S. in Computer & Information Engineering (Ingeniería en Computación e Informática)** — Universidad Andrés Bello (UNAB) (2023 – 2026)
 - **B.A. in English–Spanish Translation & Interpreting** — Instituto Profesional EATRI (2015 – 2019)
 - **Programming Analyst Diploma (Analista Programador)** — INACAP (2010 – 2014)
-- **Certifications:** **Google Cybersecurity Certificate**, **Google Data Analytics Certificate**, **IBM AI Developer Certificate** | **FinOps Certified Practitioner (FOCP)** *(Exam Scheduled Dec 2026)*
+- **Certifications:** **FinOps Certified Practitioner (FOCP)** *(FinOps Foundation — Certified, Nov 2026)*, **Google Cybersecurity Certificate**, **Google Data Analytics Certificate**, **IBM AI Developer Certificate**
 - **Languages:** **English (C1 Certified — Fluent in live enterprise support & technical documentation)**, **Spanish (Native)**

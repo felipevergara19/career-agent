@@ -11,11 +11,11 @@ modalidad: 100% Remoto desde Chile / Latinoamérica (Horario EST)
 idioma: Inglés (C1) y Español
 salario: $3,500 - $5,000 USD/mes
 match_score: 70
-prioridad: stretch
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: finops
 cv: null
-motivo_descarte: null
+motivo_descarte: Oferta expirada / cerrada en portal de origen (Get on Board / Niuro)
 keywords:
 - AWS CloudOps
 - FinOps / Cost Optimization
@@ -27,7 +27,7 @@ brechas:
 - Operación día-2 de EKS/RDS bajo SLA de cliente
 notas: 'Re-evaluación perfil-tracker 2026-11-17: título Senior → prioridad stretch (cap 68–72 per preferencias §1.2). Stack FinOps/AWS/IA >80% alineado; no descartar.'
 fecha_postulacion: null
-actualizado: '2026-11-17'
+actualizado: '2026-11-19'
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo incluye la re-evaluación de seniority (perfil-tracker, 2026-11-17).

@@ -11,11 +11,11 @@ modalidad: 100% Remoto (Chile, horario laboral US)
 idioma: Inglés (C1)
 salario: Sueldo por confirmar
 match_score: 90
-prioridad: alta
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: ai-automation
 cv: null
-motivo_descarte: null
+motivo_descarte: Oferta cerrada / vacante expirada en ATS
 keywords:
 - LLMs
 - AI agents
@@ -30,9 +30,9 @@ keywords:
 brechas:
 - n8n aparece como deseable y no como requisito excluyente
 - entrevista asincrónica Spark Hire requerida
-notas: 'DirectApply en Workable; rol remoto para Chile, full-time y orientado a construir automatizaciones, agentes e integraciones con LLMs.'
+notas: DirectApply en Workable; rol remoto para Chile, full-time y orientado a construir automatizaciones, agentes e integraciones con LLMs.
 fecha_postulacion: null
-actualizado: '2026-11-17'
+actualizado: '2026-11-19'
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`).

@@ -11,11 +11,11 @@ modalidad: 100% Remoto (Americas)
 idioma: Inglés (C1)
 salario: $3,500 - $5,000 USD/mes
 match_score: 74
-prioridad: stretch
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: finops
 cv: cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.md
-motivo_descarte: null
+motivo_descarte: Oferta expirada / cerrada en portal de origen (Rackspace Careers)
 keywords:
 - Cloud FinOps
 - AWS CUR
@@ -26,7 +26,7 @@ brechas:
 - Pide 3-4+ años de experiencia formal en Cloud/FinOps
 notas: 'Recalibrada a 74/100 (Stretch): El stack calza 90%, pero piden más años de experiencia formal en Cloud. Vale la pena postular cuando tengas FOCP aprobada.'
 fecha_postulacion: null
-actualizado: '2026-11-16'
+actualizado: '2026-11-19'
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

@@ -45,5 +45,5 @@ Bilingual (EN/ES C1) **AI Automation & Cloud Engineer** with hands-on production
 - **B.S. in Computer & Information Engineering (Ingeniería en Computación e Informática)** — Universidad Andrés Bello (UNAB) (2023 – 2026)
 - **B.A. in English–Spanish Translation & Interpreting** — Instituto Profesional EATRI (2015 – 2019)
 - **Programming Analyst Diploma (Analista Programador)** — INACAP (2010 – 2014)
-- **Certifications:** **IBM AI Developer Certificate**, **Google Data Analytics Certificate**, **Google Cybersecurity Certificate** | **FinOps Certified Practitioner (FOCP)** *(Exam Scheduled Dec 2026)*
+- **Certifications:** **FinOps Certified Practitioner (FOCP)** *(FinOps Foundation — Certified, Nov 2026)*, **IBM AI Developer Certificate**, **Google Data Analytics Certificate**, **Google Cybersecurity Certificate**
 - **Languages:** **English (C1 Certified — Fluent in live client communication & technical collaboration)**, **Spanish (Native)**

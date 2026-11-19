@@ -60,6 +60,8 @@ def main() -> int:
   p.add_argument("--max-ofertas", type=int, default=0, help="tope de ofertas nuevas para el buscador (0 = sin tope)")
   p.add_argument("--max-paralelo", type=int, default=3)
   p.add_argument("--sin-busqueda", action="store_true")
+  p.add_argument("--web", action="store_true", help="ejecuta además búsqueda web con LLM (por defecto solo rastrea ATS oficiales a 0 tokens)")
+  p.add_argument("--llm-cv", action="store_true", help="usa agente LLM para redactar CV (por defecto usa ensamblador determinista a 0 tokens)")
   p.add_argument("--con-tracker", action="store_true")
   p.add_argument("--drive", action="store_true", help="sube a Google Drive al final")
   p.add_argument("--dry-run", action="store_true")
@@ -80,25 +82,44 @@ def main() -> int:
       fallos.append("tracker")
 
   if not a.sin_busqueda:
-    etapa(3, f"Búsqueda de ofertas {a.foco or '(4 ángulos)'}")
-    args_busqueda = a.foco
-    if a.max_ofertas:
-      args_busqueda += f" — guarda como máximo {a.max_ofertas} ofertas nuevas"
-    if lanzar.ejecutar("buscar", args_busqueda.strip(), dry_run=a.dry_run):
-      fallos.append("buscar")
+    etapa(3, f"Rastreo directo ATS {a.foco or '(todos los ángulos)'} (0 tokens)")
+    cmd_ats = [PY, "scripts/rastrear_ats.py", "--buscar", "--crear-ofertas"]
+    if a.foco:
+      cmd_ats.extend(["--foco", a.foco])
+    if not a.dry_run:
+      subprocess.run(cmd_ats, cwd=ROOT)
+    else:
+      print("[DRY-RUN] Ejecutaría rastreador ATS directo.")
 
-  etapa(4, "CVs adaptados en paralelo (prioridad alta sin CV)")
+    if a.web:
+      etapa("3b", f"Búsqueda web con LLM {a.foco or '(4 ángulos)'}")
+      args_busqueda = a.foco
+      if a.max_ofertas:
+        args_busqueda += f" — guarda como máximo {a.max_ofertas} ofertas nuevas"
+      if lanzar.ejecutar("buscar", args_busqueda.strip(), dry_run=a.dry_run):
+        fallos.append("buscar")
+
+  etapa(4, "CVs adaptados (prioridad alta sin CV)")
   cola = pendientes_cv()
   if not cola:
     print("No hay ofertas de prioridad alta sin CV.")
   else:
     print(f"{len(cola)} oferta(s): " + ", ".join(o["id"] for o in cola))
-    with ThreadPoolExecutor(max_workers=max(1, a.max_paralelo)) as pool:
-      futuros = {o["id"]: pool.submit(lanzar.ejecutar, "adaptar-cv", o["id"], None, None, a.dry_run, False,
-                                      f"cv:{o['empresa'][:20]}") for o in cola}
-      for oid, fut in futuros.items():
-        if fut.result() != 0:
-          fallos.append(f"adaptar-cv {oid}")
+    if a.llm_cv:
+      with ThreadPoolExecutor(max_workers=max(1, a.max_paralelo)) as pool:
+        futuros = {o["id"]: pool.submit(lanzar.ejecutar, "adaptar-cv", o["id"], None, None, a.dry_run, False,
+                                        f"cv:{o['empresa'][:20]}") for o in cola}
+        for oid, fut in futuros.items():
+          if fut.result() != 0:
+            fallos.append(f"adaptar-cv {oid}")
+    else:
+      for o in cola:
+        if a.dry_run:
+          print(f"[DRY-RUN] Ensamblaría CV para {o['id']}")
+        else:
+          res_cv = subprocess.run([PY, "scripts/ensamblar_cv.py", "--oferta", o["id"]], cwd=ROOT)
+          if res_cv.returncode != 0:
+            fallos.append(f"ensamblar-cv {o['id']}")
 
   etapa(5, "Sincronizar estado")
   if not a.dry_run and estado("sincronizar").returncode != 0:

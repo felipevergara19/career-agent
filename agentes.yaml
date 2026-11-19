@@ -16,26 +16,31 @@ roles:
     modelos:
       claude: haiku
       cursor: composer-2.5-fast
+      antigravity: flash_lite    # subagente mecánico (estados, KPIs, brechas)
   buscador-ofertas:
     herramienta: cursor
     modelos:
       claude: sonnet
       cursor: gpt-5.5-medium
+      antigravity: flash         # búsqueda web + evaluación con rúbrica
   adaptador-cv:
     herramienta: claude
     modelos:
       claude: sonnet
       cursor: claude-sonnet-5-thinking-high
+      antigravity: flash         # redacción ATS y material (usar pro solo en roles críticos)
   preparador-entrevistas:
     herramienta: claude
     modelos:
       claude: opus
       cursor: claude-opus-5-5-medium
+      antigravity: pro           # razonamiento profundo y poco frecuente
   director:                      # /pipeline y /corrida-diaria dentro de una sesión
     herramienta: claude
     modelos:
       claude: sonnet
       cursor: auto
+      antigravity: inherit       # sesión principal = orquestador que delega en subagentes
 
 comandos:                        # comando → rol que lo ejecuta
   buscar: buscador-ofertas

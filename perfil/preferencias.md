@@ -4,10 +4,18 @@
 
 ---
 
-## 1. Condiciones No Negociables (Hard Filters)
+## 1. Condiciones No Negociables y Geografías Objetivo
 
-1. **Modalidad:** **100% Remoto** (Remote-first o Full Remote desde Chile / LatAm / Anywhere, con flexibilidad de movilidad geográfica).
-   - *Descartar inmediatamente:* Ofertas presenciales o híbridas que exijan asistencia física obligatoria a oficina.
+1. **Modalidad 100% Remota Global ("Work from Anywhere" — NO "Remote dentro de un solo país"):**
+   - **Regla estricta de elegibilidad geográfica:** La oferta DEBE permitir que Felipe sea contratado residiendo actualmente en **Chile** y trabajar **100% remoto desde cualquier parte del mundo** (*"Work from Anywhere"*, *"Global Remote"*, *"Worldwide"*, o *"Remote LATAM / Chile Independent Contractor B2B / Deel / EOR"*).
+   - **Descartar inmediatamente (`❌ Remote restringido al país`):** Ofertas que dicen *"Remote"* pero exigen **residencia fiscal fija y permiso de trabajo local dentro de EE.UU. (`Remote - US Only`), dentro de España (`Remote - Spain Only`) o dentro de la UE (`Remote - EU Only`)** sin aceptar contractors internacionales desde Chile/LatAm.
+   - **Descartar inmediatamente (`❌ No es 100% remota`):** Cualquier oferta **híbrida o presencial** en cualquier país del mundo.
+   - **Viajes como Plus:** Si es una empresa global (*Work from Anywhere* como Supabase, DoiT, Caylent, Teracloud, Wazuh) que ofrece *offsites* o viajes ocasionales a Europa (España/Bélgica), EE.UU., LatAm o Nueva Zelanda, suma puntos.
+2. **Terreno Técnico Donde Felipe es Feliz (Foco Real de Búsqueda):**
+   - **Regla Central:** **FinOps / Optimización de Costos en AWS TIENE que ser parte del rol.**
+   - **El Trabajo Ideal (#1 — Máximo Puntaje 90–100 pts):** **Cloud FinOps & Automation Engineer / FinOps Analyst & AWS Operations** — roles donde **automatiza como ahora en AWS** (*Python, Boto3, Bash, Lambda, EventBridge, CloudWatch, SNS, incident.io, IA/LLMs*) **y a la vez hace FinOps** (*Savings Plans, Cost Explorer, CUR, caza de recursos zombie, VPC Endpoints, reducción de logs/instancias*). Toca infraestructura desde el ángulo de **optimización y automatización**, no administrando Kubernetes puro desde cero.
+   - **Nota sobre `n8n`:** Aunque construyó un gran sistema en `n8n` en su etapa anterior, **ya no trabaja con `n8n` en el día a día y FinOps le gusta mucho más**. Por lo tanto, los roles que sean **100% `n8n` puro sin tocar FinOps ni AWS** deben bajarse a prioridad `media` (<79 pts).
+   - **Foco Complementario — SecOps, IAM & SIEM (Wazuh) en AWS:** Roles de gobierno IAM multi-cuenta, seguridad AWS y automatización de alertas que incluyan eficiencia operativa/FinOps.
 2. **Nivel de Experiencia / Seniority Real (Filtro Crítico):**
    - **Tu Seniority Actual:** **Junior Avanzado a Mid-Level / Semi-Senior (1 a 3 años de experiencia relevante)**: ~2 años en Colektia (Ciberseguridad/SecOps + Automatización con IA + **6 meses en DevOps/Cloud AWS**) + 2 años previos en soporte/seguridad (Trollbox).
    - **Priorizar siempre:** Roles **Junior, Mid-Level, Semi-Senior, Analyst o Specialist (1–3 años)** (ej. *FinOps Analyst / Cloud Cost Analyst, Junior/Mid Cloud o DevSecOps Engineer, SecOps / Cybersecurity Engineer, Wazuh Support/Cloud Ops Engineer, AI Automation / n8n Engineer*).

@@ -11,11 +11,11 @@ modalidad: 100% Remoto (Latinoamérica - Horario EST/PST)
 idioma: Inglés (C1)
 salario: $3,000 - $4,500 USD/mes
 match_score: 95
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-automation
 cv: cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.md
-motivo_descarte: null
+motivo_descarte: Enlace expirado en LinkedIn
 keywords:
 - n8n
 - Python
@@ -29,7 +29,7 @@ notas: 'Calce Real (1-3 años): No exige 5 años de DevOps; pide 1-3 años arman
 
   [2026-11-17] Guía de entrevista hr generada'
 fecha_postulacion: null
-actualizado: '2026-11-17'
+actualizado: '2026-11-19'
 prep_entrevista: entrevistas/2026-11-16--aloware-automation-n8n-ai-engineer.md
 ---
 

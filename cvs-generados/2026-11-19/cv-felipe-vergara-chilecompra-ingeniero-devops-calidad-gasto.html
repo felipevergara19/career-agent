@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CV - Felipe Vergara Peñaloza</title>
+<style>
+@page {
+    size: A4;
+    margin: 14mm 16mm 14mm 16mm;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Calibri', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.38;
+    color: #111827;
+    margin: 0;
+    padding: 24px 36px;
+    max-width: 840px;
+    margin-left: auto;
+    margin-right: auto;
+    background: #ffffff;
+}
+.no-print-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 9.5pt;
+}
+.no-print-bar button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.no-print-bar button:hover {
+    background: #1d4ed8;
+}
+@media print {
+    body {
+        padding: 0;
+        max-width: none;
+    }
+    .no-print-bar {
+        display: none !important;
+    }
+}
+h1 {
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0 0 2px 0;
+    color: #0f172a;
+    text-transform: uppercase;
+}
+h2 {
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #0f172a;
+    border-bottom: 1.5px solid #1e293b;
+    padding-bottom: 2px;
+    margin: 12px 0 6px 0;
+}
+h3 {
+    font-size: 10.8pt;
+    font-weight: 700;
+    margin: 8px 0 2px 0;
+    color: #111827;
+}
+p {
+    margin: 3px 0 6px 0;
+}
+ul {
+    margin: 4px 0 8px 0;
+    padding-left: 18px;
+}
+li {
+    margin-bottom: 3.5px;
+}
+hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    margin: 8px 0;
+}
+strong {
+    font-weight: 700;
+}
+em {
+    font-style: italic;
+    color: #334155;
+}
+a {
+    color: #0f172a;
+    text-decoration: none;
+}
+</style>
+</head>
+<body>
+<div class="no-print-bar">
+  <span><strong>Vista previa CV ATS</strong> — Al imprimir, desmarca "Encabezados y pies de página"</span>
+  <button onclick="window.print()">📄 Guardar como PDF</button>
+</div>
+<h1>FELIPE VERGARA PEÑALOZA</h1>
+<p><strong>Ingeniero DevSecOps & Cloud FinOps (FOCP Certificado) | AWS Multi-Cuenta IAM, Optimización de Costos (~$24k+/año), GuardDuty y Automatización</strong><br>
+Santiago, Chile (100% Remoto / Disponibilidad Global — CLT / EST / CST) | Bilingüe Inglés (C1) y Español (Nativo)<br>
+<a href="mailto:felipe.vergara19@gmail.com">felipe.vergara19@gmail.com</a> | +56 9 5254 8117 | <a href="https://www.linkedin.com/in/felipevergarap">linkedin.com/in/felipevergarap</a> | <a href="https://github.com/felipevergara19">github.com/felipevergara19</a></p>
+<hr>
+<h2>RESUMEN PROFESIONAL</h2>
+<p>Ingeniero Bilingüe (EN/ES C1) <strong>DevSecOps & Cloud FinOps (FOCP Certificado)</strong> gestionando una <strong>organización AWS de 4 cuentas (~75 usuarios)</strong> con foco en optimización de costos (<strong>~$24,000+/año + $2,500/mes en Savings Plans</strong>), IAM de mínimo privilegio, respuesta automatizada a incidentes (<strong>CloudWatch, GuardDuty, EventBridge, SNS, incident.io</strong>) y seguridad de borde/correo.</p>
+<h2>COMPETENCIAS TÉCNICAS PRINCIPALES</h2>
+<ul>
+<li><strong>AWS Cloud & DevSecOps:</strong> AWS Organizations, IAM Identity Center, AWS IAM (Least Privilege, MFA), Amazon GuardDuty, KMS, Secrets Manager, CloudWatch, CloudTrail, EventBridge, SNS, VPC Endpoints, ECS/Fargate, ElastiCache, RDS, S3, NLB.</li>
+<li><strong>Cloud FinOps & Cost Management:</strong> FinOps Certified Practitioner (FOCP), AWS Cost Explorer, Compute Savings Plans, Right-Sizing (ElastiCache, Logs, Fargate), NAT Traffic Optimization, EBS Hygiene.</li>
+<li><strong>SecOps, Edge & Incident Response:</strong> incident.io, Cloudflare WAF, AWS WAF, AWS SES (DKIM 2048-bit), SFTPGo, Wazuh SIEM, Bitdefender EDR, Action1, Fleet (osquery), pfSense.</li>
+<li><strong>Automation, IaC & AI Engineering:</strong> Python (Boto3), Bash, SQL, Terraform, Ansible, n8n, LLMs (GPT-4o, Gemini RAG Prototype), Linux.</li>
+</ul>
+<h2>EXPERIENCIA PROFESIONAL</h2>
+<h3><strong>Colektia</strong> — <em>Ingeniero DevSecOps & Cloud FinOps (May 2026 – Presente) | Previo: Ingeniero de Ciberseguridad, IA y Automatización (2024 – Abr 2026)</em></h3>
+<p><em>Santiago, Chile (100% Remoto) | 2024 – Presente</em></p>
+<ul>
+<li><strong>Ejecuté un plan de reducción de costos AWS de ~$24,000+ USD/año:</strong> investigué una escalada de <strong>+145.8%</strong> (ECS +627%, NAT Gateway +107% con ~22 TB/mes), eliminé <strong>31 tasks ECS Fargate zombie</strong> en loop infinito y desplegué <strong>VPC Endpoints</strong> en producción (`ECR API`, `ECR DKR`, `S3 Gateway`, `Secrets Manager`, `CloudWatch Logs`).</li>
+<li><strong>Capturé ~$2,500 USD/mes de ahorro continuo en AWS (99.3% de utilización)</strong> liderando de punta a punta la renovación de <em>Compute Savings Plans</em> en una organización de 4 cuentas (~$34.8k/mes cuenta principal), además de evaluar en inglés a 3 partners de facturación AWS (<em>Pump, Blocks, Frust</em>).</li>
+<li><strong>Goberné 4 cuentas AWS (~75 usuarios)</strong> con AWS Organizations, IAM Identity Center, AWS CLI y Python (Boto3), diseñando políticas IAM de mínimo privilegio (DynamoDB, AWS Glue, SES, CodeBuild→EKS, MFA obligatorio), permisos diferenciados en RDS MySQL y certificados SSL/PFX en Secrets Manager.</li>
+<li><strong>Diseñé pipelines event-driven de seguridad y SRE:</strong> enruté <strong>Amazon GuardDuty → EventBridge → SNS (KMS) → incident.io</strong> y construí monitoreo automatizado de troncales SIP (`Terraform + Ansible + métrica CloudWatch → SNS → incident.io` con ventanas en `EventBridge Scheduler`), patrón adoptado por otros equipos.</li>
+<li><strong>Endurecí correo, borde (WAF), SFTPGo y cumplimiento OAuth:</strong> roté llaves <strong>AWS SES Easy DKIM (1024 → 2048 bits)</strong> en Cloudflare (cerrando hallazgo Bitsight), configuré SPF/DKIM en Mailgun, audité <strong>Cloudflare WAF vs. AWS WAF</strong>, operé <strong>SFTPGo detrás de AWS NLB</strong> (Proxy Protocol) y lideré verificación OAuth de <strong>Google (CASA)</strong> y <strong>Microsoft Graph</strong>.</li>
+<li><strong>Reduje ~40% el gasto en CloudWatch Logs / FluentBit / Lambda</strong> (desde 2,154 GB/mes eliminando pods en <em>CrashLoopBackOff</em>, filtrando ruido y aplicando retención de 30 días), <strong>reduje Amazon ElastiCache en −50%</strong> (`r6g.xlarge → r6g.large`), eliminé volúmenes <strong>EBS huérfanos</strong> y diagnostiqué drivers de costo en S3/Athena y Amazon Bedrock.</li>
+<li><strong>Operé el stack corporativo de SecOps e investigaciones:</strong> administré <strong>Wazuh SIEM</strong>, <strong>Bitdefender (EDR/XDR)</strong>, <strong>Action1 (MDM/RMM)</strong>, <strong>Fleet (osquery)</strong> y <strong>pfSense/pfBlockerNG</strong>; investigué alertas GuardDuty (C&C/phishing DNS), definí auditorías trianguladas de parches y ejecuté <strong>2 campañas de Ethical Phishing (~100 personas cada una)</strong>.</li>
+</ul>
+<h3><strong>Trollbox Agency</strong> — <em>Especialista de Soporte & Escalamiento de Seguridad (Crypto)</em></h3>
+<p><em>100% Remoto | 2021 – 2023</em></p>
+<ul>
+<li>Soporte técnico bilingüe (EN/ES) y operaciones de seguridad para exchange de criptomonedas, mitigando vectores de fraude y aplicando controles de acceso y autenticación (2FA/MFA).</li>
+</ul>
+<h3><strong>Freelance</strong> — <em>Traductor Técnico & Especialista en Localización (EN ↔ ES)</em></h3>
+<p><em>100% Remoto | 2019 – 2023</em></p>
+<ul>
+<li>Traducción técnica bilingüe y localización de software para productos digitales y equipos de ingeniería distribuidos.</li>
+</ul>
+<h2>EDUCACIÓN & CERTIFICACIONES</h2>
+<ul>
+<li><strong>Ingeniería en Computación e Informática</strong> — Universidad Andrés Bello (UNAB) (Titulación: Mayo 2026)</li>
+<li><strong>Traducción e Interpretación Inglés–Español</strong> — Instituto Profesional EATRI (2015 – 2019)</li>
+<li><strong>Analista Programador</strong> — INACAP (2010 – 2014)</li>
+<li><strong>Certificaciones:</strong> <strong>FinOps Certified Practitioner (FOCP)</strong> <em>(FinOps Foundation / Linux Foundation — Certificado, Nov 2026)</em>, <strong>Google Cybersecurity Certificate</strong>, <strong>Google Data Analytics Certificate</strong>, <strong>IBM AI Developer Certificate</strong></li>
+<li><strong>Idiomas:</strong> <strong>Inglés (C1 Certificado — Negociaciones técnicas fluidas)</strong>, <strong>Español (Nativo)</strong></li>
+</ul>
+</body>
+</html>

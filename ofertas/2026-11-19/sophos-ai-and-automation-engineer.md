@@ -12,9 +12,9 @@ idioma: Inglés (C1)
 salario: $3,500 - $5,500 USD/mes
 match_score: 82
 prioridad: alta
-estado: evaluada
+estado: cv_generado
 angulo: ai-automation
-cv: null
+cv: cvs-generados/2026-11-19/cv-felipe-vergara-sophos-ai-and-automation-engineer.md
 motivo_descarte: null
 keywords:
 - Python Automation Workflows
@@ -23,9 +23,10 @@ keywords:
 - Backend Execution Pipelines
 brechas:
 - Confirmar en el formulario de Ashby si la requisición específica permite contratación desde Chile
-notas: 'Link directo en AshbyHQ de Sophos, empresa líder en ciberseguridad.'
+notas: Link directo en AshbyHQ de Sophos, empresa líder en ciberseguridad.
 fecha_postulacion: null
 actualizado: '2026-11-19'
+material: postulaciones/material/2026-11-19--sophos-ai-and-automation-engineer.md
 ---
 
 # Sophos — AI and Automation Engineer (Python Workflows & Security)

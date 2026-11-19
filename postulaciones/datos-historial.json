@@ -1660,8 +1660,8 @@
       "salario": "$3,500 - $5,500 USD/mes",
       "match_score": 82,
       "prioridad": "🔥 Prioridad Alta",
-      "estado": "🔍 Evaluada",
-      "cv_usado": "Ninguno",
+      "estado": "📄 CV Generado",
+      "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-sophos-ai-and-automation-engineer.html",
       "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
       "keywords": [
         "Python Automation Workflows",

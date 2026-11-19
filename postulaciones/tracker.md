@@ -12,8 +12,8 @@
 | Activas (no descartadas/rechazadas) | 16 |
 | 🔥 Prioridad alta activas | 14 |
 | ⚠️ Stretch activas | 1 |
-| 🔍 Evaluada | 8 |
-| 📄 CV Generado | 4 |
+| 🔍 Evaluada | 7 |
+| 📄 CV Generado | 5 |
 | 🚀 Postulado | 4 |
 | 💬 Entrevista HR/Screening | 0 |
 | 🛠️ Entrevista Técnica | 0 |
@@ -44,7 +44,7 @@
 | [OF-004](../ofertas/2026-11-16/dacodes-mid-devops-aws.md) | DaCodes / Darwoft | Mid-Level DevOps & Cloud Security Engineer (AWS) | **86** | 📄 CV Generado | $2.500.000 - $3.200.000 CLP líquidos/mes | [dacodes-mid-devops-aws](../cvs-generados/2026-11-17/cv-felipe-vergara-dacodes-mid-devops-aws.md) | Calce Real: Vacante explícitamente Mid-Level (no Senior ni Lead) abierta a Chile, ideal como primer salto salarial a $2.5M-$3.2M CLP. [2026-11-17] Ángulo corregido tras CV dedicado (demo multi-agente) |
 | [OF-011](../ofertas/2026-11-16/niuro-cybersecurity-engineer-aws.md) | UBQ Group / Niuro | SOC / Cloud Security & SecOps Engineer (SIEM, EDR & AWS) | **85** | 📄 CV Generado | $2.500.000 - $3.500.000 CLP ($2,800 - $3,800 USD) | [wazuh-secops-cloud](../cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.md) | Calce Real: Aquí no te evalúan como DevOps puro de 6 meses, sino por tus 2 años completos en Ciberseguridad/SecOps en Colektia + 2 años en seguridad/fraude en Trollbox. |
 | [2026-11-18--canonical-cloud-security-hardening-worldwide](../ofertas/2026-11-18/canonical-cloud-security-hardening-worldwide.md) | Canonical | Cloud & Security Hardening Engineer (Home Based — Worldwide) | **83** | 🔍 Evaluada | $3,500 - $5,500 USD/mes | — | Canonical contrata explícitamente bajo la etiqueta "Home based - Worldwide" en Chile y +80 países, con fuerte foco en Linux, seguridad y nube. |
-| [2026-11-19--sophos-ai-and-automation-engineer](../ofertas/2026-11-19/sophos-ai-and-automation-engineer.md) | Sophos | AI and Automation Engineer (Python Workflows & Security) | **82** | 🔍 Evaluada | $3,500 - $5,500 USD/mes | — | Link directo en AshbyHQ de Sophos, empresa líder en ciberseguridad. |
+| [2026-11-19--sophos-ai-and-automation-engineer](../ofertas/2026-11-19/sophos-ai-and-automation-engineer.md) | Sophos | AI and Automation Engineer (Python Workflows & Security) | **82** | 📄 CV Generado | $3,500 - $5,500 USD/mes | [sophos-ai-and-automation-engineer](../cvs-generados/2026-11-19/cv-felipe-vergara-sophos-ai-and-automation-engineer.md) | Link directo en AshbyHQ de Sophos, empresa líder en ciberseguridad. |
 | [2026-11-19--nclouds-cloud-security-engineer-aws](../ofertas/2026-11-19/nclouds-cloud-security-engineer-aws.md) | nClouds | Cloud Security Engineer (AWS Premier Partner — Multi-Account IAM, GuardDuty & EDR) | **79** | 🔍 Evaluada | $3,200 - $4,800 USD/mes (Sueldo por confirmar) | — | AWS Premier Tier Services Partner con vacante Cloud Security Engineer abierta en JazzHR. Calce técnico muy alto en AWS multi-cuenta, GuardDuty, WAF y Bitdefender EDR; se clasifica en media (79/100) por expectativa de 3-5 años y brecha en Terraform/Intune. |
 
 ## ⚠️ Por postular — Stretch

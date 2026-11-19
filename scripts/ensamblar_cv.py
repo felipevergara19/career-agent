@@ -27,95 +27,95 @@ DATOS_PERSONALES = {
 
 TITULARES = {
     "finops": {
-        "en": "Cloud FinOps & AWS Cost Optimization Engineer | FinOps Practitioner (FOCP) & Cloud Automation",
-        "es": "Ingeniero Cloud FinOps & Optimización de Costos AWS | FinOps Practitioner (FOCP) y Automatización"
+        "en": "FinOps Certified Practitioner (FOCP) & AWS Cloud Engineer | Cloud Cost Optimization (~$24k+/yr), Multi-Account AWS Governance & Python/AI Automation",
+        "es": "FinOps Certified Practitioner (FOCP) & Ingeniero Cloud AWS | Optimización de Costos (~$24k+/año), Gobierno AWS Multi-Cuenta y Automatización Python/IA"
     },
     "secops-siem": {
-        "en": "Cloud Security & SecOps Engineer | AWS IAM Governance, SIEM (Wazuh 4.14.x) & Incident Automation",
-        "es": "Ingeniero de Ciberseguridad Cloud & SecOps | Gobernanza AWS IAM, SIEM (Wazuh) y Automatización"
+        "en": "Cloud Security & SecOps Engineer | AWS IAM, GuardDuty, Wazuh SIEM, Automated Incident Response (incident.io) & Email/Edge Security",
+        "es": "Ingeniero de Seguridad Cloud & SecOps | AWS IAM, GuardDuty, Wazuh SIEM, Respuesta Automatizada a Incidentes (incident.io) y Seguridad de Borde/Correo"
     },
     "ai-automation": {
-        "en": "AI Automation & Cloud Operations Engineer | Python, LLMs, REST APIs & AWS Event-Driven Workflows",
-        "es": "Ingeniero de Automatización con IA & CloudOps | Python, LLMs, APIs y Flujos Event-Driven en AWS"
+        "en": "AI Automation & AWS Cloud Engineer | Python, LLMs (~10,000 Calls/Day QA), n8n, REST APIs & Event-Driven AWS Workflows",
+        "es": "Ingeniero de Automatización con IA & Cloud AWS | Python, LLMs (~10,000 Llamadas/Día QA), n8n, APIs y Flujos Event-Driven en AWS"
     },
     "devsecops": {
-        "en": "DevSecOps & Cloud Platform Engineer | AWS Infrastructure, IAM Governance, Terraform & FinOps",
-        "es": "Ingeniero DevSecOps & Cloud Platform | Infraestructura AWS, Gobernanza IAM, Terraform y FinOps"
+        "en": "DevSecOps & Cloud FinOps Engineer (FOCP Certified) | AWS Multi-Account IAM, Cost Optimization (~$24k+/yr), GuardDuty & Incident Automation",
+        "es": "Ingeniero DevSecOps & Cloud FinOps (FOCP Certificado) | AWS Multi-Cuenta IAM, Optimización de Costos (~$24k+/año), GuardDuty y Automatización"
     },
     "base": {
-        "en": "Cloud FinOps & DevSecOps Engineer | AWS Cost Optimization, IAM & Automation (Python / AI)",
-        "es": "Ingeniero Cloud FinOps & DevSecOps | Optimización de Costos AWS, IAM y Automatización (Python / IA)"
+        "en": "Cloud FinOps & DevSecOps Engineer (FOCP Certified) | AWS Cost Optimization, IAM, Security & AI Automation (n8n, Python, LLMs) | Bilingual EN/ES (C1)",
+        "es": "Ingeniero Cloud FinOps & DevSecOps (FOCP Certificado) | Optimización de Costos AWS, IAM, Seguridad y Automatización con IA (n8n, Python, LLMs) | Bilingüe EN/ES (C1)"
     }
 }
 
 SUMMARIES = {
     "finops": {
-        "en": "Bilingual (EN/ES C1) **Cloud FinOps & AWS Cost Optimization Engineer** and **FinOps Certified Practitioner (FOCP)** specializing in cloud spend transparency, commitment management, and operational automation. Proven track record eliminating infrastructure waste in AWS (**~50% cost cut in Amazon ElastiCache**, **~$700 USD/month saved in Amazon EKS**, and **$2,500 USD/month captured via AWS Savings Plans** at 99.3% utilization). Engineered zero-cost local FinOps analytics pipelines over **AWS CUR** using **DuckDB** and Python. Experienced in cross-functional alignment translating cloud billing data into engineering action.",
-        "es": "Ingeniero Bilingüe (EN/ES C1) **Cloud FinOps & Optimización de Costos AWS** y **FinOps Certified Practitioner (FOCP)** especializado en visibilidad de costos, gestión de compromisos y automatización operativa. Historial comprobado reduciendo gasto cloud en AWS (**~50% de reducción en Amazon ElastiCache**, **~$700 USD/mes de ahorro en Amazon EKS**, y **$2,500 USD/mes capturados en AWS Savings Plans** con 99.3% de utilización). Diseñé pipelines locales a costo computacional $0 sobre **AWS CUR** usando **DuckDB** y Python."
+        "en": "Bilingual (EN/ES C1) **Cloud FinOps & AWS Cloud Engineer** and **FinOps Certified Practitioner (FOCP)** managing cloud spend across a **4-account AWS organization (~$34.8k/mo main account)**. Proven track record executing **~$24,000+/year in direct cost reductions** and capturing **$2,500 USD/month via Compute Savings Plans (99.3% utilization)** through zombie ECS Fargate remediation, production VPC Endpoints (~22 TB/mo NAT traffic), **~40% CloudWatch Logs reduction**, and **−50% Amazon ElastiCache right-sizing**. Experienced negotiating in English with AWS billing partners and translating telemetry into engineering action.",
+        "es": "Ingeniero Bilingüe (EN/ES C1) **Cloud FinOps & AWS** y **FinOps Certified Practitioner (FOCP)** administrando el gasto de una **organización AWS de 4 cuentas (~$34.8k/mes cuenta principal)**. Historial comprobado ejecutando **~$24,000+/año en reducción directa de costos** y capturando **$2,500 USD/mes mediante Compute Savings Plans (99.3% utilización)** con caza de tasks ECS Fargate zombie, VPC Endpoints (~22 TB/mes en NAT Gateway), **~40% menos gasto en CloudWatch Logs** y **−50% en Amazon ElastiCache**."
     },
     "secops-siem": {
-        "en": "Bilingual (EN/ES C1) **Cloud Security & SecOps Engineer** with 2+ years of hands-on experience in AWS IAM governance, event-driven incident detection, and enterprise SIEM operations. Engineered an automated incident response pipeline integrating **Amazon GuardDuty, CloudWatch Alarms, EventBridge, and SNS with incident.io and Slack**. Led security hardening of **Wazuh 4.14.10 SIEM and OpenSearch**, mitigating cryptomining infections, optimizing ISM log lifecycle policies, and enforcing least-privilege IAM policies across multi-account AWS organizations.",
-        "es": "Ingeniero Bilingüe (EN/ES C1) de **Seguridad Cloud & SecOps** con 2+ años de experiencia práctica en gobernanza de identidades AWS IAM, detección event-driven de incidentes y administración de SIEM. Construí la arquitectura de respuesta a incidentes integrando **Amazon GuardDuty, CloudWatch, EventBridge y SNS hacia incident.io y Slack**. Lideré el hardening de **Wazuh 4.14.10 SIEM y OpenSearch**, erradicando malware de criptominería y aplicando políticas de mínimo privilegio."
+        "en": "Bilingual (EN/ES C1) **Cloud Security & SecOps Engineer** with 2+ years of hands-on experience in multi-account AWS IAM governance (**4 accounts, ~75 users**), event-driven incident response, and enterprise SIEM/EDR operations. Engineered scalable alerting pipelines (**GuardDuty → EventBridge → SNS with KMS → incident.io**), hardened email/edge security (**AWS SES 2048-bit DKIM, Cloudflare WAF & Transform Rules, SFTPGo behind AWS NLB**), and operated **Wazuh SIEM, Bitdefender EDR, Action1, Fleet (osquery), and pfSense**.",
+        "es": "Ingeniero Bilingüe (EN/ES C1) de **Seguridad Cloud & SecOps** con 2+ años de experiencia práctica en gobierno AWS IAM multi-cuenta (**4 cuentas, ~75 usuarios**), respuesta automatizada a incidentes y operación SIEM/EDR. Diseñé pipelines escalables (**GuardDuty → EventBridge → SNS con KMS → incident.io**), endurecí seguridad de correo y borde (**AWS SES DKIM 2048-bit, Cloudflare WAF, SFTPGo detrás de AWS NLB**) y operé **Wazuh SIEM, Bitdefender EDR, Action1, Fleet y pfSense**."
     },
     "ai-automation": {
-        "en": "Bilingual (EN/ES C1) **AI Automation & Cloud Operations Engineer** specializing in developing scalable backend workflows, LLM orchestration, and cloud automation. Designed and deployed an automated LLM quality evaluation pipeline in Python processing ~10,000 daily calls into business intelligence metrics, and built an internal Slack RAG assistant with Gemini. Experienced with AWS serverless services (Lambda, EventBridge, CloudWatch), REST APIs, webhooks, and n8n workflow engineering.",
-        "es": "Ingeniero Bilingüe (EN/ES C1) de **Automatización con IA & Operaciones Cloud** especializado en flujos backend, orquestación de LLMs y automatización sobre AWS. Diseñé e implementé en producción un sistema automatizado de evaluación de calidad con Python y LLMs procesando ~10,000 llamadas diarias hacia dashboards de BI, junto a un asistente interno RAG en Slack con Gemini."
+        "en": "Bilingual (EN/ES C1) **AI Automation & AWS Cloud Engineer** specializing in production LLM workflows, Python/Boto3 scripting, and event-driven AWS automation. Built an automated **AI Call QA system (n8n, Python, GPT-4o)** evaluating **~10,000 daily calls** into BI dashboards, developed an internal **Gemini RAG prototype**, and automated cloud observability and FinOps operations across a 4-account AWS organization.",
+        "es": "Ingeniero Bilingüe (EN/ES C1) de **Automatización con IA & Cloud AWS** especializado en flujos LLM en producción, scripting Python/Boto3 y automatización event-driven en AWS. Construí un **sistema automatizado de QA de llamadas con IA (n8n, Python, GPT-4o)** evaluando **~10,000 llamadas diarias** hacia dashboards BI, desarrollé un prototipo RAG interno con Gemini y automaticé observabilidad y FinOps en AWS."
     },
     "devsecops": {
-        "en": "Bilingual (EN/ES C1) **DevSecOps & Cloud Engineer** specializing in AWS infrastructure management, cloud cost efficiency (FinOps), identity governance (IAM), and automated event-driven operations. Track record managing AWS workloads (EKS, ElastiCache, ECS/Fargate, Lambda, RDS), deploying VPC Endpoints to eliminate NAT traffic waste, provisioning infrastructure as code with Terraform, and automating alerts from GuardDuty and CloudWatch through incident.io.",
-        "es": "Ingeniero Bilingüe (EN/ES C1) **DevSecOps & Cloud Engineer** especializado en infraestructura AWS, eficiencia financiera cloud (FinOps), gobernanza IAM y operaciones automatizadas event-driven. Experiencia gestionando cargas de trabajo en AWS (EKS, ElastiCache, ECS/Fargate, Lambda, RDS), desplegando VPC Endpoints para reducir costos de NAT Gateway y aprovisionando infraestructura como código con Terraform."
+        "en": "Bilingual (EN/ES C1) **DevSecOps & Cloud FinOps Engineer (FOCP Certified)** managing a **4-account AWS organization (~75 users)** with focus on cost optimization (**~$24,000+/year + $2,500/mo Savings Plans**), least-privilege IAM, event-driven incident automation (**CloudWatch, GuardDuty, EventBridge, SNS, incident.io**), and edge/email security (**Cloudflare WAF, AWS SES, SFTPGo/NLB**).",
+        "es": "Ingeniero Bilingüe (EN/ES C1) **DevSecOps & Cloud FinOps (FOCP Certificado)** gestionando una **organización AWS de 4 cuentas (~75 usuarios)** con foco en optimización de costos (**~$24,000+/año + $2,500/mes en Savings Plans**), IAM de mínimo privilegio, respuesta automatizada a incidentes (**CloudWatch, GuardDuty, EventBridge, SNS, incident.io**) y seguridad de borde/correo."
     },
     "base": {
-        "en": "Bilingual (EN/ES C1) **Cloud FinOps & DevSecOps Engineer** specializing in AWS cost optimization, identity governance (IAM), event-driven observability, and AI-powered operational automation. Proven track record reducing cloud infrastructure spend (**~50% reduction in Amazon ElastiCache**, **~$700 USD/month saved in Amazon EKS**, and NAT traffic reduction via **VPC Endpoints**) and engineering zero-cost local FinOps analytics pipelines over **AWS CUR** using **DuckDB** and Python.",
-        "es": "Ingeniero Bilingüe (EN/ES C1) **Cloud FinOps & DevSecOps Engineer** especializado en optimización de costos AWS, gobierno de identidades IAM, observabilidad event-driven y automatización operativa con IA. Historial comprobado reduciendo gasto cloud (**~50% en Amazon ElastiCache**, **~$700 USD/mes en Amazon EKS** y reducción de tráfico NAT mediante **VPC Endpoints**) y diseñando pipelines de análisis FinOps sobre **AWS CUR** con **DuckDB** local."
+        "en": "Bilingual (EN/ES C1) **Cloud FinOps & DevSecOps Engineer (FOCP Certified)** managing a **4-account AWS organization (~$34.8k/mo)** with proven impact in cloud cost optimization (**~$24,000+/year + $2,500/mo Savings Plans**), multi-account IAM governance (~75 users), event-driven incident response (**GuardDuty / CloudWatch → EventBridge → SNS → incident.io**), SecOps (**Wazuh, Bitdefender, Cloudflare WAF**), and production AI automation (**~10,000 calls/day**).",
+        "es": "Ingeniero Bilingüe (EN/ES C1) **Cloud FinOps & DevSecOps (FOCP Certificado)** gestionando una **organización AWS de 4 cuentas (~$34.8k/mes)** con impacto comprobado en optimización de costos (**~$24,000+/año + $2,500/mes en Savings Plans**), gobierno IAM multi-cuenta (~75 usuarios), respuesta automatizada a incidentes (**GuardDuty / CloudWatch → EventBridge → SNS → incident.io**), SecOps y automatización con IA (**~10,000 llamadas/día**)."
     }
 }
 
 BULLETS_COLEKTIA = {
-    "elasticache": {
-        "en": "- **Cut Amazon ElastiCache costs by ~50%** via node right-sizing after correlating real CPU/memory utilization telemetry with zero performance degradation.",
-        "es": "- **Reduje los costos de Amazon ElastiCache en un ~50%** mediante *right-sizing* de nodos tras correlacionar métricas de CPU y memoria sin degradar el rendimiento."
+    "savings_plans": {
+        "en": "- **Captured ~$2,500 USD/month in ongoing AWS savings (99.3% utilization)** by leading end-to-end Compute Savings Plans renewal across a 4-account AWS organization (~$34.8k/mo main account), and evaluated 3 AWS billing partners (*Pump, Blocks, Frust*) in English for leadership.",
+        "es": "- **Capturé ~$2,500 USD/mes de ahorro continuo en AWS (99.3% de utilización)** liderando de punta a punta la renovación de *Compute Savings Plans* en una organización de 4 cuentas (~$34.8k/mes cuenta principal), además de evaluar en inglés a 3 partners de facturación AWS (*Pump, Blocks, Frust*)."
     },
-    "eks_savings": {
-        "en": "- **Identified and captured ~$700 USD/month (~$8,400 USD/year) in Amazon EKS savings** by correlating **Cost Explorer, CloudWatch Container Insights, and CloudTrail**, auditing oversized pods/node pools, and tuning Kubernetes autoscaling parameters.",
-        "es": "- **Capturé ~$700 USD/mes (~$8,400 USD/año) de ahorro en Amazon EKS** correlacionando **Cost Explorer, CloudWatch Container Insights y CloudTrail**, auditando pods sobredimensionados y ajustando autoescalado."
+    "fargate_vpc_endpoints": {
+        "en": "- **Executed a ~$24,000+ USD/year AWS cost-reduction plan:** investigated a **+145.8% spend spike** (ECS +627%, NAT Gateway +107% at ~22 TB/mo), terminated **31 zombie ECS Fargate tasks** stuck in infinite loops via Cost Explorer/CloudWatch/CloudTrail, and deployed production **VPC Endpoints** (`ECR API`, `ECR DKR`, `S3 Gateway`, `Secrets Manager`, `CloudWatch Logs`).",
+        "es": "- **Ejecuté un plan de reducción de costos AWS de ~$24,000+ USD/año:** investigué una escalada de **+145.8%** (ECS +627%, NAT Gateway +107% con ~22 TB/mes), eliminé **31 tasks ECS Fargate zombie** en loop infinito y desplegué **VPC Endpoints** en producción (`ECR API`, `ECR DKR`, `S3 Gateway`, `Secrets Manager`, `CloudWatch Logs`)."
     },
-    "cur_duckdb_savingsplans": {
-        "en": "- **Engineered a $0-compute local FinOps analytics workflow** to audit **AWS CUR** files stored in S3 using local **DuckDB (`httpfs`)** and partition pruning; modeled historical spend to recommend an **AWS Savings Plan ($2,500 USD/month)** achieving 99.3% sustained utilization.",
-        "es": "- **Diseñé un workflow FinOps local a costo de cómputo $0** para auditar **AWS CUR** en S3 con **DuckDB (`httpfs`)** y modelé el consumo histórico para estructurar un **AWS Savings Plan ($2,500 USD/mes)** con 99.3% de utilización sostenida."
-    },
-    "vpc_endpoints_logging": {
-        "en": "- **Reduced AWS networking and logging expenditure** by deploying **VPC Endpoints** to cut NAT Gateway traffic costs and optimizing **AWS Lambda** log ingestion and **CloudWatch** retention policies (~40% log volume reduction).",
-        "es": "- **Reduje el gasto en redes y logs en AWS** implementando **VPC Endpoints** para recortar tráfico de NAT Gateway y optimizando la retención en **CloudWatch** y logs de **AWS Lambda** (~40% de reducción en volumen)."
-    },
-    "incident_response": {
-        "en": "- **Built an end-to-end event-driven incident response architecture** routing Amazon CloudWatch Alarms and Amazon GuardDuty security findings via EventBridge and SNS into **incident.io** (with automated incident triage, Slack on-call alerts, and Airtable sync for postmortems).",
-        "es": "- **Construí la arquitectura de respuesta a incidentes event-driven** ruteando alarmas de CloudWatch y hallazgos de GuardDuty vía EventBridge y SNS hacia **incident.io** (con triaje automático, alertas en Slack y sincronización a Airtable)."
+    "logs_elasticache_hygiene": {
+        "en": "- **Cut CloudWatch Logs / FluentBit / Lambda costs by ~40%** (from 2,154 GB/mo via `CrashLoopBackOff` cleanup, noise filtering, and 30-day retention), **right-sized Amazon ElastiCache by −50%** (`r6g.xlarge → r6g.large`, zero evictions), removed orphaned **EBS volumes**, and diagnosed S3/Athena Data Lake and Amazon Bedrock cost drivers.",
+        "es": "- **Reduje ~40% el gasto en CloudWatch Logs / FluentBit / Lambda** (desde 2,154 GB/mes eliminando pods en *CrashLoopBackOff*, filtrando ruido y aplicando retención de 30 días), **reduje Amazon ElastiCache en −50%** (`r6g.xlarge → r6g.large`), eliminé volúmenes **EBS huérfanos** y diagnostiqué drivers de costo en S3/Athena y Amazon Bedrock."
     },
     "iam_governance": {
-        "en": "- **Enforced least-privilege AWS IAM governance** via AWS CLI and Python (Boto3), auditing and tuning ARN/prefix-scoped policies, KMS key policies, and temporary STS cross-account credentials.",
-        "es": "- **Implementé gobernanza IAM de mínimo privilegio en AWS** mediante AWS CLI y Python (Boto3), auditando políticas por prefijos ARN, controles de cifrado KMS y credenciales temporales STS."
+        "en": "- **Governed 4 AWS accounts (~75 users)** via AWS Organizations, IAM Identity Center, AWS CLI, and Python (Boto3), authoring least-privilege IAM policies (DynamoDB, AWS Glue, SES, CodeBuild→EKS, mandatory MFA), RDS MySQL role separation, and SSL/PFX certificate management in Secrets Manager.",
+        "es": "- **Goberné 4 cuentas AWS (~75 usuarios)** con AWS Organizations, IAM Identity Center, AWS CLI y Python (Boto3), diseñando políticas IAM de mínimo privilegio (DynamoDB, AWS Glue, SES, CodeBuild→EKS, MFA obligatorio), permisos diferenciados en RDS MySQL y certificados SSL/PFX en Secrets Manager."
     },
-    "wazuh_siem": {
-        "en": "- **Led SIEM/SecOps administration and incident remediation:** managed **Wazuh 4.14.10**, **Bitdefender (EDR/XDR)**, Action1, and Fleet; eradicated cryptomining malware (*devil-miner*), configured OpenSearch ISM policies, and reduced disk saturation from **~111 GB to ~30%** via rsyslog filtering and logrotate.",
-        "es": "- **Lideré la administración de SIEM/SecOps y remediación de incidentes:** operé **Wazuh 4.14.10**, **Bitdefender (EDR)**, Action1 y Fleet; erradiqué malware de criptominería (*devil-miner*), configuré políticas ISM en OpenSearch y reduje saturación de disco de **~111 GB a ~30%**."
+    "incident_response": {
+        "en": "- **Engineered event-driven security & SRE alerting pipelines:** routed **Amazon GuardDuty → EventBridge → SNS (KMS) → incident.io** and built automated **SIP trunk monitoring** (`Terraform + Ansible + CloudWatch custom metric → SNS → incident.io` with `EventBridge Scheduler` maintenance windows), establishing an organization-wide alerting pattern.",
+        "es": "- **Diseñé pipelines event-driven de seguridad y SRE:** enruté **Amazon GuardDuty → EventBridge → SNS (KMS) → incident.io** y construí monitoreo automatizado de troncales SIP (`Terraform + Ansible + métrica CloudWatch → SNS → incident.io` con ventanas en `EventBridge Scheduler`), patrón adoptado por otros equipos."
+    },
+    "edge_email_oauth": {
+        "en": "- **Hardened email, edge (WAF), SFTPGo, and OAuth compliance:** rotated **AWS SES Easy DKIM (1024 → 2048-bit)** in Cloudflare (closing a Bitsight finding), configured Mailgun SPF/DKIM, audited **Cloudflare WAF vs. AWS WAF** (applying Transform Rules), operated **SFTPGo behind AWS NLB** (Proxy Protocol), and led **Google CASA (`gmail.send`)** and **Microsoft Graph (`Mail.Send`)** OAuth verification.",
+        "es": "- **Endurecí correo, borde (WAF), SFTPGo y cumplimiento OAuth:** roté llaves **AWS SES Easy DKIM (1024 → 2048 bits)** en Cloudflare (cerrando hallazgo Bitsight), configuré SPF/DKIM en Mailgun, audité **Cloudflare WAF vs. AWS WAF**, operé **SFTPGo detrás de AWS NLB** (Proxy Protocol) y lideré verificación OAuth de **Google (CASA)** y **Microsoft Graph**."
+    },
+    "secops_siem": {
+        "en": "- **Operated corporate SecOps stack & investigations:** managed **Wazuh SIEM**, **Bitdefender (EDR/XDR)**, **Action1 (MDM/RMM)**, **Fleet (osquery)**, and **pfSense/pfBlockerNG**; investigated GuardDuty C&C/phishing alerts, defined triangulated patch audits (`Action1 + Wazuh + Fleet`), and ran **2 Ethical Phishing campaigns (~100 users each)**.",
+        "es": "- **Operé el stack corporativo de SecOps e investigaciones:** administré **Wazuh SIEM**, **Bitdefender (EDR/XDR)**, **Action1 (MDM/RMM)**, **Fleet (osquery)** y **pfSense/pfBlockerNG**; investigué alertas GuardDuty (C&C/phishing DNS), definí auditorías trianguladas de parches y ejecuté **2 campañas de Ethical Phishing (~100 personas cada una)**."
     },
     "ai_automation": {
-        "en": "- **Developed production AI automation pipelines** including a quality assurance evaluation system using Python and LLMs processing ~10,000 daily calls into BI dashboards, along with an internal Slack RAG assistant (Gemini).",
-        "es": "- **Desarrollé sistemas de automatización con IA en producción**, incluyendo un evaluador de calidad con Python y LLMs procesando ~10,000 llamadas diarias hacia dashboards de BI y un asistente RAG interno en Slack (Gemini)."
+        "en": "- **Built a production AI Call QA system (`n8n + Python + GPT-4o`)** evaluating **~10,000 daily collection calls** into structured BI dashboards (replacing manual review), and developed an internal **Google Gemini RAG assistant prototype** grounded on corporate documentation.",
+        "es": "- **Construí un sistema de QA de llamadas con IA en producción (`n8n + Python + GPT-4o`)** evaluando **~10,000 llamadas diarias** hacia dashboards BI (reemplazando revisión manual) y un **prototipo de asistente interno RAG con Google Gemini** acotado a documentación corporativa."
     },
-    "terraform_iac": {
-        "en": "- **Provisioned cloud and VoIP infrastructure as code with Terraform** (telephony servers, networking and monitoring) and automated business workflows via REST APIs and Webhooks.",
-        "es": "- **Aprovisioné infraestructura cloud y de telefonía como código con Terraform** (servidores, redes y monitoreo) y automaticé flujos de integración mediante APIs REST y Webhooks."
+    "voip_iac": {
+        "en": "- **Operated cloud telephony/VoIP infrastructure:** managed **Asterisk/PJSIP and Kamailio** (provisioned with **Terraform & Ansible**), Twilio, DIDWW, Voximplant, and WhatsApp Business API.",
+        "es": "- **Operé infraestructura de telefonía/VoIP:** gestioné **Asterisk/PJSIP y Kamailio** (aprovisionados con **Terraform y Ansible**), Twilio, DIDWW, Voximplant y WhatsApp Business API."
     }
 }
 
 ORDEN_BULLETS = {
-    "finops": ["cur_duckdb_savingsplans", "elasticache", "eks_savings", "vpc_endpoints_logging", "incident_response", "ai_automation"],
-    "secops-siem": ["wazuh_siem", "incident_response", "iam_governance", "vpc_endpoints_logging", "terraform_iac", "cur_duckdb_savingsplans"],
-    "ai-automation": ["ai_automation", "incident_response", "terraform_iac", "vpc_endpoints_logging", "cur_duckdb_savingsplans", "elasticache"],
-    "devsecops": ["incident_response", "iam_governance", "elasticache", "eks_savings", "vpc_endpoints_logging", "terraform_iac", "wazuh_siem"],
-    "base": ["elasticache", "eks_savings", "cur_duckdb_savingsplans", "vpc_endpoints_logging", "incident_response", "iam_governance", "wazuh_siem"]
+    "finops": ["savings_plans", "fargate_vpc_endpoints", "logs_elasticache_hygiene", "iam_governance", "incident_response", "ai_automation"],
+    "secops-siem": ["incident_response", "iam_governance", "edge_email_oauth", "secops_siem", "fargate_vpc_endpoints", "ai_automation"],
+    "ai-automation": ["ai_automation", "incident_response", "fargate_vpc_endpoints", "savings_plans", "iam_governance", "voip_iac"],
+    "devsecops": ["fargate_vpc_endpoints", "savings_plans", "iam_governance", "incident_response", "edge_email_oauth", "logs_elasticache_hygiene", "secops_siem"],
+    "base": ["savings_plans", "fargate_vpc_endpoints", "logs_elasticache_hygiene", "iam_governance", "incident_response", "edge_email_oauth", "ai_automation"]
 }
 
 
@@ -129,33 +129,33 @@ def ensamblar_cv(angulo="finops", idioma="en", custom_headline=None, custom_summ
     bullets_keys = custom_bullets or ORDEN_BULLETS[angulo]
     bullets_md = "\n".join(BULLETS_COLEKTIA[k][idioma] for k in bullets_keys if k in BULLETS_COLEKTIA)
 
-    # Core Skills reordenados según ángulo
+    # Core Skills reordenados según ángulo (100% alineados a perfil/perfil-maestro.md)
     if angulo == "finops":
-        skills_p1 = "**Cloud FinOps & Cost Management:** AWS Cost and Usage Report (CUR), DuckDB (`httpfs`), AWS Cost Explorer, CloudTrail Cost Correlation, Right-Sizing (EKS, ElastiCache, Lambda), VPC Endpoints (NAT Cost Reduction), Savings Plans & Reserved Instances, S3 Lifecycle Policies, Showback/Chargeback, Cloud TCO Analysis, FinOps for AI."
-        skills_p2 = "**AWS Cloud & Security (DevSecOps):** AWS IAM (Least Privilege, ARN/Prefix Scoping, KMS, STS), Amazon GuardDuty, CloudWatch, Container Insights, EventBridge, SNS, Lambda, EKS, ECS/Fargate, ElastiCache, RDS, DynamoDB, S3, Secrets Manager, VPC."
-        skills_p3 = "**Automation, IaC & AI Engineering:** Terraform, Docker, Python (Boto3, CLI Automation, Data Pipelines), SQL, Bash, GitHub Actions, REST APIs, Webhooks, LLMs (Gemini, Claude, GPT-4o, Internal RAG Assistants)."
-        skills_p4 = "**SIEM & Observability:** Wazuh SIEM (4.14.x), OpenSearch, Bitdefender (EDR), incident.io, Prometheus, Grafana, FluentBit, Linux Security (UFW, rsyslog, logrotate)."
+        skills_p1 = "**Cloud FinOps & Cost Management:** FinOps Certified Practitioner (FOCP), AWS Cost Explorer, Compute Savings Plans, Multi-Account Cost Governance, ECS Fargate / ElastiCache Right-Sizing, VPC Endpoints (NAT Traffic Reduction), CloudWatch Logs Optimization, S3/Athena & Bedrock Cost Diagnostics, Billing Partner Evaluation."
+        skills_p2 = "**AWS Cloud & IAM Governance:** AWS Organizations, IAM Identity Center, AWS IAM (Least Privilege, MFA, Cross-Account), KMS, Secrets Manager, CloudWatch, CloudTrail, EventBridge, SNS, Lambda, ECS/Fargate, ElastiCache, RDS (MySQL), DynamoDB, AWS Glue, S3, SES, NLB."
+        skills_p3 = "**Security, Observability & Edge:** Amazon GuardDuty, incident.io, Cloudflare WAF & Transform Rules, AWS WAF, Wazuh SIEM, Bitdefender EDR, Action1, Fleet (osquery), pfSense, SFTPGo, DKIM/SPF, OAuth Compliance (Google CASA / MS Graph)."
+        skills_p4 = "**Automation, IaC & AI Engineering:** Python (Boto3, Automation), Bash, SQL, Terraform, Ansible, n8n, LLMs (GPT-4o, Gemini RAG Prototype), REST APIs, Linux."
     elif angulo == "secops-siem":
-        skills_p1 = "**SIEM, Observability & Endpoint Security:** Wazuh SIEM (4.14.x Manager/Indexer/Dashboard/Agents, Custom Rules, FIM), OpenSearch (ISM Policies), Bitdefender (EDR/XDR), Action1, Fleet, incident.io, Linux Security (UFW, SSH Hardening, rsyslog, logrotate), Prometheus, Grafana."
-        skills_p2 = "**AWS Cloud & Security (DevSecOps):** AWS IAM (Least Privilege, ARN/Prefix Scoping, KMS, STS), Amazon GuardDuty, CloudWatch, EventBridge, SNS, Lambda, Secrets Manager, VPC Endpoints, EKS, ECS, S3."
-        skills_p3 = "**Cloud FinOps & Cost Management:** AWS Cost Explorer, DuckDB, CloudTrail Correlation, Right-Sizing, Savings Plans, Showback/Chargeback."
-        skills_p4 = "**Automation, IaC & AI Engineering:** Terraform, Docker, Python (Boto3), SQL, Bash, GitHub Actions, REST APIs, LLMs (Internal Security RAG)."
+        skills_p1 = "**Cloud Security, SecOps & Edge:** Amazon GuardDuty, AWS IAM & IAM Identity Center (Least Privilege, MFA), AWS Organizations, KMS, Secrets Manager, Cloudflare WAF & Transform Rules, AWS WAF, AWS SES (Easy DKIM 2048-bit), Mailgun (SPF/DKIM), SFTPGo (AWS NLB + Proxy Protocol), OAuth Compliance (Google CASA / Microsoft Graph)."
+        skills_p2 = "**SIEM, EDR & Incident Automation:** Wazuh SIEM, Bitdefender (EDR/XDR), Action1 (MDM/RMM), Fleet (osquery), pfSense / pfBlockerNG, incident.io, EventBridge, SNS, CloudWatch, CloudTrail, Ethical Phishing & Patch Auditing."
+        skills_p3 = "**Cloud FinOps & AWS Infrastructure:** FinOps Certified Practitioner (FOCP), AWS Cost Explorer, Compute Savings Plans, VPC Endpoints, ECS/Fargate, ElastiCache, RDS, Lambda, S3."
+        skills_p4 = "**Automation & AI Engineering:** Python (Boto3), Bash, SQL, Terraform, Ansible, n8n, LLMs (GPT-4o, Gemini RAG Prototype), Linux."
     elif angulo == "ai-automation":
-        skills_p1 = "**AI Engineering & Automation:** Python (Boto3, Async, Data Pipelines), LLMs (Claude, GPT-4o, Gemini), RAG Architecture (Embeddings, Vector Search), n8n, REST APIs, Webhooks, EventBridge Automation, Prompt Engineering."
-        skills_p2 = "**AWS Cloud Infrastructure:** AWS Lambda, CloudWatch, EventBridge, SNS, S3, ECS/Fargate, ElastiCache, RDS, DynamoDB, VPC, IAM."
-        skills_p3 = "**Cloud FinOps & Cost Optimization:** FinOps for AI, AWS Cost Explorer, DuckDB, Right-Sizing, Savings Plans."
-        skills_p4 = "**Observability & Security:** incident.io, Wazuh SIEM, Linux, GitHub Actions, Docker, Terraform."
+        skills_p1 = "**AI Automation & Workflows:** Python (Boto3, Automation), LLMs (GPT-4o, Google Gemini RAG Prototype), n8n, REST APIs, Webhooks, EventBridge, SNS, CloudWatch, BI Data Pipelines."
+        skills_p2 = "**AWS Cloud & FinOps:** FinOps Certified Practitioner (FOCP), AWS Organizations, IAM, Lambda, ECS/Fargate, VPC Endpoints, Cost Explorer, Compute Savings Plans, Amazon Bedrock Cost Analysis, S3, DynamoDB, RDS."
+        skills_p3 = "**Observability, Security & IaC:** incident.io, Amazon GuardDuty, Terraform, Ansible, Cloudflare WAF, Wazuh SIEM, Linux, Bash, SQL."
+        skills_p4 = "**Telephony / VoIP:** Asterisk/PJSIP, Kamailio, Twilio, DIDWW, Voximplant, WhatsApp Business API."
     else:
-        skills_p1 = "**Cloud FinOps & Cost Management:** AWS Cost and Usage Report (CUR), DuckDB (`httpfs`), AWS Cost Explorer, CloudTrail Cost Correlation, Right-Sizing (EKS, ElastiCache, Lambda), VPC Endpoints, Savings Plans, Showback/Chargeback."
-        skills_p2 = "**AWS Cloud & Security (DevSecOps):** AWS IAM (Least Privilege, KMS, STS), Amazon GuardDuty, CloudWatch, Container Insights, EventBridge, SNS, Lambda, EKS, ECS/Fargate, ElastiCache, RDS, S3, VPC."
-        skills_p3 = "**SIEM, Observability & Endpoint Security:** Wazuh SIEM (4.14.x), OpenSearch (ISM Policies), Bitdefender (EDR), incident.io, Linux Security."
-        skills_p4 = "**Automation, IaC & AI Engineering:** Terraform, Docker, Python (Boto3), SQL, Bash, GitHub Actions, REST APIs, LLMs (RAG Workflows)."
+        skills_p1 = "**AWS Cloud & DevSecOps:** AWS Organizations, IAM Identity Center, AWS IAM (Least Privilege, MFA), Amazon GuardDuty, KMS, Secrets Manager, CloudWatch, CloudTrail, EventBridge, SNS, VPC Endpoints, ECS/Fargate, ElastiCache, RDS, S3, NLB."
+        skills_p2 = "**Cloud FinOps & Cost Management:** FinOps Certified Practitioner (FOCP), AWS Cost Explorer, Compute Savings Plans, Right-Sizing (ElastiCache, Logs, Fargate), NAT Traffic Optimization, EBS Hygiene."
+        skills_p3 = "**SecOps, Edge & Incident Response:** incident.io, Cloudflare WAF, AWS WAF, AWS SES (DKIM 2048-bit), SFTPGo, Wazuh SIEM, Bitdefender EDR, Action1, Fleet (osquery), pfSense."
+        skills_p4 = "**Automation, IaC & AI Engineering:** Python (Boto3), Bash, SQL, Terraform, Ansible, n8n, LLMs (GPT-4o, Gemini RAG Prototype), Linux."
 
     hoy = datetime.date.today().strftime("%Y-%m-%d")
 
     if idioma == "en":
         exp_header = "## PROFESSIONAL EXPERIENCE"
-        role_header = "### **Colektia** — *DevSecOps & Cloud FinOps Engineer*"
+        role_header = "### **Colektia** — *DevSecOps & Cloud FinOps Engineer (May 2026 – Present) | Previously: Cybersecurity, AI & Automation Engineer (2024 – Apr 2026)*"
         role_sub = "*Santiago, Chile (100% Remote) | 2024 – Present*"
         trollbox_title = "### **Trollbox Agency** — *Support & Security Escalation Specialist (Crypto Exchange)*"
         trollbox_sub = "*100% Remote | 2021 – 2023*"
@@ -164,16 +164,16 @@ def ensamblar_cv(angulo="finops", idioma="en", custom_headline=None, custom_summ
         freelance_sub = "*100% Remote | 2019 – 2023*"
         freelance_bullet = "- Executed bilingual technical translation and software localization for digital products and distributed engineering teams."
         edu_header = "## EDUCATION & CERTIFICATIONS"
-        edu_1 = "- **B.S. in Computer & Information Engineering (Ingeniería en Computación e Informática)** — Universidad Andrés Bello (UNAB) (2023 – 2026)"
-        edu_2 = "- **B.A. in English–Spanish Translation & Interpreting** — Instituto Profesional EATRI (2015 – 2019)"
+        edu_1 = "- **B.S. in Computer & Information Engineering (Ingeniería en Computación e Informática)** — Universidad Andrés Bello (UNAB) (Graduated May 2026)"
+        edu_2 = "- **Professional Degree in English–Spanish Translation & Interpreting** — Instituto Profesional EATRI (2015 – 2019)"
         edu_3 = "- **Programming Analyst Diploma (Analista Programador)** — INACAP (2010 – 2014)"
-        certs = "- **Certifications:** **FinOps Certified Practitioner (FOCP)** *(FinOps Foundation — Certified, Nov 2026)*, **Google Cybersecurity Certificate**, **Google Data Analytics Certificate**, **IBM AI Developer Certificate** | **AWS Certified Solutions Architect – Associate (SAA-C03)** *(In Progress Q1 2027)*"
+        certs = "- **Certifications:** **FinOps Certified Practitioner (FOCP)** *(FinOps Foundation / Linux Foundation — Certified, Nov 2026)*, **Google Cybersecurity Certificate**, **Google Data Analytics Certificate**, **IBM AI Developer Certificate**"
         langs = "- **Languages:** **English (C1 Certified — Fluent in live technical & vendor negotiations)**, **Spanish (Native)**"
         sec_skills = "## CORE TECHNICAL SKILLS"
         sec_summary = "## PROFESSIONAL SUMMARY"
     else:
         exp_header = "## EXPERIENCIA PROFESIONAL"
-        role_header = "### **Colektia** — *Ingeniero DevSecOps & Cloud FinOps*"
+        role_header = "### **Colektia** — *Ingeniero DevSecOps & Cloud FinOps (May 2026 – Presente) | Previo: Ingeniero de Ciberseguridad, IA y Automatización (2024 – Abr 2026)*"
         role_sub = "*Santiago, Chile (100% Remoto) | 2024 – Presente*"
         trollbox_title = "### **Trollbox Agency** — *Especialista de Soporte & Escalamiento de Seguridad (Crypto)*"
         trollbox_sub = "*100% Remoto | 2021 – 2023*"
@@ -182,10 +182,10 @@ def ensamblar_cv(angulo="finops", idioma="en", custom_headline=None, custom_summ
         freelance_sub = "*100% Remoto | 2019 – 2023*"
         freelance_bullet = "- Traducción técnica bilingüe y localización de software para productos digitales y equipos de ingeniería distribuidos."
         edu_header = "## EDUCACIÓN & CERTIFICACIONES"
-        edu_1 = "- **Ingeniería en Computación e Informática** — Universidad Andrés Bello (UNAB) (2023 – 2026)"
+        edu_1 = "- **Ingeniería en Computación e Informática** — Universidad Andrés Bello (UNAB) (Titulación: Mayo 2026)"
         edu_2 = "- **Traducción e Interpretación Inglés–Español** — Instituto Profesional EATRI (2015 – 2019)"
         edu_3 = "- **Analista Programador** — INACAP (2010 – 2014)"
-        certs = "- **Certificaciones:** **FinOps Certified Practitioner (FOCP)** *(FinOps Foundation — Certificado, Nov 2026)*, **Google Cybersecurity Certificate**, **Google Data Analytics Certificate**, **IBM AI Developer Certificate** | **AWS Certified Solutions Architect – Associate (SAA-C03)** *(En preparación Q1 2027)*"
+        certs = "- **Certificaciones:** **FinOps Certified Practitioner (FOCP)** *(FinOps Foundation / Linux Foundation — Certificado, Nov 2026)*, **Google Cybersecurity Certificate**, **Google Data Analytics Certificate**, **IBM AI Developer Certificate**"
         langs = "- **Idiomas:** **Inglés (C1 Certificado — Negociaciones técnicas fluidas)**, **Español (Nativo)**"
         sec_skills = "## COMPETENCIAS TÉCNICAS PRINCIPALES"
         sec_summary = "## RESUMEN PROFESIONAL"

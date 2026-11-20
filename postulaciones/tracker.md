@@ -8,13 +8,13 @@
 
 | Métrica | Total |
 | :--- | :---: |
-| Ofertas registradas | 126 |
-| Activas (no descartadas/rechazadas) | 15 |
-| 🔥 Prioridad alta activas | 15 |
+| Ofertas registradas | 127 |
+| Activas (no descartadas/rechazadas) | 16 |
+| 🔥 Prioridad alta activas | 16 |
 | ⚠️ Stretch activas | 0 |
 | 🔍 Evaluada | 0 |
 | 📄 CV Generado | 1 |
-| 🚀 Postulado | 14 |
+| 🚀 Postulado | 15 |
 | 💬 Entrevista HR/Screening | 0 |
 | 🛠️ Entrevista Técnica | 0 |
 | 🏆 Oferta | 0 |
@@ -36,6 +36,7 @@
 | [2026-11-17--taskenzo-ai-implementation-automation-engineer](../ofertas/2026-11-17/taskenzo-ai-implementation-automation-engineer.md) | Taskenzo / Purple | AI Implementation & Automation Engineer (Remote / LATAM Only) | 🚀 Postulado | 2026-11-19 | 0 |  | [taskenzo-ai-implementation-automation-engineer](../cvs-generados/2026-11-19/cv-felipe-vergara-taskenzo-ai-implementation-automation-engineer.md) |
 | [2026-11-19--bc-tecnologia-devops-senior-aws](../ofertas/2026-11-19/bc-tecnologia-devops-senior-aws.md) | BC Tecnología | DevOps Senior – AWS (LATAM) | 🚀 Postulado | 2026-11-19 | 0 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
 | [2026-11-19--dynamic-devs-devops-engineer](../ofertas/2026-11-19/dynamic-devs-devops-engineer.md) | Dynamic Devs | DevOps Engineer | 🚀 Postulado | 2026-11-19 | 0 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
+| [2026-11-19--promarketing-chile-ingeniero-cloud-aws](../ofertas/2026-11-19/promarketing-chile-ingeniero-cloud-aws.md) | Promarketing Chile | Ingeniero Cloud (AWS) | 🚀 Postulado | 2026-11-19 | 0 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
 | [2026-11-19--smu-analista-finops-cloud](../ofertas/2026-11-19/smu-analista-finops-cloud.md) | SMU S.A. | Analista FinOps Cloud | 🚀 Postulado | 2026-11-19 | 0 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
 | [2026-11-19--supabase-finops-data-engineer](../ofertas/2026-11-19/supabase-finops-data-engineer.md) | Supabase | FinOps Data Engineer  | 🚀 Postulado | 2026-11-19 | 0 |  | [supabase-finops-data-engineer](../cvs-generados/2026-11-19/cv-felipe-vergara-supabase-finops-data-engineer.md) |
 | [2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta](../ofertas/2026-11-19/truelogic-mid-level-devops-engineer-global-strategy-consulta.md) | Truelogic | Mid-Level DevOps Engineer - Global Strategy Consultancy (LATAM) | 🚀 Postulado | 2026-11-19 | 0 |  | [truelogic-mid-level-devops-engineer-global-strategy-consulta](../cvs-generados/2026-11-19/cv-felipe-vergara-truelogic-mid-level-devops-engineer-global-strategy-consulta.md) |

@@ -2755,6 +2755,35 @@
       "notas": "Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo)."
     },
     {
+      "id": "2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "id_protocolo": "2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "fecha": "2026-11-19",
+      "empresa": "Promarketing Chile",
+      "cargo": "Ingeniero Cloud (AWS)",
+      "portal": "Get on Board",
+      "url": "https://www.getonbrd.com/jobs/ingeniero-cloud-promarketing-remote",
+      "modalidad": "100% Remoto (Chile)",
+      "idioma": "Español",
+      "salario": "$3,000,000 CLP líquidos/mes",
+      "match_score": 92,
+      "prioridad": "🔥 Prioridad Alta",
+      "estado": "🚀 Postulado",
+      "cv_usado": "cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.html",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "aws",
+        "cloud-engineer",
+        "terraform",
+        "finops",
+        "python-lambda",
+        "iam",
+        "cloudwatch",
+        "networking-vpc"
+      ],
+      "brechas": [],
+      "notas": "Oferta 100% remota en Chile. Pide explícitamente madurez en FinOps y telemetría, seguridad IAM/KMS, Terraform y Python Lambda.\n[2026-11-19] Postulación enviada vía Get on Board con respuestas al cuestionario técnico de AWS"
+    },
+    {
       "id": "2026-11-19--smu-analista-finops-cloud",
       "id_protocolo": "2026-11-19--smu-analista-finops-cloud",
       "fecha": "2026-11-19",

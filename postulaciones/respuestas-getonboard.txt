@@ -117,3 +117,18 @@ $3.000.000 CLP líquidos mensuales (abierto a conversar en el rango de $2.800.00
 Sí, trabajo actualmente como DevSecOps & Cloud FinOps Engineer en Colektia (con disponibilidad para coordinar una transición ordenada con 2 semanas de aviso previo). 
 
 Resido en Santiago de Chile y cuento con total disponibilidad para trabajar en modalidad presencial (o híbrida) según los requerimientos operativos y la ubicación de las oficinas de SMU.
+
+
+======================================================================
+PREGUNTA: ¿Por qué te interesa trabajar en Promarketing?
+======================================================================
+
+Me interesa unirme a Promarketing porque plantean un desafío de ingeniería que va mucho más allá de la operación básica: buscan un rol con criterio técnico y capacidad crítica para evolucionar la arquitectura en AWS, estandarizar la automatización y fomentar una cultura de mejora continua.
+
+Mi perfil y experiencia práctica se alinean directamente con los pilares que buscan fortalecer:
+
+1. Madurez en FinOps y Gasto Inteligente: Como profesional certificado FinOps Certified Practitioner (FOCP), comparto plenamente su visión de que la eficiencia no es solo "apagar lo que no se usa", sino analizar la telemetría en profundidad (CloudWatch, Cost Explorer, CUR) para tomar decisiones arquitectónicas que maximicen el valor de cada recurso en la nube con métricas claras.
+2. Seguridad y Gobernanza Continua: Experiencia en producción administrando entornos multi-cuenta en AWS, aplicando el principio de mínimo privilegio en IAM, gestión centralizada con KMS y Secrets Manager, y asegurando que las mejores prácticas estén integradas desde el diseño de la infraestructura.
+3. Automatización e Infraestructura como Código: Uso de Terraform para aprovisionamiento predecible y desarrollo de scripts y Lambdas en Python para automatizar tareas operativas y flujos de monitoreo.
+
+Además, me motiva enormemente integrarme a una empresa de software chilena con un entorno colaborativo, ágil y de excelencia técnica, donde pueda ser un puente estratégico entre operaciones y desarrollo para construir plataformas altamente disponibles, resilientes y eficientes.

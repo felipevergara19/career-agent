@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Agent — Dashboard &amp; Kanban</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-xl font-bold tracking-tight text-sky-400">Career Agent</span>
+        <span id="badge-pg" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Postgres: ...</span>
+        <span id="badge-neo" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Neo4j: ...</span>
+        <a href="http://localhost:7474" target="_blank" class="text-xs text-sky-400 hover:underline">Abrir Neo4j Browser ↗</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="syncAll()" id="btn-sync" class="px-3 py-1.5 text-sm rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">
+          Sincronizar DB &amp; Grafo
+        </button>
+        <button onclick="runPipeline()" id="btn-pipe" class="px-3 py-1.5 text-sm rounded-lg bg-sky-600 hover:bg-sky-500 font-medium">
+          ▶ Ejecutar Pipeline (0 tokens)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <!-- KPIs -->
+    <section class="grid grid-cols-2 md:grid-cols-5 gap-3" id="kpis">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400">Ofertas activas</div><div id="kpi-total" class="text-2xl font-bold mt-1">-</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400">Prioridad Alta</div><div id="kpi-alta" class="text-2xl font-bold text-emerald-400 mt-1">-</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400">CVs Listos</div><div id="kpi-cv" class="text-2xl font-bold text-sky-400 mt-1">-</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400">Postulado</div><div id="kpi-post" class="text-2xl font-bold text-amber-400 mt-1">-</div></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400">Grafo (Nodos / Aristas)</div><div id="kpi-grafo" class="text-lg font-bold text-violet-400 mt-1">-</div></div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="flex flex-wrap items-center gap-3">
+      <input id="search" oninput="renderBoard()" type="text" placeholder="Buscar empresa, rol o keyword..." class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm w-72 focus:outline-none focus:border-sky-500" />
+      <select id="filter-prio" onchange="renderBoard()" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm">
+        <option value="">Todas las prioridades</option>
+        <option value="alta">Alta (&ge;80)</option>
+        <option value="media">Media</option>
+        <option value="stretch">Stretch</option>
+      </select>
+      <span id="status-msg" class="text-xs text-slate-400 ml-auto"></span>
+    </section>
+
+    <!-- Kanban -->
+    <section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4" id="board"></section>
+  </main>
+
+  <script>
+    const COLS = [
+      { key: "evaluada", label: "Evaluada" },
+      { key: "cv_generado", label: "CV Listo" },
+      { key: "postulado", label: "Postulado" },
+      { key: "entrevista_hr", label: "Entrevista HR" },
+      { key: "entrevista_tecnica", label: "Técnica / Oferta" },
+    ];
+    let OFERTAS = [];
+
+    async function loadHealth() {
+      const r = await fetch("/api/health").then(x => x.json());
+      const pg = document.getElementById("badge-pg");
+      const neo = document.getElementById("badge-neo");
+      pg.textContent = `Postgres: ${r.postgres ? "ON" : "OFF"}`;
+      pg.className = `text-xs px-2 py-0.5 rounded-full ${r.postgres ? "bg-emerald-950 text-emerald-300 border border-emerald-800" : "bg-rose-950 text-rose-300"}`;
+      neo.textContent = `Neo4j: ${r.neo4j ? "ON" : "OFF"}`;
+      neo.className = `text-xs px-2 py-0.5 rounded-full ${r.neo4j ? "bg-emerald-950 text-emerald-300 border border-emerald-800" : "bg-rose-950 text-rose-300"}`;
+    }
+
+    async function loadData() {
+      const [ofertas, grafo] = await Promise.all([
+        fetch("/api/ofertas").then(x => x.json()),
+        fetch("/api/grafo/stats").then(x => x.json()),
+      ]);
+      OFERTAS = ofertas;
+      const activas = ofertas.filter(o => !["descartada", "rechazada"].includes(o.estado));
+      document.getElementById("kpi-total").textContent = activas.length;
+      document.getElementById("kpi-alta").textContent = activas.filter(o => o.prioridad === "alta").length;
+      document.getElementById("kpi-cv").textContent = activas.filter(o => o.estado === "cv_generado").length;
+      document.getElementById("kpi-post").textContent = activas.filter(o => o.estado === "postulado").length;
+      document.getElementById("kpi-grafo").textContent = `${grafo.nodos} / ${grafo.aristas}`;
+      renderBoard();
+    }
+
+    function cvPdfUrl(cvPath) {
+      if (!cvPath) return null;
+      return "/api/files/" + cvPath.replace(/\.md$/, ".pdf");
+    }
+
+    function renderBoard() {
+      const q = document.getElementById("search").value.toLowerCase();
+      const prio = document.getElementById("filter-prio").value;
+      const filtered = OFERTAS.filter(o => {
+        if (["descartada", "rechazada"].includes(o.estado)) return false;
+        if (prio && o.prioridad !== prio) return false;
+        if (q && !`${o.empresa} ${o.cargo} ${(o.keywords || []).join(" ")}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const board = document.getElementById("board");
+      board.innerHTML = "";
+      for (const col of COLS) {
+        const items = filtered.filter(o => col.key === "entrevista_tecnica"
+          ? ["entrevista_tecnica", "oferta"].includes(o.estado)
+          : o.estado === col.key);
+
+        const colEl = document.createElement("div");
+        colEl.className = "bg-slate-900/60 border border-slate-800 rounded-xl p-3 flex flex-col gap-3 min-h-[320px]";
+        colEl.innerHTML = `<div class="flex justify-between items-center border-b border-slate-800 pb-2">
+          <span class="text-sm font-semibold">${col.label}</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">${items.length}</span>
+        </div>`;
+
+        for (const o of items.slice(0, 25)) {
+          const pdf = cvPdfUrl(o.cv);
+          const scoreColor = (o.match_score || 0) >= 80 ? "text-emerald-400" : "text-amber-400";
+          const card = document.createElement("div");
+          card.className = "bg-slate-950 border border-slate-800 rounded-lg p-3 space-y-2 hover:border-slate-600 transition";
+          card.innerHTML = `
+            <div class="flex justify-between items-start gap-2">
+              <div class="text-xs font-semibold text-sky-400 truncate">${o.empresa}</div>
+              <div class="text-xs font-bold ${scoreColor}">${o.match_score ?? "-"}%</div>
+            </div>
+            <div class="text-sm font-medium leading-snug">${o.cargo}</div>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${o.url ? `<a href="${o.url}" target="_blank" class="text-[11px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800 hover:bg-sky-900">Postular ↗</a>` : ""}
+              ${pdf ? `<a href="${pdf}" target="_blank" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 hover:bg-emerald-900">Ver CV PDF</a>` : ""}
+            </div>
+            <select onchange="mover('${o.id}', this.value)" class="w-full mt-1 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300">
+              <option value="">Mover a...</option>
+              <option value="postulado">Postulado</option>
+              <option value="entrevista_hr">Entrevista HR</option>
+              <option value="entrevista_tecnica">Entrevista Técnica</option>
+              <option value="oferta">Oferta</option>
+              <option value="descartada">Descartar</option>
+            </select>
+          `;
+          colEl.appendChild(card);
+        }
+        board.appendChild(colEl);
+      }
+    }
+
+    async function mover(id, estado) {
+      if (!estado) return;
+      const body = { estado };
+      if (estado === "descartada") body.motivo = "Descartada desde Dashboard";
+      document.getElementById("status-msg").textContent = `Moviendo ${id} → ${estado}...`;
+      const r = await fetch(`/api/ofertas/${encodeURIComponent(id)}/mover`, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+      });
+      if (!r.ok) alert("Error al mover: " + await r.text());
+      await loadData();
+      document.getElementById("status-msg").textContent = "Actualizado";
+    }
+
+    async function syncAll() {
+      document.getElementById("status-msg").textContent = "Sincronizando estado, grafo, Postgres y Neo4j...";
+      await fetch("/api/sync", { method: "POST" });
+      await Promise.all([loadHealth(), loadData()]);
+      document.getElementById("status-msg").textContent = "Sincronización completa";
+    }
+
+    async function runPipeline() {
+      document.getElementById("status-msg").textContent = "Pipeline ATS en ejecución...";
+      await fetch("/api/pipeline/run", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({})
+      });
+      const timer = setInterval(async () => {
+        const s = await fetch("/api/pipeline/status").then(x => x.json());
+        if (!s.running) {
+          clearInterval(timer);
+          await loadData();
+          document.getElementById("status-msg").textContent = `Pipeline finalizado (código ${s.last_exit})`;
+        }
+      }, 3000);
+    }
+
+    loadHealth();
+    loadData();
+  </script>
+</body>
+</html>

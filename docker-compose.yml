@@ -74,6 +74,7 @@ services:
       - ./postulaciones:/app/postulaciones
       - ./entrevistas:/app/entrevistas
       - ./logs:/app/logs
+      - ./.locks:/app/.locks
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8000/api/health || exit 1"]
       interval: 10s

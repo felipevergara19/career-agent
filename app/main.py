@@ -189,9 +189,11 @@ def mover_oferta(oferta_id: str, body: MoverPayload):
 @app.post("/api/ofertas/{oferta_id}/generar-cv")
 def generar_cv_oferta(oferta_id: str):
     res = _run_py("ensamblar_cv.py", "--oferta", oferta_id)
-    if res.returncode != 0:
+    if res.returncode != 0 or "Traceback" in (res.stderr or "") or "PermissionError" in (res.stderr or ""):
         raise HTTPException(status_code=400, detail=res.stderr or res.stdout)
-    _run_py("estado.py", "sincronizar")
+    res_sync = _run_py("estado.py", "sincronizar")
+    if res_sync.returncode != 0:
+        raise HTTPException(status_code=500, detail=res_sync.stderr or res_sync.stdout)
     _sync_dbs_best_effort()
     return {"ok": True, "stdout": res.stdout}
 
@@ -398,7 +400,20 @@ def pipeline_status():
 def serve_file(rel_path: str):
     target = (ROOT / rel_path).resolve()
     allowed_roots = [(ROOT / "cvs-generados").resolve(), (ROOT / "ofertas").resolve()]
-    if not any(str(target).startswith(str(base)) for base in allowed_roots) or not target.is_file():
+    if not any(str(target).startswith(str(base)) for base in allowed_roots):
+        raise HTTPException(status_code=404, detail="Archivo no disponible")
+
+    # Si piden un PDF que aún no fue renderizado pero existe su .md, renderizarlo al vuelo
+    if target.suffix.lower() == ".pdf" and not target.is_file():
+        md_sibling = target.with_suffix(".md")
+        if md_sibling.is_file():
+            render_script = ROOT / ".agents" / "skills" / "adaptador-cv" / "scripts" / "render_cv.py"
+            subprocess.run([sys.executable, str(render_script), str(md_sibling)], cwd=ROOT, capture_output=True)
+        # Fallback al HTML ATS si el PDF aún no existe
+        if not target.is_file() and target.with_suffix(".html").is_file():
+            return FileResponse(target.with_suffix(".html"))
+
+    if not target.is_file():
         raise HTTPException(status_code=404, detail="Archivo no disponible")
     return FileResponse(target)
 

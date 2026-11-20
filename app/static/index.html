@@ -604,10 +604,18 @@
     </div>
 
     <!-- Acciones rápidas -->
-    <div class="flex flex-wrap gap-2">
+    <div class="flex flex-wrap items-center gap-2">
       <a id="d-url" href="#" target="_blank" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">Postular en Portal ↗</a>
       <button onclick="generarCvDrawer()" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white">Generar CV PDF</button>
       <a id="d-pdf-link" href="#" target="_blank" class="hidden px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated hover:bg-zinc-800 hairline text-emerald-300">Abrir PDF ↗</a>
+      <select id="d-move-select" onchange="moverDesdeDrawer(this.value)" class="bg-canvas hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200">
+        <option value="evaluada">Etapa: Evaluada</option>
+        <option value="cv_generado">Etapa: CV Listo</option>
+        <option value="postulado">Etapa: Postulado</option>
+        <option value="entrevista_hr">Etapa: Entrevista HR</option>
+        <option value="entrevista_tecnica">Etapa: Entrevista Técnica</option>
+        <option value="oferta">Etapa: Oferta</option>
+      </select>
       <button onclick="descartarDrawer()" class="ml-auto px-3 py-1.5 text-xs rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-800/60 text-rose-300">Descartar</button>
     </div>
 
@@ -922,6 +930,7 @@
       document.getElementById("d-score").textContent = `Score ${o.match_score ?? "-"}/100 · ${o.prioridad}`;
       document.getElementById("d-evalby").textContent = o.evaluado_por || "";
       document.getElementById("d-url").href = o.url || "#";
+      document.getElementById("d-move-select").value = o.estado || "evaluada";
       document.getElementById("d-resumen-box").textContent = o.resumen_ia || o.notas || "Sin resumen de IA registrado todavía.";
 
       const d = o.desglose || {};
@@ -976,6 +985,18 @@
       SELECTED = null;
       document.getElementById("drawer-backdrop").classList.add("hidden");
       document.getElementById("drawer").classList.add("hidden");
+    }
+
+    async function moverDesdeDrawer(estado) {
+      if (!SELECTED || !estado) return;
+      toast(estado === "cv_generado" ? "Moviendo y preparando CV PDF..." : `Moviendo a ${estado}...`);
+      const r = await fetch(`/api/ofertas/${encodeURIComponent(SELECTED.id)}/mover`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ estado, forzar: true }),
+      });
+      if (!r.ok) return toast("Error al mover: " + await r.text(), "err");
+      await loadData();
+      toast(`Movida a ${estado}`, "ok");
     }
 
     async function generarCvDrawer() {

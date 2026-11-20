@@ -205,7 +205,7 @@ def oferta_grafo(oferta_id: str):
                     dict(r)
                     for r in session.run(
                         """
-                        MATCH (o:Oferta {id: $oid})-[:REQUIERE_SKILL]->(s:Skill)<-[:USA_SKILL]-(l:Logro)
+                        MATCH (o:Oferta {id: $oid})-[:REQUIERE_SKILL]->(s:Skill)<-[:DEMUESTRA_SKILL]-(l:Logro)
                         RETURN l.id AS id, l.titulo AS titulo, l.ahorro AS ahorro,
                                l.angulo AS angulo, collect(DISTINCT s.nombre) AS skills_match
                         ORDER BY size(skills_match) DESC LIMIT 6
@@ -218,7 +218,7 @@ def oferta_grafo(oferta_id: str):
                     for r in session.run(
                         """
                         MATCH (o:Oferta {id: $oid})-[:REQUIERE_SKILL]->(s:Skill)
-                        WHERE NOT (:Logro)-[:USA_SKILL]->(s)
+                        WHERE NOT (:Logro)-[:DEMUESTRA_SKILL]->(s)
                         RETURN DISTINCT s.nombre AS skill LIMIT 10
                         """,
                         oid=f"oferta:{oferta_id}",
@@ -255,8 +255,8 @@ def grafo_stats():
                     {"skill": r["skill"], "demanda": r["demanda"]}
                     for r in session.run(
                         """
-                        MATCH (:Oferta)-[:REQUIERE_SKILL]->(s:Skill)<-[:USA_SKILL]-(:Logro)
-                        RETURN s.nombre AS skill, count(DISTINCT s) + count(*) AS demanda
+                        MATCH (o:Oferta)-[:REQUIERE_SKILL]->(s:Skill)<-[:DEMUESTRA_SKILL]-(:Logro)
+                        RETURN s.nombre AS skill, count(DISTINCT o) AS demanda
                         ORDER BY demanda DESC LIMIT 8
                         """
                     )
@@ -266,7 +266,7 @@ def grafo_stats():
                     for r in session.run(
                         """
                         MATCH (o:Oferta)-[:REQUIERE_SKILL]->(s:Skill)
-                        WHERE NOT (:Logro)-[:USA_SKILL]->(s)
+                        WHERE NOT (:Logro)-[:DEMUESTRA_SKILL]->(s)
                         RETURN s.nombre AS skill, count(DISTINCT o) AS demanda
                         ORDER BY demanda DESC LIMIT 8
                         """

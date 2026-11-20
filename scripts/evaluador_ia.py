@@ -196,7 +196,7 @@ def consultar_grafo_contexto(texto_oferta: str) -> list[dict]:
                         return []
                     rows = session.run(
                         """
-                        MATCH (l:Logro)-[:USA_SKILL]->(s:Skill)
+                        MATCH (l:Logro)-[:DEMUESTRA_SKILL]->(s:Skill)
                         WHERE toLower(s.nombre) IN $skills
                         RETURN l.id AS id, l.titulo AS titulo, l.ahorro AS ahorro,
                                l.angulo AS angulo, collect(DISTINCT s.nombre) AS skills_match

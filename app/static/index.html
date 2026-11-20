@@ -363,16 +363,16 @@
           <div class="bg-canvas hairline rounded-lg p-3 space-y-1.5">
             <div class="flex justify-between text-[11px] text-zinc-400 font-sans">
               <span>Ver tu perfil, logros y skills conectados</span>
-              <button onclick="copyText('MATCH p=(:Perfil)-[]->(:Logro)-[:USA_SKILL]->(:Skill) RETURN p LIMIT 60')" class="text-indigo-400 hover:underline">Copiar</button>
+              <button onclick="copyText('MATCH p=(:Perfil)-[]->(:Logro)-[:DEMUESTRA_SKILL]->(:Skill) RETURN p LIMIT 60')" class="text-indigo-400 hover:underline">Copiar</button>
             </div>
-            <code class="text-violet-300 block">MATCH p=(:Perfil)-[]->(:Logro)-[:USA_SKILL]->(:Skill) RETURN p LIMIT 60</code>
+            <code class="text-violet-300 block">MATCH p=(:Perfil)-[]->(:Logro)-[:DEMUESTRA_SKILL]->(:Skill) RETURN p LIMIT 60</code>
           </div>
           <div class="bg-canvas hairline rounded-lg p-3 space-y-1.5">
             <div class="flex justify-between text-[11px] text-zinc-400 font-sans">
               <span>Top skills que faltan en tus logros</span>
-              <button onclick="copyText('MATCH (o:Oferta)-[:REQUIERE_SKILL]->(s:Skill) WHERE NOT (:Logro)-[:USA_SKILL]->(s) RETURN s.nombre, count(DISTINCT o) AS ofertas ORDER BY ofertas DESC LIMIT 15')" class="text-indigo-400 hover:underline">Copiar</button>
+              <button onclick="copyText('MATCH (o:Oferta)-[:REQUIERE_SKILL]->(s:Skill) WHERE NOT (:Logro)-[:DEMUESTRA_SKILL]->(s) RETURN s.nombre, count(DISTINCT o) AS ofertas ORDER BY ofertas DESC LIMIT 15')" class="text-indigo-400 hover:underline">Copiar</button>
             </div>
-            <code class="text-rose-300 block">MATCH (o:Oferta)-[:REQUIERE_SKILL]->(s:Skill) WHERE NOT (:Logro)-[:USA_SKILL]->(s) RETURN s.nombre, count(DISTINCT o) AS ofertas ORDER BY ofertas DESC LIMIT 15</code>
+            <code class="text-rose-300 block">MATCH (o:Oferta)-[:REQUIERE_SKILL]->(s:Skill) WHERE NOT (:Logro)-[:DEMUESTRA_SKILL]->(s) RETURN s.nombre, count(DISTINCT o) AS ofertas ORDER BY ofertas DESC LIMIT 15</code>
           </div>
         </div>
       </div>

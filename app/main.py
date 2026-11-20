@@ -47,6 +47,26 @@ class AnalizarUrlPayload(BaseModel):
     guardar: bool = True
 
 
+class ConfigIAPayload(BaseModel):
+    AI_PROVIDER: str | None = None
+    GEMINI_API_KEY: str | None = None
+    GEMINI_MODEL: str | None = None
+    ANTHROPIC_API_KEY: str | None = None
+    ANTHROPIC_MODEL: str | None = None
+    OPENAI_API_KEY: str | None = None
+    OPENAI_MODEL: str | None = None
+    OLLAMA_URL: str | None = None
+    OLLAMA_MODEL: str | None = None
+
+
+def _mask_key(val: str | None) -> str:
+    if not val:
+        return ""
+    if len(val) <= 10:
+        return "••••"
+    return f"{val[:5]}...{val[-4:]}"
+
+
 def _run_py(script: str, *args: str) -> subprocess.CompletedProcess:
     return subprocess.run(
         [sys.executable, str(ROOT / "scripts" / script), *args],
@@ -379,3 +399,34 @@ def serve_file(rel_path: str):
     if not any(str(target).startswith(str(base)) for base in allowed_roots) or not target.is_file():
         raise HTTPException(status_code=404, detail="Archivo no disponible")
     return FileResponse(target)
+
+
+@app.get("/api/config/ia")
+def get_config_ia():
+    evaluador_ia.cargar_config_ia_local()
+    prov = evaluador_ia.detectar_proveedor_ia()
+    return {
+        "activo": prov,
+        "AI_PROVIDER": os.environ.get("AI_PROVIDER", ""),
+        "GEMINI_API_KEY": _mask_key(os.environ.get("GEMINI_API_KEY")),
+        "GEMINI_MODEL": os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
+        "ANTHROPIC_API_KEY": _mask_key(os.environ.get("ANTHROPIC_API_KEY")),
+        "ANTHROPIC_MODEL": os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5"),
+        "OPENAI_API_KEY": _mask_key(os.environ.get("OPENAI_API_KEY")),
+        "OPENAI_MODEL": os.environ.get("OPENAI_MODEL", "gpt-4o-mini"),
+        "OLLAMA_URL": os.environ.get("OLLAMA_URL", ""),
+        "OLLAMA_MODEL": os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"),
+        "has_perfil": (ROOT / "perfil" / "perfil-maestro.md").is_file(),
+        "has_preferencias": (ROOT / "perfil" / "preferencias.md").is_file(),
+    }
+
+
+@app.post("/api/config/ia")
+def save_config_ia(body: ConfigIAPayload):
+    evaluador_ia.guardar_config_ia_local(body.model_dump(exclude_none=True))
+    return {"ok": True, "activo": evaluador_ia.detectar_proveedor_ia()}
+
+
+@app.post("/api/config/ia/test")
+def test_config_ia():
+    return evaluador_ia.probar_conexion_ia()

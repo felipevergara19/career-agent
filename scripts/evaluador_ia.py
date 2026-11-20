@@ -34,22 +34,130 @@ ROOT = Path(__file__).resolve().parent.parent
 PERFIL_PATH = ROOT / "perfil" / "perfil-maestro.md"
 PREF_PATH = ROOT / "perfil" / "preferencias.md"
 GRAFO_JSON = ROOT / "postulaciones" / "grafo_conocimiento.json"
+AI_CONFIG_PATH = ROOT / "postulaciones" / ".ai-config.json"
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"}
 
+ENV_KEYS_MAP = [
+    "AI_PROVIDER",
+    "GEMINI_API_KEY",
+    "GEMINI_MODEL",
+    "ANTHROPIC_API_KEY",
+    "ANTHROPIC_MODEL",
+    "OPENAI_API_KEY",
+    "OPENAI_MODEL",
+    "OLLAMA_URL",
+    "OLLAMA_MODEL",
+]
+
+
+def cargar_config_ia_local() -> dict:
+    """Carga configuración guardada desde la UI (postulaciones/.ai-config.json)
+    y la inyecta en os.environ si tiene valores definidos."""
+    if not AI_CONFIG_PATH.is_file():
+        return {}
+    try:
+        cfg = json.loads(AI_CONFIG_PATH.read_text(encoding="utf-8"))
+        for k in ENV_KEYS_MAP:
+            v = cfg.get(k)
+            if isinstance(v, str) and v.strip():
+                os.environ[k] = v.strip()
+        return cfg
+    except Exception:
+        return {}
+
+
+def guardar_config_ia_local(updates: dict) -> dict:
+    """Guarda configuración de API keys en postulaciones/.ai-config.json (chmod 600, gitignored)."""
+    actual = {}
+    if AI_CONFIG_PATH.is_file():
+        try:
+            actual = json.loads(AI_CONFIG_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            actual = {}
+
+    for k in ENV_KEYS_MAP:
+        if k not in updates:
+            continue
+        val = (updates.get(k) or "").strip()
+        # Si es un valor enmascarado del frontend, conservar el valor anterior
+        if "..." in val and k.endswith("_KEY"):
+            continue
+        if val == "__CLEAR__":
+            actual.pop(k, None)
+            os.environ.pop(k, None)
+        elif val:
+            actual[k] = val
+            os.environ[k] = val
+
+    AI_CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+    AI_CONFIG_PATH.write_text(json.dumps(actual, indent=2, ensure_ascii=False), encoding="utf-8")
+    try:
+        os.chmod(AI_CONFIG_PATH, 0o600)
+    except Exception:
+        pass
+    return actual
+
 
 def detectar_proveedor_ia() -> dict:
-    if os.environ.get("GEMINI_API_KEY"):
-        return {"provider": "gemini", "model": os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")}
-    if os.environ.get("ANTHROPIC_API_KEY"):
-        return {"provider": "anthropic", "model": os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5")}
-    if os.environ.get("OPENAI_API_KEY"):
-        return {"provider": "openai", "model": os.environ.get("OPENAI_MODEL", "gpt-4o-mini")}
-    if os.environ.get("OLLAMA_URL"):
-        return {"provider": "ollama", "model": os.environ.get("OLLAMA_MODEL", "qwen2.5:7b")}
-    if shutil.which("agy"):
-        return {"provider": "agy", "model": "agy-cli"}
+    cargar_config_ia_local()
+    preferido = (os.environ.get("AI_PROVIDER") or "").strip().lower()
+
+    candidatos = {
+        "gemini": lambda: bool(os.environ.get("GEMINI_API_KEY")),
+        "anthropic": lambda: bool(os.environ.get("ANTHROPIC_API_KEY")),
+        "openai": lambda: bool(os.environ.get("OPENAI_API_KEY")),
+        "ollama": lambda: bool(os.environ.get("OLLAMA_URL")),
+        "agy": lambda: bool(shutil.which("agy")),
+    }
+    modelos = {
+        "gemini": lambda: os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
+        "anthropic": lambda: os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5"),
+        "openai": lambda: os.environ.get("OPENAI_MODEL", "gpt-4o-mini"),
+        "ollama": lambda: os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"),
+        "agy": lambda: "agy-cli",
+    }
+
+    if preferido in candidatos and candidatos[preferido]():
+        return {"provider": preferido, "model": modelos[preferido]()}
+
+    for name in ("gemini", "anthropic", "openai", "ollama", "agy"):
+        if candidatos[name]():
+            return {"provider": name, "model": modelos[name]()}
     return {"provider": "heuristica", "model": "sin-api-key"}
+
+
+def probar_conexion_ia() -> dict:
+    """Envía un prompt mínimo para verificar que la API key / proveedor activo responde."""
+    import time
+
+    prov = detectar_proveedor_ia()
+    if prov["provider"] == "heuristica":
+        return {
+            "ok": False,
+            "provider": "heuristica",
+            "model": "sin-api-key",
+            "error": "No hay ninguna API key ni CLI configurado. Agrega tu GEMINI_API_KEY arriba.",
+        }
+    t0 = time.time()
+    prompt = 'Responde únicamente con este JSON exacto: {"status": "ok"}'
+    try:
+        if prov["provider"] == "gemini":
+            res = _llamar_gemini(prompt, prov["model"])
+        elif prov["provider"] == "anthropic":
+            res = _llamar_anthropic(prompt, prov["model"])
+        elif prov["provider"] == "openai":
+            res = _llamar_openai(prompt, prov["model"])
+        elif prov["provider"] == "ollama":
+            res = _llamar_ollama(prompt, prov["model"])
+        elif prov["provider"] == "agy":
+            res = _llamar_agy(prompt)
+        else:
+            raise ValueError("Proveedor no soportado")
+        ms = int((time.time() - t0) * 1000)
+        return {"ok": True, "provider": prov["provider"], "model": prov["model"], "latency_ms": ms, "response": res}
+    except Exception as exc:
+        return {"ok": False, "provider": prov["provider"], "model": prov["model"], "error": str(exc)}
 
 
 def strip_html(raw: str) -> str:

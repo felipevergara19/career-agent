@@ -5,3 +5,4 @@ __pycache__/
 .locks/
 logs/
 .env
+postulaciones/.ai-config.json

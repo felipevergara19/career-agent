@@ -3,215 +3,731 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Career Agent — Kanban + GraphRAG</title>
+  <title>Career Agent — Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            canvas: '#09090B',
+            surface: '#111114',
+            elevated: '#18181B',
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    .drop-active { border-color: #38bdf8 !important; background-color: rgba(14, 165, 233, 0.08) !important; }
-    .drop-danger { border-color: #f43f5e !important; background-color: rgba(244, 63, 94, 0.14) !important; }
-    .card-dragging { opacity: 0.45; transform: scale(0.98); }
+    :root {
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+    }
+    body { background: #09090B; color: #FAFAFA; font-feature-settings: "cv02","cv03","cv04","cv11"; }
+    .hairline { border: 1px solid var(--border-subtle); }
+    .hairline-b { border-bottom: 1px solid var(--border-subtle); }
+    .hairline-r { border-right: 1px solid var(--border-subtle); }
+    .hairline-l { border-left: 1px solid var(--border-subtle); }
+    .hairline-t { border-top: 1px solid var(--border-subtle); }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .card-surface {
+      background: #111114;
+      border: 1px solid var(--border-subtle);
+      transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms ease, background-color 150ms ease;
+    }
+    .card-surface:hover { border-color: var(--border-hover); background: #141418; }
+    .drop-active { border-color: rgba(99, 102, 241, 0.75) !important; background: rgba(99, 102, 241, 0.06) !important; }
+    .drop-danger { border-color: rgba(244, 63, 94, 0.85) !important; background: rgba(244, 63, 94, 0.14) !important; color: #FDA4AF !important; }
+    .card-dragging { opacity: 0.4; transform: scale(0.97); }
+    .nav-item { transition: background-color 140ms ease, color 140ms ease; }
+    .nav-active { background: rgba(99, 102, 241, 0.14); color: #FAFAFA; border: 1px solid rgba(99, 102, 241, 0.35); }
+    .nav-idle { color: #A1A1AA; border: 1px solid transparent; }
+    .nav-idle:hover { background: #18181B; color: #FAFAFA; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
-  <!-- Header -->
-  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-30">
-    <div class="max-w-[1440px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="text-lg font-bold tracking-tight text-sky-400">Career Agent</span>
-        <span id="badge-pg" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Postgres: ...</span>
-        <span id="badge-neo" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Neo4j: ...</span>
-        <span id="badge-ia" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">IA: ...</span>
-        <a href="http://localhost:7474" target="_blank" class="text-xs text-violet-400 hover:underline ml-1">Neo4j Browser ↗</a>
-      </div>
+<body class="bg-canvas text-zinc-100 min-h-screen flex antialiased selection:bg-indigo-500/30">
 
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="togglePanel('radar-panel')" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">
-          Radar Neo4j
-        </button>
-        <button onclick="togglePanel('console-panel')" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">
-          Consola
-        </button>
-        <button onclick="syncAll()" id="btn-sync" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">
-          Sincronizar DB
-        </button>
-        <button onclick="runPipeline()" id="btn-pipe" class="px-3 py-1.5 text-xs rounded-lg bg-sky-600 hover:bg-sky-500 font-semibold">
-          ▶ Buscar + Evaluar IA
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-[1440px] mx-auto px-4 py-5 space-y-5">
-    <!-- Barra Analizar URL con IA -->
-    <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center gap-2">
-      <span class="text-xs font-semibold text-sky-400 px-1">Analizar URL con IA + GraphRAG:</span>
-      <input id="url-input" type="url" placeholder="Pega aquí una URL de Get on Board, Greenhouse, Ashby, Lever, etc..."
-             class="flex-1 min-w-[260px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-sky-500" />
-      <button onclick="analizarUrl()" id="btn-url" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500">
-        Evaluar y Guardar
-      </button>
-      <span id="status-msg" class="text-xs text-slate-400 ml-2"></span>
-    </section>
-
-    <!-- Radar de Brechas Neo4j (colapsable) -->
-    <section id="radar-panel" class="hidden bg-slate-900 border border-violet-900/60 rounded-xl p-4 space-y-3">
-      <div class="flex justify-between items-center">
-        <div>
-          <h2 class="text-sm font-bold text-violet-300">Radar de Carrera desde Neo4j (GraphRAG)</h2>
-          <p class="text-xs text-slate-400">Skills más pedidos por tus ofertas vs. cobertura real en tus logros verificados.</p>
+  <!-- Sidebar Navegación (Linear / Vercel style) -->
+  <aside class="w-[240px] shrink-0 bg-surface hairline-r hidden md:flex flex-col justify-between sticky top-0 h-screen">
+    <div>
+      <!-- Brand -->
+      <div class="px-4 h-14 flex items-center gap-2.5 hairline-b">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-inner">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
         </div>
-        <span id="grafo-counts" class="text-xs text-violet-300 font-mono"></span>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-          <div class="text-xs font-semibold text-emerald-400 mb-2">Fortalezas cubiertas por tus logros</div>
-          <div id="radar-cubiertos" class="flex flex-wrap gap-1.5"></div>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-          <div class="text-xs font-semibold text-rose-400 mb-2">Brechas prioritarias (pedidas por ofertas, sin logro aún)</div>
-          <div id="radar-brechas" class="flex flex-wrap gap-1.5"></div>
+        <div class="leading-tight">
+          <div class="text-sm font-semibold tracking-tight text-zinc-50">Career Agent</div>
+          <div class="text-[10px] font-mono text-zinc-500">Command Center v2</div>
         </div>
       </div>
-    </section>
 
-    <!-- Consola en vivo (colapsable) -->
-    <section id="console-panel" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3">
-      <div class="flex justify-between items-center mb-2">
-        <span class="text-xs font-semibold text-sky-400">Consola en vivo del Pipeline</span>
-        <button onclick="togglePanel('console-panel')" class="text-xs text-slate-400 hover:text-white">Cerrar ✕</button>
-      </div>
-      <pre id="console-out" class="text-xs font-mono text-slate-300 max-h-56 overflow-y-auto whitespace-pre-wrap">Listo.</pre>
-    </section>
+      <!-- Nav links -->
+      <nav class="p-3 space-y-1">
+        <div class="px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Operación</div>
 
-    <!-- KPIs + Filtros + Zona Descartar Drag&Drop -->
-    <section class="flex flex-wrap items-center gap-3">
-      <div class="flex gap-2">
-        <div class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs"><span class="text-slate-400">Activas:</span> <strong id="kpi-total" class="text-white">-</strong></div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs"><span class="text-slate-400">Alta:</span> <strong id="kpi-alta" class="text-emerald-400">-</strong></div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs"><span class="text-slate-400">CV Listo:</span> <strong id="kpi-cv" class="text-sky-400">-</strong></div>
-        <div class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs"><span class="text-slate-400">Postulado:</span> <strong id="kpi-post" class="text-amber-400">-</strong></div>
-      </div>
+        <button onclick="showView('kanban')" id="nav-kanban" class="nav-item nav-active w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="15" rx="1"/></svg>
+            Tablero Kanban
+          </span>
+          <span id="nav-count-activas" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-800/90 text-zinc-300 tabular">-</span>
+        </button>
 
-      <input id="search" oninput="renderBoard()" type="text" placeholder="Filtrar empresa, cargo, ubicación..."
-             class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs w-60 focus:outline-none focus:border-sky-500" />
-      <select id="filter-prio" onchange="renderBoard()" class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs">
-        <option value="">Todas las prioridades</option>
-        <option value="alta">Alta (&ge;80)</option>
-        <option value="media">Media (65-79)</option>
-        <option value="stretch">Stretch</option>
-      </select>
-      <select id="filter-angulo" onchange="renderBoard()" class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs">
-        <option value="">Todos los ángulos</option>
-        <option value="finops">FinOps</option>
-        <option value="devsecops">DevSecOps</option>
-        <option value="secops-siem">SecOps / SIEM</option>
-        <option value="ai-automation">AI Automation</option>
-      </select>
+        <button onclick="showView('buscar')" id="nav-buscar" class="nav-item nav-idle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+            Buscar y Analizar
+          </span>
+          <span id="nav-pipe-dot" class="hidden w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+        </button>
 
-      <!-- Zona Drag & Drop para descartar -->
-      <div id="trash-zone"
-           ondragover="onDragOver(event, true)"
-           ondragleave="onDragLeave(event)"
-           ondrop="onDrop(event, 'descartada')"
-           class="ml-auto border border-dashed border-rose-800/80 text-rose-400 rounded-lg px-4 py-1.5 text-xs font-medium transition">
-        🗑 Arrastra aquí para Descartar
-      </div>
-    </section>
+        <button onclick="showView('radar')" id="nav-radar" class="nav-item nav-idle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2 6.2 15.8m7-8.6 4.6 8.6M7.5 18h9"/></svg>
+            Radar Neo4j
+          </span>
+          <span class="font-mono text-[10px] text-violet-400">GraphRAG</span>
+        </button>
 
-    <!-- Tablero Kanban con Drag & Drop -->
-    <section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3.5" id="board"></section>
-  </main>
+        <div class="px-2.5 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Sistema</div>
 
-  <!-- Slide-over Drawer de Detalle de Oferta -->
-  <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-black/60 z-40"></div>
-  <aside id="drawer" class="hidden fixed top-0 right-0 h-full w-full max-w-xl bg-slate-900 border-l border-slate-800 z-50 overflow-y-auto p-5 space-y-5 shadow-2xl">
-    <div class="flex justify-between items-start gap-3 border-b border-slate-800 pb-3">
-      <div>
-        <div id="d-empresa" class="text-xs font-bold uppercase tracking-wider text-sky-400"></div>
-        <h2 id="d-cargo" class="text-lg font-bold leading-tight mt-0.5"></h2>
-        <div id="d-meta" class="text-xs text-slate-400 mt-1"></div>
-      </div>
-      <button onclick="closeDrawer()" class="px-2 py-1 text-slate-400 hover:text-white rounded bg-slate-800">✕</button>
+        <button onclick="showView('config')" id="nav-config" class="nav-item nav-idle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm-3 3v11m0-4h4m-4-3h3"/></svg>
+            API Keys &amp; IA
+          </span>
+          <span id="nav-ia-warn" class="hidden w-2 h-2 rounded-full bg-amber-400" title="Sin API key configurada"></span>
+        </button>
+
+        <button onclick="showView('guia')" id="nav-guia" class="nav-item nav-idle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 16v-4m0-4h.01"/></svg>
+            Cómo Funciona
+          </span>
+        </button>
+      </nav>
     </div>
 
-    <!-- Score + Botones rápidos -->
-    <div class="flex flex-wrap items-center gap-2">
-      <span id="d-score" class="text-sm font-bold px-3 py-1 rounded-lg bg-slate-800"></span>
-      <span id="d-evalby" class="text-[11px] text-slate-400"></span>
-      <div class="w-full flex flex-wrap gap-2 pt-2">
-        <a id="d-url" href="#" target="_blank" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-sky-600 hover:bg-sky-500">Postular en Portal ↗</a>
-        <button id="d-btn-cv" onclick="generarCvDrawer()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-700 hover:bg-emerald-600">Generar CV ahora</button>
-        <a id="d-pdf-link" href="#" target="_blank" class="hidden px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-700 text-emerald-300">Abrir PDF ↗</a>
-        <button onclick="descartarDrawer()" class="ml-auto px-3 py-1.5 text-xs rounded-lg bg-rose-950 hover:bg-rose-900 border border-rose-800 text-rose-300">Descartar</button>
+    <!-- Footer Estado Servicios -->
+    <div class="p-3 hairline-t space-y-2">
+      <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 px-1">Infraestructura</div>
+      <div class="bg-canvas hairline rounded-lg p-2.5 space-y-1.5 text-[11px]">
+        <div class="flex items-center justify-between">
+          <span class="text-zinc-400">PostgreSQL</span>
+          <span id="st-pg" class="flex items-center gap-1.5 font-mono text-zinc-400"><span class="w-1.5 h-1.5 rounded-full bg-zinc-600"></span>...</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-zinc-400">Neo4j Graph</span>
+          <span id="st-neo" class="flex items-center gap-1.5 font-mono text-zinc-400"><span class="w-1.5 h-1.5 rounded-full bg-zinc-600"></span>...</span>
+        </div>
+        <button onclick="showView('config')" class="w-full flex items-center justify-between pt-1 hairline-t text-left hover:text-white">
+          <span class="text-zinc-400">Motor IA</span>
+          <span id="st-ia" class="flex items-center gap-1.5 font-mono text-zinc-400 truncate max-w-[120px]"><span class="w-1.5 h-1.5 rounded-full bg-zinc-600"></span>...</span>
+        </button>
       </div>
-    </div>
-
-    <!-- Resumen IA -->
-    <div id="d-resumen-box" class="bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-slate-300 leading-relaxed"></div>
-
-    <!-- Desglose Rúbrica -->
-    <div id="d-desglose-wrap" class="space-y-2">
-      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Desglose de Rúbrica (0–100)</h3>
-      <div id="d-desglose" class="space-y-1.5 text-xs"></div>
-    </div>
-
-    <!-- Neo4j GraphRAG Logros Match -->
-    <div class="space-y-2">
-      <h3 class="text-xs font-bold uppercase tracking-wider text-violet-400">Logros verificados en Neo4j (GraphRAG)</h3>
-      <div id="d-grafo-logros" class="space-y-1.5 text-xs text-slate-300"></div>
-    </div>
-
-    <!-- Brechas y Keywords -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-      <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-        <div class="text-xs font-semibold text-amber-400 mb-1.5">Brechas / Alertas</div>
-        <ul id="d-brechas" class="list-disc pl-4 space-y-1 text-xs text-slate-300"></ul>
-      </div>
-      <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
-        <div class="text-xs font-semibold text-sky-400 mb-1.5">Keywords ATS</div>
-        <div id="d-keywords" class="flex flex-wrap gap-1"></div>
-      </div>
-    </div>
-
-    <!-- Visor PDF embebido -->
-    <div id="d-pdf-wrap" class="hidden space-y-2">
-      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Vista previa del CV PDF</h3>
-      <iframe id="d-pdf-frame" class="w-full h-[460px] rounded-lg border border-slate-800 bg-white"></iframe>
     </div>
   </aside>
 
+  <!-- Main Viewport -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Mobile Nav -->
+    <div class="md:hidden flex items-center justify-between px-4 h-12 bg-surface hairline-b sticky top-0 z-30">
+      <span class="text-sm font-semibold">Career Agent</span>
+      <div class="flex gap-1.5 text-xs">
+        <button onclick="showView('kanban')" class="px-2 py-1 rounded bg-elevated">Kanban</button>
+        <button onclick="showView('buscar')" class="px-2 py-1 rounded bg-elevated">Buscar</button>
+        <button onclick="showView('radar')" class="px-2 py-1 rounded bg-elevated">Radar</button>
+        <button onclick="showView('config')" class="px-2 py-1 rounded bg-elevated">IA</button>
+        <button onclick="showView('guia')" class="px-2 py-1 rounded bg-elevated">Guía</button>
+      </div>
+    </div>
+
+    <!-- Banner contextual si no hay API key -->
+    <div id="ia-setup-banner" class="hidden bg-indigo-950/50 hairline-b px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-indigo-200">
+        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span><strong>Modo Heurístico activo:</strong> todavía no has configurado una API Key de IA. Agrega una <strong>Gemini API Key (gratuita)</strong> para activar evaluación real con tu rúbrica + GraphRAG.</span>
+      </div>
+      <button onclick="showView('config')" class="px-3 py-1 rounded-md bg-indigo-500 hover:bg-indigo-400 text-white font-medium">
+        Configurar API Key →
+      </button>
+    </div>
+
+    <!-- ======================== VISTA 1: KANBAN ======================== -->
+    <section id="view-kanban" class="p-6 max-w-[1520px] w-full mx-auto space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-semibold tracking-tight text-zinc-50">Tablero de Postulaciones</h1>
+          <p class="text-xs text-zinc-400 mt-0.5">Arrastra tarjetas entre columnas para actualizar el estado. Haz clic en una oferta para ver desglose, GraphRAG y CV PDF.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="syncAll()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated hover:bg-zinc-800 hairline text-zinc-200">
+            Sincronizar DB
+          </button>
+          <button onclick="showView('buscar')" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">
+            + Buscar / Analizar URL
+          </button>
+        </div>
+      </div>
+
+      <!-- Bento KPIs + Filtros -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2 bg-surface hairline rounded-lg px-3 py-1.5 text-xs tabular">
+          <span class="text-zinc-500">Activas</span><strong id="kpi-total" class="font-mono text-zinc-100">-</strong>
+          <span class="text-zinc-700">|</span>
+          <span class="text-zinc-500">Alta</span><strong id="kpi-alta" class="font-mono text-emerald-400">-</strong>
+          <span class="text-zinc-700">|</span>
+          <span class="text-zinc-500">CV Listo</span><strong id="kpi-cv" class="font-mono text-indigo-400">-</strong>
+          <span class="text-zinc-700">|</span>
+          <span class="text-zinc-500">Postulado</span><strong id="kpi-post" class="font-mono text-amber-400">-</strong>
+        </div>
+
+        <div class="relative flex-1 min-w-[220px] max-w-xs">
+          <svg class="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+          <input id="search" oninput="renderBoard()" type="text" placeholder="Buscar empresa, rol o skill... ( / )"
+                 class="w-full bg-surface hairline rounded-lg pl-8 pr-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <select id="filter-prio" onchange="renderBoard()" class="bg-surface hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500">
+          <option value="">Todas las prioridades</option>
+          <option value="alta">Alta (≥80)</option>
+          <option value="media">Media (65–79)</option>
+          <option value="stretch">Stretch</option>
+        </select>
+
+        <select id="filter-angulo" onchange="renderBoard()" class="bg-surface hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-300 focus:outline-none focus:border-indigo-500">
+          <option value="">Todos los ángulos</option>
+          <option value="finops">FinOps</option>
+          <option value="devsecops">DevSecOps</option>
+          <option value="secops-siem">SecOps / SIEM</option>
+          <option value="ai-automation">AI Automation</option>
+        </select>
+
+        <div id="trash-zone"
+             ondragover="onDragOver(event, true)"
+             ondragleave="onDragLeave(event)"
+             ondrop="onDrop(event, 'descartada')"
+             class="ml-auto border border-dashed border-rose-900/70 bg-rose-950/20 text-rose-400 rounded-lg px-3.5 py-1.5 text-xs font-medium flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18m-2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          Soltar para descartar
+        </div>
+      </div>
+
+      <!-- Columnas Kanban -->
+      <div id="board" class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-3.5"></div>
+    </section>
+
+    <!-- ======================== VISTA 2: BUSCAR Y ANALIZAR ======================== -->
+    <section id="view-buscar" class="hidden p-6 max-w-[1280px] w-full mx-auto space-y-6">
+      <div>
+        <h1 class="text-xl font-semibold tracking-tight text-zinc-50">Buscar y Analizar Ofertas</h1>
+        <p class="text-xs text-zinc-400 mt-0.5">Filtra vacantes 100% remotas elegibles desde Chile/LatAm y evalúalas contra tu rúbrica + logros en Neo4j.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Card Analizar URL -->
+        <div class="bg-surface hairline rounded-xl p-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 0 0-5.656 0l-4 4a4 4 0 1 0 5.656 5.656l1.102-1.101m-.758-4.899a4 4 0 0 0 5.656 0l4-4a4 4 0 0 0-5.656-5.656l-1.1 1.1"/></svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-semibold">Analizar URL puntual</h2>
+              <p class="text-xs text-zinc-400">Pega cualquier vacante de Get on Board, Greenhouse, Ashby, Lever o Careers.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="url-input" type="url" placeholder="https://jobs.ashbyhq.com/..."
+                   class="flex-1 bg-canvas hairline rounded-lg px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-500" />
+            <button onclick="analizarUrl()" id="btn-url" class="px-4 py-2 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shrink-0">
+              Evaluar IA
+            </button>
+          </div>
+
+          <div id="url-result" class="hidden bg-canvas hairline rounded-lg p-3.5 space-y-2 text-xs"></div>
+        </div>
+
+        <!-- Card Rastreo Multi-Fuente -->
+        <div class="bg-surface hairline rounded-xl p-5 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+            </div>
+            <div>
+              <h2 class="text-sm font-semibold">Rastreo Multi-Fuente Automático</h2>
+              <p class="text-xs text-zinc-400">Consulta 7 fuentes públicas, aplica filtros duros Chile/Remoto y puntúa con IA.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-zinc-400">
+            <span class="px-2 py-0.5 rounded bg-canvas hairline">Greenhouse</span>
+            <span class="px-2 py-0.5 rounded bg-canvas hairline">Ashby</span>
+            <span class="px-2 py-0.5 rounded bg-canvas hairline">Lever</span>
+            <span class="px-2 py-0.5 rounded bg-canvas hairline text-emerald-400">Get on Board</span>
+            <span class="px-2 py-0.5 rounded bg-canvas hairline">RemoteOK</span>
+            <span class="px-2 py-0.5 rounded bg-canvas hairline">Remotive</span>
+            <span class="px-2 py-0.5 rounded bg-canvas hairline">Himalayas</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Foco técnico</label>
+              <select id="pipe-foco" class="w-full bg-canvas hairline rounded-lg px-2.5 py-2 text-xs text-zinc-200">
+                <option value="">Todos los ángulos</option>
+                <option value="finops">FinOps / AWS Cost</option>
+                <option value="devsecops">DevSecOps / AWS</option>
+                <option value="secops-siem">SecOps / IAM / SIEM</option>
+                <option value="ai-automation">AI Automation</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Tope a evaluar con IA</label>
+              <select id="pipe-max" class="w-full bg-canvas hairline rounded-lg px-2.5 py-2 text-xs text-zinc-200">
+                <option value="5">5 ofertas nuevas (rápido)</option>
+                <option value="12" selected>12 ofertas nuevas</option>
+                <option value="25">25 ofertas nuevas</option>
+              </select>
+            </div>
+          </div>
+
+          <button onclick="runPipeline()" id="btn-pipe" class="w-full py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">
+            ▶ Lanzar Rastreo + Evaluación IA
+          </button>
+        </div>
+      </div>
+
+      <!-- Consola Streaming -->
+      <div class="bg-surface hairline rounded-xl overflow-hidden">
+        <div class="px-4 py-2.5 hairline-b flex items-center justify-between">
+          <div class="flex items-center gap-2 text-xs font-medium text-zinc-300">
+            <span id="console-dot" class="w-2 h-2 rounded-full bg-zinc-600"></span>
+            Registro de ejecución en vivo
+          </div>
+          <span id="console-state" class="text-[11px] font-mono text-zinc-500">Inactivo</span>
+        </div>
+        <pre id="console-out" class="p-4 bg-canvas text-xs font-mono text-zinc-300 max-h-80 overflow-y-auto whitespace-pre-wrap leading-relaxed">Esperando ejecución. Haz clic en "Lanzar Rastreo + Evaluación IA" para comenzar.</pre>
+      </div>
+    </section>
+
+    <!-- ======================== VISTA 3: RADAR NEO4J ======================== -->
+    <section id="view-radar" class="hidden p-6 max-w-[1280px] w-full mx-auto space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-semibold tracking-tight text-zinc-50">Radar de Carrera — Neo4j GraphRAG</h1>
+          <p class="text-xs text-zinc-400 mt-0.5">Relación en vivo entre tus logros verificados, los skills que dominas y lo que demanda el mercado.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="syncAll()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated hover:bg-zinc-800 hairline">Re-sincronizar Grafo</button>
+          <a href="http://localhost:7474" target="_blank" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-violet-600 hover:bg-violet-500 text-white">Abrir Neo4j Browser ↗</a>
+        </div>
+      </div>
+
+      <!-- Bento Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+        <div class="bg-surface hairline rounded-xl p-4"><div class="text-[11px] text-zinc-400">Nodos en Grafo</div><div id="g-nodos" class="text-2xl font-mono font-semibold text-zinc-50 mt-1 tabular">-</div></div>
+        <div class="bg-surface hairline rounded-xl p-4"><div class="text-[11px] text-zinc-400">Conexiones</div><div id="g-aristas" class="text-2xl font-mono font-semibold text-violet-400 mt-1 tabular">-</div></div>
+        <div class="bg-surface hairline rounded-xl p-4"><div class="text-[11px] text-zinc-400">Fuente Activa</div><div id="g-source" class="text-lg font-mono font-semibold text-emerald-400 mt-2 uppercase">-</div></div>
+        <div class="bg-surface hairline rounded-xl p-4"><div class="text-[11px] text-zinc-400">Uso en IA</div><div class="text-xs text-zinc-300 mt-2">Inyecta top 5 logros por oferta</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-surface hairline rounded-xl p-5 space-y-3">
+          <h2 class="text-sm font-semibold text-emerald-400">Fortalezas cubiertas por tus logros</h2>
+          <p class="text-xs text-zinc-400">Skills que piden las ofertas y que ya tienen respaldo verificado en tu Impact Log.</p>
+          <div id="radar-cubiertos" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+        <div class="bg-surface hairline rounded-xl p-5 space-y-3">
+          <h2 class="text-sm font-semibold text-rose-400">Brechas prioritarias de mercado</h2>
+          <p class="text-xs text-zinc-400">Skills muy pedidos por las ofertas donde aún no tienes un logro vinculado en el grafo.</p>
+          <div id="radar-brechas" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Consultas Cypher listas para copiar -->
+      <div class="bg-surface hairline rounded-xl p-5 space-y-3">
+        <h2 class="text-sm font-semibold">Consultas útiles para explorar en Neo4j Browser (<span class="font-mono text-violet-400">localhost:7474</span>)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
+          <div class="bg-canvas hairline rounded-lg p-3 space-y-1.5">
+            <div class="flex justify-between text-[11px] text-zinc-400 font-sans">
+              <span>Ver tu perfil, logros y skills conectados</span>
+              <button onclick="copyText('MATCH p=(:Perfil)-[]->(:Logro)-[:USA_SKILL]->(:Skill) RETURN p LIMIT 60')" class="text-indigo-400 hover:underline">Copiar</button>
+            </div>
+            <code class="text-violet-300 block">MATCH p=(:Perfil)-[]->(:Logro)-[:USA_SKILL]->(:Skill) RETURN p LIMIT 60</code>
+          </div>
+          <div class="bg-canvas hairline rounded-lg p-3 space-y-1.5">
+            <div class="flex justify-between text-[11px] text-zinc-400 font-sans">
+              <span>Top skills que faltan en tus logros</span>
+              <button onclick="copyText('MATCH (o:Oferta)-[:REQUIERE_SKILL]->(s:Skill) WHERE NOT (:Logro)-[:USA_SKILL]->(s) RETURN s.nombre, count(DISTINCT o) AS ofertas ORDER BY ofertas DESC LIMIT 15')" class="text-indigo-400 hover:underline">Copiar</button>
+            </div>
+            <code class="text-rose-300 block">MATCH (o:Oferta)-[:REQUIERE_SKILL]->(s:Skill) WHERE NOT (:Logro)-[:USA_SKILL]->(s) RETURN s.nombre, count(DISTINCT o) AS ofertas ORDER BY ofertas DESC LIMIT 15</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== VISTA 4: CONFIGURACIÓN & API KEYS ======================== -->
+    <section id="view-config" class="hidden p-6 max-w-[960px] w-full mx-auto space-y-6">
+      <div>
+        <h1 class="text-xl font-semibold tracking-tight text-zinc-50">Configuración de IA y API Keys</h1>
+        <p class="text-xs text-zinc-400 mt-0.5">Conecta tu proveedor preferido. Las llaves se guardan solo localmente en <code class="font-mono text-zinc-300">postulaciones/.ai-config.json</code> (ignorado por Git, permisos <code class="font-mono">600</code>) y aplican al instante sin reiniciar Docker.</p>
+      </div>
+
+      <!-- Estado activo -->
+      <div class="bg-surface hairline rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] text-zinc-400">Proveedor activo actualmente</div>
+          <div id="cfg-active-label" class="text-sm font-mono font-semibold text-zinc-100 mt-0.5">Cargando...</div>
+        </div>
+        <button onclick="testIA()" id="btn-test-ia" class="px-4 py-2 text-xs font-semibold rounded-lg bg-elevated hover:bg-zinc-800 hairline text-zinc-100">
+          ⚡ Probar Conexión IA
+        </button>
+      </div>
+
+      <div id="cfg-test-result" class="hidden rounded-xl p-3.5 text-xs font-mono"></div>
+
+      <!-- Formulario de llaves -->
+      <form onsubmit="saveConfigIA(event)" class="space-y-4">
+        <div class="bg-surface hairline rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-semibold">Proveedor Preferido</h2>
+              <p class="text-xs text-zinc-400">Deja "Automático" para usar la primera llave configurada, o fija uno explícitamente.</p>
+            </div>
+            <select id="cfg-provider" class="bg-canvas hairline rounded-lg px-3 py-1.5 text-xs text-zinc-200">
+              <option value="">Automático (recomendado)</option>
+              <option value="gemini">Google Gemini</option>
+              <option value="anthropic">Anthropic Claude</option>
+              <option value="openai">OpenAI GPT</option>
+              <option value="ollama">Ollama Local</option>
+              <option value="agy">Antigravity CLI (agy en host)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Google Gemini -->
+        <div class="bg-surface hairline rounded-xl p-5 space-y-3 border-l-2 border-l-indigo-500">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-semibold">Google Gemini API</h3>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-medium">Recomendado · Capa Gratuita</span>
+              </div>
+              <p class="text-xs text-zinc-400 mt-0.5">Ideal para Docker y CI/CD. Genera tu llave en 10 segundos en Google AI Studio.</p>
+            </div>
+            <a href="https://aistudio.google.com/apikey" target="_blank" class="text-xs text-indigo-400 hover:underline">Obtener GEMINI_API_KEY ↗</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="md:col-span-2">
+              <label class="block text-[11px] text-zinc-400 mb-1">GEMINI_API_KEY</label>
+              <input id="cfg-gemini-key" type="password" placeholder="AIzaSy..." class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-100 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Modelo</label>
+              <select id="cfg-gemini-model" class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-200">
+                <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anthropic & OpenAI & Ollama -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-surface hairline rounded-xl p-5 space-y-3">
+            <h3 class="text-sm font-semibold">Anthropic Claude</h3>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">ANTHROPIC_API_KEY</label>
+              <input id="cfg-anthropic-key" type="password" placeholder="sk-ant-..." class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-100 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Modelo</label>
+              <input id="cfg-anthropic-model" type="text" placeholder="claude-sonnet-4-5" class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-200" />
+            </div>
+          </div>
+
+          <div class="bg-surface hairline rounded-xl p-5 space-y-3">
+            <h3 class="text-sm font-semibold">OpenAI</h3>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">OPENAI_API_KEY</label>
+              <input id="cfg-openai-key" type="password" placeholder="sk-..." class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-100 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Modelo</label>
+              <input id="cfg-openai-model" type="text" placeholder="gpt-4o-mini" class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-200" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Ollama Local -->
+        <div class="bg-surface hairline rounded-xl p-5 space-y-3">
+          <h3 class="text-sm font-semibold">Ollama Local (100% offline, sin API Key)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="md:col-span-2">
+              <label class="block text-[11px] text-zinc-400 mb-1">OLLAMA_URL</label>
+              <input id="cfg-ollama-url" type="text" placeholder="http://host.docker.internal:11434" class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Modelo</label>
+              <input id="cfg-ollama-model" type="text" placeholder="qwen2.5:7b" class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-200" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2">
+          <button type="submit" class="px-5 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">
+            Guardar Configuración
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ======================== VISTA 5: CÓMO FUNCIONA (GUÍA) ======================== -->
+    <section id="view-guia" class="hidden p-6 max-w-[1040px] w-full mx-auto space-y-6">
+      <div>
+        <h1 class="text-xl font-semibold tracking-tight text-zinc-50">Cómo funciona Career Agent</h1>
+        <p class="text-xs text-zinc-400 mt-0.5">Guía rápida para operar el sistema tú mismo o para cualquier persona que clone el repositorio.</p>
+      </div>
+
+      <!-- Checklist interactivo de estado -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3.5">
+        <div class="bg-surface hairline rounded-xl p-4 space-y-2">
+          <div class="flex justify-between items-center"><span class="text-xs font-mono text-zinc-500">01</span><span id="chk-1" class="text-[11px] font-mono">...</span></div>
+          <div class="text-sm font-semibold">Perfil y Rúbrica</div>
+          <p class="text-xs text-zinc-400">Edita <code class="font-mono text-zinc-300">perfil/perfil-maestro.md</code> y <code class="font-mono text-zinc-300">preferencias.md</code> con tus logros y filtros duros.</p>
+        </div>
+        <div class="bg-surface hairline rounded-xl p-4 space-y-2">
+          <div class="flex justify-between items-center"><span class="text-xs font-mono text-zinc-500">02</span><span id="chk-2" class="text-[11px] font-mono">...</span></div>
+          <div class="text-sm font-semibold">Conecta tu IA</div>
+          <p class="text-xs text-zinc-400">Agrega una <code class="font-mono text-zinc-300">GEMINI_API_KEY</code> en la pestaña <strong>API Keys &amp; IA</strong> (o usa <code class="font-mono">agy</code> en consola).</p>
+        </div>
+        <div class="bg-surface hairline rounded-xl p-4 space-y-2">
+          <div class="flex justify-between items-center"><span class="text-xs font-mono text-zinc-500">03</span><span id="chk-3" class="text-[11px] font-mono">...</span></div>
+          <div class="text-sm font-semibold">Busca + GraphRAG</div>
+          <p class="text-xs text-zinc-400">El motor raspa 7 fuentes, descarta no-remotas/US-only y puntúa usando tus logros en <strong>Neo4j</strong>.</p>
+        </div>
+        <div class="bg-surface hairline rounded-xl p-4 space-y-2">
+          <div class="flex justify-between items-center"><span class="text-xs font-mono text-zinc-500">04</span><span class="text-[11px] font-mono text-indigo-400">LISTO</span></div>
+          <div class="text-sm font-semibold">Arrastra y Postula</div>
+          <p class="text-xs text-zinc-400">Arrastra una oferta a <strong>CV Listo</strong> para ensamblar el PDF automáticamente, revisa y postula.</p>
+        </div>
+      </div>
+
+      <!-- Arquitectura visual -->
+      <div class="bg-surface hairline rounded-xl p-5 space-y-4">
+        <h2 class="text-sm font-semibold">Qué hace cada pieza en Docker</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-canvas hairline rounded-lg p-4 space-y-1.5">
+            <div class="font-semibold text-indigo-400">PostgreSQL (Persistencia)</div>
+            <p class="text-zinc-400 leading-relaxed">Guarda tus ofertas, desgloses de puntaje, estados y corridas en un volumen persistente. Al apagar Docker no se pierde nada.</p>
+          </div>
+          <div class="bg-canvas hairline rounded-lg p-4 space-y-1.5">
+            <div class="font-semibold text-violet-400">Neo4j (GraphRAG)</div>
+            <p class="text-zinc-400 leading-relaxed">Conecta <code class="font-mono">(Logro)→(Skill)←(Oferta)</code>. La IA lo consulta antes de evaluar cada vacante para citar tus logros reales y detectar brechas.</p>
+          </div>
+          <div class="bg-canvas hairline rounded-lg p-4 space-y-1.5">
+            <div class="font-semibold text-emerald-400">Bind Mounts Locales</div>
+            <p class="text-zinc-400 leading-relaxed">Tus archivos Markdown y CVs PDF viven directamente en tu carpeta del repo (<code class="font-mono">ofertas/</code>, <code class="font-mono">cvs-generados/</code>), 100% portables a Git y CI/CD.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Slide-over Detail Drawer -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-black/70 backdrop-blur-[2px] z-40"></div>
+  <aside id="drawer" class="hidden fixed top-0 right-0 h-full w-full max-w-[600px] bg-surface hairline-l z-50 overflow-y-auto p-6 space-y-5 shadow-2xl">
+    <div class="flex justify-between items-start gap-3 pb-4 hairline-b">
+      <div>
+        <div id="d-empresa" class="text-[11px] font-mono uppercase tracking-wider text-indigo-400"></div>
+        <h2 id="d-cargo" class="text-lg font-semibold text-zinc-50 leading-snug mt-1"></h2>
+        <div id="d-meta" class="text-xs text-zinc-400 mt-1.5"></div>
+      </div>
+      <button onclick="closeDrawer()" class="p-1.5 rounded-lg bg-elevated hover:bg-zinc-800 text-zinc-400 hover:text-white">✕</button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <span id="d-score" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-elevated hairline"></span>
+      <span id="d-evalby" class="text-[11px] font-mono text-zinc-500"></span>
+    </div>
+
+    <!-- Acciones rápidas -->
+    <div class="flex flex-wrap gap-2">
+      <a id="d-url" href="#" target="_blank" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">Postular en Portal ↗</a>
+      <button onclick="generarCvDrawer()" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white">Generar CV PDF</button>
+      <a id="d-pdf-link" href="#" target="_blank" class="hidden px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated hover:bg-zinc-800 hairline text-emerald-300">Abrir PDF ↗</a>
+      <button onclick="descartarDrawer()" class="ml-auto px-3 py-1.5 text-xs rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-800/60 text-rose-300">Descartar</button>
+    </div>
+
+    <!-- Resumen IA -->
+    <div id="d-resumen-box" class="bg-canvas hairline rounded-xl p-3.5 text-xs text-zinc-300 leading-relaxed"></div>
+
+    <!-- Desglose Rúbrica -->
+    <div class="bg-canvas hairline rounded-xl p-4 space-y-2.5">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Desglose de Rúbrica (0–100)</div>
+      <div id="d-desglose" class="space-y-2 text-xs"></div>
+    </div>
+
+    <!-- Neo4j GraphRAG -->
+    <div class="space-y-2">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-violet-400">Logros verificados en Neo4j (GraphRAG)</div>
+      <div id="d-grafo-logros" class="space-y-2 text-xs"></div>
+    </div>
+
+    <!-- Brechas & Keywords -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="bg-canvas hairline rounded-xl p-3.5">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-400 mb-2">Brechas / Alertas</div>
+        <ul id="d-brechas" class="list-disc pl-4 space-y-1 text-xs text-zinc-300"></ul>
+      </div>
+      <div class="bg-canvas hairline rounded-xl p-3.5">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-indigo-400 mb-2">Keywords ATS</div>
+        <div id="d-keywords" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </div>
+
+    <!-- Preview PDF -->
+    <div id="d-pdf-wrap" class="hidden space-y-2">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Vista previa del CV PDF</div>
+      <iframe id="d-pdf-frame" class="w-full h-[460px] rounded-xl hairline bg-white"></iframe>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-elevated hairline text-xs font-medium text-zinc-100 shadow-2xl"></div>
+
   <script>
     const COLS = [
-      { key: "evaluada", label: "Evaluada", accent: "border-t-slate-500" },
-      { key: "cv_generado", label: "CV Listo", accent: "border-t-sky-500" },
-      { key: "postulado", label: "Postulado", accent: "border-t-amber-500" },
-      { key: "entrevista_hr", label: "Entrevista HR", accent: "border-t-violet-500" },
-      { key: "entrevista_tecnica", label: "Técnica / Oferta", accent: "border-t-emerald-500" },
+      { key: "evaluada", label: "Evaluada", dot: "bg-zinc-400" },
+      { key: "cv_generado", label: "CV Listo", dot: "bg-indigo-400" },
+      { key: "postulado", label: "Postulado", dot: "bg-amber-400" },
+      { key: "entrevista_hr", label: "Entrevista HR", dot: "bg-violet-400" },
+      { key: "entrevista_tecnica", label: "Técnica / Oferta", dot: "bg-emerald-400" },
     ];
     let OFERTAS = [];
     let SELECTED = null;
     let DRAGGED_ID = null;
 
-    function togglePanel(id) {
-      document.getElementById(id).classList.toggle("hidden");
+    function toast(msg, type = "info") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = `fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl text-xs font-medium shadow-2xl border ${
+        type === "ok" ? "bg-emerald-950/95 border-emerald-700/70 text-emerald-200" :
+        type === "err" ? "bg-rose-950/95 border-rose-700/70 text-rose-200" :
+        "bg-elevated border-zinc-700 text-zinc-100"
+      }`;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3500);
     }
 
-    function setStatus(msg) {
-      document.getElementById("status-msg").textContent = msg;
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt);
+      toast("Consulta Cypher copiada al portapapeles", "ok");
+    }
+
+    function showView(name) {
+      for (const v of ["kanban", "buscar", "radar", "config", "guia"]) {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
+        const nav = document.getElementById("nav-" + v);
+        if (nav) {
+          nav.classList.toggle("nav-active", v === name);
+          nav.classList.toggle("nav-idle", v !== name);
+        }
+      }
+      if (name === "config" || name === "guia") loadConfigIA();
     }
 
     async function loadHealth() {
       const r = await fetch("/api/health").then(x => x.json());
-      const badge = (elId, label, ok, extra = "") => {
-        const el = document.getElementById(elId);
-        el.textContent = `${label}: ${extra || (ok ? "ON" : "OFF")}`;
-        el.className = `text-[11px] px-2 py-0.5 rounded-full border ${
-          ok ? "bg-emerald-950 text-emerald-300 border-emerald-800" : "bg-amber-950 text-amber-300 border-amber-800"
-        }`;
+      const paint = (id, ok, txt) => {
+        document.getElementById(id).innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${ok ? 'bg-emerald-400' : 'bg-amber-400'}"></span><span class="${ok ? 'text-emerald-300' : 'text-amber-300'}">${txt}</span>`;
       };
-      badge("badge-pg", "Postgres", r.postgres);
-      badge("badge-neo", "Neo4j", r.neo4j);
+      paint("st-pg", r.postgres, r.postgres ? "ON" : "OFF");
+      paint("st-neo", r.neo4j, r.neo4j ? "ON" : "OFF");
       const iaOk = r.ia && r.ia.provider !== "heuristica";
-      badge("badge-ia", "IA", iaOk, iaOk ? `${r.ia.provider}/${r.ia.model}` : "Sin API Key (Heurística)");
+      paint("st-ia", iaOk, iaOk ? r.ia.provider : "Sin Key");
+      document.getElementById("ia-setup-banner").classList.toggle("hidden", iaOk);
+      document.getElementById("nav-ia-warn").classList.toggle("hidden", iaOk);
+
+      // Checklist guía
+      document.getElementById("chk-2").textContent = iaOk ? "✓ CONECTADO" : "PENDIENTE";
+      document.getElementById("chk-2").className = `text-[11px] font-mono ${iaOk ? "text-emerald-400" : "text-amber-400"}`;
+      document.getElementById("chk-3").textContent = (r.postgres && r.neo4j) ? "✓ ONLINE" : "PARCIAL";
+      document.getElementById("chk-3").className = `text-[11px] font-mono ${(r.postgres && r.neo4j) ? "text-emerald-400" : "text-amber-400"}`;
+    }
+
+    async function loadConfigIA() {
+      const c = await fetch("/api/config/ia").then(x => x.json());
+      document.getElementById("cfg-active-label").textContent = `${c.activo.provider} / ${c.activo.model}`;
+      document.getElementById("cfg-provider").value = c.AI_PROVIDER || "";
+      document.getElementById("cfg-gemini-key").value = c.GEMINI_API_KEY || "";
+      document.getElementById("cfg-gemini-model").value = c.GEMINI_MODEL || "gemini-2.5-flash";
+      document.getElementById("cfg-anthropic-key").value = c.ANTHROPIC_API_KEY || "";
+      document.getElementById("cfg-anthropic-model").value = c.ANTHROPIC_MODEL || "claude-sonnet-4-5";
+      document.getElementById("cfg-openai-key").value = c.OPENAI_API_KEY || "";
+      document.getElementById("cfg-openai-model").value = c.OPENAI_MODEL || "gpt-4o-mini";
+      document.getElementById("cfg-ollama-url").value = c.OLLAMA_URL || "";
+      document.getElementById("cfg-ollama-model").value = c.OLLAMA_MODEL || "qwen2.5:7b";
+
+      const pOk = c.has_perfil && c.has_preferencias;
+      document.getElementById("chk-1").textContent = pOk ? "✓ CARGADO" : "FALTA";
+      document.getElementById("chk-1").className = `text-[11px] font-mono ${pOk ? "text-emerald-400" : "text-amber-400"}`;
+    }
+
+    async function saveConfigIA(ev) {
+      ev.preventDefault();
+      const body = {
+        AI_PROVIDER: document.getElementById("cfg-provider").value,
+        GEMINI_API_KEY: document.getElementById("cfg-gemini-key").value,
+        GEMINI_MODEL: document.getElementById("cfg-gemini-model").value,
+        ANTHROPIC_API_KEY: document.getElementById("cfg-anthropic-key").value,
+        ANTHROPIC_MODEL: document.getElementById("cfg-anthropic-model").value,
+        OPENAI_API_KEY: document.getElementById("cfg-openai-key").value,
+        OPENAI_MODEL: document.getElementById("cfg-openai-model").value,
+        OLLAMA_URL: document.getElementById("cfg-ollama-url").value,
+        OLLAMA_MODEL: document.getElementById("cfg-ollama-model").value,
+      };
+      const r = await fetch("/api/config/ia", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+      }).then(x => x.json());
+      toast(`Configuración guardada (${r.activo.provider}/${r.activo.model})`, "ok");
+      await Promise.all([loadHealth(), loadConfigIA()]);
+    }
+
+    async function testIA() {
+      const btn = document.getElementById("btn-test-ia");
+      const box = document.getElementById("cfg-test-result");
+      btn.disabled = true;
+      btn.textContent = "Probando...";
+      try {
+        const r = await fetch("/api/config/ia/test", { method: "POST" }).then(x => x.json());
+        box.classList.remove("hidden");
+        if (r.ok) {
+          box.className = "rounded-xl p-3.5 text-xs font-mono bg-emerald-950/60 border border-emerald-800/70 text-emerald-300";
+          box.textContent = `✓ Conexión exitosa con ${r.provider}/${r.model} (${r.latency_ms} ms)`;
+          toast("Conexión IA verificada", "ok");
+        } else {
+          box.className = "rounded-xl p-3.5 text-xs font-mono bg-rose-950/60 border border-rose-800/70 text-rose-300";
+          box.textContent = `✕ Error (${r.provider}): ${r.error}`;
+          toast("Falló la prueba de IA", "err");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "⚡ Probar Conexión IA";
+      }
     }
 
     async function loadData() {
@@ -221,18 +737,21 @@
       ]);
       OFERTAS = ofertas;
       const activas = ofertas.filter(o => !["descartada", "rechazada"].includes(o.estado));
+      document.getElementById("nav-count-activas").textContent = activas.length;
       document.getElementById("kpi-total").textContent = activas.length;
       document.getElementById("kpi-alta").textContent = activas.filter(o => o.prioridad === "alta").length;
       document.getElementById("kpi-cv").textContent = activas.filter(o => o.estado === "cv_generado").length;
       document.getElementById("kpi-post").textContent = activas.filter(o => o.estado === "postulado").length;
 
-      document.getElementById("grafo-counts").textContent = `${grafo.nodos} nodos · ${grafo.aristas} aristas (${grafo.source})`;
+      document.getElementById("g-nodos").textContent = grafo.nodos;
+      document.getElementById("g-aristas").textContent = grafo.aristas;
+      document.getElementById("g-source").textContent = grafo.source;
       document.getElementById("radar-cubiertos").innerHTML = (grafo.top_cubiertos || []).map(s =>
-        `<span class="text-xs px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-300">${s.skill} (${s.demanda})</span>`
-      ).join("") || '<span class="text-xs text-slate-500">Sin datos</span>';
+        `<span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">${s.skill} <span class="text-emerald-500">· ${s.demanda}</span></span>`
+      ).join("") || '<span class="text-xs text-zinc-500">Sin datos sincronizados</span>';
       document.getElementById("radar-brechas").innerHTML = (grafo.top_brechas || []).map(s =>
-        `<span class="text-xs px-2 py-0.5 rounded bg-rose-950 border border-rose-800 text-rose-300">${s.skill} (${s.demanda} ofertas)</span>`
-      ).join("") || '<span class="text-xs text-slate-500">Sin brechas detectadas</span>';
+        `<span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-300">${s.skill} <span class="text-rose-400">· ${s.demanda}</span></span>`
+      ).join("") || '<span class="text-xs text-zinc-500">Sin brechas detectadas</span>';
 
       renderBoard();
       if (SELECTED) {
@@ -245,40 +764,35 @@
       return cvPath ? "/api/files/" + cvPath.replace(/\.md$/, ".pdf") : null;
     }
 
-    // ---- Drag & Drop Handlers ----
+    // ---- Drag & Drop ----
     function onDragStart(ev, id) {
       DRAGGED_ID = id;
       ev.dataTransfer.setData("text/plain", id);
       ev.currentTarget.classList.add("card-dragging");
     }
-    function onDragEnd(ev) {
-      ev.currentTarget.classList.remove("card-dragging");
-    }
+    function onDragEnd(ev) { ev.currentTarget.classList.remove("card-dragging"); }
     function onDragOver(ev, isDanger = false) {
       ev.preventDefault();
       ev.currentTarget.classList.add(isDanger ? "drop-danger" : "drop-active");
     }
-    function onDragLeave(ev) {
-      ev.currentTarget.classList.remove("drop-active", "drop-danger");
-    }
+    function onDragLeave(ev) { ev.currentTarget.classList.remove("drop-active", "drop-danger"); }
     async function onDrop(ev, targetEstado) {
       ev.preventDefault();
       ev.currentTarget.classList.remove("drop-active", "drop-danger");
       const id = ev.dataTransfer.getData("text/plain") || DRAGGED_ID;
       if (!id) return;
       const body = { estado: targetEstado, forzar: true };
-      if (targetEstado === "descartada") body.motivo = "Descartada arrastrando en Kanban";
-      setStatus(`Moviendo ${id} → ${targetEstado}...`);
+      if (targetEstado === "descartada") body.motivo = "Descartada desde Kanban";
+      toast(targetEstado === "cv_generado" ? "Moviendo y preparando CV PDF..." : `Moviendo a ${targetEstado}...`);
       const r = await fetch(`/api/ofertas/${encodeURIComponent(id)}/mover`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
       });
       if (!r.ok) {
-        alert("Error al mover: " + await r.text());
+        toast("Error: " + await r.text(), "err");
+      } else {
+        toast(`Movida a ${targetEstado}`, "ok");
       }
       await loadData();
-      setStatus(`Actualizado (${targetEstado})`);
     }
 
     function renderBoard() {
@@ -305,41 +819,46 @@
         );
 
         const colEl = document.createElement("div");
-        colEl.className = `bg-slate-900/60 border border-slate-800 border-t-2 ${col.accent} rounded-xl p-2.5 flex flex-col gap-2.5 min-h-[420px] transition`;
+        colEl.className = "bg-surface/60 hairline rounded-xl p-2.5 flex flex-col gap-2 min-h-[480px] transition";
         colEl.ondragover = (e) => onDragOver(e, false);
         colEl.ondragleave = onDragLeave;
         colEl.ondrop = (e) => onDrop(e, col.key);
 
         colEl.innerHTML = `
-          <div class="flex justify-between items-center px-1 pb-1.5 border-b border-slate-800/80">
-            <span class="text-xs font-bold uppercase tracking-wide text-slate-200">${col.label}</span>
-            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">${items.length}</span>
+          <div class="flex items-center justify-between px-1.5 py-1 mb-0.5">
+            <span class="flex items-center gap-2 text-xs font-semibold text-zinc-200">
+              <span class="w-1.5 h-1.5 rounded-full ${col.dot}"></span>${col.label}
+            </span>
+            <span class="text-[11px] font-mono text-zinc-500 tabular">${items.length}</span>
           </div>`;
 
-        for (const o of items.slice(0, 40)) {
+        for (const o of items.slice(0, 45)) {
           const score = o.match_score ?? 0;
-          const scoreBadge = score >= 80
-            ? "bg-emerald-950 text-emerald-300 border-emerald-800"
+          const scoreCls = score >= 80
+            ? "text-emerald-300 bg-emerald-500/10 border-emerald-500/25"
             : score >= 65
-            ? "bg-amber-950 text-amber-300 border-amber-800"
-            : "bg-rose-950 text-rose-300 border-rose-800";
+            ? "text-amber-300 bg-amber-500/10 border-amber-500/25"
+            : "text-rose-300 bg-rose-500/10 border-rose-500/25";
 
           const card = document.createElement("div");
           card.draggable = true;
           card.ondragstart = (e) => onDragStart(e, o.id);
           card.ondragend = onDragEnd;
           card.onclick = () => openDrawer(o);
-          card.className = "cursor-grab active:cursor-grabbing bg-slate-950 border border-slate-800 hover:border-sky-500/70 rounded-lg p-3 space-y-1.5 transition select-none";
+          card.className = "card-surface cursor-grab active:cursor-grabbing rounded-[10px] p-3 space-y-2 select-none";
           card.innerHTML = `
-            <div class="flex justify-between items-center gap-2">
-              <span class="text-[11px] font-bold text-sky-400 truncate">${o.empresa}</span>
-              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded border ${scoreBadge}">${o.match_score ?? "-"}%</span>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-medium text-zinc-400 truncate">${o.empresa}</span>
+              <span class="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded border tabular ${scoreCls}">${o.match_score ?? "-"}</span>
             </div>
-            <div class="text-xs font-semibold text-slate-100 leading-snug line-clamp-2">${o.cargo}</div>
-            <div class="text-[11px] text-slate-400 truncate">${o.modalidad || "Modalidad por confirmar"}</div>
-            <div class="flex items-center justify-between pt-1 text-[10px] text-slate-500">
-              <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800">${o.angulo || "base"}</span>
-              <span>${o.cv ? "📄 CV PDF" : "Click para detalle"}</span>
+            <div class="text-[13px] font-medium text-zinc-100 leading-snug line-clamp-2">${o.cargo}</div>
+            <div class="text-[11px] text-zinc-500 truncate">${o.modalidad || "Por confirmar"}</div>
+            <div class="flex items-center justify-between pt-1 hairline-t text-[10px] text-zinc-500">
+              <span class="font-mono px-1.5 py-0.5 rounded bg-canvas hairline text-zinc-400">${o.angulo || "base"}</span>
+              <div class="flex items-center gap-2">
+                ${o.cv ? `<span class="text-emerald-400 font-medium">PDF</span>` : ""}
+                ${o.url ? `<a href="${o.url}" target="_blank" onclick="event.stopPropagation()" class="hover:text-indigo-400">↗</a>` : ""}
+              </div>
             </div>
           `;
           colEl.appendChild(card);
@@ -348,7 +867,7 @@
       }
     }
 
-    // ---- Drawer de Detalle ----
+    // ---- Drawer Detalle ----
     async function openDrawer(o) {
       SELECTED = o;
       document.getElementById("drawer-backdrop").classList.remove("hidden");
@@ -357,16 +876,15 @@
       document.getElementById("d-empresa").textContent = `${o.empresa} · ${o.portal || ""}`;
       document.getElementById("d-cargo").textContent = o.cargo;
       document.getElementById("d-meta").textContent = `${o.modalidad || ""} · ${o.idioma || ""} · ${o.salario || ""}`;
-      document.getElementById("d-score").textContent = `Score: ${o.match_score ?? "-"}/100 (${o.prioridad})`;
-      document.getElementById("d-evalby").textContent = o.evaluado_por ? `Evaluado por: ${o.evaluado_por}` : "";
+      document.getElementById("d-score").textContent = `Score ${o.match_score ?? "-"}/100 · ${o.prioridad}`;
+      document.getElementById("d-evalby").textContent = o.evaluado_por || "";
       document.getElementById("d-url").href = o.url || "#";
       document.getElementById("d-resumen-box").textContent = o.resumen_ia || o.notas || "Sin resumen de IA registrado todavía.";
 
-      // Desglose de rúbrica
       const d = o.desglose || {};
       const barras = [
-        ["Técnico Core (FinOps/AWS/SecOps)", d.tecnico_35, 35],
-        ["100% Remoto Chile/LatAm", d.remoto_chile_20, 20],
+        ["Técnico Core (FinOps / AWS / SecOps)", d.tecnico_35, 35],
+        ["100% Remoto Chile / LatAm", d.remoto_chile_20, 20],
         ["Inglés C1", d.ingles_15, 15],
         ["Salario / Empresa", d.salario_empresa_15, 15],
         ["Seniority (1–3 años)", d.seniority_15, 15],
@@ -375,47 +893,39 @@
         ? barras.map(([lbl, val, max]) => {
             const pct = Math.max(0, Math.min(100, Math.round(((val || 0) / max) * 100)));
             return `<div>
-              <div class="flex justify-between mb-0.5"><span class="text-slate-300">${lbl}</span><span class="font-mono">${val ?? 0}/${max}</span></div>
-              <div class="h-1.5 bg-slate-800 rounded overflow-hidden"><div class="h-full bg-sky-500" style="width:${pct}%"></div></div>
+              <div class="flex justify-between mb-1"><span class="text-zinc-300">${lbl}</span><span class="font-mono text-zinc-400 tabular">${val ?? 0}/${max}</span></div>
+              <div class="h-1.5 bg-elevated rounded-full overflow-hidden"><div class="h-full bg-indigo-500 rounded-full" style="width:${pct}%"></div></div>
             </div>`;
           }).join("")
-        : '<div class="text-slate-500">Esta oferta fue capturada antes del desglose automático.</div>';
+        : '<div class="text-zinc-500">Esta oferta fue capturada antes del desglose automático.</div>';
 
-      // Brechas & Keywords
       document.getElementById("d-brechas").innerHTML = (o.brechas || []).map(b => `<li>${b}</li>`).join("") || "<li>Ninguna registrada</li>";
       document.getElementById("d-keywords").innerHTML = (o.keywords || []).map(k =>
-        `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">${k}</span>`
-      ).join("") || '<span class="text-slate-500 text-xs">-</span>';
+        `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-elevated hairline text-zinc-300">${k}</span>`
+      ).join("") || '<span class="text-zinc-500">-</span>';
 
-      // PDF
       const pdf = cvPdfUrl(o.cv);
-      const pdfLink = document.getElementById("d-pdf-link");
-      const pdfWrap = document.getElementById("d-pdf-wrap");
+      document.getElementById("d-pdf-link").classList.toggle("hidden", !pdf);
+      document.getElementById("d-pdf-wrap").classList.toggle("hidden", !pdf);
       if (pdf) {
-        pdfLink.href = pdf;
-        pdfLink.classList.remove("hidden");
-        pdfWrap.classList.remove("hidden");
+        document.getElementById("d-pdf-link").href = pdf;
         document.getElementById("d-pdf-frame").src = pdf;
-      } else {
-        pdfLink.classList.add("hidden");
-        pdfWrap.classList.add("hidden");
       }
 
-      // Logros desde Neo4j GraphRAG en vivo
       const grafoEl = document.getElementById("d-grafo-logros");
-      grafoEl.innerHTML = '<div class="text-slate-500">Consultando Neo4j GraphRAG...</div>';
+      grafoEl.innerHTML = '<div class="text-zinc-500 font-mono">Consultando Neo4j GraphRAG...</div>';
       const gr = await fetch(`/api/ofertas/${encodeURIComponent(o.id)}/grafo`).then(x => x.json());
       if (gr.logros && gr.logros.length) {
         grafoEl.innerHTML = gr.logros.map(l => `
-          <div class="bg-slate-950 border border-violet-900/50 rounded-lg p-2.5">
-            <div class="font-semibold text-violet-300">${l.titulo}</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">Impacto: ${l.ahorro || "-"} · Skills: ${(l.skills_match || []).join(", ")}</div>
+          <div class="bg-canvas border border-violet-500/25 rounded-lg p-3">
+            <div class="font-medium text-violet-200">${l.titulo}</div>
+            <div class="text-[11px] text-zinc-400 mt-1">Impacto: <span class="text-zinc-200">${l.ahorro || "-"}</span> · Skills: <span class="font-mono text-violet-400">${(l.skills_match || []).join(", ")}</span></div>
           </div>
         `).join("");
       } else if (o.logros_grafo && o.logros_grafo.length) {
-        grafoEl.innerHTML = o.logros_grafo.map(t => `<div class="bg-slate-950 border border-violet-900/50 rounded p-2 text-violet-300">${t}</div>`).join("");
+        grafoEl.innerHTML = o.logros_grafo.map(t => `<div class="bg-canvas border border-violet-500/25 rounded-lg p-2.5 text-violet-200">${t}</div>`).join("");
       } else {
-        grafoEl.innerHTML = '<div class="text-slate-500">Sin match directo de logros en el grafo.</div>';
+        grafoEl.innerHTML = '<div class="text-zinc-500">Sin match directo de logros en el grafo.</div>';
       }
     }
 
@@ -427,11 +937,11 @@
 
     async function generarCvDrawer() {
       if (!SELECTED) return;
-      setStatus("Generando CV PDF...");
+      toast("Ensamblando CV PDF...");
       const r = await fetch(`/api/ofertas/${encodeURIComponent(SELECTED.id)}/generar-cv`, { method: "POST" });
-      if (!r.ok) alert("Error generando CV: " + await r.text());
+      if (!r.ok) return toast("Error generando CV: " + await r.text(), "err");
       await loadData();
-      setStatus("CV generado y listo");
+      toast("CV PDF generado y listo", "ok");
     }
 
     async function descartarDrawer() {
@@ -439,65 +949,69 @@
       const motivo = prompt("Motivo de descarte:", "No calza con mis métricas/ubicación");
       if (!motivo) return;
       await fetch(`/api/ofertas/${encodeURIComponent(SELECTED.id)}/mover`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ estado: "descartada", motivo, forzar: true }),
       });
       closeDrawer();
       await loadData();
-      setStatus("Oferta descartada");
+      toast("Oferta descartada", "ok");
     }
 
     async function analizarUrl() {
       const url = document.getElementById("url-input").value.trim();
       if (!url) return;
       const btn = document.getElementById("btn-url");
+      const box = document.getElementById("url-result");
       btn.disabled = true;
-      setStatus("Descargando oferta, consultando Neo4j GraphRAG y evaluando con IA...");
+      btn.textContent = "Analizando...";
       try {
         const r = await fetch("/api/analizar-url", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url, guardar: true }),
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url, guardar: true })
         });
         const data = await r.json();
         if (!r.ok) {
-          alert(data.detail || "Error analizando URL");
+          toast(data.detail || "Error analizando URL", "err");
         } else {
           document.getElementById("url-input").value = "";
           const ev = data.evaluacion;
-          setStatus(`Evaluada: ${ev.match_score}/100 (${ev.prioridad}) — ${ev.modalidad_real}`);
+          box.classList.remove("hidden");
+          box.innerHTML = `
+            <div class="flex justify-between items-center">
+              <strong class="text-zinc-100">${data.oferta.empresa} — ${data.oferta.titulo}</strong>
+              <span class="font-mono font-semibold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">${ev.match_score}/100 · ${ev.prioridad}</span>
+            </div>
+            <div class="text-zinc-400">${ev.modalidad_real} · ${ev.salario_detectado}</div>
+            <p class="text-zinc-300 leading-relaxed">${ev.resumen_ia}</p>
+          `;
+          toast(`Evaluada: ${ev.match_score}/100 (${ev.prioridad})`, "ok");
           await loadData();
-          if (data.guardado && data.guardado.id) {
-            const nueva = OFERTAS.find(o => o.id === data.guardado.id);
-            if (nueva) openDrawer(nueva);
-          }
         }
       } finally {
         btn.disabled = false;
+        btn.textContent = "Evaluar IA";
       }
     }
 
     async function syncAll() {
-      setStatus("Sincronizando estado, Postgres y Neo4j...");
+      toast("Sincronizando Postgres y Neo4j...");
       await fetch("/api/sync", { method: "POST" });
       await Promise.all([loadHealth(), loadData()]);
-      setStatus("Sincronización completa");
+      toast("Bases de datos sincronizadas", "ok");
     }
 
     async function runPipeline() {
-      document.getElementById("console-panel").classList.remove("hidden");
-      document.getElementById("console-out").textContent = "Iniciando rastreo multi-fuente + filtros Chile/Remoto + IA...\n";
-      setStatus("Ejecutando búsqueda y evaluación...");
+      const foco = document.getElementById("pipe-foco").value;
+      const max_eval = parseInt(document.getElementById("pipe-max").value, 10) || 12;
       const r = await fetch("/api/pipeline/run", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ max_eval: 12 }),
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ foco, max_eval })
       });
-      if (!r.ok) {
-        alert(await r.text());
-        return;
-      }
+      if (!r.ok) return toast(await r.text(), "err");
+      document.getElementById("nav-pipe-dot").classList.remove("hidden");
+      document.getElementById("console-dot").className = "w-2 h-2 rounded-full bg-indigo-400 animate-pulse";
+      document.getElementById("console-state").textContent = "En ejecución...";
+      toast("Rastreo multi-fuente iniciado", "ok");
+
       const timer = setInterval(async () => {
         const s = await fetch("/api/pipeline/status").then(x => x.json());
         const out = document.getElementById("console-out");
@@ -505,14 +1019,28 @@
         out.scrollTop = out.scrollHeight;
         if (!s.running) {
           clearInterval(timer);
+          document.getElementById("nav-pipe-dot").classList.add("hidden");
+          document.getElementById("console-dot").className = "w-2 h-2 rounded-full bg-emerald-400";
+          document.getElementById("console-state").textContent = `Finalizado (código ${s.last_exit})`;
           await loadData();
-          setStatus(`Pipeline finalizado (código ${s.last_exit})`);
+          toast("Búsqueda y evaluación finalizadas", "ok");
         }
       }, 2000);
     }
 
+    // Atajos de teclado
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
+      if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+        e.preventDefault();
+        showView("kanban");
+        document.getElementById("search").focus();
+      }
+    });
+
     loadHealth();
     loadData();
+    loadConfigIA();
   </script>
 </body>
 </html>

@@ -27,6 +27,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import yaml
@@ -207,6 +208,164 @@ def consultar_lever(slug: str) -> list[dict]:
         return jobs
     except Exception:
         return []
+
+
+def consultar_teamtailor(slug: str) -> list[dict]:
+    """RSS público de Teamtailor (muy usado por fintechs top de Chile: Global66, Tenpo, Betterfly, Neat)."""
+    url = f"https://{slug}.teamtailor.com/jobs.rss"
+    try:
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            root = ET.fromstring(resp.read().decode("utf-8", errors="ignore"))
+        jobs = []
+        for item in root.findall(".//item"):
+            titulo = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            desc = evaluador_ia.strip_html(item.findtext("description") or "")
+            # Teamtailor suele incluir ubicación o remoteStatus en namespaces tt:
+            ubic = "Chile / LatAm"
+            wp = ""
+            for child in item:
+                tag = child.tag.lower()
+                txt = (child.text or "").strip()
+                if tag.endswith("remotestatus") and txt:
+                    wp = "remote" if "remote" in txt.lower() or "fully" in txt.lower() else txt.lower()
+                elif tag.endswith("location") and txt:
+                    ubic = txt
+            jobs.append({
+                "empresa": slug.capitalize(),
+                "portal": "ATS Chile (Teamtailor)",
+                "ats": "teamtailor",
+                "id": link,
+                "titulo": titulo,
+                "ubicacion": f"Remoto ({ubic})" if wp == "remote" else ubic,
+                "workplace_type": wp,
+                "url": link,
+                "descripcion": desc[:9000],
+            })
+        return jobs
+    except Exception:
+        return []
+
+
+def consultar_breezy(slug: str) -> list[dict]:
+    url = f"https://{slug}.breezy.hr/json"
+    try:
+        data = _get_json(url, timeout=10)
+        jobs = []
+        for j in data if isinstance(data, list) else []:
+            loc = j.get("location") or {}
+            is_rem = bool(loc.get("is_remote"))
+            ubic = loc.get("name") or "Chile"
+            jobs.append({
+                "empresa": slug.capitalize(),
+                "portal": "ATS Chile (Breezy)",
+                "ats": "breezy",
+                "id": str(j.get("id")),
+                "titulo": j.get("name") or "",
+                "ubicacion": f"Remoto ({ubic})" if is_rem else ubic,
+                "workplace_type": "remote" if is_rem else "",
+                "url": j.get("url") or "",
+                "descripcion": f"{j.get('name', '')} {ubic} {(j.get('department') or '')}",
+            })
+        return jobs
+    except Exception:
+        return []
+
+
+def consultar_smartrecruiters(slug: str) -> list[dict]:
+    url = f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=50"
+    try:
+        data = _get_json(url, timeout=10)
+        jobs = []
+        for j in data.get("content", []):
+            loc = j.get("location") or {}
+            city = loc.get("city") or ""
+            country = (loc.get("country") or "").upper()
+            is_rem = bool(loc.get("remote"))
+            ubic = ", ".join(p for p in [city, country] if p) or "Global"
+            if country == "CL":
+                ubic = f"Chile ({ubic})"
+            pid = j.get("id")
+            jobs.append({
+                "empresa": (j.get("company") or {}).get("name") or slug.capitalize(),
+                "portal": "ATS Oficial (SmartRecruiters)",
+                "ats": "smartrecruiters",
+                "id": str(pid),
+                "titulo": j.get("name") or "",
+                "ubicacion": f"Remoto ({ubic})" if is_rem else ubic,
+                "workplace_type": "remote" if is_rem else "",
+                "url": f"https://jobs.smartrecruiters.com/{slug}/{pid}",
+                "descripcion": f"{j.get('name', '')} {ubic} {(j.get('department') or {}).get('label', '')}",
+            })
+        return jobs
+    except Exception:
+        return []
+
+
+def consultar_wwr() -> list[dict]:
+    """We Work Remotely RSS feeds (DevOps/SysAdmin y Backend)."""
+    feeds = [
+        "https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss",
+        "https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss",
+    ]
+    jobs: list[dict] = []
+    for feed in feeds:
+        try:
+            req = urllib.request.Request(feed, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                root = ET.fromstring(resp.read().decode("utf-8", errors="ignore"))
+            for item in root.findall(".//item"):
+                raw_title = (item.findtext("title") or "").strip()
+                if ":" in raw_title:
+                    empresa, titulo = [p.strip() for p in raw_title.split(":", 1)]
+                else:
+                    empresa, titulo = "WeWorkRemotely", raw_title
+                region = item.findtext("region") or "Worldwide"
+                jobs.append({
+                    "empresa": empresa,
+                    "portal": "We Work Remotely",
+                    "ats": "wwr",
+                    "id": item.findtext("guid") or item.findtext("link") or "",
+                    "titulo": titulo,
+                    "ubicacion": region,
+                    "workplace_type": "remote",
+                    "url": (item.findtext("link") or "").strip(),
+                    "descripcion": evaluador_ia.strip_html(item.findtext("description") or "")[:9000],
+                })
+        except Exception:
+            continue
+    return jobs
+
+
+def consultar_jobicy() -> list[dict]:
+    """API pública JSON de Jobicy (remoto tech global y LatAm)."""
+    jobs: list[dict] = []
+    for url in [
+        "https://jobicy.com/api/v2/remote-jobs?count=50&industry=dev",
+        "https://jobicy.com/api/v2/remote-jobs?count=30&geo=latam",
+    ]:
+        try:
+            data = _get_json(url, timeout=10)
+            for j in data.get("jobs", []):
+                sal = "Sueldo por confirmar"
+                if j.get("annualSalaryMin") and j.get("annualSalaryMax"):
+                    sal = f"${j['annualSalaryMin']} - ${j['annualSalaryMax']} {j.get('salaryCurrency', 'USD')}/yr"
+                jobs.append({
+                    "empresa": j.get("companyName") or "Jobicy",
+                    "portal": "Jobicy",
+                    "ats": "jobicy",
+                    "id": str(j.get("id")),
+                    "titulo": j.get("jobTitle") or "",
+                    "ubicacion": j.get("jobGeo") or "Anywhere",
+                    "workplace_type": "remote",
+                    "salario": sal,
+                    "url": j.get("url") or "",
+                    "descripcion": evaluador_ia.strip_html(j.get("jobDescription") or j.get("jobExcerpt") or "")[:9000],
+                })
+        except Exception:
+            continue
+    return jobs
 
 
 # -------------------------------------------------------- Portales Remotos
@@ -455,8 +614,19 @@ def main() -> None:
         for slug in catalogo.get("lever", []):
             if not args.empresa or args.empresa.lower() == slug.lower():
                 tasks.append(ex.submit(consultar_lever, slug))
+        for slug in catalogo.get("teamtailor", []):
+            if not args.empresa or args.empresa.lower() == slug.lower():
+                tasks.append(ex.submit(consultar_teamtailor, slug))
+        for slug in catalogo.get("breezy", []):
+            if not args.empresa or args.empresa.lower() == slug.lower():
+                tasks.append(ex.submit(consultar_breezy, slug))
+        for slug in catalogo.get("smartrecruiters", []):
+            if not args.empresa or args.empresa.lower() == slug.lower():
+                tasks.append(ex.submit(consultar_smartrecruiters, slug))
         if not args.solo_ats and not args.empresa:
             tasks.append(ex.submit(consultar_getonboard))
+            tasks.append(ex.submit(consultar_wwr))
+            tasks.append(ex.submit(consultar_jobicy))
             tasks.append(ex.submit(consultar_remotive))
             tasks.append(ex.submit(consultar_remoteok))
             tasks.append(ex.submit(consultar_himalayas))

@@ -8,12 +8,12 @@
 
 | Métrica | Total |
 | :--- | :---: |
-| Ofertas registradas | 127 |
-| Activas (no descartadas/rechazadas) | 15 |
+| Ofertas registradas | 128 |
+| Activas (no descartadas/rechazadas) | 16 |
 | 🔥 Prioridad alta activas | 15 |
-| ⚠️ Stretch activas | 0 |
+| ⚠️ Stretch activas | 1 |
 | 🔍 Evaluada | 0 |
-| 📄 CV Generado | 0 |
+| 📄 CV Generado | 1 |
 | 🚀 Postulado | 15 |
 | 💬 Entrevista HR/Screening | 0 |
 | 🛠️ Entrevista Técnica | 0 |
@@ -48,7 +48,9 @@ _Sin ofertas._
 
 ## ⚠️ Por postular — Stretch
 
-_Sin ofertas._
+| ID | Empresa | Cargo | Match | Estado | Banda Est. | CV | Notas |
+| :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- |
+| [2026-11-20--caylent-senior-security-engineer](../ofertas/2026-11-20/caylent-senior-security-engineer.md) | Caylent | Senior Security Engineer | **75** | 📄 CV Generado | Sueldo por confirmar | [caylent-senior-security-engineer](../cvs-generados/2026-11-20/cv-felipe-vergara-caylent-senior-security-engineer.md) | La oferta es un buen 'stretch' para Felipe, ya que cumple con la modalidad remota global y el stack técnico de seguridad en AWS es muy relevante, aunque el título de 'Senior' y los 4+ años de experiencia requeridos lo posicionan en el límite superior de su seniority actual. La falta de mención explícita de FinOps reduce el puntaje técnico, pero la alineación con SecOps y la automatización en AWS la hacen atractiva. |
 
 ## ❌ Descartadas / Rechazadas
 

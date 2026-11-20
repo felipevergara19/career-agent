@@ -11,11 +11,11 @@ modalidad: Híbrido (Santiago Centro, 2 días presencial/semana)
 idioma: Español
 salario: $3,397,000 CLP bruto/mes
 match_score: 86
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: devsecops
 cv: cvs-generados/2026-11-19/cv-felipe-vergara-chilecompra-ingeniero-devops-calidad-gasto.md
-motivo_descarte: null
+motivo_descarte: Descartada desde Dashboard
 keywords:
 - devops
 - cloud
@@ -31,7 +31,7 @@ brechas:
 - Modalidad híbrida (requiere 2 días en oficina en Santiago)
 notas: Programa de Mejora de la Calidad del Gasto en las Compras Públicas (Mercado Público). Renta líquida aproximada ~2.7M CLP. Contrato a honorarios hasta diciembre 2027 (extensible a 2028). Postulaciones abiertas hasta el 30 de noviembre a las 07:00 hrs.
 fecha_postulacion: null
-actualizado: '2026-11-19'
+actualizado: '2026-11-20'
 ---
 
 # Dirección ChileCompra — Ingeniero(a) DevOps

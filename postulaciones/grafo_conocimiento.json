@@ -1,6 +1,6 @@
 {
-  "total_nodos": 639,
-  "total_aristas": 871,
+  "total_nodos": 644,
+  "total_aristas": 886,
   "nodos": {
     "perfil:felipe": {
       "id": "perfil:felipe",
@@ -652,6 +652,54 @@
       "id": "brecha:posible-foco-en-sales-operations-o-real-",
       "type": "brecha",
       "descripcion": "posible foco en sales operations o real estate"
+    },
+    "oferta:2026-11-20--caylent-senior-security-engineer": {
+      "id": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-20--caylent-senior-security-engineer",
+      "empresa": "Caylent",
+      "cargo": "Senior Security Engineer",
+      "estado": "cv_generado",
+      "prioridad": "stretch",
+      "match_score": 75,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/caylent/jobs/6203645004"
+    },
+    "empresa:caylent": {
+      "id": "empresa:caylent",
+      "type": "empresa",
+      "nombre": "Caylent"
+    },
+    "skill:aws security": {
+      "id": "skill:aws security",
+      "type": "skill",
+      "nombre": "aws security"
+    },
+    "skill:security hub": {
+      "id": "skill:security hub",
+      "type": "skill",
+      "nombre": "security hub"
+    },
+    "brecha:experiencia-como-consultor-cliente-facin": {
+      "id": "brecha:experiencia-como-consultor-cliente-facin",
+      "type": "brecha",
+      "descripcion": "Experiencia como consultor cliente-facing"
+    },
+    "brecha:certificación-aws-professional-level": {
+      "id": "brecha:certificación-aws-professional-level",
+      "type": "brecha",
+      "descripcion": "Certificación AWS Professional Level"
+    },
+    "brecha:certificación-anthropic": {
+      "id": "brecha:certificación-anthropic",
+      "type": "brecha",
+      "descripcion": "Certificación Anthropic"
+    },
+    "brecha:experiencia-con-frameworks-de-aplicación": {
+      "id": "brecha:experiencia-con-frameworks-de-aplicación",
+      "type": "brecha",
+      "descripcion": "Experiencia con frameworks de aplicación (RMF, FedRAMP, DoD CC SRG, NIST 800-53, NIST 800-171)"
     },
     "oferta:2026-11-19--supabase-ai-platform-engineer": {
       "id": "oferta:2026-11-19--supabase-ai-platform-engineer",
@@ -1325,11 +1373,6 @@
       "id": "skill:iam identity center",
       "type": "skill",
       "nombre": "iam identity center"
-    },
-    "skill:security hub": {
-      "id": "skill:security hub",
-      "type": "skill",
-      "nombre": "security hub"
     },
     "skill:secrets manager": {
       "id": "skill:secrets manager",
@@ -2237,11 +2280,6 @@
       "salario": "Sueldo por confirmar",
       "url": "https://job-boards.greenhouse.io/caylent/jobs/6203646004"
     },
-    "empresa:caylent": {
-      "id": "empresa:caylent",
-      "type": "empresa",
-      "nombre": "Caylent"
-    },
     "oferta:2026-11-19--supabase-platform-engineer-compute": {
       "id": "oferta:2026-11-19--supabase-platform-engineer-compute",
       "type": "oferta",
@@ -2311,11 +2349,6 @@
       "id": "empresa:clara",
       "type": "empresa",
       "nombre": "Clara"
-    },
-    "skill:aws security": {
-      "id": "skill:aws security",
-      "type": "skill",
-      "nombre": "aws security"
     },
     "skill:cloudflare waf": {
       "id": "skill:cloudflare waf",
@@ -5048,6 +5081,96 @@
       "to": "oferta:2026-11-17--taskenzo-ai-implementation-automation-engineer",
       "rel": "POSTULO_A",
       "weight": 3.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "empresa:caylent",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "skill:aws security",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "skill:cloudtrail",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "skill:cloudwatch",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "skill:guardduty",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "skill:lambda",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "skill:security hub",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "skill:iam",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "skill:python",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "skill:terraform",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "skill:devsecops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "brecha:experiencia-como-consultor-cliente-facin",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "brecha:certificación-aws-professional-level",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "brecha:certificación-anthropic",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--caylent-senior-security-engineer",
+      "to": "brecha:experiencia-con-frameworks-de-aplicación",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
     },
     {
       "from": "oferta:2026-11-19--supabase-ai-platform-engineer",

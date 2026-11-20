@@ -31,7 +31,7 @@ notas: 'Tu trabajo soñado (#1): 100% remoto desde cualquier parte del mundo (Su
 
   [2026-11-18] Postulado hoy 2026-11-18 vía Ashby/Jobicy.'
 fecha_postulacion: '2026-11-18'
-actualizado: '2026-11-18'
+actualizado: '2026-11-20'
 material: postulaciones/material/2026-11-18--supabase-finops-engineer-aws-python.md
 ---
 

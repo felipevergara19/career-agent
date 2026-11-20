@@ -3435,6 +3435,42 @@
         "Exige 4+ años en DevOps/Platform Engineering"
       ],
       "notas": "Verificado directamente en el formulario de Workable: exige residencia/estructura fiscal en EE.UU. (1099)."
+    },
+    {
+      "id": "2026-11-20--caylent-senior-security-engineer",
+      "id_protocolo": "2026-11-20--caylent-senior-security-engineer",
+      "fecha": "2026-11-20",
+      "empresa": "Caylent",
+      "cargo": "Senior Security Engineer",
+      "portal": "ATS Oficial (Greenhouse)",
+      "url": "https://job-boards.greenhouse.io/caylent/jobs/6203645004",
+      "modalidad": "100% Remoto (LatAm / Global)",
+      "idioma": "Inglés (C1)",
+      "salario": "Sueldo por confirmar",
+      "match_score": 75,
+      "prioridad": "⚠️ Stretch",
+      "estado": "📄 CV Generado",
+      "cv_usado": "cvs-generados/2026-11-20/cv-felipe-vergara-caylent-senior-security-engineer.html",
+      "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
+      "keywords": [
+        "AWS Security",
+        "CloudTrail",
+        "CloudWatch",
+        "GuardDuty",
+        "Lambda",
+        "Security Hub",
+        "IAM",
+        "Python",
+        "Terraform",
+        "DevSecOps"
+      ],
+      "brechas": [
+        "Experiencia como consultor cliente-facing",
+        "Certificación AWS Professional Level",
+        "Certificación Anthropic",
+        "Experiencia con frameworks de aplicación (RMF, FedRAMP, DoD CC SRG, NIST 800-53, NIST 800-171)"
+      ],
+      "notas": "La oferta es un buen 'stretch' para Felipe, ya que cumple con la modalidad remota global y el stack técnico de seguridad en AWS es muy relevante, aunque el título de 'Senior' y los 4+ años de experiencia requeridos lo posicionan en el límite superior de su seniority actual. La falta de mención explícita de FinOps reduce el puntaje técnico, pero la alineación con SecOps y la automatización en AWS la hacen atractiva."
     }
   ],
   "radar_skills": [

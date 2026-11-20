@@ -322,7 +322,7 @@ def _construir_prompt(oferta: dict, logros_grafo: list[dict]) -> str:
     grafo_txt = json.dumps(logros_grafo, ensure_ascii=False, indent=2) if logros_grafo else "[]"
     desc_limpia = (oferta.get("descripcion") or "")[:6500]
 
-    return f"""Eres un evaluador estricto de ofertas laborales para Felipe Vergara Peñaloza.
+    return f"""Eres un evaluador estricto de ofertas laborales para el candidato descrito en el Perfil Maestro.
 NO infles puntajes ni supongas que una oferta es remota global si no lo indica o si restringe residencia.
 
 === PREFERENCIAS Y RÚBRICA OBLIGATORIA ===
@@ -366,7 +366,7 @@ Responde ÚNICAMENTE con un objeto JSON válido (sin markdown ni texto extra) co
   "prioridad": "alta | media | stretch | descartada",
   "motivo_descarte": null o "motivo claro si descartada (ej: Remote restringido a EE.UU., No es 100% remota, Exceso de Seniority 5+ años, Rol de gestión/Manager, Score <65)",
   "keywords": ["lista de 4-10 skills/keywords técnicos reales de la oferta"],
-  "brechas": ["lista de brechas reales frente al perfil de Felipe"],
+  "brechas": ["lista de brechas reales frente al perfil del candidato"],
   "logros_grafo_match": ["títulos exactos de los logros del grafo que calzan con esta oferta"],
   "resumen_ia": "2 frases concisas en español explicando exactamente por qué obtuvo este puntaje y si conviene postular."
 }}

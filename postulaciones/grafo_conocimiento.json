@@ -1,6 +1,6 @@
 {
-  "total_nodos": 644,
-  "total_aristas": 886,
+  "total_nodos": 653,
+  "total_aristas": 900,
   "nodos": {
     "perfil:felipe": {
       "id": "perfil:felipe",
@@ -532,6 +532,75 @@
       "type": "skill",
       "nombre": "linux"
     },
+    "logro:career_agent_graphrag": {
+      "id": "logro:career_agent_graphrag",
+      "type": "logro",
+      "titulo": "Plataforma Open-Source Multi-Agente con Neo4j GraphRAG y FinOps for AI (career-agent)",
+      "angulo": "ai-automation",
+      "ahorro": "Enrutamiento multi-modelo cost-aware + captura 0 tokens en 12 fuentes",
+      "skills": [
+        "ai agents",
+        "graphrag",
+        "neo4j",
+        "cypher",
+        "finops for ai",
+        "openrouter",
+        "llms",
+        "python",
+        "fastapi",
+        "rest apis",
+        "docker",
+        "docker compose",
+        "postgresql"
+      ],
+      "metricas": "Stack desacoplado Docker Compose (PostgreSQL + Neo4j + FastAPI + Chromium PDF) con 12 conectores ATS/remotos en vivo y matriz multi-modelo por rol.",
+      "descripcion": "Arquitectura y publicación open-source de Career Agent System (github.com/felipevergara19/career-agent) con GraphRAG en Neo4j y control de costos de tokens."
+    },
+    "skill:ai agents": {
+      "id": "skill:ai agents",
+      "type": "skill",
+      "nombre": "ai agents"
+    },
+    "skill:graphrag": {
+      "id": "skill:graphrag",
+      "type": "skill",
+      "nombre": "graphrag"
+    },
+    "skill:neo4j": {
+      "id": "skill:neo4j",
+      "type": "skill",
+      "nombre": "neo4j"
+    },
+    "skill:cypher": {
+      "id": "skill:cypher",
+      "type": "skill",
+      "nombre": "cypher"
+    },
+    "skill:finops for ai": {
+      "id": "skill:finops for ai",
+      "type": "skill",
+      "nombre": "finops for ai"
+    },
+    "skill:openrouter": {
+      "id": "skill:openrouter",
+      "type": "skill",
+      "nombre": "openrouter"
+    },
+    "skill:fastapi": {
+      "id": "skill:fastapi",
+      "type": "skill",
+      "nombre": "fastapi"
+    },
+    "skill:docker compose": {
+      "id": "skill:docker compose",
+      "type": "skill",
+      "nombre": "docker compose"
+    },
+    "skill:postgresql": {
+      "id": "skill:postgresql",
+      "type": "skill",
+      "nombre": "postgresql"
+    },
     "oferta:2026-11-17--pavago-ai-engineer-ai-automation-specialist": {
       "id": "oferta:2026-11-17--pavago-ai-engineer-ai-automation-specialist",
       "type": "oferta",
@@ -549,11 +618,6 @@
       "id": "empresa:pavago",
       "type": "empresa",
       "nombre": "Pavago"
-    },
-    "skill:ai agents": {
-      "id": "skill:ai agents",
-      "type": "skill",
-      "nombre": "ai agents"
     },
     "skill:workflow automation": {
       "id": "skill:workflow automation",
@@ -4905,6 +4969,90 @@
     {
       "from": "logro:terraform_telephony",
       "to": "skill:linux",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "perfil:felipe",
+      "to": "logro:career_agent_graphrag",
+      "rel": "EJECUTO_LOGRO",
+      "weight": 2.0
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:ai agents",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:graphrag",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:neo4j",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:cypher",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:finops for ai",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:openrouter",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:llms",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:python",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:fastapi",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:rest apis",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:docker",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:docker compose",
+      "rel": "DEMUESTRA_SKILL",
+      "weight": 1.5
+    },
+    {
+      "from": "logro:career_agent_graphrag",
+      "to": "skill:postgresql",
       "rel": "DEMUESTRA_SKILL",
       "weight": 1.5
     },

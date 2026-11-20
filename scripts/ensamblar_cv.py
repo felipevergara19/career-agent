@@ -157,6 +157,10 @@ def ensamblar_cv(angulo="finops", idioma="en", custom_headline=None, custom_summ
         exp_header = "## PROFESSIONAL EXPERIENCE"
         role_header = "### **Colektia** — *DevSecOps & Cloud FinOps Engineer (May 2026 – Present) | Previously: Cybersecurity, AI & Automation Engineer (2024 – Apr 2026)*"
         role_sub = "*Santiago, Chile (100% Remote) | 2024 – Present*"
+        proj_header = "## OPEN-SOURCE ENGINEERING PROJECT"
+        proj_title = "### **Career Agent System** — *Multi-Agent GraphRAG & FinOps-for-AI Platform* (`github.com/felipevergara19/career-agent`)"
+        proj_sub = "*Open Source | Nov 2026 — Docker Compose, PostgreSQL, Neo4j (Cypher), FastAPI, Python, Multi-LLM Routing*"
+        proj_bullet = "- Architected and published a decoupled multi-agent career automation platform using **Docker Compose** (**PostgreSQL 16**, **Neo4j 5 GraphRAG**, **FastAPI**, headless Chromium PDF rendering), combining 0-token concurrent ingestion across 12 live ATS/job APIs with per-role cost-aware LLM routing (**OpenRouter**, **Gemini**, **Claude**, **Ollama**) and Cypher context injection."
         trollbox_title = "### **Trollbox Agency** — *Support & Security Escalation Specialist (Crypto Exchange)*"
         trollbox_sub = "*100% Remote | 2021 – 2023*"
         trollbox_bullet = "- Delivered bilingual (EN/ES) technical operations and security support for a cryptocurrency exchange, escalating fraud vectors, triaging platform vulnerabilities, and enforcing account security compliance (2FA/MFA)."
@@ -175,6 +179,10 @@ def ensamblar_cv(angulo="finops", idioma="en", custom_headline=None, custom_summ
         exp_header = "## EXPERIENCIA PROFESIONAL"
         role_header = "### **Colektia** — *Ingeniero DevSecOps & Cloud FinOps (May 2026 – Presente) | Previo: Ingeniero de Ciberseguridad, IA y Automatización (2024 – Abr 2026)*"
         role_sub = "*Santiago, Chile (100% Remoto) | 2024 – Presente*"
+        proj_header = "## PROYECTO OPEN-SOURCE DESTACADO"
+        proj_title = "### **Career Agent System** — *Plataforma Multi-Agente, GraphRAG y FinOps for AI* (`github.com/felipevergara19/career-agent`)"
+        proj_sub = "*Open Source | Nov 2026 — Docker Compose, PostgreSQL, Neo4j (Cypher), FastAPI, Python, Enrutamiento Multi-LLM*"
+        proj_bullet = "- Diseñó y publicó una plataforma multi-agente desacoplada en **Docker Compose** (**PostgreSQL 16**, **Neo4j 5 GraphRAG**, **FastAPI** y renderizado PDF en Chromium headless), combinando ingesta concurrente a 0 tokens desde 12 APIs de ATS/empleo con enrutamiento multi-modelo cost-aware por rol (**OpenRouter**, **Gemini**, **Claude**, **Ollama**) e inyección de contexto Cypher."
         trollbox_title = "### **Trollbox Agency** — *Especialista de Soporte & Escalamiento de Seguridad (Crypto)*"
         trollbox_sub = "*100% Remoto | 2021 – 2023*"
         trollbox_bullet = "- Soporte técnico bilingüe (EN/ES) y operaciones de seguridad para exchange de criptomonedas, mitigando vectores de fraude y aplicando controles de acceso y autenticación (2FA/MFA)."
@@ -221,6 +229,12 @@ generado: '{hoy}'
 {role_header}
 {role_sub}
 {bullets_md}
+
+{proj_header}
+
+{proj_title}
+{proj_sub}
+{proj_bullet}
 
 {trollbox_title}
 {trollbox_sub}

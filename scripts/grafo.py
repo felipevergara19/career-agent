@@ -121,6 +121,15 @@ LOGROS_BASE = [
         "skills": ["terraform", "iac", "voip", "docker", "github actions", "linux"],
         "metricas": "Módulos de Terraform para servidores SIP, networking y observabilidad automatizada.",
         "descripcion": "Aprovisionamiento de infraestructura cloud con Terraform."
+    },
+    {
+        "id": "logro:career_agent_graphrag",
+        "titulo": "Plataforma Open-Source Multi-Agente con Neo4j GraphRAG y FinOps for AI (career-agent)",
+        "angulo": "ai-automation",
+        "ahorro": "Enrutamiento multi-modelo cost-aware + captura 0 tokens en 12 fuentes",
+        "skills": ["ai agents", "graphrag", "neo4j", "cypher", "finops for ai", "openrouter", "llms", "python", "fastapi", "rest apis", "docker", "docker compose", "postgresql"],
+        "metricas": "Stack desacoplado Docker Compose (PostgreSQL + Neo4j + FastAPI + Chromium PDF) con 12 conectores ATS/remotos en vivo y matriz multi-modelo por rol.",
+        "descripcion": "Arquitectura y publicación open-source de Career Agent System (github.com/felipevergara19/career-agent) con GraphRAG en Neo4j y control de costos de tokens."
     }
 ]
 

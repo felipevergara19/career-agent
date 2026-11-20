@@ -103,6 +103,15 @@
 
 ---
 
+### **Proyectos Open-Source Destacados (GitHub Público)**
+- **Career Agent System — Plataforma Multi-Agente, GraphRAG y FinOps for AI** *(Nov 2026 | `https://github.com/felipevergara19/career-agent`)*
+  - **Arquitectura Docker Desacoplada:** Diseñó y publicó un stack contenerizado en **Docker Compose** con **PostgreSQL 16** (persistencia relacional/JSONB), **Neo4j 5 Community** (grafo de conocimiento + navegador visual) y **FastAPI + Chromium headless** (renderizado automático de CVs ATS a PDF), ejecutando con usuario non-root (`UID/GID`), volúmenes persistentes y bind mounts locales portables a CI/CD.
+  - **GraphRAG y FinOps para IA (Ahorro de Tokens):** Implementó un evaluador multi-proveedor (**OpenRouter, Gemini, Anthropic, OpenAI, Ollama y CLI locales**) con **matriz de enrutamiento por rol** (modelos gratuitos/económicos para tareas mecánicas y modelos avanzados solo para razonamiento profundo) + consultas **Cypher en Neo4j** que inyectan solo los logros relevantes antes de cada evaluación, logrando flujos deterministas a **0 tokens** en captura y ensamblado.
+  - **Ingesta Concurrente Multi-Fuente & Command Center Web:** Desarrolló conectores concurrentes en Python para **12 fuentes reales** (Greenhouse, Ashby, Lever, Teamtailor, Breezy, SmartRecruiters, Get on Board, We Work Remotely, Jobicy, RemoteOK, Remotive y Himalayas) con motor de estado atómico con locks (`fcntl`), interfaz Kanban **Drag & Drop** (estilo Linear/Vercel), analizador de URLs en vivo y auditoría de privacidad/secretos.
+  - *Versión EN (XYZ):* Architected and open-sourced a cost-aware multi-agent platform (`Docker Compose`, `PostgreSQL`, `Neo4j GraphRAG`, `FastAPI`, `Python`), reducing LLM token spend via 0-token deterministic collectors across 12 live ATS/job APIs, per-role multi-LLM routing (`OpenRouter`/`Gemini`/`Claude`), and Cypher-based GraphRAG context injection.
+
+---
+
 ### **Experiencia Previa**
 - **Support & Security Escalation Specialist (Crypto Exchange)** — *Trollbox Agency | 2021 – 2023 | 100% Remoto*
   - Soporte bilingüe (EN/ES) en exchange de criptomonedas, gestionando escalamientos de fraude, vulnerabilidades y seguridad de cuentas (2FA/MFA).

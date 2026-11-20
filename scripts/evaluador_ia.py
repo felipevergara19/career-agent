@@ -53,6 +53,38 @@ ENV_KEYS_MAP = [
 ]
 
 
+DEFAULT_ROLES_CONFIG = {
+    "perfil-tracker": {
+        "nombre": "Perfil & Tracker",
+        "tier": "Mecánico · Costo mínimo",
+        "descripcion": "Estados, KPIs, follow-ups y actualización del radar.",
+        "provider": "",
+        "model": "",
+    },
+    "buscador-ofertas": {
+        "nombre": "Buscador & Evaluador",
+        "tier": "Volumen · Rúbrica + GraphRAG",
+        "descripcion": "Evalúa ofertas 0–100 con filtros Chile/Remoto y logros de Neo4j.",
+        "provider": "",
+        "model": "",
+    },
+    "adaptador-cv": {
+        "nombre": "Adaptador de CV",
+        "tier": "Redacción ATS · Calidad media-alta",
+        "descripcion": "Personaliza CVs, cover letters y respuestas de postulación.",
+        "provider": "",
+        "model": "",
+    },
+    "preparador-entrevistas": {
+        "nombre": "Preparador de Entrevistas",
+        "tier": "Razonamiento profundo · Uso puntual",
+        "descripcion": "Guías técnicas, historias STAR, defensa de brechas y negociación.",
+        "provider": "",
+        "model": "",
+    },
+}
+
+
 def cargar_config_ia_local() -> dict:
     """Carga configuración guardada desde la UI (postulaciones/.ai-config.json)
     y la inyecta en os.environ si tiene valores definidos."""
@@ -69,8 +101,22 @@ def cargar_config_ia_local() -> dict:
         return {}
 
 
+def obtener_roles_config() -> dict:
+    cfg = cargar_config_ia_local()
+    saved_roles = cfg.get("roles") if isinstance(cfg.get("roles"), dict) else {}
+    out = {}
+    for role_key, meta in DEFAULT_ROLES_CONFIG.items():
+        merged = dict(meta)
+        s = saved_roles.get(role_key) or {}
+        if isinstance(s, dict):
+            merged["provider"] = (s.get("provider") or "").strip()
+            merged["model"] = (s.get("model") or "").strip()
+        out[role_key] = merged
+    return out
+
+
 def guardar_config_ia_local(updates: dict) -> dict:
-    """Guarda configuración de API keys en postulaciones/.ai-config.json (chmod 600, gitignored)."""
+    """Guarda configuración de API keys y matriz multi-agente en postulaciones/.ai-config.json (chmod 600, gitignored)."""
     actual = {}
     if AI_CONFIG_PATH.is_file():
         try:
@@ -91,6 +137,19 @@ def guardar_config_ia_local(updates: dict) -> dict:
         elif val:
             actual[k] = val
             os.environ[k] = val
+        elif k == "AI_PROVIDER":
+            actual.pop(k, None)
+            os.environ.pop(k, None)
+
+    if isinstance(updates.get("roles"), dict):
+        roles_clean = actual.get("roles") if isinstance(actual.get("roles"), dict) else {}
+        for rk in DEFAULT_ROLES_CONFIG:
+            if rk in updates["roles"] and isinstance(updates["roles"][rk], dict):
+                roles_clean[rk] = {
+                    "provider": (updates["roles"][rk].get("provider") or "").strip(),
+                    "model": (updates["roles"][rk].get("model") or "").strip(),
+                }
+        actual["roles"] = roles_clean
 
     AI_CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
     AI_CONFIG_PATH.write_text(json.dumps(actual, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -101,9 +160,8 @@ def guardar_config_ia_local(updates: dict) -> dict:
     return actual
 
 
-def detectar_proveedor_ia() -> dict:
-    cargar_config_ia_local()
-    preferido = (os.environ.get("AI_PROVIDER") or "").strip().lower()
+def detectar_proveedor_ia(rol: str | None = None) -> dict:
+    cfg = cargar_config_ia_local()
 
     candidatos = {
         "openrouter": lambda: bool(os.environ.get("OPENROUTER_API_KEY")),
@@ -122,25 +180,36 @@ def detectar_proveedor_ia() -> dict:
         "agy": lambda: "agy-cli",
     }
 
+    # 1. Si se pide un rol específico y tiene configuración propia en la matriz multi-agente
+    role_cfg = (cfg.get("roles") or {}).get(rol, {}) if (rol and isinstance(cfg.get("roles"), dict)) else {}
+    r_prov = (role_cfg.get("provider") or "").strip().lower()
+    r_model = (role_cfg.get("model") or "").strip()
+
+    if r_prov in candidatos and candidatos[r_prov]():
+        return {"provider": r_prov, "model": r_model or modelos[r_prov](), "rol": rol}
+
+    # 2. Proveedor preferido global (pero respetando modelo override del rol si se definió)
+    preferido = (os.environ.get("AI_PROVIDER") or "").strip().lower()
     if preferido in candidatos and candidatos[preferido]():
-        return {"provider": preferido, "model": modelos[preferido]()}
+        return {"provider": preferido, "model": r_model or modelos[preferido](), "rol": rol}
 
     for name in ("openrouter", "gemini", "anthropic", "openai", "ollama", "agy"):
         if candidatos[name]():
-            return {"provider": name, "model": modelos[name]()}
-    return {"provider": "heuristica", "model": "sin-api-key"}
+            return {"provider": name, "model": r_model or modelos[name](), "rol": rol}
+    return {"provider": "heuristica", "model": "sin-api-key", "rol": rol}
 
 
-def probar_conexion_ia() -> dict:
-    """Envía un prompt mínimo para verificar que la API key / proveedor activo responde."""
+def probar_conexion_ia(rol: str | None = None) -> dict:
+    """Envía un prompt mínimo para verificar que la API key / modelo del rol responde."""
     import time
 
-    prov = detectar_proveedor_ia()
+    prov = detectar_proveedor_ia(rol=rol)
     if prov["provider"] == "heuristica":
         return {
             "ok": False,
             "provider": "heuristica",
             "model": "sin-api-key",
+            "rol": rol,
             "error": "No hay ninguna API key ni CLI configurado. Agrega tu OPENROUTER_API_KEY o GEMINI_API_KEY arriba.",
         }
     t0 = time.time()
@@ -161,9 +230,9 @@ def probar_conexion_ia() -> dict:
         else:
             raise ValueError("Proveedor no soportado")
         ms = int((time.time() - t0) * 1000)
-        return {"ok": True, "provider": prov["provider"], "model": prov["model"], "latency_ms": ms, "response": res}
+        return {"ok": True, "provider": prov["provider"], "model": prov["model"], "rol": rol, "latency_ms": ms, "response": res}
     except Exception as exc:
-        return {"ok": False, "provider": prov["provider"], "model": prov["model"], "error": str(exc)}
+        return {"ok": False, "provider": prov["provider"], "model": prov["model"], "rol": rol, "error": str(exc)}
 
 
 def strip_html(raw: str) -> str:
@@ -628,11 +697,11 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
     }
 
 
-def evaluar_oferta(oferta: dict) -> dict:
-    """Evalúa una oferta usando Neo4j GraphRAG + LLM configurado (o heurística fallback)."""
+def evaluar_oferta(oferta: dict, rol: str = "buscador-ofertas") -> dict:
+    """Evalúa una oferta usando Neo4j GraphRAG + LLM configurado para el rol (o heurística fallback)."""
     texto_completo = f"{oferta.get('titulo', '')} {oferta.get('ubicacion', '')} {oferta.get('descripcion', '')}"
     logros_grafo = consultar_grafo_contexto(texto_completo)
-    prov = detectar_proveedor_ia()
+    prov = detectar_proveedor_ia(rol=rol)
 
     if prov["provider"] == "heuristica":
         return evaluar_heuristica(oferta, logros_grafo)

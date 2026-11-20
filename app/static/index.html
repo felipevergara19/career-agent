@@ -101,6 +101,14 @@
           <span class="font-mono text-[10px] text-violet-400">GraphRAG</span>
         </button>
 
+        <button onclick="showView('archivo')" id="nav-archivo" class="nav-item nav-idle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-1 12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 7m16 0H4m16 0-1-3H5L4 7m6 4h4"/></svg>
+            Rechazados / Archivo
+          </span>
+          <span id="nav-count-archivo" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-800/90 text-zinc-400 tabular">-</span>
+        </button>
+
         <div class="px-2.5 pt-4 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Sistema</div>
 
         <button onclick="showView('config')" id="nav-config" class="nav-item nav-idle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium">
@@ -149,6 +157,7 @@
         <button onclick="showView('kanban')" class="px-2 py-1 rounded bg-elevated">Kanban</button>
         <button onclick="showView('buscar')" class="px-2 py-1 rounded bg-elevated">Buscar</button>
         <button onclick="showView('radar')" class="px-2 py-1 rounded bg-elevated">Radar</button>
+        <button onclick="showView('archivo')" class="px-2 py-1 rounded bg-elevated">Archivo</button>
         <button onclick="showView('config')" class="px-2 py-1 rounded bg-elevated">IA</button>
         <button onclick="showView('guia')" class="px-2 py-1 rounded bg-elevated">Guía</button>
       </div>
@@ -215,13 +224,22 @@
           <option value="ai-automation">AI Automation</option>
         </select>
 
-        <div id="trash-zone"
-             ondragover="onDragOver(event, true)"
-             ondragleave="onDragLeave(event)"
-             ondrop="onDrop(event, 'descartada')"
-             class="ml-auto border border-dashed border-rose-900/70 bg-rose-950/20 text-rose-400 rounded-lg px-3.5 py-1.5 text-xs font-medium flex items-center gap-1.5 transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18m-2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-          Soltar para descartar
+        <div class="ml-auto flex items-center gap-2">
+          <div id="reject-zone"
+               ondragover="onDragOver(event, true)"
+               ondragleave="onDragLeave(event)"
+               ondrop="onDrop(event, 'rechazada')"
+               class="border border-dashed border-amber-800/70 bg-amber-950/20 text-amber-300 rounded-lg px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 transition">
+            Rechazada (empresa)
+          </div>
+          <div id="trash-zone"
+               ondragover="onDragOver(event, true)"
+               ondragleave="onDragLeave(event)"
+               ondrop="onDrop(event, 'descartada')"
+               class="border border-dashed border-rose-900/70 bg-rose-950/20 text-rose-400 rounded-lg px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18m-2 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Descartar
+          </div>
         </div>
       </div>
 
@@ -383,6 +401,47 @@
       </div>
     </section>
 
+    <!-- ======================== VISTA 3B: HISTORIAL RECHAZADOS / DESCARTADOS ======================== -->
+    <section id="view-archivo" class="hidden p-6 max-w-[1360px] w-full mx-auto space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-semibold tracking-tight text-zinc-50">Historial de Rechazados y Descartados</h1>
+          <p class="text-xs text-zinc-400 mt-0.5">Se preserva todo tu historial para analítica de mercado, motivos de descarte y evitar repostular a lo mismo. Puedes restaurar cualquier oferta en 1 clic.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-mono tabular">
+          <span class="px-2.5 py-1 rounded-lg bg-surface hairline text-zinc-300">Total: <strong id="arch-total">0</strong></span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-950/40 border border-amber-800/50 text-amber-300">Rechazadas: <strong id="arch-rech">0</strong></span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-950/40 border border-rose-800/50 text-rose-300">Descartadas: <strong id="arch-desc">0</strong></span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <input id="arch-search" oninput="renderArchivo()" type="text" placeholder="Buscar por empresa, rol o motivo..."
+               class="bg-surface hairline rounded-lg px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 w-72 focus:outline-none focus:border-indigo-500" />
+        <select id="arch-filter" onchange="renderArchivo()" class="bg-surface hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200">
+          <option value="">Todas (Rechazadas + Descartadas)</option>
+          <option value="rechazada">Solo Rechazadas (por la empresa)</option>
+          <option value="descartada">Solo Descartadas (por nosotros / filtro)</option>
+        </select>
+      </div>
+
+      <div class="bg-surface hairline rounded-xl overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="hairline-b text-[11px] uppercase tracking-wider text-zinc-500 bg-canvas/60">
+            <tr>
+              <th class="px-4 py-3">Empresa / Cargo</th>
+              <th class="px-4 py-3">Estado</th>
+              <th class="px-4 py-3">Score</th>
+              <th class="px-4 py-3">Fecha</th>
+              <th class="px-4 py-3">Motivo registrado</th>
+              <th class="px-4 py-3 text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="arch-tbody" class="divide-y divide-white/[0.06]"></tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- ======================== VISTA 4: CONFIGURACIÓN & API KEYS ======================== -->
     <section id="view-config" class="hidden p-6 max-w-[960px] w-full mx-auto space-y-6">
       <div>
@@ -403,8 +462,22 @@
 
       <div id="cfg-test-result" class="hidden rounded-xl p-3.5 text-xs font-mono"></div>
 
-      <!-- Formulario de llaves -->
+      <!-- Formulario de llaves y matriz multi-agente -->
       <form onsubmit="saveConfigIA(event)" class="space-y-4">
+        <!-- Matriz Multi-Agente por Rol (Ahorro de Tokens) -->
+        <div class="bg-surface hairline rounded-xl p-5 space-y-4 border-t-2 border-t-indigo-500">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold text-zinc-50">Matriz Multi-Agente por Rol (Ahorro de Tokens)</h2>
+              <p class="text-xs text-zinc-400 mt-0.5">Asigna un proveedor y modelo específico a cada agente interno según complejidad. Si lo dejas en "Heredar global", usará el proveedor por defecto.</p>
+            </div>
+            <button type="button" onclick="aplicarPresetAhorro()" class="px-3 py-1.5 text-[11px] font-medium rounded-lg bg-violet-600/20 hover:bg-violet-600/30 border border-violet-500/40 text-violet-200">
+              ✨ Preset Ahorro Máximo (OpenRouter)
+            </button>
+          </div>
+          <div id="roles-matrix" class="space-y-2.5"></div>
+        </div>
+
         <div class="bg-surface hairline rounded-xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -615,6 +688,8 @@
         <option value="entrevista_hr">Etapa: Entrevista HR</option>
         <option value="entrevista_tecnica">Etapa: Entrevista Técnica</option>
         <option value="oferta">Etapa: Oferta</option>
+        <option value="rechazada">Etapa: Rechazada (empresa)</option>
+        <option value="descartada">Etapa: Descartada (nosotros)</option>
       </select>
       <button onclick="descartarDrawer()" class="ml-auto px-3 py-1.5 text-xs rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-800/60 text-rose-300">Descartar</button>
     </div>
@@ -686,7 +761,7 @@
     }
 
     function showView(name) {
-      for (const v of ["kanban", "buscar", "radar", "config", "guia"]) {
+      for (const v of ["kanban", "buscar", "radar", "archivo", "config", "guia"]) {
         document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
         const nav = document.getElementById("nav-" + v);
         if (nav) {
@@ -695,6 +770,7 @@
         }
       }
       if (name === "config" || name === "guia") loadConfigIA();
+      if (name === "archivo") renderArchivo();
     }
 
     async function loadHealth() {
@@ -716,6 +792,66 @@
       document.getElementById("chk-3").className = `text-[11px] font-mono ${(r.postgres && r.neo4j) ? "text-emerald-400" : "text-amber-400"}`;
     }
 
+    const ROLE_KEYS = ["perfil-tracker", "buscador-ofertas", "adaptador-cv", "preparador-entrevistas"];
+
+    function renderRolesMatrix(rolesCfg, rolesEf) {
+      const wrap = document.getElementById("roles-matrix");
+      if (!wrap || !rolesCfg) return;
+      wrap.innerHTML = ROLE_KEYS.map(rk => {
+        const r = rolesCfg[rk] || {};
+        const ef = (rolesEf || {})[rk] || {};
+        return `
+          <div class="bg-canvas hairline rounded-lg p-3 grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-center">
+            <div class="lg:col-span-4">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-zinc-100">${r.nombre || rk}</span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-elevated text-zinc-400">${rk}</span>
+              </div>
+              <div class="text-[11px] text-zinc-500 mt-0.5">${r.tier || ""} · ${r.descripcion || ""}</div>
+            </div>
+            <div class="lg:col-span-3">
+              <select id="role-prov-${rk}" class="w-full bg-surface hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200">
+                <option value="" ${!r.provider ? "selected" : ""}>Heredar global</option>
+                <option value="openrouter" ${r.provider === "openrouter" ? "selected" : ""}>OpenRouter</option>
+                <option value="gemini" ${r.provider === "gemini" ? "selected" : ""}>Gemini</option>
+                <option value="anthropic" ${r.provider === "anthropic" ? "selected" : ""}>Anthropic</option>
+                <option value="openai" ${r.provider === "openai" ? "selected" : ""}>OpenAI</option>
+                <option value="ollama" ${r.provider === "ollama" ? "selected" : ""}>Ollama</option>
+                <option value="agy" ${r.provider === "agy" ? "selected" : ""}>agy CLI</option>
+              </select>
+            </div>
+            <div class="lg:col-span-3">
+              <input id="role-model-${rk}" list="openrouter-presets" type="text" value="${r.model || ""}"
+                     placeholder="Heredar (${ef.model || "default"})"
+                     class="w-full bg-surface hairline rounded-lg px-2.5 py-1.5 text-xs font-mono text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div class="lg:col-span-2 flex items-center justify-end gap-2">
+              <span class="text-[10px] font-mono text-emerald-400 truncate max-w-[90px]" title="Activo: ${ef.provider}/${ef.model}">${ef.provider || "-"}</span>
+              <button type="button" onclick="testIA('${rk}')" class="px-2.5 py-1 text-[11px] rounded-md bg-elevated hover:bg-zinc-800 hairline text-zinc-200 shrink-0">
+                ⚡ Probar
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function aplicarPresetAhorro() {
+      const preset = {
+        "perfil-tracker": { provider: "openrouter", model: "openrouter/free" },
+        "buscador-ofertas": { provider: "openrouter", model: "google/gemini-2.5-flash" },
+        "adaptador-cv": { provider: "openrouter", model: "anthropic/claude-sonnet-4" },
+        "preparador-entrevistas": { provider: "openrouter", model: "google/gemini-2.5-pro" },
+      };
+      for (const rk of ROLE_KEYS) {
+        const p = document.getElementById(`role-prov-${rk}`);
+        const m = document.getElementById(`role-model-${rk}`);
+        if (p) p.value = preset[rk].provider;
+        if (m) m.value = preset[rk].model;
+      }
+      toast("Preset aplicado — haz clic en 'Guardar Configuración' para confirmar", "ok");
+    }
+
     async function loadConfigIA() {
       const c = await fetch("/api/config/ia").then(x => x.json());
       document.getElementById("cfg-active-label").textContent = `${c.activo.provider} / ${c.activo.model}`;
@@ -731,6 +867,8 @@
       document.getElementById("cfg-ollama-url").value = c.OLLAMA_URL || "";
       document.getElementById("cfg-ollama-model").value = c.OLLAMA_MODEL || "qwen2.5:7b";
 
+      renderRolesMatrix(c.roles, c.roles_efectivos);
+
       const pOk = c.has_perfil && c.has_preferencias;
       document.getElementById("chk-1").textContent = pOk ? "✓ CARGADO" : "FALTA";
       document.getElementById("chk-1").className = `text-[11px] font-mono ${pOk ? "text-emerald-400" : "text-amber-400"}`;
@@ -738,6 +876,12 @@
 
     async function saveConfigIA(ev) {
       ev.preventDefault();
+      const roles = {};
+      for (const rk of ROLE_KEYS) {
+        const p = document.getElementById(`role-prov-${rk}`);
+        const m = document.getElementById(`role-model-${rk}`);
+        if (p && m) roles[rk] = { provider: p.value, model: m.value.trim() };
+      }
       const body = {
         AI_PROVIDER: document.getElementById("cfg-provider").value,
         OPENROUTER_API_KEY: document.getElementById("cfg-openrouter-key").value,
@@ -750,30 +894,33 @@
         OPENAI_MODEL: document.getElementById("cfg-openai-model").value,
         OLLAMA_URL: document.getElementById("cfg-ollama-url").value,
         OLLAMA_MODEL: document.getElementById("cfg-ollama-model").value,
+        roles,
       };
       const r = await fetch("/api/config/ia", {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
       }).then(x => x.json());
-      toast(`Configuración guardada (${r.activo.provider}/${r.activo.model})`, "ok");
+      toast(`Configuración y matriz multi-agente guardadas`, "ok");
       await Promise.all([loadHealth(), loadConfigIA()]);
     }
 
-    async function testIA() {
+    async function testIA(rol = "") {
       const btn = document.getElementById("btn-test-ia");
       const box = document.getElementById("cfg-test-result");
       btn.disabled = true;
-      btn.textContent = "Probando...";
+      btn.textContent = rol ? `Probando ${rol}...` : "Probando...";
       try {
-        const r = await fetch("/api/config/ia/test", { method: "POST" }).then(x => x.json());
+        const q = rol ? `?rol=${encodeURIComponent(rol)}` : "";
+        const r = await fetch(`/api/config/ia/test${q}`, { method: "POST" }).then(x => x.json());
         box.classList.remove("hidden");
+        const tag = rol ? `[${rol}] ` : "";
         if (r.ok) {
           box.className = "rounded-xl p-3.5 text-xs font-mono bg-emerald-950/60 border border-emerald-800/70 text-emerald-300";
-          box.textContent = `✓ Conexión exitosa con ${r.provider}/${r.model} (${r.latency_ms} ms)`;
-          toast("Conexión IA verificada", "ok");
+          box.textContent = `✓ ${tag}Conexión exitosa con ${r.provider}/${r.model} (${r.latency_ms} ms)`;
+          toast(`${tag}Conexión IA verificada`, "ok");
         } else {
           box.className = "rounded-xl p-3.5 text-xs font-mono bg-rose-950/60 border border-rose-800/70 text-rose-300";
-          box.textContent = `✕ Error (${r.provider}): ${r.error}`;
-          toast("Falló la prueba de IA", "err");
+          box.textContent = `✕ ${tag}Error (${r.provider}/${r.model}): ${r.error}`;
+          toast(`${tag}Falló la prueba de IA`, "err");
         }
       } finally {
         btn.disabled = false;
@@ -788,7 +935,9 @@
       ]);
       OFERTAS = ofertas;
       const activas = ofertas.filter(o => !["descartada", "rechazada"].includes(o.estado));
+      const archivadas = ofertas.filter(o => ["descartada", "rechazada"].includes(o.estado));
       document.getElementById("nav-count-activas").textContent = activas.length;
+      document.getElementById("nav-count-archivo").textContent = archivadas.length;
       document.getElementById("kpi-total").textContent = activas.length;
       document.getElementById("kpi-alta").textContent = activas.filter(o => o.prioridad === "alta").length;
       document.getElementById("kpi-cv").textContent = activas.filter(o => o.estado === "cv_generado").length;
@@ -805,6 +954,7 @@
       ).join("") || '<span class="text-xs text-zinc-500">Sin brechas detectadas</span>';
 
       renderBoard();
+      renderArchivo();
       if (SELECTED) {
         const updated = OFERTAS.find(o => o.id === SELECTED.id);
         if (updated) openDrawer(updated);
@@ -834,6 +984,7 @@
       if (!id) return;
       const body = { estado: targetEstado, forzar: true };
       if (targetEstado === "descartada") body.motivo = "Descartada desde Kanban";
+      if (targetEstado === "rechazada") body.nota = "Rechazada por la empresa";
       toast(targetEstado === "cv_generado" ? "Moviendo y preparando CV PDF..." : `Moviendo a ${targetEstado}...`);
       const r = await fetch(`/api/ofertas/${encodeURIComponent(id)}/mover`, {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
@@ -844,6 +995,67 @@
         toast(`Movida a ${targetEstado}`, "ok");
       }
       await loadData();
+    }
+
+    function renderArchivo() {
+      const tbody = document.getElementById("arch-tbody");
+      if (!tbody) return;
+      const q = (document.getElementById("arch-search")?.value || "").toLowerCase();
+      const f = document.getElementById("arch-filter")?.value || "";
+      const all = OFERTAS.filter(o => ["descartada", "rechazada"].includes(o.estado));
+      document.getElementById("arch-total").textContent = all.length;
+      document.getElementById("arch-rech").textContent = all.filter(o => o.estado === "rechazada").length;
+      document.getElementById("arch-desc").textContent = all.filter(o => o.estado === "descartada").length;
+
+      const list = all.filter(o => {
+        if (f && o.estado !== f) return false;
+        if (q && !`${o.empresa} ${o.cargo} ${o.motivo_descarte || ""} ${o.notas || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-8 text-center text-zinc-500">No hay ofertas en esta categoría.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(o => {
+        const isRech = o.estado === "rechazada";
+        const badge = isRech
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 border border-amber-500/30 text-amber-300">rechazada</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-rose-500/15 border border-rose-500/30 text-rose-300">descartada</span>';
+        const motivo = o.motivo_descarte || o.notas || "Sin motivo registrado";
+        return `
+          <tr class="hover:bg-elevated/50 transition">
+            <td class="px-4 py-3">
+              <div class="font-medium text-zinc-100">${o.empresa}</div>
+              <div class="text-[11px] text-zinc-400">${o.cargo}</div>
+            </td>
+            <td class="px-4 py-3">${badge}</td>
+            <td class="px-4 py-3 font-mono text-zinc-300 tabular">${o.match_score ?? "-"}</td>
+            <td class="px-4 py-3 font-mono text-[11px] text-zinc-400 tabular">${o.fecha_captura || "-"}</td>
+            <td class="px-4 py-3 text-zinc-400 max-w-sm truncate" title="${motivo.replace(/"/g, '&quot;')}">${motivo}</td>
+            <td class="px-4 py-3 text-right space-x-1.5 whitespace-nowrap">
+              <button onclick="openDrawerById('${o.id}')" class="px-2.5 py-1 text-[11px] rounded bg-elevated hover:bg-zinc-800 hairline text-zinc-200">Detalle</button>
+              <button onclick="restaurarOferta('${o.id}')" class="px-2.5 py-1 text-[11px] rounded bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300">Restaurar</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openDrawerById(id) {
+      const o = OFERTAS.find(x => x.id === id);
+      if (o) openDrawer(o);
+    }
+
+    async function restaurarOferta(id) {
+      toast("Restaurando oferta a Evaluada...");
+      const r = await fetch(`/api/ofertas/${encodeURIComponent(id)}/mover`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ estado: "evaluada", forzar: true, nota: "Restaurada desde Historial" })
+      });
+      if (!r.ok) return toast("Error al restaurar: " + await r.text(), "err");
+      await loadData();
+      toast("Oferta restaurada al Kanban", "ok");
     }
 
     function renderBoard() {
@@ -989,10 +1201,17 @@
 
     async function moverDesdeDrawer(estado) {
       if (!SELECTED || !estado) return;
+      const body = { estado, forzar: true };
+      if (estado === "descartada") {
+        const m = prompt("Motivo de descarte:", "No calza con mis métricas/ubicación");
+        if (!m) return;
+        body.motivo = m;
+      }
+      if (estado === "rechazada") body.nota = "Rechazada por la empresa";
       toast(estado === "cv_generado" ? "Moviendo y preparando CV PDF..." : `Moviendo a ${estado}...`);
       const r = await fetch(`/api/ofertas/${encodeURIComponent(SELECTED.id)}/mover`, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ estado, forzar: true }),
+        body: JSON.stringify(body),
       });
       if (!r.ok) return toast("Error al mover: " + await r.text(), "err");
       await loadData();

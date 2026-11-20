@@ -59,6 +59,7 @@ class ConfigIAPayload(BaseModel):
     OPENAI_MODEL: str | None = None
     OLLAMA_URL: str | None = None
     OLLAMA_MODEL: str | None = None
+    roles: dict | None = None
 
 
 def _mask_key(val: str | None) -> str:
@@ -422,6 +423,8 @@ def serve_file(rel_path: str):
 def get_config_ia():
     evaluador_ia.cargar_config_ia_local()
     prov = evaluador_ia.detectar_proveedor_ia()
+    roles_cfg = evaluador_ia.obtener_roles_config()
+    roles_efectivos = {k: evaluador_ia.detectar_proveedor_ia(rol=k) for k in roles_cfg}
     return {
         "activo": prov,
         "AI_PROVIDER": os.environ.get("AI_PROVIDER", ""),
@@ -435,6 +438,8 @@ def get_config_ia():
         "OPENAI_MODEL": os.environ.get("OPENAI_MODEL", "gpt-4o-mini"),
         "OLLAMA_URL": os.environ.get("OLLAMA_URL", ""),
         "OLLAMA_MODEL": os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"),
+        "roles": roles_cfg,
+        "roles_efectivos": roles_efectivos,
         "has_perfil": (ROOT / "perfil" / "perfil-maestro.md").is_file(),
         "has_preferencias": (ROOT / "perfil" / "preferencias.md").is_file(),
     }
@@ -443,9 +448,14 @@ def get_config_ia():
 @app.post("/api/config/ia")
 def save_config_ia(body: ConfigIAPayload):
     evaluador_ia.guardar_config_ia_local(body.model_dump(exclude_none=True))
-    return {"ok": True, "activo": evaluador_ia.detectar_proveedor_ia()}
+    roles_cfg = evaluador_ia.obtener_roles_config()
+    return {
+        "ok": True,
+        "activo": evaluador_ia.detectar_proveedor_ia(),
+        "roles_efectivos": {k: evaluador_ia.detectar_proveedor_ia(rol=k) for k in roles_cfg},
+    }
 
 
 @app.post("/api/config/ia/test")
-def test_config_ia():
-    return evaluador_ia.probar_conexion_ia()
+def test_config_ia(rol: str | None = None):
+    return evaluador_ia.probar_conexion_ia(rol=rol)

@@ -1,6 +1,6 @@
 {
-  "total_nodos": 653,
-  "total_aristas": 900,
+  "total_nodos": 665,
+  "total_aristas": 916,
   "nodos": {
     "perfil:felipe": {
       "id": "perfil:felipe",
@@ -764,6 +764,79 @@
       "id": "brecha:experiencia-con-frameworks-de-aplicación",
       "type": "brecha",
       "descripcion": "Experiencia con frameworks de aplicación (RMF, FedRAMP, DoD CC SRG, NIST 800-53, NIST 800-171)"
+    },
+    "oferta:2026-11-20--vantage-growth-engineer": {
+      "id": "oferta:2026-11-20--vantage-growth-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-20--vantage-growth-engineer",
+      "empresa": "Vantage",
+      "cargo": "Growth Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 88,
+      "angulo": "ai-automation",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/vantage/a2f1c002-5615-4d9b-a992-693f5152ce31"
+    },
+    "empresa:vantage": {
+      "id": "empresa:vantage",
+      "type": "empresa",
+      "nombre": "Vantage"
+    },
+    "skill:ai-powered agents": {
+      "id": "skill:ai-powered agents",
+      "type": "skill",
+      "nombre": "ai-powered agents"
+    },
+    "skill:automated workflows": {
+      "id": "skill:automated workflows",
+      "type": "skill",
+      "nombre": "automated workflows"
+    },
+    "skill:llm-based applications": {
+      "id": "skill:llm-based applications",
+      "type": "skill",
+      "nombre": "llm-based applications"
+    },
+    "skill:javascript": {
+      "id": "skill:javascript",
+      "type": "skill",
+      "nombre": "javascript"
+    },
+    "skill:data integrations": {
+      "id": "skill:data integrations",
+      "type": "skill",
+      "nombre": "data integrations"
+    },
+    "skill:automation platforms": {
+      "id": "skill:automation platforms",
+      "type": "skill",
+      "nombre": "automation platforms"
+    },
+    "skill:prompt engineering": {
+      "id": "skill:prompt engineering",
+      "type": "skill",
+      "nombre": "prompt engineering"
+    },
+    "skill:agent orchestration": {
+      "id": "skill:agent orchestration",
+      "type": "skill",
+      "nombre": "agent orchestration"
+    },
+    "skill:ai workflow development": {
+      "id": "skill:ai workflow development",
+      "type": "skill",
+      "nombre": "ai workflow development"
+    },
+    "skill:salesforce": {
+      "id": "skill:salesforce",
+      "type": "skill",
+      "nombre": "salesforce"
+    },
+    "skill:hubspot": {
+      "id": "skill:hubspot",
+      "type": "skill",
+      "nombre": "hubspot"
     },
     "oferta:2026-11-19--supabase-ai-platform-engineer": {
       "id": "oferta:2026-11-19--supabase-ai-platform-engineer",
@@ -3816,11 +3889,6 @@
       "type": "skill",
       "nombre": "retrieval-augmented generation (rag)"
     },
-    "skill:prompt engineering": {
-      "id": "skill:prompt engineering",
-      "type": "skill",
-      "nombre": "prompt engineering"
-    },
     "brecha:fine-tuning-de-modelos-opcional-según-pr": {
       "id": "brecha:fine-tuning-de-modelos-opcional-según-pr",
       "type": "brecha",
@@ -5318,6 +5386,102 @@
       "from": "oferta:2026-11-20--caylent-senior-security-engineer",
       "to": "brecha:experiencia-con-frameworks-de-aplicación",
       "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "empresa:vantage",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:ai-powered agents",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:automated workflows",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:llm-based applications",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:python",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:javascript",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:apis",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:webhooks",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:data integrations",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:automation platforms",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:prompt engineering",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:agent orchestration",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:ai workflow development",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:salesforce",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:hubspot",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-20--vantage-growth-engineer",
+      "to": "skill:finops",
+      "rel": "REQUIERE_SKILL",
       "weight": 1.0
     },
     {

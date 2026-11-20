@@ -8,7 +8,7 @@
 
 | Métrica | Total |
 | :--- | :---: |
-| Ofertas registradas | 128 |
+| Ofertas registradas | 129 |
 | Activas (no descartadas/rechazadas) | 16 |
 | 🔥 Prioridad alta activas | 15 |
 | ⚠️ Stretch activas | 1 |
@@ -19,7 +19,7 @@
 | 🛠️ Entrevista Técnica | 0 |
 | 🏆 Oferta | 0 |
 | ❌ Rechazada por empresa | 0 |
-| ❌ Descartada | 112 |
+| ❌ Descartada | 113 |
 | Conversión postulación → entrevista | 0% |
 
 ## 🚀 Pipeline activo (postuladas y en proceso)
@@ -168,3 +168,4 @@ _Sin ofertas._
 | [2026-11-19--wazuguardix-cloud-security-engineer](../ofertas/2026-11-19/wazuguardix-cloud-security-engineer.md) | WazuGuardix | Cloud Security Engineer | ❌ Descartada | Descartada por el usuario en revisión de postulación |
 | [2026-11-19--wbl-cyber-security-analyst-cloud-logs](../ofertas/2026-11-19/wbl-cyber-security-analyst-cloud-logs.md) | World Business Lenders (WBL) | Cyber Security Analyst (Cloud Security Logs, Threat Investigation & Remediation) | ❌ Descartada | Enlace expirado en Workable (404/not_found) |
 | [2026-11-19--worldvia-devsecops-aws-platform-engineer](../ofertas/2026-11-19/worldvia-devsecops-aws-platform-engineer.md) | WorldVia | DevSecOps / AWS Platform Engineer (6-Month Contract) | ❌ Descartada | Remoto restringido al país (Remote United States / 1099 US-only) y exige 4+ años de experiencia en DevOps/Platform Engineering. |
+| [2026-11-20--vantage-growth-engineer](../ofertas/2026-11-20/vantage-growth-engineer.md) | Vantage | Growth Engineer | ❌ Descartada | Indica que es remoto pero USA |

@@ -293,7 +293,13 @@ def _llamar_ollama(prompt: str, model: str) -> dict:
 
 def _llamar_agy(prompt: str) -> dict:
     res = subprocess.run(
-        ["agy", "-p", "--output-format", "text", prompt],
+        [
+            "agy",
+            "--disable-slash-commands",
+            "--effort", "low",
+            "--output-format", "text",
+            "-p", prompt,
+        ],
         text=True,
         capture_output=True,
         timeout=90,
@@ -382,7 +388,11 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
     ingles_pts = 15 if es_ingles else 10
 
     # 6. Salario / Empresa (0-15)
-    m_sal = re.search(r"(\$\s?\d[\d,\.kK]+(?:\s*[-–to]+\s*\$?\s?\d[\d,\.kK]+)?(?:\s*(?:USD|CLP|/yr|/year|/mo|/month))?)", oferta.get("descripcion") or "", re.I)
+    m_sal = re.search(
+        r"(\$\s?\d{1,3}(?:,\d{3})+(?:\s*[-–to]+\s*\$?\s?\d{1,3}(?:,\d{3})+)?(?:\s*(?:USD|CLP|/yr|/year|/mo|/month))?)",
+        oferta.get("descripcion") or "",
+        re.I,
+    )
     salario_txt = m_sal.group(1) if m_sal else (oferta.get("salario") or "Sueldo por confirmar")
     salario_pts = 12 if (es_ingles or m_sal) else 9
 

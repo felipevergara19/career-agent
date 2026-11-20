@@ -48,7 +48,7 @@ KEYWORDS_AI_AUTO = ["ai automation", "n8n", "workflow automation", "llm automati
 ALL_KEYWORDS = KEYWORDS_FINOPS + KEYWORDS_DEVOPS_AWS + KEYWORDS_SECOPS + KEYWORDS_AI_AUTO
 
 RE_EXCLUIR_TITULO = re.compile(
-    r"\b(manager|director|vp\b|vice president|head of|chief|principal|staff\b|distinguished|"
+    r"\b(manager|director|vp\b|vice president|head of|chief|principal|staff\b|lead\b|distinguished|"
     r"scrum master|project manager|product manager|account executive|sales|recruiter|counsel|intern)\b",
     re.I,
 )
@@ -488,7 +488,7 @@ def main() -> None:
     creadas = 0
 
     for c in coincidencias:
-        if args.crear_ofertas and evaluadas >= args.max_eval:
+        if args.max_eval and evaluadas >= args.max_eval:
             print(f"ℹ Tope --max-eval ({args.max_eval}) alcanzado en esta corrida.")
             break
         if ya_existe(c["url"]):

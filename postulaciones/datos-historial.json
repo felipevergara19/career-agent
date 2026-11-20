@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-11-19",
+  "ultima_actualizacion": "2026-11-20",
   "ofertas": [
     {
       "id": "OF-008",
@@ -1804,8 +1804,8 @@
       "idioma": "Español",
       "salario": "$3,397,000 CLP bruto/mes",
       "match_score": 86,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-19/cv-felipe-vergara-chilecompra-ingeniero-devops-calidad-gasto.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [

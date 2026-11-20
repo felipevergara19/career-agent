@@ -1,6 +1,6 @@
 {
-  "total_nodos": 518,
-  "total_aristas": 600,
+  "total_nodos": 639,
+  "total_aristas": 871,
   "nodos": {
     "perfil:felipe": {
       "id": "perfil:felipe",
@@ -606,7 +606,7 @@
       "id_oferta": "2026-11-17--taskenzo-ai-implementation-automation-engineer",
       "empresa": "Taskenzo / Purple",
       "cargo": "AI Implementation & Automation Engineer (Remote | LATAM Only)",
-      "estado": "evaluada",
+      "estado": "postulado",
       "prioridad": "alta",
       "match_score": 88,
       "angulo": "ai-automation",
@@ -653,6 +653,234 @@
       "type": "brecha",
       "descripcion": "posible foco en sales operations o real estate"
     },
+    "oferta:2026-11-19--supabase-ai-platform-engineer": {
+      "id": "oferta:2026-11-19--supabase-ai-platform-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--supabase-ai-platform-engineer",
+      "empresa": "Supabase",
+      "cargo": "AI Platform Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/supabase/3b5d54ca-741b-45ac-bd3f-31605a0d3541"
+    },
+    "empresa:supabase": {
+      "id": "empresa:supabase",
+      "type": "empresa",
+      "nombre": "Supabase"
+    },
+    "skill:platform engineer": {
+      "id": "skill:platform engineer",
+      "type": "skill",
+      "nombre": "platform engineer"
+    },
+    "brecha:ninguna-excluyente-identificada": {
+      "id": "brecha:ninguna-excluyente-identificada",
+      "type": "brecha",
+      "descripcion": "Ninguna excluyente identificada"
+    },
+    "oferta:2026-11-19--smu-analista-finops-cloud": {
+      "id": "oferta:2026-11-19--smu-analista-finops-cloud",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--smu-analista-finops-cloud",
+      "empresa": "SMU S.A.",
+      "cargo": "Analista FinOps Cloud",
+      "estado": "postulado",
+      "prioridad": "alta",
+      "match_score": 91,
+      "angulo": "finops",
+      "salario": "$3,000,000 CLP líquidos/mes",
+      "url": "https://www.laborum.cl/empleos/analista-finops-smu-1116641575.html"
+    },
+    "empresa:smu-s.a.": {
+      "id": "empresa:smu-s.a.",
+      "type": "empresa",
+      "nombre": "SMU S.A."
+    },
+    "skill:cloud-cost-management": {
+      "id": "skill:cloud-cost-management",
+      "type": "skill",
+      "nombre": "cloud-cost-management"
+    },
+    "skill:aws": {
+      "id": "skill:aws",
+      "type": "skill",
+      "nombre": "aws"
+    },
+    "skill:gcp": {
+      "id": "skill:gcp",
+      "type": "skill",
+      "nombre": "gcp"
+    },
+    "skill:presupuestos": {
+      "id": "skill:presupuestos",
+      "type": "skill",
+      "nombre": "presupuestos"
+    },
+    "skill:forecast": {
+      "id": "skill:forecast",
+      "type": "skill",
+      "nombre": "forecast"
+    },
+    "oferta:2026-11-19--n8n-staff-platform-engineer-agentic-engineering": {
+      "id": "oferta:2026-11-19--n8n-staff-platform-engineer-agentic-engineering",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--n8n-staff-platform-engineer-agentic-engineering",
+      "empresa": "N8n",
+      "cargo": "Staff Platform Engineer, Agentic Engineering",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/n8n/24ad7d68-fac9-476c-b9fa-3410d73a6d7d"
+    },
+    "empresa:n8n": {
+      "id": "empresa:n8n",
+      "type": "empresa",
+      "nombre": "N8n"
+    },
+    "brecha:seniority-alto-/-verificar-requerimiento": {
+      "id": "brecha:seniority-alto-/-verificar-requerimiento",
+      "type": "brecha",
+      "descripcion": "Seniority alto / verificar requerimientos de años"
+    },
+    "oferta:2026-11-19--cloudflare-senior-product-security-engineer": {
+      "id": "oferta:2026-11-19--cloudflare-senior-product-security-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--cloudflare-senior-product-security-engineer",
+      "empresa": "Cloudflare",
+      "cargo": "Senior Product Security Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8079931?gh_jid=8079931"
+    },
+    "empresa:cloudflare": {
+      "id": "empresa:cloudflare",
+      "type": "empresa",
+      "nombre": "Cloudflare"
+    },
+    "skill:security engineer": {
+      "id": "skill:security engineer",
+      "type": "skill",
+      "nombre": "security engineer"
+    },
+    "oferta:2026-11-19--gitlab-senior-backend-engineer-core-devops-artifact-central": {
+      "id": "oferta:2026-11-19--gitlab-senior-backend-engineer-core-devops-artifact-central",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--gitlab-senior-backend-engineer-core-devops-artifact-central",
+      "empresa": "Gitlab",
+      "cargo": "Senior Backend Engineer, Core DevOps: Artifact Central",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8687958002"
+    },
+    "empresa:gitlab": {
+      "id": "empresa:gitlab",
+      "type": "empresa",
+      "nombre": "Gitlab"
+    },
+    "skill:devops": {
+      "id": "skill:devops",
+      "type": "skill",
+      "nombre": "devops"
+    },
+    "oferta:2026-11-19--supabase-cloud-platform-engineer": {
+      "id": "oferta:2026-11-19--supabase-cloud-platform-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--supabase-cloud-platform-engineer",
+      "empresa": "Supabase",
+      "cargo": "Cloud Platform Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/supabase/5d09daeb-2d7e-42de-9151-81a1341195c4"
+    },
+    "oferta:2026-11-19--elastic-senior-security-specialist-solutions-architect-siem": {
+      "id": "oferta:2026-11-19--elastic-senior-security-specialist-solutions-architect-siem",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--elastic-senior-security-specialist-solutions-architect-siem",
+      "empresa": "Elastic",
+      "cargo": "Senior Security Specialist Solutions Architect- SIEM",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8156268&gh_jid=8156268"
+    },
+    "empresa:elastic": {
+      "id": "empresa:elastic",
+      "type": "empresa",
+      "nombre": "Elastic"
+    },
+    "oferta:2026-11-19--supabase-platform-engineer-compute-capacity": {
+      "id": "oferta:2026-11-19--supabase-platform-engineer-compute-capacity",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--supabase-platform-engineer-compute-capacity",
+      "empresa": "Supabase",
+      "cargo": "Platform Engineer - Compute Capacity",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/supabase/4eb14408-51e6-4c58-812a-3782d5c0b045"
+    },
+    "oferta:2026-11-19--truelogic-senior-devops-platform-engineer-fintech-company-hy": {
+      "id": "oferta:2026-11-19--truelogic-senior-devops-platform-engineer-fintech-company-hy",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--truelogic-senior-devops-platform-engineer-fintech-company-hy",
+      "empresa": "Truelogic",
+      "cargo": "Senior DevOps / Platform Engineer – Fintech Company (Hybrid, 3 days, New York)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/truelogic/6aa3ba6d-388d-48ae-817f-65b0f5e09236"
+    },
+    "empresa:truelogic": {
+      "id": "empresa:truelogic",
+      "type": "empresa",
+      "nombre": "Truelogic"
+    },
+    "oferta:2026-11-19--supabase-aws-partner-marketing-manager": {
+      "id": "oferta:2026-11-19--supabase-aws-partner-marketing-manager",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--supabase-aws-partner-marketing-manager",
+      "empresa": "Supabase",
+      "cargo": "AWS Partner Marketing Manager",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/supabase/8e4ddc16-6308-432a-acea-55709c15ddc7"
+    },
+    "oferta:2026-11-19--cloudflare-product-security-engineer": {
+      "id": "oferta:2026-11-19--cloudflare-product-security-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--cloudflare-product-security-engineer",
+      "empresa": "Cloudflare",
+      "cargo": "Product Security Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8102768?gh_jid=8102768"
+    },
     "oferta:2026-11-19--delinea-senior-cloud-engineer-governance": {
       "id": "oferta:2026-11-19--delinea-senior-cloud-engineer-governance",
       "type": "oferta",
@@ -681,11 +909,6 @@
       "type": "skill",
       "nombre": "multi-cloud"
     },
-    "skill:aws": {
-      "id": "skill:aws",
-      "type": "skill",
-      "nombre": "aws"
-    },
     "skill:zero standing privilege": {
       "id": "skill:zero standing privilege",
       "type": "skill",
@@ -701,14 +924,58 @@
       "type": "brecha",
       "descripcion": "Nivel Senior 5+ años"
     },
+    "oferta:2026-11-19--elastic-software-engineering-manager-iam-team-control-plane": {
+      "id": "oferta:2026-11-19--elastic-software-engineering-manager-iam-team-control-plane",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--elastic-software-engineering-manager-iam-team-control-plane",
+      "empresa": "Elastic",
+      "cargo": "Software Engineering Manager - IAM Team - Control Plane - Platform",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8301329&gh_jid=8301329"
+    },
+    "oferta:2026-11-19--ashby-staff-platform-engineer-uk": {
+      "id": "oferta:2026-11-19--ashby-staff-platform-engineer-uk",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--ashby-staff-platform-engineer-uk",
+      "empresa": "Ashby",
+      "cargo": "Staff Platform Engineer - UK",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/ashby/ae720f13-ad8b-4fdd-a8c3-5625bdc83a33"
+    },
+    "empresa:ashby": {
+      "id": "empresa:ashby",
+      "type": "empresa",
+      "nombre": "Ashby"
+    },
+    "oferta:2026-11-19--supabase-storage-platform-engineer": {
+      "id": "oferta:2026-11-19--supabase-storage-platform-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--supabase-storage-platform-engineer",
+      "empresa": "Supabase",
+      "cargo": "Storage Platform Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e"
+    },
     "oferta:2026-11-19--sophos-ai-and-automation-engineer": {
       "id": "oferta:2026-11-19--sophos-ai-and-automation-engineer",
       "type": "oferta",
       "id_oferta": "2026-11-19--sophos-ai-and-automation-engineer",
       "empresa": "Sophos",
       "cargo": "AI and Automation Engineer (Python Workflows & Security)",
-      "estado": "evaluada",
-      "prioridad": "alta",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 82,
       "angulo": "ai-automation",
       "salario": "$3,500 - $5,500 USD/mes",
@@ -744,6 +1011,49 @@
       "type": "brecha",
       "descripcion": "Confirmar en el formulario de Ashby si la requisición específica permite contratación desde Chile"
     },
+    "oferta:2026-11-19--canonical-cloud-support-engineer-worldwide": {
+      "id": "oferta:2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "empresa": "Canonical",
+      "cargo": "Cloud Support Engineer (Home based — Worldwide)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 92,
+      "angulo": "devsecops",
+      "salario": ",500 - ,500 USD/mes (5,000 - 5,000 USD/año)",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/2456563"
+    },
+    "empresa:canonical": {
+      "id": "empresa:canonical",
+      "type": "empresa",
+      "nombre": "Canonical"
+    },
+    "skill:linux / ubuntu server": {
+      "id": "skill:linux / ubuntu server",
+      "type": "skill",
+      "nombre": "linux / ubuntu server"
+    },
+    "skill:cloud support": {
+      "id": "skill:cloud support",
+      "type": "skill",
+      "nombre": "cloud support"
+    },
+    "skill:troubleshooting": {
+      "id": "skill:troubleshooting",
+      "type": "skill",
+      "nombre": "troubleshooting"
+    },
+    "skill:bash / python": {
+      "id": "skill:bash / python",
+      "type": "skill",
+      "nombre": "bash / python"
+    },
+    "skill:observability": {
+      "id": "skill:observability",
+      "type": "skill",
+      "nombre": "observability"
+    },
     "oferta:2026-11-19--sumo-logic-staff-sre-finops": {
       "id": "oferta:2026-11-19--sumo-logic-staff-sre-finops",
       "type": "oferta",
@@ -776,6 +1086,112 @@
       "id": "brecha:rol-nivel-staff-sre-(excede-seniority-ac",
       "type": "brecha",
       "descripcion": "Rol nivel Staff SRE (excede seniority actual de 1-3 años)"
+    },
+    "oferta:2026-11-19--truelogic-senior-devops-engineer-advertising-industry": {
+      "id": "oferta:2026-11-19--truelogic-senior-devops-engineer-advertising-industry",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--truelogic-senior-devops-engineer-advertising-industry",
+      "empresa": "Truelogic",
+      "cargo": "Senior DevOps Engineer - Advertising Industry",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/truelogic/1f841bb4-d1a3-47f0-8597-d3169cb2195f"
+    },
+    "oferta:2026-11-19--ashby-staff-platform-engineer-eu": {
+      "id": "oferta:2026-11-19--ashby-staff-platform-engineer-eu",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--ashby-staff-platform-engineer-eu",
+      "empresa": "Ashby",
+      "cargo": "Staff Platform Engineer - EU",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/ashby/fa001346-ea81-41b2-bfbe-2271d3faac1a"
+    },
+    "oferta:2026-11-19--truelogic-devops-security-engineer-entertainment": {
+      "id": "oferta:2026-11-19--truelogic-devops-security-engineer-entertainment",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--truelogic-devops-security-engineer-entertainment",
+      "empresa": "Truelogic",
+      "cargo": "DevOps & Security Engineer - Entertainment",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/truelogic/81adff4b-a446-4977-949b-413d8bdb8af1"
+    },
+    "oferta:2026-11-19--datadog-enterprise-automation-engineer": {
+      "id": "oferta:2026-11-19--datadog-enterprise-automation-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--datadog-enterprise-automation-engineer",
+      "empresa": "Datadog",
+      "cargo": "Enterprise Automation Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "ai-automation",
+      "salario": "Sueldo por confirmar",
+      "url": "https://careers.datadoghq.com/detail/8404061/?gh_jid=8404061"
+    },
+    "empresa:datadog": {
+      "id": "empresa:datadog",
+      "type": "empresa",
+      "nombre": "Datadog"
+    },
+    "skill:automation engineer": {
+      "id": "skill:automation engineer",
+      "type": "skill",
+      "nombre": "automation engineer"
+    },
+    "oferta:2026-11-19--perplexity-member-of-technical-staff-enterprise-security-eng": {
+      "id": "oferta:2026-11-19--perplexity-member-of-technical-staff-enterprise-security-eng",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--perplexity-member-of-technical-staff-enterprise-security-eng",
+      "empresa": "Perplexity",
+      "cargo": "Member of Technical Staff (Enterprise Security Engineer)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/perplexity/4c316774-abea-47d9-b681-5fdc005e4229"
+    },
+    "empresa:perplexity": {
+      "id": "empresa:perplexity",
+      "type": "empresa",
+      "nombre": "Perplexity"
+    },
+    "oferta:2026-11-19--perplexity-member-of-technical-staff-offensive-security-engi": {
+      "id": "oferta:2026-11-19--perplexity-member-of-technical-staff-offensive-security-engi",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--perplexity-member-of-technical-staff-offensive-security-engi",
+      "empresa": "Perplexity",
+      "cargo": "Member of Technical Staff (Offensive Security Engineer)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/perplexity/69fd6a56-0050-44f7-9ed2-2c3a7320908d"
+    },
+    "oferta:2026-11-19--gitlab-senior-backend-engineer-core-devops": {
+      "id": "oferta:2026-11-19--gitlab-senior-backend-engineer-core-devops",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--gitlab-senior-backend-engineer-core-devops",
+      "empresa": "Gitlab",
+      "cargo": "Senior Backend Engineer, Core DevOps",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8689243002"
     },
     "oferta:2026-11-19--ajaia-information-security-analyst-remote": {
       "id": "oferta:2026-11-19--ajaia-information-security-analyst-remote",
@@ -820,14 +1236,66 @@
       "type": "brecha",
       "descripcion": "Menciona GCP y Azure además de conceptos generales de seguridad cloud"
     },
+    "oferta:2026-11-19--gitlab-staff-backend-engineer-core-devops-ci-cd-artifact-man": {
+      "id": "oferta:2026-11-19--gitlab-staff-backend-engineer-core-devops-ci-cd-artifact-man",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--gitlab-staff-backend-engineer-core-devops-ci-cd-artifact-man",
+      "empresa": "Gitlab",
+      "cargo": "Staff Backend Engineer, Core DevOps: CI/CD Artifact Management (PST)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8689236002"
+    },
+    "oferta:2026-11-19--perplexity-member-of-technical-staff-search-core-devops-engi": {
+      "id": "oferta:2026-11-19--perplexity-member-of-technical-staff-search-core-devops-engi",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--perplexity-member-of-technical-staff-search-core-devops-engi",
+      "empresa": "Perplexity",
+      "cargo": "Member of Technical Staff (Search Core DevOps Engineer)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/perplexity/739411fa-6580-4c8b-9960-035d5fa3c00e"
+    },
+    "oferta:2026-11-19--ashby-senior-devsecops-engineer": {
+      "id": "oferta:2026-11-19--ashby-senior-devsecops-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--ashby-senior-devsecops-engineer",
+      "empresa": "Ashby",
+      "cargo": "Senior DevSecOps Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/ashby/78dc4099-949f-4503-a881-3a0c6f01e6b4"
+    },
+    "oferta:2026-11-19--gitlab-senior-cx-platform-engineer": {
+      "id": "oferta:2026-11-19--gitlab-senior-cx-platform-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--gitlab-senior-cx-platform-engineer",
+      "empresa": "Gitlab",
+      "cargo": "Senior CX Platform Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8871406002"
+    },
     "oferta:2026-11-19--nclouds-cloud-security-engineer-aws": {
       "id": "oferta:2026-11-19--nclouds-cloud-security-engineer-aws",
       "type": "oferta",
       "id_oferta": "2026-11-19--nclouds-cloud-security-engineer-aws",
       "empresa": "nClouds",
       "cargo": "Cloud Security Engineer (AWS Premier Partner — Multi-Account IAM, GuardDuty & EDR)",
-      "estado": "evaluada",
-      "prioridad": "media",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 79,
       "angulo": "devsecops",
       "salario": "$3,200 - $4,800 USD/mes (Sueldo por confirmar)",
@@ -1014,6 +1482,126 @@
       "type": "brecha",
       "descripcion": "Expectativa de 3-5+ años en DevOps/DevSecOps y sin foco explícito en FinOps"
     },
+    "oferta:2026-11-19--supabase-finops-engineer": {
+      "id": "oferta:2026-11-19--supabase-finops-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--supabase-finops-engineer",
+      "empresa": "Supabase",
+      "cargo": "FinOps Engineer ",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "finops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/supabase/fab1525f-3d89-4d1c-9094-84d21647415e"
+    },
+    "oferta:2026-11-19--elastic-aws-partner-development-manager-north-america": {
+      "id": "oferta:2026-11-19--elastic-aws-partner-development-manager-north-america",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--elastic-aws-partner-development-manager-north-america",
+      "empresa": "Elastic",
+      "cargo": "AWS Partner Development Manager - North America",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8211919&gh_jid=8211919"
+    },
+    "oferta:2026-11-19--truelogic-senior-devops-engineer-cloud-infrastructure-engine": {
+      "id": "oferta:2026-11-19--truelogic-senior-devops-engineer-cloud-infrastructure-engine",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--truelogic-senior-devops-engineer-cloud-infrastructure-engine",
+      "empresa": "Truelogic",
+      "cargo": "Senior DevOps Engineer / Cloud Infrastructure Engineer - Cybersecurity",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/truelogic/69465965-65c9-41d3-b6ca-8013712ed077"
+    },
+    "skill:infrastructure engineer": {
+      "id": "skill:infrastructure engineer",
+      "type": "skill",
+      "nombre": "infrastructure engineer"
+    },
+    "oferta:2026-11-19--cloudflare-network-security-engineer": {
+      "id": "oferta:2026-11-19--cloudflare-network-security-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--cloudflare-network-security-engineer",
+      "empresa": "Cloudflare",
+      "cargo": "Network Security Engineer ",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8159206?gh_jid=8159206"
+    },
+    "oferta:2026-11-19--wazuguardix-cloud-security-engineer": {
+      "id": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--wazuguardix-cloud-security-engineer",
+      "empresa": "WazuGuardix",
+      "cargo": "Cloud Security Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 84,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://wazuguardix.com/careers"
+    },
+    "empresa:wazuguardix": {
+      "id": "empresa:wazuguardix",
+      "type": "empresa",
+      "nombre": "WazuGuardix"
+    },
+    "skill:azure": {
+      "id": "skill:azure",
+      "type": "skill",
+      "nombre": "azure"
+    },
+    "skill:cspm": {
+      "id": "skill:cspm",
+      "type": "skill",
+      "nombre": "cspm"
+    },
+    "skill:cloud log onboarding (soc / wazuh)": {
+      "id": "skill:cloud log onboarding (soc / wazuh)",
+      "type": "skill",
+      "nombre": "cloud log onboarding (soc / wazuh)"
+    },
+    "skill:posture check automation": {
+      "id": "skill:posture check automation",
+      "type": "skill",
+      "nombre": "posture check automation"
+    },
+    "skill:cloud workload security": {
+      "id": "skill:cloud workload security",
+      "type": "skill",
+      "nombre": "cloud workload security"
+    },
+    "brecha:multi-cloud-azure-y-gcp-(experiencia-ver": {
+      "id": "brecha:multi-cloud-azure-y-gcp-(experiencia-ver",
+      "type": "brecha",
+      "descripcion": "Multi-cloud Azure y GCP (experiencia verificada de Felipe centrada en AWS)"
+    },
+    "brecha:terraform-avanzado-para-seguridad-multi-": {
+      "id": "brecha:terraform-avanzado-para-seguridad-multi-",
+      "type": "brecha",
+      "descripcion": "Terraform avanzado para seguridad multi-cloud e IAM (en Colektia su IAM/VPC ha sido vía consola, AWS CLI y Boto3)"
+    },
+    "brecha:herramientas-cspm-dedicadas": {
+      "id": "brecha:herramientas-cspm-dedicadas",
+      "type": "brecha",
+      "descripcion": "Herramientas CSPM dedicadas"
+    },
+    "brecha:sin-foco-explícito-en-finops-/-optimizac": {
+      "id": "brecha:sin-foco-explícito-en-finops-/-optimizac",
+      "type": "brecha",
+      "descripcion": "Sin foco explícito en FinOps / optimización de costos cloud"
+    },
     "oferta:2026-11-19--wbl-cyber-security-analyst-cloud-logs": {
       "id": "oferta:2026-11-19--wbl-cyber-security-analyst-cloud-logs",
       "type": "oferta",
@@ -1062,6 +1650,65 @@
       "type": "brecha",
       "descripcion": "Confirmar elegibilidad contractual desde Chile en el formulario de Workable"
     },
+    "oferta:2026-11-19--ashby-staff-platform-engineer-americas": {
+      "id": "oferta:2026-11-19--ashby-staff-platform-engineer-americas",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--ashby-staff-platform-engineer-americas",
+      "empresa": "Ashby",
+      "cargo": "Staff Platform Engineer - Americas",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/ashby/0f5dbf59-687b-4d88-88a7-73ee0a66b48d"
+    },
+    "oferta:2026-11-19--dynamic-devs-devops-engineer": {
+      "id": "oferta:2026-11-19--dynamic-devs-devops-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--dynamic-devs-devops-engineer",
+      "empresa": "Dynamic Devs",
+      "cargo": "DevOps Engineer",
+      "estado": "postulado",
+      "prioridad": "alta",
+      "match_score": 84,
+      "angulo": "devsecops",
+      "salario": "$3,000,000 CLP líquidos/mes",
+      "url": "https://www.getonbrd.com/jobs/devops-engineer-dynamic-devs-santiago-0675"
+    },
+    "empresa:dynamic-devs": {
+      "id": "empresa:dynamic-devs",
+      "type": "empresa",
+      "nombre": "Dynamic Devs"
+    },
+    "skill:ci-cd": {
+      "id": "skill:ci-cd",
+      "type": "skill",
+      "nombre": "ci-cd"
+    },
+    "skill:observabilidad": {
+      "id": "skill:observabilidad",
+      "type": "skill",
+      "nombre": "observabilidad"
+    },
+    "brecha:modalidad-híbrida-en-santiago": {
+      "id": "brecha:modalidad-híbrida-en-santiago",
+      "type": "brecha",
+      "descripcion": "Modalidad híbrida en Santiago"
+    },
+    "oferta:2026-11-19--canonical-kernel-build-automation-engineer-ubuntu-linux": {
+      "id": "oferta:2026-11-19--canonical-kernel-build-automation-engineer-ubuntu-linux",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--canonical-kernel-build-automation-engineer-ubuntu-linux",
+      "empresa": "Canonical",
+      "cargo": "Kernel Build Automation Engineer - Ubuntu Linux",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "ai-automation",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/7334725"
+    },
     "oferta:2026-11-19--global66-cybersecurity-engineer-blue-team": {
       "id": "oferta:2026-11-19--global66-cybersecurity-engineer-blue-team",
       "type": "oferta",
@@ -1109,6 +1756,84 @@
       "id": "brecha:confirmar-si-la-modalidad-actual-para-es",
       "type": "brecha",
       "descripcion": "Confirmar si la modalidad actual para este cargo en Global66 es 100% remota desde Chile"
+    },
+    "oferta:2026-11-19--perplexity-member-of-technical-staff-ai-infrastructure-engin": {
+      "id": "oferta:2026-11-19--perplexity-member-of-technical-staff-ai-infrastructure-engin",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--perplexity-member-of-technical-staff-ai-infrastructure-engin",
+      "empresa": "Perplexity",
+      "cargo": "Member of Technical Staff (AI Infrastructure Engineer)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/perplexity/60deb376-51b5-46c6-9e17-55377a5ef34e"
+    },
+    "oferta:2026-11-19--supabase-finops-data-engineer": {
+      "id": "oferta:2026-11-19--supabase-finops-data-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--supabase-finops-data-engineer",
+      "empresa": "Supabase",
+      "cargo": "FinOps Data Engineer ",
+      "estado": "postulado",
+      "prioridad": "alta",
+      "match_score": 85,
+      "angulo": "finops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/supabase/73ddf93b-fe0c-455d-ba27-cdde0d3fb94f"
+    },
+    "oferta:2026-11-19--datadog-product-solutions-architect-finops": {
+      "id": "oferta:2026-11-19--datadog-product-solutions-architect-finops",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--datadog-product-solutions-architect-finops",
+      "empresa": "Datadog",
+      "cargo": "Product Solutions Architect - FinOps",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "finops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://careers.datadoghq.com/detail/8259180/?gh_jid=8259180"
+    },
+    "oferta:2026-11-19--elastic-sr-salesforce-devops-engineer": {
+      "id": "oferta:2026-11-19--elastic-sr-salesforce-devops-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--elastic-sr-salesforce-devops-engineer",
+      "empresa": "Elastic",
+      "cargo": "Sr. Salesforce DevOps Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8207939&gh_jid=8207939"
+    },
+    "oferta:2026-11-19--gitlab-cloud-platform-engineer": {
+      "id": "oferta:2026-11-19--gitlab-cloud-platform-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--gitlab-cloud-platform-engineer",
+      "empresa": "Gitlab",
+      "cargo": "Cloud Platform Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/gitlab/jobs/8889193002"
+    },
+    "oferta:2026-11-19--canonical-engineering-manager-for-iam-identity-and-access-ma": {
+      "id": "oferta:2026-11-19--canonical-engineering-manager-for-iam-identity-and-access-ma",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--canonical-engineering-manager-for-iam-identity-and-access-ma",
+      "empresa": "Canonical",
+      "cargo": "Engineering Manager for IAM (Identity and Access Management)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/5869156"
     },
     "oferta:2026-11-19--vtex-platform-engineer-cloud-governance": {
       "id": "oferta:2026-11-19--vtex-platform-engineer-cloud-governance",
@@ -1163,6 +1888,111 @@
       "type": "brecha",
       "descripcion": "Requiere profundidad en Kubernetes y prácticas avanzadas de software engineering"
     },
+    "oferta:2026-11-19--elastic-aws-alliance-director-emea": {
+      "id": "oferta:2026-11-19--elastic-aws-alliance-director-emea",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--elastic-aws-alliance-director-emea",
+      "empresa": "Elastic",
+      "cargo": "AWS Alliance Director — EMEA",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8121350&gh_jid=8121350"
+    },
+    "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws": {
+      "id": "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "empresa": "Promarketing Chile",
+      "cargo": "Ingeniero Cloud (AWS)",
+      "estado": "postulado",
+      "prioridad": "alta",
+      "match_score": 92,
+      "angulo": "devsecops",
+      "salario": "$3,000,000 CLP líquidos/mes",
+      "url": "https://www.getonbrd.com/jobs/ingeniero-cloud-promarketing-remote"
+    },
+    "empresa:promarketing-chile": {
+      "id": "empresa:promarketing-chile",
+      "type": "empresa",
+      "nombre": "Promarketing Chile"
+    },
+    "skill:cloud-engineer": {
+      "id": "skill:cloud-engineer",
+      "type": "skill",
+      "nombre": "cloud-engineer"
+    },
+    "skill:python-lambda": {
+      "id": "skill:python-lambda",
+      "type": "skill",
+      "nombre": "python-lambda"
+    },
+    "skill:networking-vpc": {
+      "id": "skill:networking-vpc",
+      "type": "skill",
+      "nombre": "networking-vpc"
+    },
+    "oferta:2026-11-19--perplexity-member-of-technical-staff-backend-infrastructure": {
+      "id": "oferta:2026-11-19--perplexity-member-of-technical-staff-backend-infrastructure",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--perplexity-member-of-technical-staff-backend-infrastructure",
+      "empresa": "Perplexity",
+      "cargo": "Member of Technical Staff (Backend/Infrastructure Engineer, Search)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 70,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/perplexity/dd80ab52-34bd-42af-aa5e-6283b7e6c194"
+    },
+    "oferta:2026-11-19--truelogic-senior-full-stack-engineer-typescript-ai-automatio": {
+      "id": "oferta:2026-11-19--truelogic-senior-full-stack-engineer-typescript-ai-automatio",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--truelogic-senior-full-stack-engineer-typescript-ai-automatio",
+      "empresa": "Truelogic",
+      "cargo": "Senior Full-Stack Engineer (TypeScript/AI Automation) - Real Estate - LATAM",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "ai-automation",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/truelogic/53c2731f-8bb9-47ab-8a93-6849ff435ae7"
+    },
+    "oferta:2026-11-19--canonical-associate-linux-support-engineer-worldwide": {
+      "id": "oferta:2026-11-19--canonical-associate-linux-support-engineer-worldwide",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--canonical-associate-linux-support-engineer-worldwide",
+      "empresa": "Canonical",
+      "cargo": "Associate Linux Support Engineer (Home based — Worldwide)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 90,
+      "angulo": "secops-siem",
+      "salario": ",800 - ,200 USD/mes (5,000 - 0,000 USD/año)",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6448444"
+    },
+    "skill:linux troubleshooting": {
+      "id": "skill:linux troubleshooting",
+      "type": "skill",
+      "nombre": "linux troubleshooting"
+    },
+    "skill:ubuntu administration": {
+      "id": "skill:ubuntu administration",
+      "type": "skill",
+      "nombre": "ubuntu administration"
+    },
+    "skill:cloud computing concepts": {
+      "id": "skill:cloud computing concepts",
+      "type": "skill",
+      "nombre": "cloud computing concepts"
+    },
+    "skill:sla support": {
+      "id": "skill:sla support",
+      "type": "skill",
+      "nombre": "sla support"
+    },
     "oferta:2026-11-19--worldvia-devsecops-aws-platform-engineer": {
       "id": "oferta:2026-11-19--worldvia-devsecops-aws-platform-engineer",
       "type": "oferta",
@@ -1200,6 +2030,110 @@
       "id": "brecha:exige-4+-años-en-devops/platform-enginee",
       "type": "brecha",
       "descripcion": "Exige 4+ años en DevOps/Platform Engineering"
+    },
+    "oferta:2026-11-19--canonical-ubuntu-security-engineer": {
+      "id": "oferta:2026-11-19--canonical-ubuntu-security-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--canonical-ubuntu-security-engineer",
+      "empresa": "Canonical",
+      "cargo": "Ubuntu Security Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/2925180"
+    },
+    "oferta:2026-11-19--cloudflare-security-engineer-iam": {
+      "id": "oferta:2026-11-19--cloudflare-security-engineer-iam",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--cloudflare-security-engineer-iam",
+      "empresa": "Cloudflare",
+      "cargo": "Security Engineer (IAM)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8124227?gh_jid=8124227"
+    },
+    "oferta:2026-11-19--cloudflare-iam-security-engineer": {
+      "id": "oferta:2026-11-19--cloudflare-iam-security-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--cloudflare-iam-security-engineer",
+      "empresa": "Cloudflare",
+      "cargo": "IAM Security Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8157997?gh_jid=8157997"
+    },
+    "oferta:2026-11-19--supabase-platform-engineer-managed-postgres": {
+      "id": "oferta:2026-11-19--supabase-platform-engineer-managed-postgres",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--supabase-platform-engineer-managed-postgres",
+      "empresa": "Supabase",
+      "cargo": "Platform Engineer, Managed Postgres",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/supabase/9073c0cd-2545-473a-b2ac-63e4615c69b5"
+    },
+    "oferta:2026-11-19--truelogic-devops-engineer-open-application": {
+      "id": "oferta:2026-11-19--truelogic-devops-engineer-open-application",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--truelogic-devops-engineer-open-application",
+      "empresa": "Truelogic",
+      "cargo": "DevOps Engineer - Open Application",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/truelogic/df72bf39-0baf-4a6e-b1a5-c4e4a3599124"
+    },
+    "oferta:2026-11-19--supabase-platform-engineer-edge-networking": {
+      "id": "oferta:2026-11-19--supabase-platform-engineer-edge-networking",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--supabase-platform-engineer-edge-networking",
+      "empresa": "Supabase",
+      "cargo": "Platform Engineer, Edge & Networking",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/supabase/6c9de03c-e289-4612-9045-492985d0274b"
+    },
+    "oferta:2026-11-19--canonical-linux-cryptography-and-security-engineer": {
+      "id": "oferta:2026-11-19--canonical-linux-cryptography-and-security-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--canonical-linux-cryptography-and-security-engineer",
+      "empresa": "Canonical",
+      "cargo": "Linux Cryptography and Security Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/4717512"
+    },
+    "oferta:2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta": {
+      "id": "oferta:2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta",
+      "empresa": "Truelogic",
+      "cargo": "Mid-Level DevOps Engineer - Global Strategy Consultancy (LATAM)",
+      "estado": "postulado",
+      "prioridad": "alta",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/truelogic/b352a260-abed-42b0-83ee-2c502c76ed79"
     },
     "oferta:2026-11-19--gofasti-ai-engineer-security-automation-latam": {
       "id": "oferta:2026-11-19--gofasti-ai-engineer-security-automation-latam",
@@ -1243,6 +2177,122 @@
       "id": "brecha:no-incluye-finops-explícitamente,-pero-u",
       "type": "brecha",
       "descripcion": "No incluye FinOps explícitamente, pero une Python + automatización SecOps + detección de anomalías"
+    },
+    "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops": {
+      "id": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "empresa": "WiTi",
+      "cargo": "DevOps / Plataforma Senior (DevSecOps & FinOps)",
+      "estado": "postulado",
+      "prioridad": "alta",
+      "match_score": 93,
+      "angulo": "finops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://www.getonbrd.com/jobs/devops-plataforma-senior-devsecops-finops-witi-remote"
+    },
+    "empresa:witi": {
+      "id": "empresa:witi",
+      "type": "empresa",
+      "nombre": "WiTi"
+    },
+    "skill:github-actions": {
+      "id": "skill:github-actions",
+      "type": "skill",
+      "nombre": "github-actions"
+    },
+    "skill:vulnerability-management": {
+      "id": "skill:vulnerability-management",
+      "type": "skill",
+      "nombre": "vulnerability-management"
+    },
+    "brecha:piden-5+-años-de-experiencia-total-en-de": {
+      "id": "brecha:piden-5+-años-de-experiencia-total-en-de",
+      "type": "brecha",
+      "descripcion": "Piden 5+ años de experiencia total en DevOps/Plataforma/SRE (Felipe tiene 2+ años con dedicación exclusiva y certificación FOCP, compensable con calce exacto en FinOps y DevSecOps)"
+    },
+    "oferta:2026-11-19--elastic-senior-software-engineer-iam-control-plane-platform": {
+      "id": "oferta:2026-11-19--elastic-senior-software-engineer-iam-control-plane-platform",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--elastic-senior-software-engineer-iam-control-plane-platform",
+      "empresa": "Elastic",
+      "cargo": "Senior Software Engineer - IAM - Control Plane - Platform",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.elastic.co/jobs?gh_jid=8108689&gh_jid=8108689"
+    },
+    "oferta:2026-11-19--caylent-senior-security-engineer": {
+      "id": "oferta:2026-11-19--caylent-senior-security-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--caylent-senior-security-engineer",
+      "empresa": "Caylent",
+      "cargo": "Senior Security Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/caylent/jobs/6203646004"
+    },
+    "empresa:caylent": {
+      "id": "empresa:caylent",
+      "type": "empresa",
+      "nombre": "Caylent"
+    },
+    "oferta:2026-11-19--supabase-platform-engineer-compute": {
+      "id": "oferta:2026-11-19--supabase-platform-engineer-compute",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--supabase-platform-engineer-compute",
+      "empresa": "Supabase",
+      "cargo": "Platform Engineer - Compute",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/supabase/6b314e83-6617-49fc-8c73-021ebae9a757"
+    },
+    "oferta:2026-11-19--ashby-senior-security-platform-engineer-secure-delivery": {
+      "id": "oferta:2026-11-19--ashby-senior-security-platform-engineer-secure-delivery",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--ashby-senior-security-platform-engineer-secure-delivery",
+      "empresa": "Ashby",
+      "cargo": "Senior Security Platform Engineer - Secure Delivery",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/ashby/ae8fee4d-fd75-40c8-a049-6557384b15e0"
+    },
+    "oferta:2026-11-19--cloudflare-senior-forward-deployed-infrastructure-engineer": {
+      "id": "oferta:2026-11-19--cloudflare-senior-forward-deployed-infrastructure-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--cloudflare-senior-forward-deployed-infrastructure-engineer",
+      "empresa": "Cloudflare",
+      "cargo": "Senior Forward Deployed Infrastructure Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/8256332?gh_jid=8256332"
+    },
+    "oferta:2026-11-19--cloudflare-senior-infrastructure-engineer-storage-platform": {
+      "id": "oferta:2026-11-19--cloudflare-senior-infrastructure-engineer-storage-platform",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--cloudflare-senior-infrastructure-engineer-storage-platform",
+      "empresa": "Cloudflare",
+      "cargo": "Senior Infrastructure Engineer, Storage Platform",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://boards.greenhouse.io/cloudflare/jobs/7629805?gh_jid=7629805"
     },
     "oferta:2026-11-19--clara-security-engineer-early-career": {
       "id": "oferta:2026-11-19--clara-security-engineer-early-career",
@@ -1297,6 +2347,119 @@
       "type": "brecha",
       "descripcion": "Confirmar contratación/entidad legal disponible para Chile en el screening inicial"
     },
+    "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto": {
+      "id": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "empresa": "Dirección ChileCompra",
+      "cargo": "Ingeniero(a) DevOps",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 86,
+      "angulo": "devsecops",
+      "salario": "$3,397,000 CLP bruto/mes",
+      "url": "https://www.getonbrd.com/jobs/ingeniero-a-devops-direccion-chilecompra-santiago-a4a3"
+    },
+    "empresa:dirección-chilecompra": {
+      "id": "empresa:dirección-chilecompra",
+      "type": "empresa",
+      "nombre": "Dirección ChileCompra"
+    },
+    "skill:cloud": {
+      "id": "skill:cloud",
+      "type": "skill",
+      "nombre": "cloud"
+    },
+    "skill:ciberseguridad": {
+      "id": "skill:ciberseguridad",
+      "type": "skill",
+      "nombre": "ciberseguridad"
+    },
+    "skill:optimizacion-gasto": {
+      "id": "skill:optimizacion-gasto",
+      "type": "skill",
+      "nombre": "optimizacion-gasto"
+    },
+    "brecha:modalidad-híbrida-(requiere-2-días-en-of": {
+      "id": "brecha:modalidad-híbrida-(requiere-2-días-en-of",
+      "type": "brecha",
+      "descripcion": "Modalidad híbrida (requiere 2 días en oficina en Santiago)"
+    },
+    "oferta:2026-11-19--n8n-sr-security-engineer-remote-europe": {
+      "id": "oferta:2026-11-19--n8n-sr-security-engineer-remote-europe",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--n8n-sr-security-engineer-remote-europe",
+      "empresa": "N8n",
+      "cargo": "Sr Security Engineer | Remote | Europe",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/n8n/49e569f0-503e-4e42-a1ba-7e63684e90d3"
+    },
+    "oferta:2026-11-19--caylent-senior-platform-engineer": {
+      "id": "oferta:2026-11-19--caylent-senior-platform-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--caylent-senior-platform-engineer",
+      "empresa": "Caylent",
+      "cargo": "Senior Platform Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/caylent/jobs/6232043004"
+    },
+    "oferta:2026-11-19--canonical-maas-data-center-infrastructure-engineer-toronto-a": {
+      "id": "oferta:2026-11-19--canonical-maas-data-center-infrastructure-engineer-toronto-a",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--canonical-maas-data-center-infrastructure-engineer-toronto-a",
+      "empresa": "Canonical",
+      "cargo": "MAAS Data Center Infrastructure Engineer (Toronto area)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://job-boards.greenhouse.io/canonical/jobs/6177790"
+    },
+    "oferta:2026-11-19--modal-infrastructure-security-engineer": {
+      "id": "oferta:2026-11-19--modal-infrastructure-security-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--modal-infrastructure-security-engineer",
+      "empresa": "Modal",
+      "cargo": "Infrastructure Security Engineer",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 85,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobs.ashbyhq.com/modal/8de60620-09bf-4905-910f-a290814a29ee"
+    },
+    "empresa:modal": {
+      "id": "empresa:modal",
+      "type": "empresa",
+      "nombre": "Modal"
+    },
+    "oferta:2026-11-19--bc-tecnologia-devops-senior-aws": {
+      "id": "oferta:2026-11-19--bc-tecnologia-devops-senior-aws",
+      "type": "oferta",
+      "id_oferta": "2026-11-19--bc-tecnologia-devops-senior-aws",
+      "empresa": "BC Tecnología",
+      "cargo": "DevOps Senior – AWS (LATAM)",
+      "estado": "postulado",
+      "prioridad": "alta",
+      "match_score": 90,
+      "angulo": "devsecops",
+      "salario": "$3,000,000 CLP líquidos/mes",
+      "url": "https://www.getonbrd.com/jobs/devops-senior-aws-latam-bc-tecnologia-remote"
+    },
+    "empresa:bc-tecnología": {
+      "id": "empresa:bc-tecnología",
+      "type": "empresa",
+      "nombre": "BC Tecnología"
+    },
     "oferta:2026-11-18--supabase-finops-engineer-aws-python": {
       "id": "oferta:2026-11-18--supabase-finops-engineer-aws-python",
       "type": "oferta",
@@ -1309,11 +2472,6 @@
       "angulo": "finops",
       "salario": "$8,000 - $12,500 USD/mes ($100,000 - $150,000+ USD/año)",
       "url": "https://jobicy.com/jobs/finops-engineer-supabase-7195"
-    },
-    "empresa:supabase": {
-      "id": "empresa:supabase",
-      "type": "empresa",
-      "nombre": "Supabase"
     },
     "skill:cloud finops engineer": {
       "id": "skill:cloud finops engineer",
@@ -1356,8 +2514,8 @@
       "id_oferta": "2026-11-18--mismo-nearshore-python-ai-workflow-engineer",
       "empresa": "Mismo",
       "cargo": "Remote Python & AI Workflow Automation Engineer (Americas)",
-      "estado": "evaluada",
-      "prioridad": "alta",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 88,
       "angulo": "ai-automation",
       "salario": "$5,000 - $9,100 USD/mes ($60,000 - $110,000 USD/año)",
@@ -1705,17 +2863,12 @@
       "id_oferta": "2026-11-18--wazuguardix-wazuh-implementation-detection-engineer",
       "empresa": "WazuGuardix",
       "cargo": "Wazuh Implementation & Detection Engineer (SOC / SIEM)",
-      "estado": "evaluada",
-      "prioridad": "alta",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 94,
       "angulo": "secops-siem",
       "salario": "$2,800 - $4,200 USD/mes",
       "url": "https://wazuguardix.com/"
-    },
-    "empresa:wazuguardix": {
-      "id": "empresa:wazuguardix",
-      "type": "empresa",
-      "nombre": "WazuGuardix"
     },
     "skill:wazuh siem": {
       "id": "skill:wazuh siem",
@@ -1942,8 +3095,8 @@
       "id_oferta": "2026-11-18--agent-maestro-n8n-ai-automation-builder",
       "empresa": "Agent Maestro Network",
       "cargo": "n8n & AI Automation Builder (Python & LLM Workflows)",
-      "estado": "evaluada",
-      "prioridad": "alta",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 93,
       "angulo": "ai-automation",
       "salario": "$4,000 - $7,500 USD/mes ($50 - $95 USD/hr contractor)",
@@ -1985,17 +3138,12 @@
       "id_oferta": "2026-11-18--canonical-cloud-security-hardening-worldwide",
       "empresa": "Canonical",
       "cargo": "Cloud & Security Hardening Engineer (Home Based — Worldwide)",
-      "estado": "evaluada",
-      "prioridad": "alta",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 83,
       "angulo": "secops-siem",
       "salario": "$3,500 - $5,500 USD/mes",
       "url": "https://canonical.com/careers"
-    },
-    "empresa:canonical": {
-      "id": "empresa:canonical",
-      "type": "empresa",
-      "nombre": "Canonical"
     },
     "skill:linux security hardening": {
       "id": "skill:linux security hardening",
@@ -2399,11 +3547,6 @@
       "salario": "$3,500 - $5,500 USD/mes",
       "url": "https://jobs.ashbyhq.com/truelogic/f7f6d35b-8138-4f65-9253-5dc0d01749dc"
     },
-    "empresa:truelogic": {
-      "id": "empresa:truelogic",
-      "type": "empresa",
-      "nombre": "Truelogic"
-    },
     "skill:finops initiatives": {
       "id": "skill:finops initiatives",
       "type": "skill",
@@ -2424,11 +3567,6 @@
       "type": "skill",
       "nombre": "infrastructure utilization"
     },
-    "skill:devops": {
-      "id": "skill:devops",
-      "type": "skill",
-      "nombre": "devops"
-    },
     "brecha:título-senior-devops-engineer-(pide-mayo": {
       "id": "brecha:título-senior-devops-engineer-(pide-mayo",
       "type": "brecha",
@@ -2446,11 +3584,6 @@
       "angulo": "finops",
       "salario": "$3,500 - $6,000 USD/mes",
       "url": "https://boards.greenhouse.io/caylent"
-    },
-    "empresa:caylent": {
-      "id": "empresa:caylent",
-      "type": "empresa",
-      "nombre": "Caylent"
     },
     "skill:aws premier tier services partner": {
       "id": "skill:aws premier tier services partner",
@@ -2749,7 +3882,7 @@
       "id_oferta": "2026-11-16--dacodes-mid-devops-aws",
       "empresa": "DaCodes / Darwoft",
       "cargo": "Mid-Level DevOps & Cloud Security Engineer (AWS)",
-      "estado": "cv_generado",
+      "estado": "postulado",
       "prioridad": "alta",
       "match_score": 86,
       "angulo": "devsecops",
@@ -2787,7 +3920,7 @@
       "id_oferta": "2026-11-16--neuronhire-nilo-ai-automation-engineer",
       "empresa": "NeuronHire / NILO Brands",
       "cargo": "AI Automation Engineer (n8n, Python & LLM Workflows — 1-3 yrs)",
-      "estado": "cv_generado",
+      "estado": "postulado",
       "prioridad": "alta",
       "match_score": 91,
       "angulo": "ai-automation",
@@ -2848,7 +3981,7 @@
       "id_oferta": "2026-11-16--wazuh-cloud-devops-secops-engineer",
       "empresa": "Wazuh (Oficial)",
       "cargo": "Support Engineer / Cloud Operations Engineer (Wazuh SIEM, Linux & AWS)",
-      "estado": "cv_generado",
+      "estado": "postulado",
       "prioridad": "alta",
       "match_score": 93,
       "angulo": "secops-siem",
@@ -2947,8 +4080,8 @@
       "id_oferta": "2026-11-16--niuro-cybersecurity-engineer-aws",
       "empresa": "UBQ Group / Niuro",
       "cargo": "SOC / Cloud Security & SecOps Engineer (SIEM, EDR & AWS)",
-      "estado": "cv_generado",
-      "prioridad": "alta",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 85,
       "angulo": "secops-siem",
       "salario": "$2.500.000 - $3.500.000 CLP ($2,800 - $3,800 USD)",
@@ -3018,8 +4151,8 @@
       "id_oferta": "2026-11-16--bluelight-devops-devsecops-aws",
       "empresa": "Bluelight Consulting",
       "cargo": "Senior DevOps / SRE / DevSecOps Engineer (AWS)",
-      "estado": "evaluada",
-      "prioridad": "stretch",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 66,
       "angulo": "base",
       "salario": "$3,500 - $5,000 USD/mes",
@@ -3911,6 +5044,258 @@
       "weight": 1.0
     },
     {
+      "from": "perfil:felipe",
+      "to": "oferta:2026-11-17--taskenzo-ai-implementation-automation-engineer",
+      "rel": "POSTULO_A",
+      "weight": 3.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-ai-platform-engineer",
+      "to": "empresa:supabase",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-ai-platform-engineer",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-ai-platform-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--smu-analista-finops-cloud",
+      "to": "empresa:smu-s.a.",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--smu-analista-finops-cloud",
+      "to": "skill:finops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--smu-analista-finops-cloud",
+      "to": "skill:cloud-cost-management",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--smu-analista-finops-cloud",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--smu-analista-finops-cloud",
+      "to": "skill:gcp",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--smu-analista-finops-cloud",
+      "to": "skill:python",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--smu-analista-finops-cloud",
+      "to": "skill:sql",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--smu-analista-finops-cloud",
+      "to": "skill:presupuestos",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--smu-analista-finops-cloud",
+      "to": "skill:forecast",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "perfil:felipe",
+      "to": "oferta:2026-11-19--smu-analista-finops-cloud",
+      "rel": "POSTULO_A",
+      "weight": 3.0
+    },
+    {
+      "from": "oferta:2026-11-19--n8n-staff-platform-engineer-agentic-engineering",
+      "to": "empresa:n8n",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--n8n-staff-platform-engineer-agentic-engineering",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--n8n-staff-platform-engineer-agentic-engineering",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-senior-product-security-engineer",
+      "to": "empresa:cloudflare",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-senior-product-security-engineer",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-senior-product-security-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-senior-backend-engineer-core-devops-artifact-central",
+      "to": "empresa:gitlab",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-senior-backend-engineer-core-devops-artifact-central",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-senior-backend-engineer-core-devops-artifact-central",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-cloud-platform-engineer",
+      "to": "empresa:supabase",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-cloud-platform-engineer",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-cloud-platform-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-senior-security-specialist-solutions-architect-siem",
+      "to": "empresa:elastic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-senior-security-specialist-solutions-architect-siem",
+      "to": "skill:siem",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-senior-security-specialist-solutions-architect-siem",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-compute-capacity",
+      "to": "empresa:supabase",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-compute-capacity",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-compute-capacity",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-devops-platform-engineer-fintech-company-hy",
+      "to": "empresa:truelogic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-devops-platform-engineer-fintech-company-hy",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-devops-platform-engineer-fintech-company-hy",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-devops-platform-engineer-fintech-company-hy",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-aws-partner-marketing-manager",
+      "to": "empresa:supabase",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-aws-partner-marketing-manager",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-aws-partner-marketing-manager",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-product-security-engineer",
+      "to": "empresa:cloudflare",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-product-security-engineer",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-product-security-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
       "from": "oferta:2026-11-19--delinea-senior-cloud-engineer-governance",
       "to": "empresa:delinea",
       "rel": "PERTENECE_A",
@@ -3965,6 +5350,60 @@
       "weight": 1.0
     },
     {
+      "from": "oferta:2026-11-19--elastic-software-engineering-manager-iam-team-control-plane",
+      "to": "empresa:elastic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-software-engineering-manager-iam-team-control-plane",
+      "to": "skill:iam",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-software-engineering-manager-iam-team-control-plane",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-staff-platform-engineer-uk",
+      "to": "empresa:ashby",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-staff-platform-engineer-uk",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-staff-platform-engineer-uk",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-storage-platform-engineer",
+      "to": "empresa:supabase",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-storage-platform-engineer",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-storage-platform-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
       "from": "oferta:2026-11-19--sophos-ai-and-automation-engineer",
       "to": "empresa:sophos",
       "rel": "PERTENECE_A",
@@ -3998,6 +5437,60 @@
       "from": "oferta:2026-11-19--sophos-ai-and-automation-engineer",
       "to": "brecha:confirmar-en-el-formulario-de-ashby-si-l",
       "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "to": "empresa:canonical",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "to": "skill:linux / ubuntu server",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "to": "skill:cloud support",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "to": "skill:docker",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "to": "skill:kubernetes",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "to": "skill:troubleshooting",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "to": "skill:bash / python",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-cloud-support-engineer-worldwide",
+      "to": "skill:observability",
+      "rel": "REQUIERE_SKILL",
       "weight": 1.0
     },
     {
@@ -4037,6 +5530,138 @@
       "weight": 1.0
     },
     {
+      "from": "oferta:2026-11-19--truelogic-senior-devops-engineer-advertising-industry",
+      "to": "empresa:truelogic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-devops-engineer-advertising-industry",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-devops-engineer-advertising-industry",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-staff-platform-engineer-eu",
+      "to": "empresa:ashby",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-staff-platform-engineer-eu",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-staff-platform-engineer-eu",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-devops-security-engineer-entertainment",
+      "to": "empresa:truelogic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-devops-security-engineer-entertainment",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-devops-security-engineer-entertainment",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-devops-security-engineer-entertainment",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--datadog-enterprise-automation-engineer",
+      "to": "empresa:datadog",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--datadog-enterprise-automation-engineer",
+      "to": "skill:automation engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--datadog-enterprise-automation-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-enterprise-security-eng",
+      "to": "empresa:perplexity",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-enterprise-security-eng",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-enterprise-security-eng",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-offensive-security-engi",
+      "to": "empresa:perplexity",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-offensive-security-engi",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-offensive-security-engi",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-senior-backend-engineer-core-devops",
+      "to": "empresa:gitlab",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-senior-backend-engineer-core-devops",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-senior-backend-engineer-core-devops",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
       "from": "oferta:2026-11-19--ajaia-information-security-analyst-remote",
       "to": "empresa:ajaia",
       "rel": "PERTENECE_A",
@@ -4069,6 +5694,78 @@
     {
       "from": "oferta:2026-11-19--ajaia-information-security-analyst-remote",
       "to": "brecha:menciona-gcp-y-azure-además-de-conceptos",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-staff-backend-engineer-core-devops-ci-cd-artifact-man",
+      "to": "empresa:gitlab",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-staff-backend-engineer-core-devops-ci-cd-artifact-man",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-staff-backend-engineer-core-devops-ci-cd-artifact-man",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-search-core-devops-engi",
+      "to": "empresa:perplexity",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-search-core-devops-engi",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-search-core-devops-engi",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-senior-devsecops-engineer",
+      "to": "empresa:ashby",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-senior-devsecops-engineer",
+      "to": "skill:devsecops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-senior-devsecops-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-senior-cx-platform-engineer",
+      "to": "empresa:gitlab",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-senior-cx-platform-engineer",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-senior-cx-platform-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
       "rel": "TIENE_BRECHA",
       "weight": 1.0
     },
@@ -4319,6 +6016,162 @@
       "weight": 1.0
     },
     {
+      "from": "oferta:2026-11-19--supabase-finops-engineer",
+      "to": "empresa:supabase",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-finops-engineer",
+      "to": "skill:finops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-finops-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-aws-partner-development-manager-north-america",
+      "to": "empresa:elastic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-aws-partner-development-manager-north-america",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-aws-partner-development-manager-north-america",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-devops-engineer-cloud-infrastructure-engine",
+      "to": "empresa:truelogic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-devops-engineer-cloud-infrastructure-engine",
+      "to": "skill:infrastructure engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-devops-engineer-cloud-infrastructure-engine",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-devops-engineer-cloud-infrastructure-engine",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-network-security-engineer",
+      "to": "empresa:cloudflare",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-network-security-engineer",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-network-security-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "empresa:wazuguardix",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "skill:azure",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "skill:gcp",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "skill:terraform",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "skill:cspm",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "skill:cloud log onboarding (soc / wazuh)",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "skill:posture check automation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "skill:cloud workload security",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "brecha:multi-cloud-azure-y-gcp-(experiencia-ver",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "brecha:terraform-avanzado-para-seguridad-multi-",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "brecha:herramientas-cspm-dedicadas",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--wazuguardix-cloud-security-engineer",
+      "to": "brecha:sin-foco-explícito-en-finops-/-optimizac",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
       "from": "oferta:2026-11-19--wbl-cyber-security-analyst-cloud-logs",
       "to": "empresa:world-business-lenders-(wbl)",
       "rel": "PERTENECE_A",
@@ -4357,6 +6210,96 @@
     {
       "from": "oferta:2026-11-19--wbl-cyber-security-analyst-cloud-logs",
       "to": "brecha:confirmar-elegibilidad-contractual-desde",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-staff-platform-engineer-americas",
+      "to": "empresa:ashby",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-staff-platform-engineer-americas",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-staff-platform-engineer-americas",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--dynamic-devs-devops-engineer",
+      "to": "empresa:dynamic-devs",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--dynamic-devs-devops-engineer",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--dynamic-devs-devops-engineer",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--dynamic-devs-devops-engineer",
+      "to": "skill:terraform",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--dynamic-devs-devops-engineer",
+      "to": "skill:ci-cd",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--dynamic-devs-devops-engineer",
+      "to": "skill:docker",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--dynamic-devs-devops-engineer",
+      "to": "skill:observabilidad",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--dynamic-devs-devops-engineer",
+      "to": "brecha:modalidad-híbrida-en-santiago",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "perfil:felipe",
+      "to": "oferta:2026-11-19--dynamic-devs-devops-engineer",
+      "rel": "POSTULO_A",
+      "weight": 3.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-kernel-build-automation-engineer-ubuntu-linux",
+      "to": "empresa:canonical",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-kernel-build-automation-engineer-ubuntu-linux",
+      "to": "skill:automation engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-kernel-build-automation-engineer-ubuntu-linux",
+      "to": "brecha:ninguna-excluyente-identificada",
       "rel": "TIENE_BRECHA",
       "weight": 1.0
     },
@@ -4405,6 +6348,120 @@
     {
       "from": "oferta:2026-11-19--global66-cybersecurity-engineer-blue-team",
       "to": "brecha:confirmar-si-la-modalidad-actual-para-es",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-ai-infrastructure-engin",
+      "to": "empresa:perplexity",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-ai-infrastructure-engin",
+      "to": "skill:infrastructure engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-ai-infrastructure-engin",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-finops-data-engineer",
+      "to": "empresa:supabase",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-finops-data-engineer",
+      "to": "skill:finops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-finops-data-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "perfil:felipe",
+      "to": "oferta:2026-11-19--supabase-finops-data-engineer",
+      "rel": "POSTULO_A",
+      "weight": 3.0
+    },
+    {
+      "from": "oferta:2026-11-19--datadog-product-solutions-architect-finops",
+      "to": "empresa:datadog",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--datadog-product-solutions-architect-finops",
+      "to": "skill:finops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--datadog-product-solutions-architect-finops",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-sr-salesforce-devops-engineer",
+      "to": "empresa:elastic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-sr-salesforce-devops-engineer",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-sr-salesforce-devops-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-cloud-platform-engineer",
+      "to": "empresa:gitlab",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-cloud-platform-engineer",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--gitlab-cloud-platform-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-engineering-manager-for-iam-identity-and-access-ma",
+      "to": "empresa:canonical",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-engineering-manager-for-iam-identity-and-access-ma",
+      "to": "skill:iam",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-engineering-manager-for-iam-identity-and-access-ma",
+      "to": "brecha:ninguna-excluyente-identificada",
       "rel": "TIENE_BRECHA",
       "weight": 1.0
     },
@@ -4499,6 +6556,156 @@
       "weight": 1.0
     },
     {
+      "from": "oferta:2026-11-19--elastic-aws-alliance-director-emea",
+      "to": "empresa:elastic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-aws-alliance-director-emea",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-aws-alliance-director-emea",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "to": "empresa:promarketing-chile",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "to": "skill:cloud-engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "to": "skill:terraform",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "to": "skill:finops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "to": "skill:python-lambda",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "to": "skill:iam",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "to": "skill:cloudwatch",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "to": "skill:networking-vpc",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "perfil:felipe",
+      "to": "oferta:2026-11-19--promarketing-chile-ingeniero-cloud-aws",
+      "rel": "POSTULO_A",
+      "weight": 3.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-backend-infrastructure",
+      "to": "empresa:perplexity",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-backend-infrastructure",
+      "to": "skill:infrastructure engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--perplexity-member-of-technical-staff-backend-infrastructure",
+      "to": "brecha:seniority-alto-/-verificar-requerimiento",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-full-stack-engineer-typescript-ai-automatio",
+      "to": "empresa:truelogic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-full-stack-engineer-typescript-ai-automatio",
+      "to": "skill:ai automation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-senior-full-stack-engineer-typescript-ai-automatio",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-associate-linux-support-engineer-worldwide",
+      "to": "empresa:canonical",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-associate-linux-support-engineer-worldwide",
+      "to": "skill:linux troubleshooting",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-associate-linux-support-engineer-worldwide",
+      "to": "skill:ubuntu administration",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-associate-linux-support-engineer-worldwide",
+      "to": "skill:bash / python",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-associate-linux-support-engineer-worldwide",
+      "to": "skill:cloud computing concepts",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-associate-linux-support-engineer-worldwide",
+      "to": "skill:sla support",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
       "from": "oferta:2026-11-19--worldvia-devsecops-aws-platform-engineer",
       "to": "empresa:worldvia",
       "rel": "PERTENECE_A",
@@ -4553,6 +6760,168 @@
       "weight": 1.0
     },
     {
+      "from": "oferta:2026-11-19--canonical-ubuntu-security-engineer",
+      "to": "empresa:canonical",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-ubuntu-security-engineer",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-ubuntu-security-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-security-engineer-iam",
+      "to": "empresa:cloudflare",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-security-engineer-iam",
+      "to": "skill:iam",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-security-engineer-iam",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-security-engineer-iam",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-iam-security-engineer",
+      "to": "empresa:cloudflare",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-iam-security-engineer",
+      "to": "skill:iam",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-iam-security-engineer",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-iam-security-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-managed-postgres",
+      "to": "empresa:supabase",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-managed-postgres",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-managed-postgres",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-devops-engineer-open-application",
+      "to": "empresa:truelogic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-devops-engineer-open-application",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-devops-engineer-open-application",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-edge-networking",
+      "to": "empresa:supabase",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-edge-networking",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-edge-networking",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-linux-cryptography-and-security-engineer",
+      "to": "empresa:canonical",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-linux-cryptography-and-security-engineer",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-linux-cryptography-and-security-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta",
+      "to": "empresa:truelogic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "perfil:felipe",
+      "to": "oferta:2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta",
+      "rel": "POSTULO_A",
+      "weight": 3.0
+    },
+    {
       "from": "oferta:2026-11-19--gofasti-ai-engineer-security-automation-latam",
       "to": "empresa:gofasti",
       "rel": "PERTENECE_A",
@@ -4591,6 +6960,180 @@
     {
       "from": "oferta:2026-11-19--gofasti-ai-engineer-security-automation-latam",
       "to": "brecha:no-incluye-finops-explícitamente,-pero-u",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "to": "empresa:witi",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "to": "skill:finops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "to": "skill:devsecops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "to": "skill:github-actions",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "to": "skill:kubernetes",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "to": "skill:cloud cost optimization",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "to": "skill:vulnerability-management",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "to": "skill:cost explorer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "to": "brecha:piden-5+-años-de-experiencia-total-en-de",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "perfil:felipe",
+      "to": "oferta:2026-11-19--witi-devops-plataforma-devsecops-finops",
+      "rel": "POSTULO_A",
+      "weight": 3.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-senior-software-engineer-iam-control-plane-platform",
+      "to": "empresa:elastic",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-senior-software-engineer-iam-control-plane-platform",
+      "to": "skill:iam",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--elastic-senior-software-engineer-iam-control-plane-platform",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--caylent-senior-security-engineer",
+      "to": "empresa:caylent",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--caylent-senior-security-engineer",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--caylent-senior-security-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-compute",
+      "to": "empresa:supabase",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-compute",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--supabase-platform-engineer-compute",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-senior-security-platform-engineer-secure-delivery",
+      "to": "empresa:ashby",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-senior-security-platform-engineer-secure-delivery",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--ashby-senior-security-platform-engineer-secure-delivery",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-senior-forward-deployed-infrastructure-engineer",
+      "to": "empresa:cloudflare",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-senior-forward-deployed-infrastructure-engineer",
+      "to": "skill:infrastructure engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-senior-forward-deployed-infrastructure-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-senior-infrastructure-engineer-storage-platform",
+      "to": "empresa:cloudflare",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-senior-infrastructure-engineer-storage-platform",
+      "to": "skill:infrastructure engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--cloudflare-senior-infrastructure-engineer-storage-platform",
+      "to": "brecha:ninguna-excluyente-identificada",
       "rel": "TIENE_BRECHA",
       "weight": 1.0
     },
@@ -4677,6 +7220,204 @@
       "to": "brecha:confirmar-contratación/entidad-legal-dis",
       "rel": "TIENE_BRECHA",
       "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "empresa:dirección-chilecompra",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "skill:cloud",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "skill:gcp",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "skill:azure",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "skill:ci-cd",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "skill:iac",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "skill:observabilidad",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "skill:ciberseguridad",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "skill:optimizacion-gasto",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--chilecompra-ingeniero-devops-calidad-gasto",
+      "to": "brecha:modalidad-híbrida-(requiere-2-días-en-of",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--n8n-sr-security-engineer-remote-europe",
+      "to": "empresa:n8n",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--n8n-sr-security-engineer-remote-europe",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--n8n-sr-security-engineer-remote-europe",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--caylent-senior-platform-engineer",
+      "to": "empresa:caylent",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--caylent-senior-platform-engineer",
+      "to": "skill:platform engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--caylent-senior-platform-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-maas-data-center-infrastructure-engineer-toronto-a",
+      "to": "empresa:canonical",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-maas-data-center-infrastructure-engineer-toronto-a",
+      "to": "skill:infrastructure engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--canonical-maas-data-center-infrastructure-engineer-toronto-a",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--modal-infrastructure-security-engineer",
+      "to": "empresa:modal",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--modal-infrastructure-security-engineer",
+      "to": "skill:security engineer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--modal-infrastructure-security-engineer",
+      "to": "brecha:ninguna-excluyente-identificada",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--bc-tecnologia-devops-senior-aws",
+      "to": "empresa:bc-tecnología",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--bc-tecnologia-devops-senior-aws",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--bc-tecnologia-devops-senior-aws",
+      "to": "skill:devops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--bc-tecnologia-devops-senior-aws",
+      "to": "skill:finops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--bc-tecnologia-devops-senior-aws",
+      "to": "skill:ci-cd",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--bc-tecnologia-devops-senior-aws",
+      "to": "skill:docker",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--bc-tecnologia-devops-senior-aws",
+      "to": "skill:kubernetes",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-19--bc-tecnologia-devops-senior-aws",
+      "to": "skill:devsecops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "perfil:felipe",
+      "to": "oferta:2026-11-19--bc-tecnologia-devops-senior-aws",
+      "rel": "POSTULO_A",
+      "weight": 3.0
     },
     {
       "from": "oferta:2026-11-18--supabase-finops-engineer-aws-python",
@@ -6323,6 +9064,12 @@
       "weight": 1.0
     },
     {
+      "from": "perfil:felipe",
+      "to": "oferta:2026-11-16--dacodes-mid-devops-aws",
+      "rel": "POSTULO_A",
+      "weight": 3.0
+    },
+    {
       "from": "oferta:2026-11-16--neuronhire-nilo-ai-automation-engineer",
       "to": "empresa:neuronhire-/-nilo-brands",
       "rel": "PERTENECE_A",
@@ -6369,6 +9116,12 @@
       "to": "skill:airtable",
       "rel": "REQUIERE_SKILL",
       "weight": 1.0
+    },
+    {
+      "from": "perfil:felipe",
+      "to": "oferta:2026-11-16--neuronhire-nilo-ai-automation-engineer",
+      "rel": "POSTULO_A",
+      "weight": 3.0
     },
     {
       "from": "oferta:2026-11-16--aligned-tech-finops-engineer-aws",
@@ -6459,6 +9212,12 @@
       "to": "skill:english c1 enterprise support",
       "rel": "REQUIERE_SKILL",
       "weight": 1.0
+    },
+    {
+      "from": "perfil:felipe",
+      "to": "oferta:2026-11-16--wazuh-cloud-devops-secops-engineer",
+      "rel": "POSTULO_A",
+      "weight": 3.0
     },
     {
       "from": "oferta:2026-11-16--linkedin-cr-software-aws-ai-cloud-engineer",

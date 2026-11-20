@@ -2,7 +2,7 @@
 """Sincronizador de estado hacia PostgreSQL (relacional) y Neo4j (grafo de conocimiento).
 
 Lee el estado canónico generado por `estado.py` y `grafo.py` y lo persiste en las
-bases de datos de Docker Compose para consultas rápidas, UI y agentes IA.
+bases de datos de Docker Compose para consultas rápidas, UI y agentes IA (GraphRAG).
 """
 
 from __future__ import annotations
@@ -13,6 +13,8 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 GRAFO_JSON = ROOT / "postulaciones" / "grafo_conocimiento.json"
@@ -25,6 +27,30 @@ def _parse_neo4j_auth(raw: str) -> tuple[str, str]:
     return "neo4j", raw
 
 
+def _leer_extras_frontmatter(rel_archivo: str | None) -> dict:
+    if not rel_archivo:
+        return {}
+    p = ROOT / rel_archivo
+    if not p.is_file():
+        return {}
+    txt = p.read_text(encoding="utf-8", errors="ignore")
+    if not txt.startswith("---"):
+        return {}
+    partes = txt.split("---", 2)
+    if len(partes) < 3:
+        return {}
+    try:
+        fm = yaml.safe_load(partes[1]) or {}
+        return {
+            "desglose": fm.get("desglose") or {},
+            "logros_grafo": fm.get("logros_grafo") or [],
+            "resumen_ia": fm.get("resumen_ia") or "",
+            "evaluado_por": fm.get("evaluado_por") or "",
+        }
+    except Exception:
+        return {}
+
+
 def cargar_ofertas_json() -> list[dict]:
     res = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "estado.py"), "listar", "--json"],
@@ -33,13 +59,18 @@ def cargar_ofertas_json() -> list[dict]:
         capture_output=True,
         check=True,
     )
-    return json.loads(res.stdout or "[]")
+    ofertas = json.loads(res.stdout or "[]")
+    for o in ofertas:
+        extras = _leer_extras_frontmatter(o.get("archivo"))
+        o.update(extras)
+    return ofertas
 
 
 def sync_postgres(database_url: str) -> int:
     import psycopg
 
     ofertas = cargar_ofertas_json()
+    ids_vigentes = [o["id"] for o in ofertas]
     with psycopg.connect(database_url) as conn:
         with conn.cursor() as cur:
             cur.execute(
@@ -62,11 +93,19 @@ def sync_postgres(database_url: str) -> int:
                     motivo_descarte TEXT,
                     keywords JSONB DEFAULT '[]'::jsonb,
                     brechas JSONB DEFAULT '[]'::jsonb,
+                    desglose JSONB DEFAULT '{}'::jsonb,
+                    logros_grafo JSONB DEFAULT '[]'::jsonb,
+                    resumen_ia TEXT DEFAULT '',
+                    evaluado_por TEXT DEFAULT '',
                     notas TEXT,
                     fecha_postulacion TEXT,
                     actualizado TEXT,
                     updated_at TIMESTAMPTZ DEFAULT NOW()
                 );
+                ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS desglose JSONB DEFAULT '{}'::jsonb;
+                ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS logros_grafo JSONB DEFAULT '[]'::jsonb;
+                ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS resumen_ia TEXT DEFAULT '';
+                ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS evaluado_por TEXT DEFAULT '';
                 CREATE TABLE IF NOT EXISTS pipeline_runs (
                     id SERIAL PRIMARY KEY,
                     comando TEXT NOT NULL,
@@ -76,19 +115,24 @@ def sync_postgres(database_url: str) -> int:
                 );
                 """
             )
+            # Eliminar filas huérfanas que ya fueron borradas de ofertas/
+            if ids_vigentes:
+                cur.execute("DELETE FROM ofertas WHERE id <> ALL(%s)", (ids_vigentes,))
             for o in ofertas:
                 cur.execute(
                     """
                     INSERT INTO ofertas (
                         id, empresa, cargo, url, portal, fecha_captura, modalidad, idioma,
                         salario, match_score, prioridad, estado, angulo, cv, motivo_descarte,
-                        keywords, brechas, notas, fecha_postulacion, actualizado, updated_at
+                        keywords, brechas, desglose, logros_grafo, resumen_ia, evaluado_por,
+                        notas, fecha_postulacion, actualizado, updated_at
                     ) VALUES (
                         %(id)s, %(empresa)s, %(cargo)s, %(url)s, %(portal)s, %(fecha_captura)s,
                         %(modalidad)s, %(idioma)s, %(salario)s, %(match_score)s, %(prioridad)s,
                         %(estado)s, %(angulo)s, %(cv)s, %(motivo_descarte)s,
-                        %(keywords)s::jsonb, %(brechas)s::jsonb, %(notas)s,
-                        %(fecha_postulacion)s, %(actualizado)s, NOW()
+                        %(keywords)s::jsonb, %(brechas)s::jsonb, %(desglose)s::jsonb,
+                        %(logros_grafo)s::jsonb, %(resumen_ia)s, %(evaluado_por)s,
+                        %(notas)s, %(fecha_postulacion)s, %(actualizado)s, NOW()
                     )
                     ON CONFLICT (id) DO UPDATE SET
                         empresa = EXCLUDED.empresa,
@@ -106,6 +150,10 @@ def sync_postgres(database_url: str) -> int:
                         motivo_descarte = EXCLUDED.motivo_descarte,
                         keywords = EXCLUDED.keywords,
                         brechas = EXCLUDED.brechas,
+                        desglose = EXCLUDED.desglose,
+                        logros_grafo = EXCLUDED.logros_grafo,
+                        resumen_ia = EXCLUDED.resumen_ia,
+                        evaluado_por = EXCLUDED.evaluado_por,
                         notas = EXCLUDED.notas,
                         fecha_postulacion = EXCLUDED.fecha_postulacion,
                         actualizado = EXCLUDED.actualizado,
@@ -129,6 +177,10 @@ def sync_postgres(database_url: str) -> int:
                         "motivo_descarte": o.get("motivo_descarte"),
                         "keywords": json.dumps(o.get("keywords") or []),
                         "brechas": json.dumps(o.get("brechas") or []),
+                        "desglose": json.dumps(o.get("desglose") or {}),
+                        "logros_grafo": json.dumps(o.get("logros_grafo") or []),
+                        "resumen_ia": o.get("resumen_ia") or "",
+                        "evaluado_por": o.get("evaluado_por") or "",
                         "notas": o.get("notas") or "",
                         "fecha_postulacion": str(o.get("fecha_postulacion") or "") or None,
                         "actualizado": str(o.get("actualizado") or ""),
@@ -141,18 +193,18 @@ def sync_postgres(database_url: str) -> int:
 def sync_neo4j(uri: str, auth_raw: str) -> tuple[int, int]:
     from neo4j import GraphDatabase
 
-    if not GRAFO_JSON.exists():
-        subprocess.run(
-            [sys.executable, str(ROOT / "scripts" / "grafo.py"), "--construir"],
-            cwd=ROOT,
-            check=True,
-        )
+    subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "grafo.py"), "--construir"],
+        cwd=ROOT,
+        capture_output=True,
+        check=True,
+    )
 
     data = json.loads(GRAFO_JSON.read_text(encoding="utf-8"))
     nodos_raw = list(data.get("nodos", {}).values())
     aristas_raw = data.get("aristas", [])
+    ids_vigentes = [n["id"] for n in nodos_raw]
 
-    # Agrupar nodos por tipo para asignar labels limpios en Cypher
     by_type: dict[str, list[dict]] = {}
     for n in nodos_raw:
         t = (n.get("type") or "Entity").capitalize()
@@ -176,6 +228,8 @@ def sync_neo4j(uri: str, auth_raw: str) -> tuple[int, int]:
     try:
         with driver.session() as session:
             session.run("CREATE CONSTRAINT entity_id IF NOT EXISTS FOR (n:Entity) REQUIRE n.id IS UNIQUE")
+            # Limpiar ofertas borradas
+            session.run("MATCH (n:Entity) WHERE NOT n.id IN $ids DETACH DELETE n", ids=ids_vigentes)
             for label, rows in by_type.items():
                 safe_label = "".join(c for c in label if c.isalnum()) or "Entity"
                 session.run(

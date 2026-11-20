@@ -2,51 +2,49 @@
 
 > ⚙️ **ARCHIVO GENERADO — no editar a mano.** Fuente de verdad: frontmatter de `ofertas/*/*.md`.
 > Cambia estados con `python3 scripts/estado.py mover <id> <estado>` y regenera con `python3 scripts/estado.py sincronizar`.
-> Última sincronización: 2026-11-19
+> Última sincronización: 2026-11-20
 
 ## 📊 KPIs
 
 | Métrica | Total |
 | :--- | :---: |
 | Ofertas registradas | 127 |
-| Activas (no descartadas/rechazadas) | 16 |
-| 🔥 Prioridad alta activas | 16 |
+| Activas (no descartadas/rechazadas) | 15 |
+| 🔥 Prioridad alta activas | 15 |
 | ⚠️ Stretch activas | 0 |
 | 🔍 Evaluada | 0 |
-| 📄 CV Generado | 1 |
+| 📄 CV Generado | 0 |
 | 🚀 Postulado | 15 |
 | 💬 Entrevista HR/Screening | 0 |
 | 🛠️ Entrevista Técnica | 0 |
 | 🏆 Oferta | 0 |
 | ❌ Rechazada por empresa | 0 |
-| ❌ Descartada | 111 |
+| ❌ Descartada | 112 |
 | Conversión postulación → entrevista | 0% |
 
 ## 🚀 Pipeline activo (postuladas y en proceso)
 
 | ID | Empresa | Cargo | Estado | Postulado | Días | Acción | CV |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |
-| [OF-014](../ofertas/2026-11-16/linkedin-finops-weekly-cloud-cost-engineer.md) | FinOps Weekly (Cliente Partner) | Remote FinOps Engineer / Cloud Cost Specialist (AWS) | 🚀 Postulado | 2026-11-18 | 1 |  | [rackspace-cloud-finops](../cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.md) |
-| [2026-11-18--supabase-finops-engineer-aws-python](../ofertas/2026-11-18/supabase-finops-engineer-aws-python.md) | Supabase | FinOps Engineer (AWS Cost Optimization & Python/Lambda Automation) | 🚀 Postulado | 2026-11-18 | 1 |  | [finops-cloud-automation-aws](../cvs-generados/2026-11-18/cv-felipe-vergara-finops-cloud-automation-aws.md) |
-| [2026-11-18--wazuh-cloud-cost-optimization-specialist-aws](../ofertas/2026-11-18/wazuh-cloud-cost-optimization-specialist-aws.md) | Wazuh (Oficial) | Cloud Cost Optimization Specialist (AWS & Wazuh DevOps Team) | 🚀 Postulado | 2026-11-18 | 1 |  | [wazuh-cloud-cost-optimization-specialist](../cvs-generados/2026-11-18/cv-felipe-vergara-wazuh-cloud-cost-optimization-specialist.md) |
-| [2026-11-18--wazuh-cloud-devops-engineer-wazuh-cloud](../ofertas/2026-11-18/wazuh-cloud-devops-engineer-wazuh-cloud.md) | Wazuh (Oficial) | Cloud DevOps Engineer (Wazuh Cloud Team) | 🚀 Postulado | 2026-11-18 | 1 |  | [wazuh-cloud-devops-engineer-wazuh-cloud](../cvs-generados/2026-11-18/cv-felipe-vergara-wazuh-cloud-devops-engineer-wazuh-cloud.md) |
-| [OF-004](../ofertas/2026-11-16/dacodes-mid-devops-aws.md) | DaCodes / Darwoft | Mid-Level DevOps & Cloud Security Engineer (AWS) | 🚀 Postulado | 2026-11-19 | 0 |  | [dacodes-mid-devops-aws](../cvs-generados/2026-11-17/cv-felipe-vergara-dacodes-mid-devops-aws.md) |
-| [OF-007](../ofertas/2026-11-16/neuronhire-nilo-ai-automation-engineer.md) | NeuronHire / NILO Brands | AI Automation Engineer (n8n, Python & LLM Workflows — 1-3 yrs) | 🚀 Postulado | 2026-11-19 | 0 |  | [ai-automation-n8n-python](../cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.md) |
-| [OF-005](../ofertas/2026-11-16/wazuh-cloud-devops-secops-engineer.md) | Wazuh (Oficial) | Support Engineer / Cloud Operations Engineer (Wazuh SIEM, Linux & AWS) | 🚀 Postulado | 2026-11-19 | 0 |  | [wazuh-secops-cloud](../cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.md) |
-| [2026-11-17--taskenzo-ai-implementation-automation-engineer](../ofertas/2026-11-17/taskenzo-ai-implementation-automation-engineer.md) | Taskenzo / Purple | AI Implementation & Automation Engineer (Remote / LATAM Only) | 🚀 Postulado | 2026-11-19 | 0 |  | [taskenzo-ai-implementation-automation-engineer](../cvs-generados/2026-11-19/cv-felipe-vergara-taskenzo-ai-implementation-automation-engineer.md) |
-| [2026-11-19--bc-tecnologia-devops-senior-aws](../ofertas/2026-11-19/bc-tecnologia-devops-senior-aws.md) | BC Tecnología | DevOps Senior – AWS (LATAM) | 🚀 Postulado | 2026-11-19 | 0 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
-| [2026-11-19--dynamic-devs-devops-engineer](../ofertas/2026-11-19/dynamic-devs-devops-engineer.md) | Dynamic Devs | DevOps Engineer | 🚀 Postulado | 2026-11-19 | 0 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
-| [2026-11-19--promarketing-chile-ingeniero-cloud-aws](../ofertas/2026-11-19/promarketing-chile-ingeniero-cloud-aws.md) | Promarketing Chile | Ingeniero Cloud (AWS) | 🚀 Postulado | 2026-11-19 | 0 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
-| [2026-11-19--smu-analista-finops-cloud](../ofertas/2026-11-19/smu-analista-finops-cloud.md) | SMU S.A. | Analista FinOps Cloud | 🚀 Postulado | 2026-11-19 | 0 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
-| [2026-11-19--supabase-finops-data-engineer](../ofertas/2026-11-19/supabase-finops-data-engineer.md) | Supabase | FinOps Data Engineer  | 🚀 Postulado | 2026-11-19 | 0 |  | [supabase-finops-data-engineer](../cvs-generados/2026-11-19/cv-felipe-vergara-supabase-finops-data-engineer.md) |
-| [2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta](../ofertas/2026-11-19/truelogic-mid-level-devops-engineer-global-strategy-consulta.md) | Truelogic | Mid-Level DevOps Engineer - Global Strategy Consultancy (LATAM) | 🚀 Postulado | 2026-11-19 | 0 |  | [truelogic-mid-level-devops-engineer-global-strategy-consulta](../cvs-generados/2026-11-19/cv-felipe-vergara-truelogic-mid-level-devops-engineer-global-strategy-consulta.md) |
-| [2026-11-19--witi-devops-plataforma-devsecops-finops](../ofertas/2026-11-19/witi-devops-plataforma-devsecops-finops.md) | WiTi | DevOps / Plataforma Senior (DevSecOps & FinOps) | 🚀 Postulado | 2026-11-19 | 0 |  | [witi-devops-plataforma-devsecops-finops](../cvs-generados/2026-11-19/cv-felipe-vergara-witi-devops-plataforma-devsecops-finops.md) |
+| [OF-014](../ofertas/2026-11-16/linkedin-finops-weekly-cloud-cost-engineer.md) | FinOps Weekly (Cliente Partner) | Remote FinOps Engineer / Cloud Cost Specialist (AWS) | 🚀 Postulado | 2026-11-18 | 2 |  | [rackspace-cloud-finops](../cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.md) |
+| [2026-11-18--supabase-finops-engineer-aws-python](../ofertas/2026-11-18/supabase-finops-engineer-aws-python.md) | Supabase | FinOps Engineer (AWS Cost Optimization & Python/Lambda Automation) | 🚀 Postulado | 2026-11-18 | 2 |  | [finops-cloud-automation-aws](../cvs-generados/2026-11-18/cv-felipe-vergara-finops-cloud-automation-aws.md) |
+| [2026-11-18--wazuh-cloud-cost-optimization-specialist-aws](../ofertas/2026-11-18/wazuh-cloud-cost-optimization-specialist-aws.md) | Wazuh (Oficial) | Cloud Cost Optimization Specialist (AWS & Wazuh DevOps Team) | 🚀 Postulado | 2026-11-18 | 2 |  | [wazuh-cloud-cost-optimization-specialist](../cvs-generados/2026-11-18/cv-felipe-vergara-wazuh-cloud-cost-optimization-specialist.md) |
+| [2026-11-18--wazuh-cloud-devops-engineer-wazuh-cloud](../ofertas/2026-11-18/wazuh-cloud-devops-engineer-wazuh-cloud.md) | Wazuh (Oficial) | Cloud DevOps Engineer (Wazuh Cloud Team) | 🚀 Postulado | 2026-11-18 | 2 |  | [wazuh-cloud-devops-engineer-wazuh-cloud](../cvs-generados/2026-11-18/cv-felipe-vergara-wazuh-cloud-devops-engineer-wazuh-cloud.md) |
+| [OF-004](../ofertas/2026-11-16/dacodes-mid-devops-aws.md) | DaCodes / Darwoft | Mid-Level DevOps & Cloud Security Engineer (AWS) | 🚀 Postulado | 2026-11-19 | 1 |  | [dacodes-mid-devops-aws](../cvs-generados/2026-11-17/cv-felipe-vergara-dacodes-mid-devops-aws.md) |
+| [OF-007](../ofertas/2026-11-16/neuronhire-nilo-ai-automation-engineer.md) | NeuronHire / NILO Brands | AI Automation Engineer (n8n, Python & LLM Workflows — 1-3 yrs) | 🚀 Postulado | 2026-11-19 | 1 |  | [ai-automation-n8n-python](../cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.md) |
+| [OF-005](../ofertas/2026-11-16/wazuh-cloud-devops-secops-engineer.md) | Wazuh (Oficial) | Support Engineer / Cloud Operations Engineer (Wazuh SIEM, Linux & AWS) | 🚀 Postulado | 2026-11-19 | 1 |  | [wazuh-secops-cloud](../cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.md) |
+| [2026-11-17--taskenzo-ai-implementation-automation-engineer](../ofertas/2026-11-17/taskenzo-ai-implementation-automation-engineer.md) | Taskenzo / Purple | AI Implementation & Automation Engineer (Remote / LATAM Only) | 🚀 Postulado | 2026-11-19 | 1 |  | [taskenzo-ai-implementation-automation-engineer](../cvs-generados/2026-11-19/cv-felipe-vergara-taskenzo-ai-implementation-automation-engineer.md) |
+| [2026-11-19--bc-tecnologia-devops-senior-aws](../ofertas/2026-11-19/bc-tecnologia-devops-senior-aws.md) | BC Tecnología | DevOps Senior – AWS (LATAM) | 🚀 Postulado | 2026-11-19 | 1 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
+| [2026-11-19--dynamic-devs-devops-engineer](../ofertas/2026-11-19/dynamic-devs-devops-engineer.md) | Dynamic Devs | DevOps Engineer | 🚀 Postulado | 2026-11-19 | 1 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
+| [2026-11-19--promarketing-chile-ingeniero-cloud-aws](../ofertas/2026-11-19/promarketing-chile-ingeniero-cloud-aws.md) | Promarketing Chile | Ingeniero Cloud (AWS) | 🚀 Postulado | 2026-11-19 | 1 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
+| [2026-11-19--smu-analista-finops-cloud](../ofertas/2026-11-19/smu-analista-finops-cloud.md) | SMU S.A. | Analista FinOps Cloud | 🚀 Postulado | 2026-11-19 | 1 |  | [finops-devsecops-es](../cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md) |
+| [2026-11-19--supabase-finops-data-engineer](../ofertas/2026-11-19/supabase-finops-data-engineer.md) | Supabase | FinOps Data Engineer  | 🚀 Postulado | 2026-11-19 | 1 |  | [supabase-finops-data-engineer](../cvs-generados/2026-11-19/cv-felipe-vergara-supabase-finops-data-engineer.md) |
+| [2026-11-19--truelogic-mid-level-devops-engineer-global-strategy-consulta](../ofertas/2026-11-19/truelogic-mid-level-devops-engineer-global-strategy-consulta.md) | Truelogic | Mid-Level DevOps Engineer - Global Strategy Consultancy (LATAM) | 🚀 Postulado | 2026-11-19 | 1 |  | [truelogic-mid-level-devops-engineer-global-strategy-consulta](../cvs-generados/2026-11-19/cv-felipe-vergara-truelogic-mid-level-devops-engineer-global-strategy-consulta.md) |
+| [2026-11-19--witi-devops-plataforma-devsecops-finops](../ofertas/2026-11-19/witi-devops-plataforma-devsecops-finops.md) | WiTi | DevOps / Plataforma Senior (DevSecOps & FinOps) | 🚀 Postulado | 2026-11-19 | 1 |  | [witi-devops-plataforma-devsecops-finops](../cvs-generados/2026-11-19/cv-felipe-vergara-witi-devops-plataforma-devsecops-finops.md) |
 
 ## 🟢 Por postular — Calce real (prioridad alta/media)
 
-| ID | Empresa | Cargo | Match | Estado | Banda Est. | CV | Notas |
-| :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- |
-| [2026-11-19--chilecompra-ingeniero-devops-calidad-gasto](../ofertas/2026-11-19/chilecompra-ingeniero-devops-calidad-gasto.md) | Dirección ChileCompra | Ingeniero(a) DevOps | **86** | 📄 CV Generado | $3,397,000 CLP bruto/mes | [chilecompra-ingeniero-devops-calidad-gasto](../cvs-generados/2026-11-19/cv-felipe-vergara-chilecompra-ingeniero-devops-calidad-gasto.md) | Programa de Mejora de la Calidad del Gasto en las Compras Públicas (Mercado Público). Renta líquida aproximada ~2.7M CLP. Contrato a honorarios hasta diciembre 2027 (extensible a 2028). Postulaciones abiertas hasta el 30 de noviembre a las 07:00 hrs. |
+_Sin ofertas._
 
 ## ⚠️ Por postular — Stretch
 
@@ -111,6 +109,7 @@ _Sin ofertas._
 | [2026-11-19--canonical-ubuntu-security-engineer](../ofertas/2026-11-19/canonical-ubuntu-security-engineer.md) | Canonical | Ubuntu Security Engineer | ❌ Descartada | Descartada por proceso de postulación excesivamente burocrático y baja agilidad de selección |
 | [2026-11-19--caylent-senior-platform-engineer](../ofertas/2026-11-19/caylent-senior-platform-engineer.md) | Caylent | Senior Platform Engineer | ❌ Descartada | Descartada por el usuario en revisión de postulación |
 | [2026-11-19--caylent-senior-security-engineer](../ofertas/2026-11-19/caylent-senior-security-engineer.md) | Caylent | Senior Security Engineer | ❌ Descartada | Descartada por el usuario en revisión de postulación |
+| [2026-11-19--chilecompra-ingeniero-devops-calidad-gasto](../ofertas/2026-11-19/chilecompra-ingeniero-devops-calidad-gasto.md) | Dirección ChileCompra | Ingeniero(a) DevOps | ❌ Descartada | Descartada desde Dashboard |
 | [2026-11-19--clara-security-engineer-early-career](../ofertas/2026-11-19/clara-security-engineer-early-career.md) | Clara | Security Engineer (Early Career) — AWS GuardDuty, IAM, Cloudflare & incident.io | ❌ Descartada | Oferta cerrada / vacante expirada en ATS |
 | [2026-11-19--cloudflare-iam-security-engineer](../ofertas/2026-11-19/cloudflare-iam-security-engineer.md) | Cloudflare | IAM Security Engineer | ❌ Descartada | Descartada por el usuario en revisión de postulación |
 | [2026-11-19--cloudflare-network-security-engineer](../ofertas/2026-11-19/cloudflare-network-security-engineer.md) | Cloudflare | Network Security Engineer  | ❌ Descartada | Descartada por el usuario en revisión de postulación |

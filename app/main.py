@@ -1,4 +1,4 @@
-"""API y Dashboard web local para Career Agent."""
+"""API y Dashboard web local para Career Agent (PostgreSQL + Neo4j GraphRAG + IA)."""
 
 from __future__ import annotations
 
@@ -15,22 +15,36 @@ from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC_DIR = Path(__file__).resolve().parent / "static"
+sys.path.insert(0, str(ROOT / "scripts"))
 
-app = FastAPI(title="Career Agent", version="1.0.0")
+import evaluador_ia  # noqa: E402
+
+app = FastAPI(title="Career Agent", version="2.0.0")
 
 _pipeline_lock = threading.Lock()
-_pipeline_state = {"running": False, "last_exit": None, "last_output": ""}
+_pipeline_state = {
+    "running": False,
+    "last_exit": None,
+    "logs": [],
+}
 
 
 class MoverPayload(BaseModel):
     estado: str
     nota: str | None = None
     motivo: str | None = None
+    forzar: bool = True
 
 
 class PipelinePayload(BaseModel):
     foco: str = ""
     sin_busqueda: bool = False
+    max_eval: int = 12
+
+
+class AnalizarUrlPayload(BaseModel):
+    url: str
+    guardar: bool = True
 
 
 def _run_py(script: str, *args: str) -> subprocess.CompletedProcess:
@@ -45,6 +59,17 @@ def _run_py(script: str, *args: str) -> subprocess.CompletedProcess:
 def _sync_dbs_best_effort() -> None:
     if os.environ.get("DATABASE_URL") or os.environ.get("NEO4J_URI"):
         _run_py("db_sync.py", "--all")
+
+
+def _neo4j_driver():
+    neo_uri = os.environ.get("NEO4J_URI")
+    if not neo_uri:
+        return None
+    from neo4j import GraphDatabase
+
+    auth_raw = os.environ.get("NEO4J_AUTH", "neo4j/career_neo4j_pass")
+    user, pwd = auth_raw.split("/", 1) if "/" in auth_raw else ("neo4j", auth_raw)
+    return GraphDatabase.driver(neo_uri, auth=(user, pwd))
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -70,21 +95,21 @@ def health():
         except Exception:
             pg_ok = False
 
-    neo_uri = os.environ.get("NEO4J_URI")
-    if neo_uri:
-        try:
-            from neo4j import GraphDatabase
-
-            auth_raw = os.environ.get("NEO4J_AUTH", "neo4j/career_neo4j_pass")
-            user, pwd = auth_raw.split("/", 1) if "/" in auth_raw else ("neo4j", auth_raw)
-            driver = GraphDatabase.driver(neo_uri, auth=(user, pwd))
+    try:
+        driver = _neo4j_driver()
+        if driver:
             driver.verify_connectivity()
             driver.close()
             neo_ok = True
-        except Exception:
-            neo_ok = False
+    except Exception:
+        neo_ok = False
 
-    return {"status": "ok", "postgres": pg_ok, "neo4j": neo_ok}
+    return {
+        "status": "ok",
+        "postgres": pg_ok,
+        "neo4j": neo_ok,
+        "ia": evaluador_ia.detectar_proveedor_ia(),
+    }
 
 
 @app.get("/api/ofertas")
@@ -112,7 +137,21 @@ def listar_ofertas():
 
 @app.post("/api/ofertas/{oferta_id}/mover")
 def mover_oferta(oferta_id: str, body: MoverPayload):
+    # Si se arrastra directo a cv_generado y no tiene CV todavía, ensamblarlo automáticamente
+    if body.estado == "cv_generado":
+        ofertas = listar_ofertas()
+        actual = next((o for o in ofertas if o["id"] == oferta_id), None)
+        if actual and not actual.get("cv"):
+            res_cv = _run_py("ensamblar_cv.py", "--oferta", oferta_id)
+            if res_cv.returncode != 0:
+                raise HTTPException(status_code=400, detail=res_cv.stderr or res_cv.stdout)
+            _run_py("estado.py", "sincronizar")
+            _sync_dbs_best_effort()
+            return {"ok": True, "auto_cv": True, "stdout": res_cv.stdout}
+
     args = ["mover", oferta_id, body.estado]
+    if body.forzar:
+        args.append("--forzar")
     if body.nota:
         args.extend(["--nota", body.nota])
     if body.motivo:
@@ -125,33 +164,104 @@ def mover_oferta(oferta_id: str, body: MoverPayload):
     return {"ok": True, "stdout": res.stdout}
 
 
+@app.post("/api/ofertas/{oferta_id}/generar-cv")
+def generar_cv_oferta(oferta_id: str):
+    res = _run_py("ensamblar_cv.py", "--oferta", oferta_id)
+    if res.returncode != 0:
+        raise HTTPException(status_code=400, detail=res.stderr or res.stdout)
+    _run_py("estado.py", "sincronizar")
+    _sync_dbs_best_effort()
+    return {"ok": True, "stdout": res.stdout}
+
+
+@app.get("/api/ofertas/{oferta_id}/grafo")
+def oferta_grafo(oferta_id: str):
+    """Consulta Neo4j GraphRAG para traer logros verificados que hacen match con esta oferta."""
+    try:
+        driver = _neo4j_driver()
+        if driver:
+            with driver.session() as session:
+                logros = [
+                    dict(r)
+                    for r in session.run(
+                        """
+                        MATCH (o:Oferta {id: $oid})-[:REQUIERE_SKILL]->(s:Skill)<-[:USA_SKILL]-(l:Logro)
+                        RETURN l.id AS id, l.titulo AS titulo, l.ahorro AS ahorro,
+                               l.angulo AS angulo, collect(DISTINCT s.nombre) AS skills_match
+                        ORDER BY size(skills_match) DESC LIMIT 6
+                        """,
+                        oid=f"oferta:{oferta_id}",
+                    )
+                ]
+                faltantes = [
+                    r["skill"]
+                    for r in session.run(
+                        """
+                        MATCH (o:Oferta {id: $oid})-[:REQUIERE_SKILL]->(s:Skill)
+                        WHERE NOT (:Logro)-[:USA_SKILL]->(s)
+                        RETURN DISTINCT s.nombre AS skill LIMIT 10
+                        """,
+                        oid=f"oferta:{oferta_id}",
+                    )
+                ]
+            driver.close()
+            if logros or faltantes:
+                return {"source": "neo4j", "logros": logros, "skills_sin_logro": faltantes}
+    except Exception:
+        pass
+
+    # Fallback: buscar texto de la oferta en grafo local/Neo4j
+    ofertas = listar_ofertas()
+    actual = next((o for o in ofertas if o["id"] == oferta_id), None)
+    if not actual:
+        return {"source": "none", "logros": [], "skills_sin_logro": []}
+    texto = f"{actual.get('cargo', '')} {' '.join(actual.get('keywords') or [])} {actual.get('notas', '')}"
+    return {
+        "source": "graphrag-text",
+        "logros": evaluador_ia.consultar_grafo_contexto(texto),
+        "skills_sin_logro": [],
+    }
+
+
 @app.get("/api/grafo/stats")
 def grafo_stats():
-    neo_uri = os.environ.get("NEO4J_URI")
-    if neo_uri:
-        try:
-            from neo4j import GraphDatabase
-
-            auth_raw = os.environ.get("NEO4J_AUTH", "neo4j/career_neo4j_pass")
-            user, pwd = auth_raw.split("/", 1) if "/" in auth_raw else ("neo4j", auth_raw)
-            driver = GraphDatabase.driver(neo_uri, auth=(user, pwd))
+    try:
+        driver = _neo4j_driver()
+        if driver:
             with driver.session() as session:
                 n_nodes = session.run("MATCH (n:Entity) RETURN count(n) AS c").single()["c"]
                 n_rels = session.run("MATCH ()-[r]->() RETURN count(r) AS c").single()["c"]
-                top_skills = [
+                top_cubiertos = [
                     {"skill": r["skill"], "demanda": r["demanda"]}
                     for r in session.run(
                         """
-                        MATCH (:Oferta)-[:REQUIERE_SKILL]->(s:Skill)
-                        RETURN s.nombre AS skill, count(*) AS demanda
-                        ORDER BY demanda DESC LIMIT 10
+                        MATCH (:Oferta)-[:REQUIERE_SKILL]->(s:Skill)<-[:USA_SKILL]-(:Logro)
+                        RETURN s.nombre AS skill, count(DISTINCT s) + count(*) AS demanda
+                        ORDER BY demanda DESC LIMIT 8
+                        """
+                    )
+                ]
+                top_brechas = [
+                    {"skill": r["skill"], "demanda": r["demanda"]}
+                    for r in session.run(
+                        """
+                        MATCH (o:Oferta)-[:REQUIERE_SKILL]->(s:Skill)
+                        WHERE NOT (:Logro)-[:USA_SKILL]->(s)
+                        RETURN s.nombre AS skill, count(DISTINCT o) AS demanda
+                        ORDER BY demanda DESC LIMIT 8
                         """
                     )
                 ]
             driver.close()
-            return {"source": "neo4j", "nodos": n_nodes, "aristas": n_rels, "top_skills": top_skills}
-        except Exception:
-            pass
+            return {
+                "source": "neo4j",
+                "nodos": n_nodes,
+                "aristas": n_rels,
+                "top_cubiertos": top_cubiertos,
+                "top_brechas": top_brechas,
+            }
+    except Exception:
+        pass
 
     grafo_path = ROOT / "postulaciones" / "grafo_conocimiento.json"
     if grafo_path.exists():
@@ -160,20 +270,43 @@ def grafo_stats():
             "source": "json",
             "nodos": data.get("total_nodos", 0),
             "aristas": data.get("total_aristas", 0),
-            "top_skills": [],
+            "top_cubiertos": [],
+            "top_brechas": [],
         }
-    return {"source": "none", "nodos": 0, "aristas": 0, "top_skills": []}
+    return {"source": "none", "nodos": 0, "aristas": 0, "top_cubiertos": [], "top_brechas": []}
+
+
+@app.post("/api/analizar-url")
+def analizar_url(body: AnalizarUrlPayload):
+    url = body.url.strip()
+    if not url.startswith(("http://", "https://")):
+        raise HTTPException(status_code=400, detail="Ingresa una URL válida (http:// o https://)")
+    try:
+        oferta = evaluador_ia.descargar_oferta_url(url)
+        ev = evaluador_ia.evaluar_oferta(oferta)
+        guardado = None
+        if body.guardar:
+            fpath, oid = evaluador_ia.guardar_ficha_evaluada(oferta, ev)
+            guardado = {"path": str(fpath.relative_to(ROOT)) if fpath else None, "id": oid}
+            _run_py("estado.py", "sincronizar")
+            _sync_dbs_best_effort()
+        return {
+            "ok": True,
+            "oferta": {k: v for k, v in oferta.items() if k != "descripcion"},
+            "evaluacion": ev,
+            "guardado": guardado,
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Error analizando URL: {exc}")
 
 
 @app.post("/api/sync")
 def sync_all():
     res_estado = _run_py("estado.py", "sincronizar")
-    res_grafo = _run_py("grafo.py", "--construir")
     res_db = _run_py("db_sync.py", "--all")
     return {
-        "ok": res_estado.returncode == 0 and res_grafo.returncode == 0,
+        "ok": res_estado.returncode == 0,
         "estado": res_estado.stdout,
-        "grafo": res_grafo.stdout,
         "db": res_db.stdout + res_db.stderr,
     }
 
@@ -183,20 +316,50 @@ def run_pipeline(body: PipelinePayload):
     if _pipeline_state["running"]:
         raise HTTPException(status_code=409, detail="El pipeline ya está corriendo")
 
+    def _log(line: str):
+        _pipeline_state["logs"].append(line)
+        if len(_pipeline_state["logs"]) > 200:
+            _pipeline_state["logs"] = _pipeline_state["logs"][-200:]
+
+    def _stream_cmd(cmd: list[str]) -> int:
+        proc = subprocess.Popen(
+            cmd,
+            cwd=ROOT,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            bufsize=1,
+        )
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            _log(line.rstrip())
+        return proc.wait()
+
     def _worker():
         with _pipeline_lock:
             _pipeline_state["running"] = True
+            _pipeline_state["logs"] = []
             try:
-                args = []
-                if body.foco:
-                    args.extend(["--foco", body.foco])
-                if body.sin_busqueda:
-                    args.append("--sin-busqueda")
-                res = _run_py("pipeline.py", *args)
-                _run_py("grafo.py", "--construir")
-                _sync_dbs_best_effort()
-                _pipeline_state["last_exit"] = res.returncode
-                _pipeline_state["last_output"] = (res.stdout or "")[-4000:]
+                rc = 0
+                if not body.sin_busqueda:
+                    cmd = [
+                        sys.executable,
+                        str(ROOT / "scripts" / "rastrear_ats.py"),
+                        "--buscar",
+                        "--crear-ofertas",
+                        "--max-eval",
+                        str(body.max_eval),
+                    ]
+                    if body.foco:
+                        cmd.extend(["--foco", body.foco])
+                    _log("▶ Etapa 1: Rastreo multi-fuente + Filtros Chile/Remoto + Evaluación IA/GraphRAG...")
+                    rc = _stream_cmd(cmd)
+
+                _log("▶ Etapa 2: Sincronizando estado canónico, Postgres y Neo4j...")
+                _stream_cmd([sys.executable, str(ROOT / "scripts" / "estado.py"), "sincronizar"])
+                _stream_cmd([sys.executable, str(ROOT / "scripts" / "db_sync.py"), "--all"])
+                _pipeline_state["last_exit"] = rc
+                _log("✓ Corrida finalizada.")
             finally:
                 _pipeline_state["running"] = False
 

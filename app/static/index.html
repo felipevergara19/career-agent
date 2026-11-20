@@ -3,73 +3,215 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Career Agent — Dashboard &amp; Kanban</title>
+  <title>Career Agent — Kanban + GraphRAG</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .drop-active { border-color: #38bdf8 !important; background-color: rgba(14, 165, 233, 0.08) !important; }
+    .drop-danger { border-color: #f43f5e !important; background-color: rgba(244, 63, 94, 0.14) !important; }
+    .card-dragging { opacity: 0.45; transform: scale(0.98); }
+  </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
-  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <span class="text-xl font-bold tracking-tight text-sky-400">Career Agent</span>
-        <span id="badge-pg" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Postgres: ...</span>
-        <span id="badge-neo" class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Neo4j: ...</span>
-        <a href="http://localhost:7474" target="_blank" class="text-xs text-sky-400 hover:underline">Abrir Neo4j Browser ↗</a>
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="text-lg font-bold tracking-tight text-sky-400">Career Agent</span>
+        <span id="badge-pg" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Postgres: ...</span>
+        <span id="badge-neo" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">Neo4j: ...</span>
+        <span id="badge-ia" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">IA: ...</span>
+        <a href="http://localhost:7474" target="_blank" class="text-xs text-violet-400 hover:underline ml-1">Neo4j Browser ↗</a>
       </div>
-      <div class="flex items-center gap-2">
-        <button onclick="syncAll()" id="btn-sync" class="px-3 py-1.5 text-sm rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">
-          Sincronizar DB &amp; Grafo
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="togglePanel('radar-panel')" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">
+          Radar Neo4j
         </button>
-        <button onclick="runPipeline()" id="btn-pipe" class="px-3 py-1.5 text-sm rounded-lg bg-sky-600 hover:bg-sky-500 font-medium">
-          ▶ Ejecutar Pipeline (0 tokens)
+        <button onclick="togglePanel('console-panel')" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">
+          Consola
+        </button>
+        <button onclick="syncAll()" id="btn-sync" class="px-3 py-1.5 text-xs rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700">
+          Sincronizar DB
+        </button>
+        <button onclick="runPipeline()" id="btn-pipe" class="px-3 py-1.5 text-xs rounded-lg bg-sky-600 hover:bg-sky-500 font-semibold">
+          ▶ Buscar + Evaluar IA
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
-    <!-- KPIs -->
-    <section class="grid grid-cols-2 md:grid-cols-5 gap-3" id="kpis">
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400">Ofertas activas</div><div id="kpi-total" class="text-2xl font-bold mt-1">-</div></div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400">Prioridad Alta</div><div id="kpi-alta" class="text-2xl font-bold text-emerald-400 mt-1">-</div></div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400">CVs Listos</div><div id="kpi-cv" class="text-2xl font-bold text-sky-400 mt-1">-</div></div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400">Postulado</div><div id="kpi-post" class="text-2xl font-bold text-amber-400 mt-1">-</div></div>
-      <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400">Grafo (Nodos / Aristas)</div><div id="kpi-grafo" class="text-lg font-bold text-violet-400 mt-1">-</div></div>
+  <main class="max-w-[1440px] mx-auto px-4 py-5 space-y-5">
+    <!-- Barra Analizar URL con IA -->
+    <section class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 flex flex-wrap items-center gap-2">
+      <span class="text-xs font-semibold text-sky-400 px-1">Analizar URL con IA + GraphRAG:</span>
+      <input id="url-input" type="url" placeholder="Pega aquí una URL de Get on Board, Greenhouse, Ashby, Lever, etc..."
+             class="flex-1 min-w-[260px] bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-sky-500" />
+      <button onclick="analizarUrl()" id="btn-url" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500">
+        Evaluar y Guardar
+      </button>
+      <span id="status-msg" class="text-xs text-slate-400 ml-2"></span>
     </section>
 
-    <!-- Filtros -->
+    <!-- Radar de Brechas Neo4j (colapsable) -->
+    <section id="radar-panel" class="hidden bg-slate-900 border border-violet-900/60 rounded-xl p-4 space-y-3">
+      <div class="flex justify-between items-center">
+        <div>
+          <h2 class="text-sm font-bold text-violet-300">Radar de Carrera desde Neo4j (GraphRAG)</h2>
+          <p class="text-xs text-slate-400">Skills más pedidos por tus ofertas vs. cobertura real en tus logros verificados.</p>
+        </div>
+        <span id="grafo-counts" class="text-xs text-violet-300 font-mono"></span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+          <div class="text-xs font-semibold text-emerald-400 mb-2">Fortalezas cubiertas por tus logros</div>
+          <div id="radar-cubiertos" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+          <div class="text-xs font-semibold text-rose-400 mb-2">Brechas prioritarias (pedidas por ofertas, sin logro aún)</div>
+          <div id="radar-brechas" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consola en vivo (colapsable) -->
+    <section id="console-panel" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3">
+      <div class="flex justify-between items-center mb-2">
+        <span class="text-xs font-semibold text-sky-400">Consola en vivo del Pipeline</span>
+        <button onclick="togglePanel('console-panel')" class="text-xs text-slate-400 hover:text-white">Cerrar ✕</button>
+      </div>
+      <pre id="console-out" class="text-xs font-mono text-slate-300 max-h-56 overflow-y-auto whitespace-pre-wrap">Listo.</pre>
+    </section>
+
+    <!-- KPIs + Filtros + Zona Descartar Drag&Drop -->
     <section class="flex flex-wrap items-center gap-3">
-      <input id="search" oninput="renderBoard()" type="text" placeholder="Buscar empresa, rol o keyword..." class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm w-72 focus:outline-none focus:border-sky-500" />
-      <select id="filter-prio" onchange="renderBoard()" class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-sm">
+      <div class="flex gap-2">
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs"><span class="text-slate-400">Activas:</span> <strong id="kpi-total" class="text-white">-</strong></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs"><span class="text-slate-400">Alta:</span> <strong id="kpi-alta" class="text-emerald-400">-</strong></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs"><span class="text-slate-400">CV Listo:</span> <strong id="kpi-cv" class="text-sky-400">-</strong></div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs"><span class="text-slate-400">Postulado:</span> <strong id="kpi-post" class="text-amber-400">-</strong></div>
+      </div>
+
+      <input id="search" oninput="renderBoard()" type="text" placeholder="Filtrar empresa, cargo, ubicación..."
+             class="bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs w-60 focus:outline-none focus:border-sky-500" />
+      <select id="filter-prio" onchange="renderBoard()" class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs">
         <option value="">Todas las prioridades</option>
         <option value="alta">Alta (&ge;80)</option>
-        <option value="media">Media</option>
+        <option value="media">Media (65-79)</option>
         <option value="stretch">Stretch</option>
       </select>
-      <span id="status-msg" class="text-xs text-slate-400 ml-auto"></span>
+      <select id="filter-angulo" onchange="renderBoard()" class="bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs">
+        <option value="">Todos los ángulos</option>
+        <option value="finops">FinOps</option>
+        <option value="devsecops">DevSecOps</option>
+        <option value="secops-siem">SecOps / SIEM</option>
+        <option value="ai-automation">AI Automation</option>
+      </select>
+
+      <!-- Zona Drag & Drop para descartar -->
+      <div id="trash-zone"
+           ondragover="onDragOver(event, true)"
+           ondragleave="onDragLeave(event)"
+           ondrop="onDrop(event, 'descartada')"
+           class="ml-auto border border-dashed border-rose-800/80 text-rose-400 rounded-lg px-4 py-1.5 text-xs font-medium transition">
+        🗑 Arrastra aquí para Descartar
+      </div>
     </section>
 
-    <!-- Kanban -->
-    <section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4" id="board"></section>
+    <!-- Tablero Kanban con Drag & Drop -->
+    <section class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-3.5" id="board"></section>
   </main>
+
+  <!-- Slide-over Drawer de Detalle de Oferta -->
+  <div id="drawer-backdrop" onclick="closeDrawer()" class="hidden fixed inset-0 bg-black/60 z-40"></div>
+  <aside id="drawer" class="hidden fixed top-0 right-0 h-full w-full max-w-xl bg-slate-900 border-l border-slate-800 z-50 overflow-y-auto p-5 space-y-5 shadow-2xl">
+    <div class="flex justify-between items-start gap-3 border-b border-slate-800 pb-3">
+      <div>
+        <div id="d-empresa" class="text-xs font-bold uppercase tracking-wider text-sky-400"></div>
+        <h2 id="d-cargo" class="text-lg font-bold leading-tight mt-0.5"></h2>
+        <div id="d-meta" class="text-xs text-slate-400 mt-1"></div>
+      </div>
+      <button onclick="closeDrawer()" class="px-2 py-1 text-slate-400 hover:text-white rounded bg-slate-800">✕</button>
+    </div>
+
+    <!-- Score + Botones rápidos -->
+    <div class="flex flex-wrap items-center gap-2">
+      <span id="d-score" class="text-sm font-bold px-3 py-1 rounded-lg bg-slate-800"></span>
+      <span id="d-evalby" class="text-[11px] text-slate-400"></span>
+      <div class="w-full flex flex-wrap gap-2 pt-2">
+        <a id="d-url" href="#" target="_blank" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-sky-600 hover:bg-sky-500">Postular en Portal ↗</a>
+        <button id="d-btn-cv" onclick="generarCvDrawer()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-700 hover:bg-emerald-600">Generar CV ahora</button>
+        <a id="d-pdf-link" href="#" target="_blank" class="hidden px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 hover:bg-slate-700 border border-emerald-700 text-emerald-300">Abrir PDF ↗</a>
+        <button onclick="descartarDrawer()" class="ml-auto px-3 py-1.5 text-xs rounded-lg bg-rose-950 hover:bg-rose-900 border border-rose-800 text-rose-300">Descartar</button>
+      </div>
+    </div>
+
+    <!-- Resumen IA -->
+    <div id="d-resumen-box" class="bg-slate-950 border border-slate-800 rounded-lg p-3 text-xs text-slate-300 leading-relaxed"></div>
+
+    <!-- Desglose Rúbrica -->
+    <div id="d-desglose-wrap" class="space-y-2">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Desglose de Rúbrica (0–100)</h3>
+      <div id="d-desglose" class="space-y-1.5 text-xs"></div>
+    </div>
+
+    <!-- Neo4j GraphRAG Logros Match -->
+    <div class="space-y-2">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-violet-400">Logros verificados en Neo4j (GraphRAG)</h3>
+      <div id="d-grafo-logros" class="space-y-1.5 text-xs text-slate-300"></div>
+    </div>
+
+    <!-- Brechas y Keywords -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+        <div class="text-xs font-semibold text-amber-400 mb-1.5">Brechas / Alertas</div>
+        <ul id="d-brechas" class="list-disc pl-4 space-y-1 text-xs text-slate-300"></ul>
+      </div>
+      <div class="bg-slate-950 border border-slate-800 rounded-lg p-3">
+        <div class="text-xs font-semibold text-sky-400 mb-1.5">Keywords ATS</div>
+        <div id="d-keywords" class="flex flex-wrap gap-1"></div>
+      </div>
+    </div>
+
+    <!-- Visor PDF embebido -->
+    <div id="d-pdf-wrap" class="hidden space-y-2">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Vista previa del CV PDF</h3>
+      <iframe id="d-pdf-frame" class="w-full h-[460px] rounded-lg border border-slate-800 bg-white"></iframe>
+    </div>
+  </aside>
 
   <script>
     const COLS = [
-      { key: "evaluada", label: "Evaluada" },
-      { key: "cv_generado", label: "CV Listo" },
-      { key: "postulado", label: "Postulado" },
-      { key: "entrevista_hr", label: "Entrevista HR" },
-      { key: "entrevista_tecnica", label: "Técnica / Oferta" },
+      { key: "evaluada", label: "Evaluada", accent: "border-t-slate-500" },
+      { key: "cv_generado", label: "CV Listo", accent: "border-t-sky-500" },
+      { key: "postulado", label: "Postulado", accent: "border-t-amber-500" },
+      { key: "entrevista_hr", label: "Entrevista HR", accent: "border-t-violet-500" },
+      { key: "entrevista_tecnica", label: "Técnica / Oferta", accent: "border-t-emerald-500" },
     ];
     let OFERTAS = [];
+    let SELECTED = null;
+    let DRAGGED_ID = null;
+
+    function togglePanel(id) {
+      document.getElementById(id).classList.toggle("hidden");
+    }
+
+    function setStatus(msg) {
+      document.getElementById("status-msg").textContent = msg;
+    }
 
     async function loadHealth() {
       const r = await fetch("/api/health").then(x => x.json());
-      const pg = document.getElementById("badge-pg");
-      const neo = document.getElementById("badge-neo");
-      pg.textContent = `Postgres: ${r.postgres ? "ON" : "OFF"}`;
-      pg.className = `text-xs px-2 py-0.5 rounded-full ${r.postgres ? "bg-emerald-950 text-emerald-300 border border-emerald-800" : "bg-rose-950 text-rose-300"}`;
-      neo.textContent = `Neo4j: ${r.neo4j ? "ON" : "OFF"}`;
-      neo.className = `text-xs px-2 py-0.5 rounded-full ${r.neo4j ? "bg-emerald-950 text-emerald-300 border border-emerald-800" : "bg-rose-950 text-rose-300"}`;
+      const badge = (elId, label, ok, extra = "") => {
+        const el = document.getElementById(elId);
+        el.textContent = `${label}: ${extra || (ok ? "ON" : "OFF")}`;
+        el.className = `text-[11px] px-2 py-0.5 rounded-full border ${
+          ok ? "bg-emerald-950 text-emerald-300 border-emerald-800" : "bg-amber-950 text-amber-300 border-amber-800"
+        }`;
+      };
+      badge("badge-pg", "Postgres", r.postgres);
+      badge("badge-neo", "Neo4j", r.neo4j);
+      const iaOk = r.ia && r.ia.provider !== "heuristica";
+      badge("badge-ia", "IA", iaOk, iaOk ? `${r.ia.provider}/${r.ia.model}` : "Sin API Key (Heurística)");
     }
 
     async function loadData() {
@@ -83,62 +225,122 @@
       document.getElementById("kpi-alta").textContent = activas.filter(o => o.prioridad === "alta").length;
       document.getElementById("kpi-cv").textContent = activas.filter(o => o.estado === "cv_generado").length;
       document.getElementById("kpi-post").textContent = activas.filter(o => o.estado === "postulado").length;
-      document.getElementById("kpi-grafo").textContent = `${grafo.nodos} / ${grafo.aristas}`;
+
+      document.getElementById("grafo-counts").textContent = `${grafo.nodos} nodos · ${grafo.aristas} aristas (${grafo.source})`;
+      document.getElementById("radar-cubiertos").innerHTML = (grafo.top_cubiertos || []).map(s =>
+        `<span class="text-xs px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-300">${s.skill} (${s.demanda})</span>`
+      ).join("") || '<span class="text-xs text-slate-500">Sin datos</span>';
+      document.getElementById("radar-brechas").innerHTML = (grafo.top_brechas || []).map(s =>
+        `<span class="text-xs px-2 py-0.5 rounded bg-rose-950 border border-rose-800 text-rose-300">${s.skill} (${s.demanda} ofertas)</span>`
+      ).join("") || '<span class="text-xs text-slate-500">Sin brechas detectadas</span>';
+
       renderBoard();
+      if (SELECTED) {
+        const updated = OFERTAS.find(o => o.id === SELECTED.id);
+        if (updated) openDrawer(updated);
+      }
     }
 
     function cvPdfUrl(cvPath) {
-      if (!cvPath) return null;
-      return "/api/files/" + cvPath.replace(/\.md$/, ".pdf");
+      return cvPath ? "/api/files/" + cvPath.replace(/\.md$/, ".pdf") : null;
+    }
+
+    // ---- Drag & Drop Handlers ----
+    function onDragStart(ev, id) {
+      DRAGGED_ID = id;
+      ev.dataTransfer.setData("text/plain", id);
+      ev.currentTarget.classList.add("card-dragging");
+    }
+    function onDragEnd(ev) {
+      ev.currentTarget.classList.remove("card-dragging");
+    }
+    function onDragOver(ev, isDanger = false) {
+      ev.preventDefault();
+      ev.currentTarget.classList.add(isDanger ? "drop-danger" : "drop-active");
+    }
+    function onDragLeave(ev) {
+      ev.currentTarget.classList.remove("drop-active", "drop-danger");
+    }
+    async function onDrop(ev, targetEstado) {
+      ev.preventDefault();
+      ev.currentTarget.classList.remove("drop-active", "drop-danger");
+      const id = ev.dataTransfer.getData("text/plain") || DRAGGED_ID;
+      if (!id) return;
+      const body = { estado: targetEstado, forzar: true };
+      if (targetEstado === "descartada") body.motivo = "Descartada arrastrando en Kanban";
+      setStatus(`Moviendo ${id} → ${targetEstado}...`);
+      const r = await fetch(`/api/ofertas/${encodeURIComponent(id)}/mover`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!r.ok) {
+        alert("Error al mover: " + await r.text());
+      }
+      await loadData();
+      setStatus(`Actualizado (${targetEstado})`);
     }
 
     function renderBoard() {
       const q = document.getElementById("search").value.toLowerCase();
       const prio = document.getElementById("filter-prio").value;
+      const ang = document.getElementById("filter-angulo").value;
+
       const filtered = OFERTAS.filter(o => {
         if (["descartada", "rechazada"].includes(o.estado)) return false;
         if (prio && o.prioridad !== prio) return false;
-        if (q && !`${o.empresa} ${o.cargo} ${(o.keywords || []).join(" ")}`.toLowerCase().includes(q)) return false;
+        if (ang && o.angulo !== ang) return false;
+        if (q && !`${o.empresa} ${o.cargo} ${o.modalidad || ""} ${(o.keywords || []).join(" ")}`.toLowerCase().includes(q)) return false;
         return true;
       });
 
       const board = document.getElementById("board");
       board.innerHTML = "";
+
       for (const col of COLS) {
-        const items = filtered.filter(o => col.key === "entrevista_tecnica"
-          ? ["entrevista_tecnica", "oferta"].includes(o.estado)
-          : o.estado === col.key);
+        const items = filtered.filter(o =>
+          col.key === "entrevista_tecnica"
+            ? ["entrevista_tecnica", "oferta"].includes(o.estado)
+            : o.estado === col.key
+        );
 
         const colEl = document.createElement("div");
-        colEl.className = "bg-slate-900/60 border border-slate-800 rounded-xl p-3 flex flex-col gap-3 min-h-[320px]";
-        colEl.innerHTML = `<div class="flex justify-between items-center border-b border-slate-800 pb-2">
-          <span class="text-sm font-semibold">${col.label}</span>
-          <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-300">${items.length}</span>
-        </div>`;
+        colEl.className = `bg-slate-900/60 border border-slate-800 border-t-2 ${col.accent} rounded-xl p-2.5 flex flex-col gap-2.5 min-h-[420px] transition`;
+        colEl.ondragover = (e) => onDragOver(e, false);
+        colEl.ondragleave = onDragLeave;
+        colEl.ondrop = (e) => onDrop(e, col.key);
 
-        for (const o of items.slice(0, 25)) {
-          const pdf = cvPdfUrl(o.cv);
-          const scoreColor = (o.match_score || 0) >= 80 ? "text-emerald-400" : "text-amber-400";
+        colEl.innerHTML = `
+          <div class="flex justify-between items-center px-1 pb-1.5 border-b border-slate-800/80">
+            <span class="text-xs font-bold uppercase tracking-wide text-slate-200">${col.label}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">${items.length}</span>
+          </div>`;
+
+        for (const o of items.slice(0, 40)) {
+          const score = o.match_score ?? 0;
+          const scoreBadge = score >= 80
+            ? "bg-emerald-950 text-emerald-300 border-emerald-800"
+            : score >= 65
+            ? "bg-amber-950 text-amber-300 border-amber-800"
+            : "bg-rose-950 text-rose-300 border-rose-800";
+
           const card = document.createElement("div");
-          card.className = "bg-slate-950 border border-slate-800 rounded-lg p-3 space-y-2 hover:border-slate-600 transition";
+          card.draggable = true;
+          card.ondragstart = (e) => onDragStart(e, o.id);
+          card.ondragend = onDragEnd;
+          card.onclick = () => openDrawer(o);
+          card.className = "cursor-grab active:cursor-grabbing bg-slate-950 border border-slate-800 hover:border-sky-500/70 rounded-lg p-3 space-y-1.5 transition select-none";
           card.innerHTML = `
-            <div class="flex justify-between items-start gap-2">
-              <div class="text-xs font-semibold text-sky-400 truncate">${o.empresa}</div>
-              <div class="text-xs font-bold ${scoreColor}">${o.match_score ?? "-"}%</div>
+            <div class="flex justify-between items-center gap-2">
+              <span class="text-[11px] font-bold text-sky-400 truncate">${o.empresa}</span>
+              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded border ${scoreBadge}">${o.match_score ?? "-"}%</span>
             </div>
-            <div class="text-sm font-medium leading-snug">${o.cargo}</div>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              ${o.url ? `<a href="${o.url}" target="_blank" class="text-[11px] px-2 py-0.5 rounded bg-sky-950 text-sky-300 border border-sky-800 hover:bg-sky-900">Postular ↗</a>` : ""}
-              ${pdf ? `<a href="${pdf}" target="_blank" class="text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 hover:bg-emerald-900">Ver CV PDF</a>` : ""}
+            <div class="text-xs font-semibold text-slate-100 leading-snug line-clamp-2">${o.cargo}</div>
+            <div class="text-[11px] text-slate-400 truncate">${o.modalidad || "Modalidad por confirmar"}</div>
+            <div class="flex items-center justify-between pt-1 text-[10px] text-slate-500">
+              <span class="px-1.5 py-0.5 rounded bg-slate-900 border border-slate-800">${o.angulo || "base"}</span>
+              <span>${o.cv ? "📄 CV PDF" : "Click para detalle"}</span>
             </div>
-            <select onchange="mover('${o.id}', this.value)" class="w-full mt-1 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-slate-300">
-              <option value="">Mover a...</option>
-              <option value="postulado">Postulado</option>
-              <option value="entrevista_hr">Entrevista HR</option>
-              <option value="entrevista_tecnica">Entrevista Técnica</option>
-              <option value="oferta">Oferta</option>
-              <option value="descartada">Descartar</option>
-            </select>
           `;
           colEl.appendChild(card);
         }
@@ -146,39 +348,167 @@
       }
     }
 
-    async function mover(id, estado) {
-      if (!estado) return;
-      const body = { estado };
-      if (estado === "descartada") body.motivo = "Descartada desde Dashboard";
-      document.getElementById("status-msg").textContent = `Moviendo ${id} → ${estado}...`;
-      const r = await fetch(`/api/ofertas/${encodeURIComponent(id)}/mover`, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
-      });
-      if (!r.ok) alert("Error al mover: " + await r.text());
+    // ---- Drawer de Detalle ----
+    async function openDrawer(o) {
+      SELECTED = o;
+      document.getElementById("drawer-backdrop").classList.remove("hidden");
+      document.getElementById("drawer").classList.remove("hidden");
+
+      document.getElementById("d-empresa").textContent = `${o.empresa} · ${o.portal || ""}`;
+      document.getElementById("d-cargo").textContent = o.cargo;
+      document.getElementById("d-meta").textContent = `${o.modalidad || ""} · ${o.idioma || ""} · ${o.salario || ""}`;
+      document.getElementById("d-score").textContent = `Score: ${o.match_score ?? "-"}/100 (${o.prioridad})`;
+      document.getElementById("d-evalby").textContent = o.evaluado_por ? `Evaluado por: ${o.evaluado_por}` : "";
+      document.getElementById("d-url").href = o.url || "#";
+      document.getElementById("d-resumen-box").textContent = o.resumen_ia || o.notas || "Sin resumen de IA registrado todavía.";
+
+      // Desglose de rúbrica
+      const d = o.desglose || {};
+      const barras = [
+        ["Técnico Core (FinOps/AWS/SecOps)", d.tecnico_35, 35],
+        ["100% Remoto Chile/LatAm", d.remoto_chile_20, 20],
+        ["Inglés C1", d.ingles_15, 15],
+        ["Salario / Empresa", d.salario_empresa_15, 15],
+        ["Seniority (1–3 años)", d.seniority_15, 15],
+      ];
+      document.getElementById("d-desglose").innerHTML = Object.keys(d).length
+        ? barras.map(([lbl, val, max]) => {
+            const pct = Math.max(0, Math.min(100, Math.round(((val || 0) / max) * 100)));
+            return `<div>
+              <div class="flex justify-between mb-0.5"><span class="text-slate-300">${lbl}</span><span class="font-mono">${val ?? 0}/${max}</span></div>
+              <div class="h-1.5 bg-slate-800 rounded overflow-hidden"><div class="h-full bg-sky-500" style="width:${pct}%"></div></div>
+            </div>`;
+          }).join("")
+        : '<div class="text-slate-500">Esta oferta fue capturada antes del desglose automático.</div>';
+
+      // Brechas & Keywords
+      document.getElementById("d-brechas").innerHTML = (o.brechas || []).map(b => `<li>${b}</li>`).join("") || "<li>Ninguna registrada</li>";
+      document.getElementById("d-keywords").innerHTML = (o.keywords || []).map(k =>
+        `<span class="text-[11px] px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">${k}</span>`
+      ).join("") || '<span class="text-slate-500 text-xs">-</span>';
+
+      // PDF
+      const pdf = cvPdfUrl(o.cv);
+      const pdfLink = document.getElementById("d-pdf-link");
+      const pdfWrap = document.getElementById("d-pdf-wrap");
+      if (pdf) {
+        pdfLink.href = pdf;
+        pdfLink.classList.remove("hidden");
+        pdfWrap.classList.remove("hidden");
+        document.getElementById("d-pdf-frame").src = pdf;
+      } else {
+        pdfLink.classList.add("hidden");
+        pdfWrap.classList.add("hidden");
+      }
+
+      // Logros desde Neo4j GraphRAG en vivo
+      const grafoEl = document.getElementById("d-grafo-logros");
+      grafoEl.innerHTML = '<div class="text-slate-500">Consultando Neo4j GraphRAG...</div>';
+      const gr = await fetch(`/api/ofertas/${encodeURIComponent(o.id)}/grafo`).then(x => x.json());
+      if (gr.logros && gr.logros.length) {
+        grafoEl.innerHTML = gr.logros.map(l => `
+          <div class="bg-slate-950 border border-violet-900/50 rounded-lg p-2.5">
+            <div class="font-semibold text-violet-300">${l.titulo}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">Impacto: ${l.ahorro || "-"} · Skills: ${(l.skills_match || []).join(", ")}</div>
+          </div>
+        `).join("");
+      } else if (o.logros_grafo && o.logros_grafo.length) {
+        grafoEl.innerHTML = o.logros_grafo.map(t => `<div class="bg-slate-950 border border-violet-900/50 rounded p-2 text-violet-300">${t}</div>`).join("");
+      } else {
+        grafoEl.innerHTML = '<div class="text-slate-500">Sin match directo de logros en el grafo.</div>';
+      }
+    }
+
+    function closeDrawer() {
+      SELECTED = null;
+      document.getElementById("drawer-backdrop").classList.add("hidden");
+      document.getElementById("drawer").classList.add("hidden");
+    }
+
+    async function generarCvDrawer() {
+      if (!SELECTED) return;
+      setStatus("Generando CV PDF...");
+      const r = await fetch(`/api/ofertas/${encodeURIComponent(SELECTED.id)}/generar-cv`, { method: "POST" });
+      if (!r.ok) alert("Error generando CV: " + await r.text());
       await loadData();
-      document.getElementById("status-msg").textContent = "Actualizado";
+      setStatus("CV generado y listo");
+    }
+
+    async function descartarDrawer() {
+      if (!SELECTED) return;
+      const motivo = prompt("Motivo de descarte:", "No calza con mis métricas/ubicación");
+      if (!motivo) return;
+      await fetch(`/api/ofertas/${encodeURIComponent(SELECTED.id)}/mover`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ estado: "descartada", motivo, forzar: true }),
+      });
+      closeDrawer();
+      await loadData();
+      setStatus("Oferta descartada");
+    }
+
+    async function analizarUrl() {
+      const url = document.getElementById("url-input").value.trim();
+      if (!url) return;
+      const btn = document.getElementById("btn-url");
+      btn.disabled = true;
+      setStatus("Descargando oferta, consultando Neo4j GraphRAG y evaluando con IA...");
+      try {
+        const r = await fetch("/api/analizar-url", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url, guardar: true }),
+        });
+        const data = await r.json();
+        if (!r.ok) {
+          alert(data.detail || "Error analizando URL");
+        } else {
+          document.getElementById("url-input").value = "";
+          const ev = data.evaluacion;
+          setStatus(`Evaluada: ${ev.match_score}/100 (${ev.prioridad}) — ${ev.modalidad_real}`);
+          await loadData();
+          if (data.guardado && data.guardado.id) {
+            const nueva = OFERTAS.find(o => o.id === data.guardado.id);
+            if (nueva) openDrawer(nueva);
+          }
+        }
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     async function syncAll() {
-      document.getElementById("status-msg").textContent = "Sincronizando estado, grafo, Postgres y Neo4j...";
+      setStatus("Sincronizando estado, Postgres y Neo4j...");
       await fetch("/api/sync", { method: "POST" });
       await Promise.all([loadHealth(), loadData()]);
-      document.getElementById("status-msg").textContent = "Sincronización completa";
+      setStatus("Sincronización completa");
     }
 
     async function runPipeline() {
-      document.getElementById("status-msg").textContent = "Pipeline ATS en ejecución...";
-      await fetch("/api/pipeline/run", {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({})
+      document.getElementById("console-panel").classList.remove("hidden");
+      document.getElementById("console-out").textContent = "Iniciando rastreo multi-fuente + filtros Chile/Remoto + IA...\n";
+      setStatus("Ejecutando búsqueda y evaluación...");
+      const r = await fetch("/api/pipeline/run", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ max_eval: 12 }),
       });
+      if (!r.ok) {
+        alert(await r.text());
+        return;
+      }
       const timer = setInterval(async () => {
         const s = await fetch("/api/pipeline/status").then(x => x.json());
+        const out = document.getElementById("console-out");
+        out.textContent = (s.logs || []).join("\n") || "Ejecutando...";
+        out.scrollTop = out.scrollHeight;
         if (!s.running) {
           clearInterval(timer);
           await loadData();
-          document.getElementById("status-msg").textContent = `Pipeline finalizado (código ${s.last_exit})`;
+          setStatus(`Pipeline finalizado (código ${s.last_exit})`);
         }
-      }, 3000);
+      }, 2000);
     }
 
     loadHealth();

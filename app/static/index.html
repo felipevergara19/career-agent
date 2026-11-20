@@ -408,12 +408,46 @@
             </div>
             <select id="cfg-provider" class="bg-canvas hairline rounded-lg px-3 py-1.5 text-xs text-zinc-200">
               <option value="">Automático (recomendado)</option>
+              <option value="openrouter">OpenRouter (Multi-modelo)</option>
               <option value="gemini">Google Gemini</option>
               <option value="anthropic">Anthropic Claude</option>
               <option value="openai">OpenAI GPT</option>
               <option value="ollama">Ollama Local</option>
               <option value="agy">Antigravity CLI (agy en host)</option>
             </select>
+          </div>
+        </div>
+
+        <!-- OpenRouter -->
+        <div class="bg-surface hairline rounded-xl p-5 space-y-3 border-l-2 border-l-violet-500">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-semibold">OpenRouter API</h3>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30 font-medium">Multi-modelo · Soporta :free</span>
+              </div>
+              <p class="text-xs text-zinc-400 mt-0.5">Usa tu key <code class="font-mono text-zinc-300">sk-or-v1-...</code> para acceder a Gemini, Claude, DeepSeek o modelos gratuitos (<code class="font-mono text-zinc-300">openrouter/free</code>).</p>
+            </div>
+            <a href="https://openrouter.ai/models" target="_blank" class="text-xs text-violet-400 hover:underline">Ver catálogo de modelos ↗</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="md:col-span-2">
+              <label class="block text-[11px] text-zinc-400 mb-1">OPENROUTER_API_KEY</label>
+              <input id="cfg-openrouter-key" type="password" placeholder="sk-or-v1-..." class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-100 focus:outline-none focus:border-violet-500" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Modelo (elige o escribe ID)</label>
+              <input id="cfg-openrouter-model" list="openrouter-presets" type="text" placeholder="openrouter/free" class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-200 focus:outline-none focus:border-violet-500" />
+              <datalist id="openrouter-presets">
+                <option value="openrouter/free">Gratis automático (openrouter/free)</option>
+                <option value="google/gemini-2.5-flash">Google Gemini 2.5 Flash</option>
+                <option value="google/gemini-2.0-flash-exp:free">Gemini 2.0 Flash (Free)</option>
+                <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B (Free)</option>
+                <option value="deepseek/deepseek-chat-v3-0324">DeepSeek V3</option>
+                <option value="anthropic/claude-sonnet-4">Claude Sonnet 4</option>
+                <option value="openai/gpt-4o-mini">OpenAI GPT-4o mini</option>
+              </datalist>
+            </div>
           </div>
         </div>
 
@@ -673,6 +707,8 @@
       const c = await fetch("/api/config/ia").then(x => x.json());
       document.getElementById("cfg-active-label").textContent = `${c.activo.provider} / ${c.activo.model}`;
       document.getElementById("cfg-provider").value = c.AI_PROVIDER || "";
+      document.getElementById("cfg-openrouter-key").value = c.OPENROUTER_API_KEY || "";
+      document.getElementById("cfg-openrouter-model").value = c.OPENROUTER_MODEL || "google/gemini-2.5-flash";
       document.getElementById("cfg-gemini-key").value = c.GEMINI_API_KEY || "";
       document.getElementById("cfg-gemini-model").value = c.GEMINI_MODEL || "gemini-2.5-flash";
       document.getElementById("cfg-anthropic-key").value = c.ANTHROPIC_API_KEY || "";
@@ -691,6 +727,8 @@
       ev.preventDefault();
       const body = {
         AI_PROVIDER: document.getElementById("cfg-provider").value,
+        OPENROUTER_API_KEY: document.getElementById("cfg-openrouter-key").value,
+        OPENROUTER_MODEL: document.getElementById("cfg-openrouter-model").value,
         GEMINI_API_KEY: document.getElementById("cfg-gemini-key").value,
         GEMINI_MODEL: document.getElementById("cfg-gemini-model").value,
         ANTHROPIC_API_KEY: document.getElementById("cfg-anthropic-key").value,

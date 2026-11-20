@@ -49,6 +49,8 @@ class AnalizarUrlPayload(BaseModel):
 
 class ConfigIAPayload(BaseModel):
     AI_PROVIDER: str | None = None
+    OPENROUTER_API_KEY: str | None = None
+    OPENROUTER_MODEL: str | None = None
     GEMINI_API_KEY: str | None = None
     GEMINI_MODEL: str | None = None
     ANTHROPIC_API_KEY: str | None = None
@@ -408,6 +410,8 @@ def get_config_ia():
     return {
         "activo": prov,
         "AI_PROVIDER": os.environ.get("AI_PROVIDER", ""),
+        "OPENROUTER_API_KEY": _mask_key(os.environ.get("OPENROUTER_API_KEY")),
+        "OPENROUTER_MODEL": os.environ.get("OPENROUTER_MODEL", "google/gemini-2.5-flash"),
         "GEMINI_API_KEY": _mask_key(os.environ.get("GEMINI_API_KEY")),
         "GEMINI_MODEL": os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
         "ANTHROPIC_API_KEY": _mask_key(os.environ.get("ANTHROPIC_API_KEY")),

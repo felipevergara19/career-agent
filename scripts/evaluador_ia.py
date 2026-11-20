@@ -40,6 +40,8 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/201001
 
 ENV_KEYS_MAP = [
     "AI_PROVIDER",
+    "OPENROUTER_API_KEY",
+    "OPENROUTER_MODEL",
     "GEMINI_API_KEY",
     "GEMINI_MODEL",
     "ANTHROPIC_API_KEY",
@@ -104,6 +106,7 @@ def detectar_proveedor_ia() -> dict:
     preferido = (os.environ.get("AI_PROVIDER") or "").strip().lower()
 
     candidatos = {
+        "openrouter": lambda: bool(os.environ.get("OPENROUTER_API_KEY")),
         "gemini": lambda: bool(os.environ.get("GEMINI_API_KEY")),
         "anthropic": lambda: bool(os.environ.get("ANTHROPIC_API_KEY")),
         "openai": lambda: bool(os.environ.get("OPENAI_API_KEY")),
@@ -111,6 +114,7 @@ def detectar_proveedor_ia() -> dict:
         "agy": lambda: bool(shutil.which("agy")),
     }
     modelos = {
+        "openrouter": lambda: os.environ.get("OPENROUTER_MODEL", "google/gemini-2.5-flash"),
         "gemini": lambda: os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
         "anthropic": lambda: os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5"),
         "openai": lambda: os.environ.get("OPENAI_MODEL", "gpt-4o-mini"),
@@ -121,7 +125,7 @@ def detectar_proveedor_ia() -> dict:
     if preferido in candidatos and candidatos[preferido]():
         return {"provider": preferido, "model": modelos[preferido]()}
 
-    for name in ("gemini", "anthropic", "openai", "ollama", "agy"):
+    for name in ("openrouter", "gemini", "anthropic", "openai", "ollama", "agy"):
         if candidatos[name]():
             return {"provider": name, "model": modelos[name]()}
     return {"provider": "heuristica", "model": "sin-api-key"}
@@ -137,12 +141,14 @@ def probar_conexion_ia() -> dict:
             "ok": False,
             "provider": "heuristica",
             "model": "sin-api-key",
-            "error": "No hay ninguna API key ni CLI configurado. Agrega tu GEMINI_API_KEY arriba.",
+            "error": "No hay ninguna API key ni CLI configurado. Agrega tu OPENROUTER_API_KEY o GEMINI_API_KEY arriba.",
         }
     t0 = time.time()
     prompt = 'Responde únicamente con este JSON exacto: {"status": "ok"}'
     try:
-        if prov["provider"] == "gemini":
+        if prov["provider"] == "openrouter":
+            res = _llamar_openrouter(prompt, prov["model"])
+        elif prov["provider"] == "gemini":
             res = _llamar_gemini(prompt, prov["model"])
         elif prov["provider"] == "anthropic":
             res = _llamar_anthropic(prompt, prov["model"])
@@ -313,6 +319,42 @@ def _extraer_json(texto: str) -> dict:
     if not m:
         raise ValueError("No se encontró objeto JSON en la respuesta del LLM")
     return json.loads(m.group(0))
+
+
+def _llamar_openrouter(prompt: str, model: str) -> dict:
+    api_key = os.environ["OPENROUTER_API_KEY"]
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {api_key}",
+        "HTTP-Referer": "http://localhost:8000",
+        "X-Title": "Career Agent",
+    }
+    base_payload = {
+        "model": model,
+        "temperature": 0.1,
+        "messages": [{"role": "user", "content": prompt}],
+    }
+    # Algunos modelos en OpenRouter soportan response_format json_object y otros (ej. ciertos :free) no.
+    for use_rf in (True, False):
+        payload = dict(base_payload)
+        if use_rf:
+            payload["response_format"] = {"type": "json_object"}
+        req = urllib.request.Request(
+            "https://openrouter.ai/api/v1/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers=headers,
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            return _extraer_json(data["choices"][0]["message"]["content"])
+        except urllib.error.HTTPError as err:
+            if use_rf and err.code == 400:
+                continue
+            detail = err.read().decode("utf-8", errors="ignore")[:300]
+            raise RuntimeError(f"HTTP {err.code}: {detail}") from err
+    raise RuntimeError("No se pudo obtener respuesta JSON de OpenRouter")
 
 
 def _llamar_gemini(prompt: str, model: str) -> dict:
@@ -597,7 +639,9 @@ def evaluar_oferta(oferta: dict) -> dict:
 
     prompt = _construir_prompt(oferta, logros_grafo)
     try:
-        if prov["provider"] == "gemini":
+        if prov["provider"] == "openrouter":
+            res = _llamar_openrouter(prompt, prov["model"])
+        elif prov["provider"] == "gemini":
             res = _llamar_gemini(prompt, prov["model"])
         elif prov["provider"] == "anthropic":
             res = _llamar_anthropic(prompt, prov["model"])

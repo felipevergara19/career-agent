@@ -5,6 +5,7 @@ __pycache__/
 .locks/
 logs/
 .env
+.venv/
 postulaciones/.ai-config.json
 
 perfil/documentos/

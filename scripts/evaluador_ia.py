@@ -171,6 +171,25 @@ def guardar_config_ia_local(updates: dict) -> dict:
     return actual
 
 
+def _leer_api_desde_agentes_yaml(rol: str | None) -> tuple[str, str]:
+    """Lee proveedor/modelo API por defecto desde agentes.yaml → roles.<rol>.modelos.api
+    (formato 'openrouter/google/gemini-2.5-flash' o 'gemini/gemini-2.5-flash')."""
+    if not rol:
+        return "", ""
+    ag_path = ROOT / "agentes.yaml"
+    if not ag_path.is_file():
+        return "", ""
+    try:
+        data = yaml.safe_load(ag_path.read_text(encoding="utf-8")) or {}
+        api_spec = str((((data.get("roles") or {}).get(rol) or {}).get("modelos") or {}).get("api") or "").strip()
+        if "/" in api_spec:
+            prov, mod = api_spec.split("/", 1)
+            return prov.strip().lower(), mod.strip()
+    except Exception:
+        pass
+    return "", ""
+
+
 def detectar_proveedor_ia(rol: str | None = None) -> dict:
     cfg = cargar_config_ia_local()
 
@@ -191,13 +210,19 @@ def detectar_proveedor_ia(rol: str | None = None) -> dict:
         "agy": lambda: "agy-cli",
     }
 
-    # 1. Si se pide un rol específico y tiene configuración propia en la matriz multi-agente
+    # 1. Si se pide un rol específico y tiene configuración propia en la matriz multi-agente (.ai-config.json)
     role_cfg = (cfg.get("roles") or {}).get(rol, {}) if (rol and isinstance(cfg.get("roles"), dict)) else {}
     r_prov = (role_cfg.get("provider") or "").strip().lower()
     r_model = (role_cfg.get("model") or "").strip()
 
     if r_prov in candidatos and candidatos[r_prov]():
         return {"provider": r_prov, "model": r_model or modelos[r_prov](), "rol": rol}
+
+    # 1b. Si no hay override en .ai-config.json, leer default por rol desde agentes.yaml
+    if not r_prov and not r_model:
+        y_prov, y_model = _leer_api_desde_agentes_yaml(rol)
+        if y_prov in candidatos and candidatos[y_prov]():
+            return {"provider": y_prov, "model": y_model or modelos[y_prov](), "rol": rol}
 
     # 2. Proveedor preferido global (pero respetando modelo override del rol si se definió)
     preferido = (os.environ.get("AI_PROVIDER") or "").strip().lower()

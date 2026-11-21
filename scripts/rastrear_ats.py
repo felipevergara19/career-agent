@@ -42,49 +42,132 @@ CATALOGO_PATH = ROOT / "perfil" / "empresas-target.yaml"
 STRUCTURED_PERFIL_PATH = ROOT / "perfil" / "perfil-estructurado.json"
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"}
 
-KEYWORDS_FINOPS = ["finops", "cloud cost", "cost optimization", "cloud financial", r"\bcur\b", "cost transparency", "cloud spend", "savings plans"]
-KEYWORDS_DEVOPS_AWS = ["aws", "cloud engineer", "cloudops", "infrastructure engineer", "devops", "platform engineer", "sre"]
-KEYWORDS_SECOPS = ["secops", "cloud security", "siem", "wazuh", r"\biam\b", "devsecops", "guardduty", "security engineer", "cybersecurity"]
-KEYWORDS_AI_AUTO = ["ai automation", "n8n", "workflow automation", "llm automation", "automation engineer", "ai engineer"]
+# --------------------------------------------------------------- Keywords
+# Términos de ROL: cuentan solo si aparecen en el TÍTULO (señal fuerte de que el puesto es para Felipe).
+TITULO_FINOPS = ["finops", "cloud cost", "cost optimization", "cloud financial", "cloud economics",
+                 "cost engineer", "cost analyst", "costos cloud", "costos en la nube"]
+TITULO_DEVOPS_AWS = ["aws", "cloud engineer", "cloud operations", "cloudops", "cloud analyst", "cloud specialist",
+                     "cloud consultant", "cloud support", "infrastructure engineer", "infra engineer", "devops",
+                     "platform engineer", "sre", "site reliability", "observability", "ingeniero cloud",
+                     "ingeniero devops", "nube", "infraestructura", "cloud"]
+TITULO_SECOPS = ["devsecops", "secops", "cloud security", "security engineer", "security analyst", "soc analyst",
+                 r"\bsoc\b", "siem", "wazuh", "detection", "incident response", "cybersecurity", "cyber security",
+                 "ciberseguridad", "seguridad", "security operations", "iam engineer", "identity"]
+TITULO_AI_AUTO = ["ai automation", "automation engineer", "workflow automation", "n8n", "ai engineer",
+                  "llm engineer", "agentic", "automatizacion", "automatización"]
 
-ALL_KEYWORDS = KEYWORDS_FINOPS + KEYWORDS_DEVOPS_AWS + KEYWORDS_SECOPS + KEYWORDS_AI_AUTO
+# Términos de STACK: suman si aparecen en la descripción (nunca bastan solos para un título no técnico).
+STACK_KEYWORDS = ["aws", "finops", "cost explorer", r"\bcur\b", "savings plans", "reserved instances", "kubecost",
+                  "terraform", "kubernetes", r"\beks\b", "cloudwatch", "guardduty", "security hub", r"\biam\b",
+                  "wazuh", "siem", "opensearch", "python", "boto3", "lambda", "eventbridge", "n8n", "llm",
+                  "github actions", "devsecops", "incident response", "cloud cost", "cost optimization"]
+
+KEYWORDS_FINOPS = TITULO_FINOPS
+KEYWORDS_DEVOPS_AWS = TITULO_DEVOPS_AWS
+KEYWORDS_SECOPS = TITULO_SECOPS
+KEYWORDS_AI_AUTO = TITULO_AI_AUTO
+ALL_KEYWORDS = TITULO_FINOPS + TITULO_DEVOPS_AWS + TITULO_SECOPS + TITULO_AI_AUTO
+
+RE_TITULO_TECNICO = re.compile(
+    r"\b(engineer|engineering|analyst|developer|specialist|architect|consultant|administrator|admin|sre|"
+    r"devops|ingenier[oa]|analista|desarrollador[a]?|especialista|arquitect[oa]|consultor[a]?)\b",
+    re.I,
+)
+RE_TITULO_NO_TECNICO = re.compile(
+    r"\b(accountant|accounting|marketing|designer|content|copywriter|writer|talent|recruit\w*|legal|counsel|"
+    r"customer success|account manager|account executive|sales|business development|payroll|people partner|"
+    r"hr\b|human resources|office|assistant|bookkeeper|controller|tax|treasury|translator|teacher|tutor|nurse)\b",
+    re.I,
+)
+RE_SENIOR_ALTO = re.compile(r"\b(senior|sr\.?)\b", re.I)
+RE_JUNIOR_MID = re.compile(r"\b(junior|jr\.?|mid|semi[- ]?senior|ssr|associate|analyst|analista|ii\b|i\b)", re.I)
+RE_ANOS_ALTOS = re.compile(r"\b([5-9]|1[0-9])\s*\+?\s*(years|años|yrs)", re.I)
+RE_REGION_OK = re.compile(r"\b(chile|santiago|latam|latin america|south america|americas|worldwide|anywhere|global|remoto)\b", re.I)
+
+_PREF_CACHE: dict | None = None
 
 
 def cargar_preferencias_usuario() -> dict:
-    """Lee preferencias dinámicas desde perfil/perfil-estructurado.json si existe."""
-    if not STRUCTURED_PERFIL_PATH.is_file():
-        return {}
-    try:
-        data = json.loads(STRUCTURED_PERFIL_PATH.read_text(encoding="utf-8"))
-        return (data.get("preferencias") or {}) if isinstance(data, dict) else {}
-    except Exception:
-        return {}
+    """Preferencias del usuario: perfil/perfil-estructurado.json si existe; si no, se derivan
+    de perfil/preferencias.md vía perfil_builder (antes este fallback no existía y se ignoraban)."""
+    global _PREF_CACHE
+    if _PREF_CACHE is not None:
+        return _PREF_CACHE
+    pref: dict = {}
+    if STRUCTURED_PERFIL_PATH.is_file():
+        try:
+            data = json.loads(STRUCTURED_PERFIL_PATH.read_text(encoding="utf-8"))
+            pref = (data.get("preferencias") or {}) if isinstance(data, dict) else {}
+        except Exception:
+            pref = {}
+    if not pref:
+        try:
+            import perfil_builder
+
+            pref = (perfil_builder.cargar_perfil_estructurado() or {}).get("preferencias") or {}
+        except Exception:
+            pref = {}
+    _PREF_CACHE = pref
+    return pref
 
 
 def obtener_keywords_dinamicas(foco: str = "todos") -> list[str]:
-    pref = cargar_preferencias_usuario()
-    areas = pref.get("areas") or []
-    puestos = pref.get("puestos_objetivo") or []
-    if areas or puestos:
-        if foco and foco != "todos":
-            area = next((a for a in areas if (a.get("slug") or "").lower() == foco.lower()), None)
-            if area and area.get("keywords"):
-                return [str(k).strip() for k in area["keywords"] if str(k).strip()]
-        kws: list[str] = []
-        for a in areas:
-            kws.extend([str(k).strip() for k in (a.get("keywords") or []) if str(k).strip()])
-        kws.extend([str(p).strip() for p in puestos if str(p).strip()])
-        if kws:
-            return list(dict.fromkeys(kws))
-
-    return {
-        "finops": KEYWORDS_FINOPS,
-        "secops": KEYWORDS_SECOPS,
-        "secops-siem": KEYWORDS_SECOPS,
-        "ai": KEYWORDS_AI_AUTO,
-        "ai-automation": KEYWORDS_AI_AUTO,
-        "devsecops": KEYWORDS_DEVOPS_AWS,
+    """Keywords de TÍTULO por foco. Se combinan las del código con las áreas/puestos del perfil."""
+    base = {
+        "finops": TITULO_FINOPS,
+        "secops": TITULO_SECOPS,
+        "secops-siem": TITULO_SECOPS,
+        "ai": TITULO_AI_AUTO,
+        "ai-automation": TITULO_AI_AUTO,
+        "devsecops": TITULO_DEVOPS_AWS + ["devsecops", "cloud security"],
     }.get(foco, ALL_KEYWORDS)
+    pref = cargar_preferencias_usuario()
+    extra: list[str] = []
+    for a in pref.get("areas") or []:
+        if foco in ("", "todos") or (a.get("slug") or "").lower() == foco.lower():
+            extra.extend(str(k).strip().lower() for k in (a.get("keywords") or []) if str(k).strip())
+    # Términos genéricos del perfil (python, llm, iam...) se usan como STACK, no como rol de título.
+    extra = [k for k in extra if k not in ("python", "llm", "rag", "boto3", "iam", "cur", "terraform")]
+    return list(dict.fromkeys([*base, *extra]))
+
+
+def _buscar_terminos(terminos: list[str], texto: str) -> list[str]:
+    hits = []
+    for kw in terminos:
+        pattern = kw if kw.startswith(r"\b") else r"\b" + re.escape(kw) + r"\b"
+        if re.search(pattern, texto, re.IGNORECASE):
+            hits.append(kw.replace(r"\b", ""))
+    return hits
+
+
+def pre_puntaje(job: dict, kws_titulo: list[str]) -> tuple[int, list[str], list[str]]:
+    """Puntaje determinista (0 tokens) para ordenar candidatas antes de gastar IA.
+    Devuelve (puntaje, keywords_en_titulo, stack_en_descripcion)."""
+    titulo = job.get("titulo") or ""
+    empresa = (job.get("empresa") or "").lower()
+    desc = (job.get("descripcion") or "")[:4000]
+    if empresa and len(empresa) >= 3:  # que "n8n" no matchee solo por ser el nombre de la empresa
+        desc = re.sub(re.escape(empresa), " ", desc, flags=re.I)
+    t_hits = _buscar_terminos(kws_titulo, titulo)
+    s_hits = _buscar_terminos(STACK_KEYWORDS, desc)
+
+    score = 0
+    score += min(45, 25 * len(t_hits))
+    score += min(30, 4 * len(s_hits))
+    if any(k in titulo.lower() for k in ("finops", "cloud cost", "cost optim")):
+        score += 10  # nicho #1 de Felipe
+    if RE_SENIOR_ALTO.search(titulo):
+        score -= 8
+    elif RE_JUNIOR_MID.search(titulo):
+        score += 6
+    if RE_ANOS_ALTOS.search(desc[:3000]):
+        score -= 8
+    if RE_REGION_OK.search(job.get("ubicacion") or ""):
+        score += 12
+    if job.get("ats") == "getonboard":
+        score += 5
+    return max(0, min(100, score)), t_hits, s_hits
+
 
 RE_EXCLUIR_TITULO = re.compile(
     r"\b(manager|director|vp\b|vice president|head of|chief|principal|staff\b|lead\b|distinguished|"
@@ -98,10 +181,16 @@ RE_HIBRIDO_PRESENCIAL = re.compile(
 RE_SOLO_OTRO_PAIS = re.compile(
     r"\b(us only|usa only|u\.s\. only|united states only|u\.s\.\s*remote|remote\s*[-–—(]?\s*(us|usa|u\.s\.|united states|uk|united kingdom|eu|europe|canada|emea|apac|india|germany|france|spain|australia|brazil|mexico|colombia|argentina|poland|ireland)\)?$|"
     r"must reside in the u\.?s|must be located in the u\.?s|must be based in the u\.?s|"
-    r"authorized to work in the u\.?s|us citizens? only|security clearance|"
+    r"authorized to work in the u\.?s|us citizens? only|usc\s+(and|or|&|/)\s*gc|green card|security clearance|"
     r"eu only|europe only|uk only|united kingdom only|canada only|emea only|apac only|india only|"
     r"germany only|spain only|france only|australia only|brazil only|mexico only|colombia only|"
     r"united states \(remote\)|remote - us\b|remote, us\b|remote \(us\)|remote \(usa\)|remote - uk\b|remote - eu\b|remote - canada\b|remote - emea\b)\b",
+    re.I,
+)
+RE_PAIS_UNICO_EXCLUIDO = re.compile(
+    r"^\s*(united states|usa|u\.s\.a?\.|canada|united kingdom|uk|germany|france|spain|italy|netherlands|poland|"
+    r"ireland|portugal|australia|new zealand|india|singapore|japan|brazil|brasil|mexico|méxico|colombia|argentina|peru|perú|"
+    r"united states,\s*canada|canada,\s*united states|europe|emea|apac)\s*$",
     re.I,
 )
 RE_CIUDAD_SIN_REMOTO = re.compile(
@@ -146,6 +235,7 @@ def descubrir_desde_url(url: str) -> tuple[str | None, str | None]:
         ("greenhouse", r"(?:boards\.greenhouse\.io|job-boards\.greenhouse\.io)/([^/]+)"),
         ("ashby", r"(?:jobs\.ashbyhq\.com|app\.ashbyhq\.com)/([^/]+)"),
         ("lever", r"jobs\.lever\.co/([^/]+)"),
+        ("workable", r"apply\.workable\.com/([^/]+)"),
     ]:
         m = re.search(pattern, url)
         if m:
@@ -341,6 +431,62 @@ def consultar_smartrecruiters(slug: str) -> list[dict]:
         return []
 
 
+def consultar_workable(slug: str) -> list[dict]:
+    """Widget JSON público de Workable (consultoras y tech LatAm/Global)."""
+    url = f"https://apply.workable.com/api/v1/widget/accounts/{slug}"
+    try:
+        data = _get_json(url, timeout=10)
+        emp = data.get("name") or slug.capitalize()
+        jobs = []
+        for j in data.get("jobs", []):
+            is_rem = bool(j.get("telecommuting"))
+            country = j.get("country") or ""
+            city = j.get("city") or ""
+            loc_parts = [p for p in (city, country) if p]
+            loc_txt = ", ".join(loc_parts) or "Remote"
+            ubic = f"Remote ({loc_txt})" if is_rem and loc_parts else ("Remote" if is_rem else loc_txt)
+            jobs.append({
+                "empresa": emp,
+                "portal": "ATS Oficial (Workable)",
+                "ats": "workable",
+                "id": str(j.get("shortcode") or j.get("url") or ""),
+                "titulo": j.get("title") or "",
+                "ubicacion": ubic,
+                "workplace_type": "remote" if is_rem else "",
+                "url": j.get("url") or j.get("shortlink") or "",
+                "descripcion": f"{j.get('title', '')} {j.get('department', '')} {j.get('function', '')} {j.get('experience', '')} {loc_txt}",
+            })
+        return jobs
+    except Exception:
+        return []
+
+
+def consultar_workingnomads() -> list[dict]:
+    """API pública JSON de Working Nomads (remoto global)."""
+    jobs: list[dict] = []
+    try:
+        data = _get_json("https://www.workingnomads.com/api/exposed_jobs/", timeout=12)
+        for j in data if isinstance(data, list) else []:
+            cat = (j.get("category_name") or "").lower()
+            if cat and cat not in ("development", "system administration", "devops", "security", "management"):
+                continue
+            jobs.append({
+                "empresa": j.get("company_name") or "WorkingNomads",
+                "portal": "Working Nomads",
+                "ats": "workingnomads",
+                "id": str(j.get("url") or ""),
+                "titulo": j.get("title") or "",
+                "ubicacion": j.get("location") or "Worldwide",
+                "workplace_type": "remote",
+                "salario": "Sueldo por confirmar",
+                "url": j.get("url") or "",
+                "descripcion": evaluador_ia.strip_html(f"{j.get('tags') or ''} {j.get('description') or ''}")[:9000],
+            })
+    except Exception:
+        pass
+    return jobs
+
+
 def consultar_wwr() -> list[dict]:
     """We Work Remotely RSS feeds (DevOps/SysAdmin y Backend)."""
     feeds = [
@@ -377,15 +523,24 @@ def consultar_wwr() -> list[dict]:
 
 
 def consultar_jobicy() -> list[dict]:
-    """API pública JSON de Jobicy (remoto tech global y LatAm)."""
+    """API pública JSON de Jobicy (remoto tech global, por tema y LatAm)."""
     jobs: list[dict] = []
-    for url in [
+    seen: set[str] = set()
+    urls = [
+        "https://jobicy.com/api/v2/remote-jobs?count=50&tag=devops",
+        "https://jobicy.com/api/v2/remote-jobs?count=50&tag=aws",
+        "https://jobicy.com/api/v2/remote-jobs?count=50&tag=security",
+        "https://jobicy.com/api/v2/remote-jobs?count=50&geo=latam",
         "https://jobicy.com/api/v2/remote-jobs?count=50&industry=dev",
-        "https://jobicy.com/api/v2/remote-jobs?count=30&geo=latam",
-    ]:
+    ]
+    for url in urls:
         try:
             data = _get_json(url, timeout=10)
             for j in data.get("jobs", []):
+                jid = str(j.get("id") or j.get("url") or "")
+                if not jid or jid in seen:
+                    continue
+                seen.add(jid)
                 sal = "Sueldo por confirmar"
                 if j.get("annualSalaryMin") and j.get("annualSalaryMax"):
                     sal = f"${j['annualSalaryMin']} - ${j['annualSalaryMax']} {j.get('salaryCurrency', 'USD')}/yr"
@@ -393,7 +548,7 @@ def consultar_jobicy() -> list[dict]:
                     "empresa": j.get("companyName") or "Jobicy",
                     "portal": "Jobicy",
                     "ats": "jobicy",
-                    "id": str(j.get("id")),
+                    "id": jid,
                     "titulo": j.get("jobTitle") or "",
                     "ubicacion": j.get("jobGeo") or "Anywhere",
                     "workplace_type": "remote",
@@ -410,22 +565,24 @@ def consultar_jobicy() -> list[dict]:
 def consultar_getonboard() -> list[dict]:
     """API pública de Get on Board — excelente fuente para Chile y LatAm 100% remoto."""
     pref = cargar_preferencias_usuario()
-    queries = []
-    for p in (pref.get("puestos_objetivo") or [])[:4]:
-        if str(p).strip():
-            queries.append(str(p).strip())
-    for a in (pref.get("areas") or [])[:3]:
-        if a.get("nombre"):
-            queries.append(str(a["nombre"]).strip())
-    if not queries:
-        queries = ["finops", "aws cloud", "devsecops", "cloud security", "secops", "ai automation"]
-    queries = list(dict.fromkeys(queries))[:6]
+    queries = [
+        "finops",
+        "aws",
+        "devops",
+        "devsecops",
+        "cloud security",
+        "ciberseguridad",
+        "secops",
+        "cloud engineer",
+        "sre",
+        "ai automation",
+    ]
     modalidad_pref = pref.get("modalidad") or "remoto_100"
     seen: set[str] = set()
     jobs: list[dict] = []
     for q in queries:
         try:
-            url = f"https://www.getonbrd.com/api/v0/search/jobs?query={urllib.parse.quote(q)}&per_page=15"
+            url = f"https://www.getonbrd.com/api/v0/search/jobs?query={urllib.parse.quote(q)}&per_page=50"
             data = _get_json(url, timeout=10)
             for item in data.get("data", []):
                 jid = str(item.get("id") or "")
@@ -466,15 +623,28 @@ def consultar_getonboard() -> list[dict]:
 
 def consultar_remotive() -> list[dict]:
     jobs: list[dict] = []
-    for cat in ("devops", "software-dev"):
+    seen: set[str] = set()
+    urls = [
+        "https://remotive.com/api/remote-jobs?category=devops&limit=60",
+        "https://remotive.com/api/remote-jobs?category=software-dev&limit=60",
+        "https://remotive.com/api/remote-jobs?search=finops",
+        "https://remotive.com/api/remote-jobs?search=devsecops",
+        "https://remotive.com/api/remote-jobs?search=aws",
+        "https://remotive.com/api/remote-jobs?search=cloud+security",
+    ]
+    for url in urls:
         try:
-            data = _get_json(f"https://remotive.com/api/remote-jobs?category={cat}&limit=40", timeout=10)
+            data = _get_json(url, timeout=10)
             for j in data.get("jobs", []):
+                jid = str(j.get("id") or j.get("url") or "")
+                if not jid or jid in seen:
+                    continue
+                seen.add(jid)
                 jobs.append({
                     "empresa": j.get("company_name") or "Remotive",
                     "portal": "Remotive",
                     "ats": "remotive",
-                    "id": str(j.get("id")),
+                    "id": jid,
                     "titulo": j.get("title") or "",
                     "ubicacion": j.get("candidate_required_location") or "Worldwide",
                     "workplace_type": "remote",
@@ -489,52 +659,75 @@ def consultar_remotive() -> list[dict]:
 
 def consultar_remoteok() -> list[dict]:
     jobs: list[dict] = []
-    try:
-        data = _get_json("https://remoteok.com/api", timeout=10)
-        for j in data[1:80]:
-            if not isinstance(j, dict) or not j.get("position"):
-                continue
-            sal = ""
-            if j.get("salary_min") and j.get("salary_max"):
-                sal = f"${j['salary_min']:,} - ${j['salary_max']:,} USD/yr"
-            jobs.append({
-                "empresa": j.get("company") or "RemoteOK",
-                "portal": "RemoteOK",
-                "ats": "remoteok",
-                "id": str(j.get("id")),
-                "titulo": j.get("position") or "",
-                "ubicacion": j.get("location") or "Worldwide",
-                "workplace_type": "remote",
-                "salario": sal or "Sueldo por confirmar",
-                "url": j.get("apply_url") or j.get("url") or "",
-                "descripcion": evaluador_ia.strip_html(j.get("description") or "")[:9000],
-            })
-    except Exception:
-        pass
+    seen: set[str] = set()
+    urls = [
+        "https://remoteok.com/api?tag=devops",
+        "https://remoteok.com/api?tag=cloud",
+        "https://remoteok.com/api?tag=security",
+        "https://remoteok.com/api?tag=aws",
+        "https://remoteok.com/api?tag=sysadmin",
+    ]
+    for url in urls:
+        try:
+            data = _get_json(url, timeout=10)
+            for j in data[1:80]:
+                if not isinstance(j, dict) or not j.get("position"):
+                    continue
+                jid = str(j.get("id") or j.get("url") or "")
+                if not jid or jid in seen:
+                    continue
+                seen.add(jid)
+                sal = ""
+                if j.get("salary_min") and j.get("salary_max"):
+                    sal = f"${j['salary_min']:,} - ${j['salary_max']:,} USD/yr"
+                jobs.append({
+                    "empresa": j.get("company") or "RemoteOK",
+                    "portal": "RemoteOK",
+                    "ats": "remoteok",
+                    "id": jid,
+                    "titulo": j.get("position") or "",
+                    "ubicacion": j.get("location") or "Worldwide",
+                    "workplace_type": "remote",
+                    "salario": sal or "Sueldo por confirmar",
+                    "url": j.get("apply_url") or j.get("url") or "",
+                    "descripcion": evaluador_ia.strip_html(j.get("description") or "")[:9000],
+                })
+        except Exception:
+            continue
     return jobs
 
 
 def consultar_himalayas() -> list[dict]:
     jobs: list[dict] = []
-    try:
-        data = _get_json("https://himalayas.app/jobs/api?limit=50", timeout=10)
-        for j in data.get("jobs", []):
-            locs = j.get("locationRestrictions") or []
-            ubic = ", ".join(locs) if locs else "Worldwide"
-            jobs.append({
-                "empresa": j.get("companyName") or "Himalayas",
-                "portal": "Himalayas",
-                "ats": "himalayas",
-                "id": str(j.get("guid") or j.get("applicationLink") or ""),
-                "titulo": j.get("title") or "",
-                "ubicacion": ubic,
-                "workplace_type": "remote",
-                "salario": "Sueldo por confirmar",
-                "url": j.get("applicationLink") or "",
-                "descripcion": evaluador_ia.strip_html(j.get("description") or "")[:9000],
-            })
-    except Exception:
-        pass
+    seen: set[str] = set()
+    queries = ["finops", "aws", "devsecops", "cloud security", "secops", "cloud engineer", "ai automation"]
+    urls = [f"https://himalayas.app/jobs/api/search?q={urllib.parse.quote(q)}" for q in queries]
+    urls.append("https://himalayas.app/jobs/api?limit=50")
+    for url in urls:
+        try:
+            data = _get_json(url, timeout=10)
+            for j in data.get("jobs", []):
+                link = j.get("applicationLink") or ""
+                jid = str(j.get("guid") or link)
+                if not jid or jid in seen:
+                    continue
+                seen.add(jid)
+                locs = j.get("locationRestrictions") or []
+                ubic = ", ".join(locs) if locs else "Worldwide"
+                jobs.append({
+                    "empresa": j.get("companyName") or "Himalayas",
+                    "portal": "Himalayas",
+                    "ats": "himalayas",
+                    "id": jid,
+                    "titulo": j.get("title") or "",
+                    "ubicacion": ubic,
+                    "workplace_type": "remote",
+                    "salario": "Sueldo por confirmar",
+                    "url": link,
+                    "descripcion": evaluador_ia.strip_html(j.get("description") or "")[:9000],
+                })
+        except Exception:
+            continue
     return jobs
 
 
@@ -554,6 +747,10 @@ def pasa_filtros_duros(job: dict) -> tuple[bool, str]:
     wp = (job.get("workplace_type") or "").lower()
     desc_head = (job.get("descripcion") or "")[:2500]
 
+    # 0. Descartar roles claramente no técnicos (Accountant, Marketing, Sales, Talent Pool, etc.)
+    if RE_TITULO_NO_TECNICO.search(titulo) and not RE_TITULO_TECNICO.search(titulo):
+        return False, "rol no técnico"
+
     # 1. Descartar Managers / Directors / Staff / Principal según perfil del usuario
     if solo_ic and sen_obj in ("junior", "mid") and RE_EXCLUIR_TITULO.search(titulo):
         return False, "rol de gestión o seniority Staff/Principal/Director"
@@ -572,9 +769,13 @@ def pasa_filtros_duros(job: dict) -> tuple[bool, str]:
             return False, f"no es 100% remoto ({ubic or wp})"
 
     # 3. Restricciones explícitas de otros países (respetando país/regiones del usuario)
-    if RE_SOLO_OTRO_PAIS.search(ubic) or RE_SOLO_OTRO_PAIS.search(desc_head):
+    if RE_PAIS_UNICO_EXCLUIDO.match(ubic) or RE_SOLO_OTRO_PAIS.search(f"{titulo} {ubic}") or RE_SOLO_OTRO_PAIS.search(desc_head):
+        hay_restriccion_dura = bool(RE_SOLO_OTRO_PAIS.search(f"{titulo} {desc_head}"))
+        menciona_chile_latam = bool(re.search(r"\b(chile|latam|latin america)\b", f"{ubic} {desc_head[:1200]}", re.I))
+        if hay_restriccion_dura and not menciona_chile_latam:
+            return False, f"restringido fuera de tu región ({ubic})"
         user_allowed = bool(pais and pais in f"{ubic} {desc_head[:1200]}".lower()) or any(
-            r in ubic.lower() for r in regiones if len(r) >= 3
+            r in ubic.lower() for r in regiones if len(r) >= 3 and r not in ("remote", "worldwide", "global")
         )
         if not user_allowed and not re.search(r"\b(chile|latam|latin america|worldwide|anywhere)\b", ubic, re.I):
             return False, f"restringido fuera de tu región ({ubic})"
@@ -606,24 +807,25 @@ def filtrar_trabajos(jobs: list[dict], keywords_filtro: list[str] | None = None)
             continue
         seen_urls.add(url)
 
-        texto_kw = f"{j.get('titulo', '')} {(j.get('descripcion') or '')[:1200]}".lower()
-        matched_kw = []
-        for kw in keywords_filtro:
-            pattern = kw if kw.startswith(r"\b") else r"\b" + re.escape(kw) + r"\b"
-            if re.search(pattern, texto_kw, re.IGNORECASE):
-                matched_kw.append(kw.replace(r"\b", ""))
-        if not matched_kw:
-            stats["sin_keywords"] += 1
-            continue
-
         ok, motivo = pasa_filtros_duros(j)
         if not ok:
             stats["descartadas_ubicacion_o_rol"] += 1
             continue
 
-        j["keywords_matched"] = matched_kw[:10]
+        score, t_hits, s_hits = pre_puntaje(j, keywords_filtro)
+        titulo = j.get("titulo") or ""
+        es_tec = bool(RE_TITULO_TECNICO.search(titulo))
+
+        # Exigir señal real: match en título, o título técnico + al menos 2 tecnologías del stack en descripción
+        if not t_hits and not (es_tec and len(s_hits) >= 2):
+            stats["sin_keywords"] += 1
+            continue
+
+        j["pre_score"] = score
+        j["keywords_matched"] = list(dict.fromkeys(t_hits + s_hits))[:10]
         coincidencias.append(j)
 
+    coincidencias.sort(key=lambda x: x.get("pre_score", 0), reverse=True)
     return coincidencias, stats
 
 
@@ -650,9 +852,10 @@ def main() -> None:
     parser.add_argument("--descubrir-url", type=str)
     parser.add_argument("--empresa", type=str)
     parser.add_argument("--solo-ats", action="store_true", help="Omitir portales remotos públicos.")
-    parser.add_argument("--crear-ofertas", action="store_true", help="Evaluar y crear fichas en ofertas/<hoy>/.")
+    parser.add_argument("--crear-ofertas", action="store_true", help="Evaluar con IA y crear fichas en ofertas/<hoy>/.")
+    parser.add_argument("--evaluar-ia", action="store_true", help="Evaluar con IA sin crear fichas (por defecto --buscar gasta 0 tokens).")
     parser.add_argument("--guardar-descartadas", action="store_true", help="Guardar también ofertas que la IA descarte.")
-    parser.add_argument("--max-eval", type=int, default=15, help="Tope de ofertas nuevas a evaluar por corrida.")
+    parser.add_argument("--max-eval", type=int, default=20, help="Tope de ofertas nuevas a evaluar/mostrar por corrida.")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -667,7 +870,7 @@ def main() -> None:
     kws = obtener_keywords_dinamicas(args.foco)
 
     todos_los_trabajos: list[dict] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=14) as ex:
         tasks = []
         for slug in catalogo.get("ashby", []):
             if not args.empresa or args.empresa.lower() == slug.lower():
@@ -687,6 +890,9 @@ def main() -> None:
         for slug in catalogo.get("smartrecruiters", []):
             if not args.empresa or args.empresa.lower() == slug.lower():
                 tasks.append(ex.submit(consultar_smartrecruiters, slug))
+        for slug in catalogo.get("workable", []):
+            if not args.empresa or args.empresa.lower() == slug.lower():
+                tasks.append(ex.submit(consultar_workable, slug))
         if not args.solo_ats and not args.empresa:
             tasks.append(ex.submit(consultar_getonboard))
             tasks.append(ex.submit(consultar_wwr))
@@ -694,6 +900,7 @@ def main() -> None:
             tasks.append(ex.submit(consultar_remotive))
             tasks.append(ex.submit(consultar_remoteok))
             tasks.append(ex.submit(consultar_himalayas))
+            tasks.append(ex.submit(consultar_workingnomads))
 
         for fut in concurrent.futures.as_completed(tasks):
             try:
@@ -704,7 +911,8 @@ def main() -> None:
                 pass
 
     coincidencias, stats = filtrar_trabajos(todos_los_trabajos, kws)
-    prov = evaluador_ia.detectar_proveedor_ia()
+    usar_ia = bool(args.crear_ofertas or args.evaluar_ia)
+    prov = evaluador_ia.detectar_proveedor_ia(rol="buscador-ofertas")
 
     if args.json:
         print(json.dumps(coincidencias, indent=2, ensure_ascii=False))
@@ -713,8 +921,11 @@ def main() -> None:
     print(f"\n=======================================================")
     print(f"🔎 RASTREO MULTI-FUENTE ({len(todos_los_trabajos)} vacantes descargadas)")
     print(f"🚫 Filtradas por ubicación/modalidad/rol: {stats['descartadas_ubicacion_o_rol']}")
-    print(f"🎯 Candidatas pre-filtradas (100% remoto elegible): {len(coincidencias)}")
-    print(f"🤖 Evaluador activo: {prov['provider']}/{prov['model']} + Neo4j GraphRAG")
+    print(f"🎯 Candidatas ordenadas por pre-puntaje (0 tokens): {len(coincidencias)}")
+    if usar_ia:
+        print(f"🤖 Evaluador activo: {prov['provider']}/{prov['model']} + Neo4j GraphRAG")
+    else:
+        print(f"💡 Modo vista previa (0 tokens) — agrega --crear-ofertas o --evaluar-ia para puntuar con IA")
     print(f"=======================================================\n", flush=True)
 
     hoy = datetime.date.today().strftime("%Y-%m-%d")
@@ -729,10 +940,17 @@ def main() -> None:
             continue
 
         evaluadas += 1
-        ev = evaluador_ia.evaluar_oferta(c)
+        if not usar_ia:
+            kws_txt = ", ".join((c.get("keywords_matched") or [])[:6])
+            print(f"• [pre {c.get('pre_score', 0):>2}/100] {c['empresa']} — {c['titulo']}")
+            print(f"   Portal: {c['portal']} | Ubicación: {c.get('ubicacion')} | Match: {kws_txt}")
+            print(f"   Link: {c['url']}\n", flush=True)
+            continue
+
+        ev = evaluador_ia.evaluar_oferta(c, rol="buscador-ofertas")
         icono = {"alta": "🔥", "media": "✅", "stretch": "⚠️", "descartada": "❌"}.get(ev.get("prioridad"), "•")
-        print(f"{icono} [{ev.get('match_score', 0)}/100 · {ev.get('prioridad')}] {c['empresa']} — {c['titulo']}")
-        print(f"   Portal: {c['portal']} | Modalidad: {ev.get('modalidad_real')} | Salario: {ev.get('salario_detectado')}")
+        print(f"{icono} [{ev.get('match_score', 0)}/100 · {ev.get('prioridad')} · pre {c.get('pre_score', 0)}] {c['empresa']} — {c['titulo']}")
+        print(f"   Portal: {c['portal']} | Ángulo: {ev.get('angulo')} | Modalidad: {ev.get('modalidad_real')} | Salario: {ev.get('salario_detectado')}")
         print(f"   Resumen: {ev.get('resumen_ia')}")
         if ev.get("logros_grafo_match"):
             print(f"   Grafo Match: {', '.join(ev['logros_grafo_match'][:2])}")
@@ -750,7 +968,10 @@ def main() -> None:
         else:
             print(f"   Link: {c['url']}\n", flush=True)
 
-    print(f"Resumen final: {evaluadas} nuevas evaluadas · {creadas} guardadas en ofertas/{hoy}/", flush=True)
+    if usar_ia:
+        print(f"Resumen final: {evaluadas} nuevas evaluadas con IA · {creadas} guardadas en ofertas/{hoy}/", flush=True)
+    else:
+        print(f"Resumen final: {evaluadas} mejores candidatas mostradas (0 tokens). Usa --crear-ofertas para evaluar y guardar.", flush=True)
 
 
 if __name__ == "__main__":

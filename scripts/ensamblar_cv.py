@@ -467,6 +467,114 @@ def ensamblar_cv(
     return "\n".join(md_parts), nombre_slug
 
 
+def generar_material_base(oferta_meta: dict, idioma: str, angulo: str) -> Path | None:
+    """Genera postulaciones/material/<id>.md a 0 tokens si aún no existe, pre-llenando
+    las respuestas repetitivas de formularios (link, salario, timezone, certificaciones, logro clave)."""
+    oid = str(oferta_meta.get("id") or "").strip()
+    if not oid:
+        return None
+    mat_dir = ROOT / "postulaciones" / "material"
+    mat_dir.mkdir(parents=True, exist_ok=True)
+    mat_path = mat_dir / f"{oid}.md"
+    if mat_path.exists():
+        return mat_path
+
+    empresa = str(oferta_meta.get("empresa") or "la empresa").strip()
+    cargo = str(oferta_meta.get("cargo") or "el cargo").strip()
+    url = str(oferta_meta.get("url") or "").strip()
+    salario = str(oferta_meta.get("salario") or "").strip()
+    hoy = datetime.date.today().strftime("%Y-%m-%d")
+
+    logro_por_angulo = {
+        "finops": (
+            "Led an AWS Compute Savings Plan renewal saving ~$2,500 USD/month (99.3% utilization), traced a +145% NAT Gateway/ECS Fargate spike down to 31 stuck tasks and deployed production VPC Endpoints, and cut CloudWatch/Lambda logging spend by ~40% and ElastiCache by 50%.",
+            "Lideré la renovación de AWS Compute Savings Plans ahorrando ~$2.500 USD/mes (99,3% de utilización), diagnostiqué un alza de +145% en NAT Gateway/ECS Fargate eliminando 31 tasks zombie y desplegando VPC Endpoints en producción, y reduje ~40% el gasto en CloudWatch/Lambda y 50% en ElastiCache.",
+        ),
+        "devsecops": (
+            "Designed an event-driven AWS incident pipeline (CloudWatch, GuardDuty, EventBridge, SNS, incident.io) with on-call routing to Slack, enforced IAM least-privilege across a 4-account AWS Organization (~75 users), and deployed VPC Endpoints in production.",
+            "Diseñé una arquitectura event-driven de incidentes en AWS (CloudWatch, GuardDuty, EventBridge, SNS, incident.io) con ruteo on-call a Slack, apliqué IAM least-privilege en una AWS Organization de 4 cuentas (~75 usuarios) y desplegué VPC Endpoints en producción.",
+        ),
+        "secops-siem": (
+            "Hardened and remediated a production Wazuh 4.14.10 / OpenSearch SIEM cluster, eradicated a cryptomining incident (devil-miner), reduced disk saturation from ~111 GB down to ~30%, and automated GuardDuty + EventBridge security alerting.",
+            "Realicé hardening y remediación en producción de un SIEM Wazuh 4.14.10 / OpenSearch, erradiqué un incidente de criptominería (devil-miner), reduje la saturación de disco de ~111 GB a ~30% y automaticé alertas de seguridad con GuardDuty y EventBridge.",
+        ),
+        "ai-automation": (
+            "Built Python + n8n + LLM automation workflows processing ~10,000 daily calls into BI dashboards, alongside zero-compute local AWS CUR billing audits using DuckDB (httpfs) and Python/Boto3 runbooks.",
+            "Construí flujos de automatización con Python, n8n y LLMs procesando ~10.000 llamadas diarias hacia dashboards de BI, además de auditorías de costos AWS CUR a $0 de cómputo cloud con DuckDB local (httpfs) y scripts en Python/Boto3.",
+        ),
+    }
+    logro_en, logro_es = logro_por_angulo.get(angulo, logro_por_angulo["finops"])
+
+    if idioma == "en":
+        sal_txt = salario if (salario and "confirmar" not in salario.lower()) else "$3,000 - $4,000 USD/month (flexible depending on scope and benefits)"
+        contenido = f"""---
+tipo: material
+oferta: {oid}
+idioma: en
+generado: '{hoy}'
+---
+# Material de postulación — {empresa} · {cargo}
+
+## Link para postular
+{url}
+
+## Cover letter (borrador base — personaliza 1 detalle de {empresa} antes de enviar)
+Hi {empresa} team,
+
+I just applied for the {cargo} role. I am a FinOps Certified Practitioner (FOCP) and DevSecOps/AWS Engineer based in Chile (100% remote, EST/CLT overlap), currently managing a 4-account AWS environment at Colektia.
+
+In my current role, I {logro_en[0].lower() + logro_en[1:]}
+
+Happy to share concrete details from those projects if helpful.
+
+Felipe Vergara Peñaloza
+
+## Nota para el recruiter / Hiring Manager en LinkedIn (≤ 260 caracteres)
+Hi! Just applied for the {cargo} role at {empresa}. I'm an FOCP-certified AWS DevSecOps/FinOps Engineer (remote from Chile, EST overlap) with hands-on work in AWS cost optimization, IAM, and automation. Happy to connect.
+
+## Respuestas a preguntas frecuentes del formulario
+- **Relevant project / achievement:** {logro_en}
+- **Certifications & languages:** FinOps Certified Practitioner (FOCP, Nov 2026), B.S. in Computer Science (UNAB, 2026), AWS SAA-C03 in preparation. English C1 (fluent in technical/vendor calls), Spanish native.
+- **Salary expectations:** {sal_txt}
+- **Notice period / availability / timezone:** Standard 2 weeks notice (negotiable). Based in Santiago, Chile (CLT, UTC-3/-4 — full overlap with US East / EST), 100% remote since 2019.
+"""
+    else:
+        sal_txt = salario if (salario and "confirmar" not in salario.lower()) else "$2.600.000 - $3.200.000 CLP líquidos (o $3.000 - $4.000 USD/mes, conversable según alcance)"
+        contenido = f"""---
+tipo: material
+oferta: {oid}
+idioma: es
+generado: '{hoy}'
+---
+# Material de postulación — {empresa} · {cargo}
+
+## Link para postular
+{url}
+
+## Cover letter (borrador base — personaliza 1 detalle de {empresa} antes de enviar)
+Hola equipo de {empresa},
+
+Acabo de postular al cargo de {cargo}. Soy Ingeniero en Computación e Informática, FinOps Certified Practitioner (FOCP) y DevSecOps/Cloud AWS Engineer en Colektia, donde administro un entorno AWS multi-cuenta (4 cuentas).
+
+En mi rol actual, {logro_es[0].lower() + logro_es[1:]}
+
+Si les resulta útil, feliz de contarles en detalle cómo abordamos esos proyectos.
+
+Felipe Vergara Peñaloza
+
+## Nota para el recruiter / Hiring Manager en LinkedIn (≤ 260 caracteres)
+Hola! Acabo de postular a {cargo} en {empresa}. Soy DevSecOps & Cloud FinOps Engineer (FOCP) con foco práctico en AWS, costos cloud, IAM y automatización en Python. Quedo atento por si hace sentido conversar.
+
+## Respuestas a preguntas frecuentes del formulario
+- **Proyecto / logro relevante:** {logro_es}
+- **Certificaciones e idiomas:** FinOps Certified Practitioner (FOCP, nov 2026), Ingeniería en Computación e Informática (UNAB, 2026), AWS SAA-C03 en preparación. Inglés C1 avanzado, español nativo.
+- **Expectativas salariales:** {sal_txt}
+- **Disponibilidad / modalidad / zona horaria:** Aviso estándar de 2 semanas (conversable). Ubicado en Santiago, Chile (CLT / overlap completo con EST), trabajando 100% remoto desde 2019.
+"""
+    mat_path.write_text(contenido, encoding="utf-8")
+    return mat_path
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Ensamblador dinámico y bilingüe de CVs ATS.")
     parser.add_argument("--oferta", help="ID o ruta del archivo de la oferta")
@@ -572,6 +680,9 @@ def main() -> int:
 
     if args.oferta:
         rel_cv = out_file.relative_to(ROOT).as_posix()
+        mat_path = generar_material_base(oferta_meta, idioma, _slug(angulo, "base")) if oferta_meta else None
+        if mat_path:
+            print(f"✓ Material base disponible en: {mat_path.relative_to(ROOT)}")
         estado_actual = str((oferta_meta or {}).get("estado") or "evaluada")
         # Preservar la etapa actual si ya está en postulado / entrevistas / oferta / archivo
         if estado_actual in ESTADOS_PRESERVAR or estado_actual in ESTADOS_ARCHIVADOS:
@@ -587,6 +698,8 @@ def main() -> int:
             "--cv",
             rel_cv,
         ]
+        if mat_path and mat_path.is_file():
+            cmd.extend(["--material", mat_path.relative_to(ROOT).as_posix()])
         if angulo_explicit:
             cmd.extend(["--angulo", _slug(angulo, "base")])
         if estado_actual in ESTADOS_ARCHIVADOS:

@@ -12,6 +12,8 @@ Uso:
   python3 scripts/estado.py existe <texto>          # deduplicación por url/empresa/cargo
   python3 scripts/estado.py mover <id> <estado> [--cv RUTA] [--prep RUTA]
                                   [--material RUTA] [--angulo A] [--motivo TXT] [--nota TXT] [--forzar]
+  python3 scripts/estado.py followups [--dias 7]    # postulaciones >N días con mensaje listo (0 tokens)
+  python3 scripts/estado.py verificar-links [--estado E] [--limit 30]  # detecta avisos 404/cerrados (0 tokens)
 
 Códigos de salida: 0 OK, 1 errores de validación / uso, 2 lock ocupado.
 """
@@ -552,6 +554,109 @@ def cmd_mover(args) -> int:
   return 0
 
 
+def cmd_followups(args) -> int:
+  """Lista postulaciones en estado 'postulado' con >= N días sin respuesta y genera
+  un mensaje corto y humano listo para copiar/pegar (0 tokens)."""
+  hoy_d = dt.date.today()
+  ofertas, _ = cargar_ofertas()
+  pendientes = []
+  for meta in ofertas:
+    if meta.get("estado") != "postulado":
+      continue
+    fp = meta.get("fecha_postulacion") or meta.get("actualizado")
+    if not fp:
+      continue
+    try:
+      dias = (hoy_d - dt.date.fromisoformat(str(fp))).days
+    except ValueError:
+      continue
+    if dias >= args.dias:
+      pendientes.append((dias, meta))
+  pendientes.sort(key=lambda x: x[0], reverse=True)
+  if not pendientes:
+    print(f"✓ Sin follow-ups pendientes (>= {args.dias} días en estado 'postulado').")
+    return 0
+  print(f"⏰ {len(pendientes)} postulación(es) con >= {args.dias} días sin respuesta:\n")
+  for dias, m in pendientes:
+    emp = m.get("empresa") or "el equipo"
+    cargo = m.get("cargo") or "el cargo"
+    idioma = str(m.get("idioma") or "").lower()
+    es_en = "ingl" in idioma or "english" in idioma
+    if es_en:
+      msg = (
+          f"Hi {emp} team, following up on my application for {cargo} from {m.get('fecha_postulacion')}. "
+          f"Still very interested in the role and happy to share any extra context on my AWS/FinOps work if helpful. Best, Felipe"
+      )
+    else:
+      msg = (
+          f"Hola equipo de {emp}, hago un breve seguimiento a mi postulación para {cargo} del {m.get('fecha_postulacion')}. "
+          f"Sigo muy interesado en el rol y feliz de compartir más detalle de mi experiencia en AWS/FinOps si sirve. Saludos, Felipe"
+      )
+    print(f"• [{dias}d] {m['id']} · {emp} — {cargo}")
+    print(f"  Link: {m.get('url')}")
+    print(f"  Mensaje: {msg}\n")
+  return 0
+
+
+def cmd_verificar_links(args) -> int:
+  """Verifica HTTP en paralelo (0 tokens) si las ofertas activas siguen abiertas o dieron 404/cerrada."""
+  import concurrent.futures as cf
+  import urllib.error
+  import urllib.request
+
+  re_cerrada = re.compile(
+      r"(no longer accepting|job (not found|closed|expired|has been filled)|position has been filled|"
+      r"esta oferta (ha finalizado|ya no está disponible|fue cerrada)|the page you are looking for)",
+      re.I,
+  )
+  headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"}
+  estados_obj = {args.estado} if args.estado else {"evaluada", "cv_generado"}
+  ofertas, _ = cargar_ofertas()
+  objetivos = [m for m in ofertas if m.get("estado") in estados_obj and str(m.get("url") or "").startswith("http")]
+  if args.limit:
+    objetivos = objetivos[: args.limit]
+  if not objetivos:
+    print("✓ No hay ofertas activas con URL para verificar.")
+    return 0
+
+  def _check(m: dict) -> tuple[dict, str, str]:
+    url = str(m["url"])
+    try:
+      req = urllib.request.Request(url, headers=headers)
+      with urllib.request.urlopen(req, timeout=8) as resp:
+        body = resp.read(24000).decode("utf-8", errors="ignore")
+        if re_cerrada.search(body):
+          return m, "CERRADA", f"HTTP {resp.status} (texto de aviso cerrado)"
+        return m, "OK", f"HTTP {resp.status}"
+    except urllib.error.HTTPError as e:
+      if e.code in (404, 410):
+        return m, "MUERTA", f"HTTP {e.code}"
+      return m, "AVISO", f"HTTP {e.code}"
+    except Exception as e:
+      return m, "AVISO", str(e)[:60]
+
+  muertas, cerradas, avisos, ok_cnt = [], [], [], 0
+  with cf.ThreadPoolExecutor(max_workers=10) as ex:
+    for m, st, info in ex.map(_check, objetivos):
+      if st == "OK":
+        ok_cnt += 1
+      elif st == "MUERTA":
+        muertas.append((m, info))
+      elif st == "CERRADA":
+        cerradas.append((m, info))
+      else:
+        avisos.append((m, info))
+
+  print(f"🔎 Verificados {len(objetivos)} links: {ok_cnt} OK · {len(muertas)} 404/410 · {len(cerradas)} cerradas · {len(avisos)} avisos\n")
+  for m, info in muertas + cerradas:
+    print(f"❌ [{info}] {m['id']} · {m.get('empresa')} — {m.get('cargo')}")
+    print(f"   {m.get('url')}")
+    print(f"   → python3 scripts/estado.py mover {m['id']} descartada --motivo \"Oferta cerrada o link caído ({info})\"\n")
+  if avisos:
+    print(f"⚠ {len(avisos)} link(s) con bloqueo/timeout (p. ej. LinkedIn/Cloudflare — revisar manualmente si interesa).")
+  return 0
+
+
 def main() -> int:
   p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
   sub = p.add_subparsers(dest="cmd", required=True)
@@ -577,6 +682,13 @@ def main() -> int:
   pm.add_argument("--nota")
   pm.add_argument("--forzar", action="store_true")
   pm.set_defaults(fn=cmd_mover)
+  pf = sub.add_parser("followups", help="postulaciones >N días con mensaje humano listo para copiar")
+  pf.add_argument("--dias", type=int, default=7)
+  pf.set_defaults(fn=cmd_followups)
+  pv = sub.add_parser("verificar-links", help="detecta avisos 404/cerrados en ofertas activas")
+  pv.add_argument("--estado", choices=list(ESTADOS), default="")
+  pv.add_argument("--limit", type=int, default=30)
+  pv.set_defaults(fn=cmd_verificar_links)
   args = p.parse_args()
   return args.fn(args)
 

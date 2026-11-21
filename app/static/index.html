@@ -1133,21 +1133,40 @@
     </div>
 
     <!-- Acciones rápidas -->
-    <div class="flex flex-wrap items-center gap-2">
-      <a id="d-url" href="#" target="_blank" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">Postular en Portal ↗</a>
-      <button onclick="generarCvDrawer()" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white">Generar CV PDF</button>
-      <a id="d-pdf-link" href="#" target="_blank" class="hidden px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated hover:bg-zinc-800 hairline text-emerald-300">Abrir PDF ↗</a>
-      <select id="d-move-select" onchange="moverDesdeDrawer(this.value)" class="bg-canvas hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200">
-        <option value="evaluada">Etapa: Evaluada</option>
-        <option value="cv_generado">Etapa: CV Listo</option>
-        <option value="postulado">Etapa: Postulado</option>
-        <option value="entrevista_hr">Etapa: Entrevista HR</option>
-        <option value="entrevista_tecnica">Etapa: Entrevista Técnica</option>
-        <option value="oferta">Etapa: Oferta</option>
-        <option value="rechazada">Etapa: Rechazada (empresa)</option>
-        <option value="descartada">Etapa: Descartada (nosotros)</option>
-      </select>
-      <button onclick="descartarDrawer()" class="ml-auto px-3 py-1.5 text-xs rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-800/60 text-rose-300">Descartar</button>
+    <div class="space-y-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <a id="d-url" href="#" target="_blank" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">Postular en Portal ↗</a>
+        <a id="d-pdf-link" href="#" target="_blank" class="hidden px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated hover:bg-zinc-800 hairline text-emerald-300">Abrir PDF ↗</a>
+        <select id="d-move-select" onchange="moverDesdeDrawer(this.value)" class="bg-canvas hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200">
+          <option value="evaluada">Etapa: Evaluada</option>
+          <option value="cv_generado">Etapa: CV Listo</option>
+          <option value="postulado">Etapa: Postulado</option>
+          <option value="entrevista_hr">Etapa: Entrevista HR</option>
+          <option value="entrevista_tecnica">Etapa: Entrevista Técnica</option>
+          <option value="oferta">Etapa: Oferta</option>
+          <option value="rechazada">Etapa: Rechazada (empresa)</option>
+          <option value="descartada">Etapa: Descartada (nosotros)</option>
+        </select>
+        <button onclick="descartarDrawer()" class="ml-auto px-3 py-1.5 text-xs rounded-lg bg-rose-950/60 hover:bg-rose-900/70 border border-rose-800/60 text-rose-300">Descartar</button>
+      </div>
+
+      <!-- Controles de generación / recreación de CV (bilingüe ES/EN y cualquier etapa) -->
+      <div class="bg-canvas hairline rounded-xl p-2.5 flex flex-wrap items-center gap-2">
+        <select id="d-cv-idioma" class="bg-surface hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200" title="Idioma del CV">
+          <option value="en">English (EN)</option>
+          <option value="es">Español (ES)</option>
+        </select>
+        <select id="d-cv-angulo" class="bg-surface hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200" title="Enfoque / Diseño del CV">
+          <option value="finops">FinOps (Editorial)</option>
+          <option value="devsecops">DevSecOps (Editorial)</option>
+          <option value="secops-siem">SecOps / SIEM (Banner)</option>
+          <option value="ai-automation">AI Automation (Bento)</option>
+          <option value="base">General / Base</option>
+        </select>
+        <button id="d-btn-gen-cv" onclick="generarCvDrawer()" class="ml-auto px-3.5 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white">
+          Generar CV PDF
+        </button>
+      </div>
     </div>
 
     <!-- Resumen IA -->
@@ -1630,8 +1649,30 @@
       document.getElementById("d-pdf-link").classList.toggle("hidden", !pdf);
       document.getElementById("d-pdf-wrap").classList.toggle("hidden", !pdf);
       if (pdf) {
-        document.getElementById("d-pdf-link").href = pdf;
-        document.getElementById("d-pdf-frame").src = pdf;
+        const busted = `${pdf}?t=${Date.now()}`;
+        document.getElementById("d-pdf-link").href = busted;
+        document.getElementById("d-pdf-frame").src = busted;
+      }
+
+      // Preseleccionar idioma y ángulo del generador de CV según la oferta/CV actual (siempre modificable)
+      const langSel = document.getElementById("d-cv-idioma");
+      if (langSel) {
+        if (o.cv && o.cv.endsWith("-es.md")) langSel.value = "es";
+        else if (o.cv && o.cv.endsWith("-en.md")) langSel.value = "en";
+        else {
+          const idm = String(o.idioma || "").toLowerCase();
+          langSel.value = (idm.includes("ingl") || idm.includes("english")) ? "en" : "es";
+        }
+      }
+      const angSel = document.getElementById("d-cv-angulo");
+      if (angSel) {
+        const angVal = o.angulo || "base";
+        if ([...angSel.options].some(opt => opt.value === angVal)) angSel.value = angVal;
+        else angSel.value = "base";
+      }
+      const btnCv = document.getElementById("d-btn-gen-cv");
+      if (btnCv) {
+        btnCv.textContent = o.cv ? "Recrear CV PDF" : "Generar CV PDF";
       }
 
       const grafoEl = document.getElementById("d-grafo-logros");
@@ -1678,11 +1719,29 @@
 
     async function generarCvDrawer() {
       if (!SELECTED) return;
-      toast("Ensamblando CV PDF...");
-      const r = await fetch(`/api/ofertas/${encodeURIComponent(SELECTED.id)}/generar-cv`, { method: "POST" });
-      if (!r.ok) return toast("Error generando CV: " + await r.text(), "err");
-      await loadData();
-      toast("CV PDF generado y listo", "ok");
+      const idioma = document.getElementById("d-cv-idioma")?.value || "en";
+      const angulo = document.getElementById("d-cv-angulo")?.value || SELECTED.angulo || "base";
+      const btn = document.getElementById("d-btn-gen-cv");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Generando...";
+      }
+      toast(`Ensamblando CV PDF (${idioma.toUpperCase()} · ${angulo})...`);
+      try {
+        const r = await fetch(`/api/ofertas/${encodeURIComponent(SELECTED.id)}/generar-cv`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ idioma, angulo }),
+        });
+        if (!r.ok) return toast("Error generando CV: " + await r.text(), "err");
+        await loadData();
+        toast(`CV PDF (${idioma.toUpperCase()}) generado y actualizado`, "ok");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = SELECTED?.cv ? "Recrear CV PDF" : "Generar CV PDF";
+        }
+      }
     }
 
     async function descartarDrawer() {
@@ -1869,7 +1928,16 @@
       const cvAng = document.getElementById("cv-base-angulo");
       if (cvAng) {
         const cur = cvAng.value;
-        cvAng.innerHTML = `<option value="base">CV General (Base)</option>${opts}`;
+        const std = [
+          { slug: "base", nombre: "CV General (Base)" },
+          { slug: "finops", nombre: "Cloud FinOps & AWS Cost" },
+          { slug: "devsecops", nombre: "DevSecOps & AWS Cloud" },
+          { slug: "secops-siem", nombre: "SecOps, SIEM & Cloud Security" },
+          { slug: "ai-automation", nombre: "AI Automation & Python" },
+        ];
+        const seen = new Set(std.map(x => x.slug));
+        const extra = (areas || []).filter(a => a.slug && !seen.has(a.slug));
+        cvAng.innerHTML = [...std, ...extra].map(a => `<option value="${escHtml(a.slug)}">${escHtml(a.nombre)}</option>`).join("");
         cvAng.value = cur || "base";
       }
     }

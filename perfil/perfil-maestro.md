@@ -2,7 +2,7 @@
 
 > **Fuente de verdad única para los agentes `buscador-ofertas`, `adaptador-cv`, `preparador-entrevistas` y `perfil-tracker`.**
 > **Regla de Veracidad Estricta:** Este documento contiene **únicamente** lo que Felipe ha ejecutado o está ejecutando realmente en producción, validado directamente con él y con sus dos informes técnicos de auditoría FinOps (*Cuenta Principal ~$34.7k/mes* y *Cuenta Secundaria*).
-> - **NO incluir nunca en CVs:** Plan de QA de 6 fases, CodeRabbit/Gitleaks/Semgrep en CI/CD, despliegues de EKS por namespace en CodeBuild, IAM en Terraform/IaC ni AWS MCP Server (fueron conceptos o propuestas no aplicadas).
+> - **NO incluir nunca en CVs:** Plan de QA de 6 fases, CodeRabbit/Gitleaks/Semgrep en CI/CD, despliegues de EKS por namespace en CodeBuild, IAM en Terraform/IaC, AWS MCP Server, auditoría Cloudflare WAF vs. AWS WAF ni operación de SFTPGo detrás de AWS NLB (fueron propuestas o tareas puntuales no representativas).
 
 ---
 
@@ -49,19 +49,15 @@
   - **Caza de Procesos Zombie en ECS Fargate y Creación de VPC Endpoints:** Investigó una escalada de costos de **+145.8%** en la cuenta secundaria (ECS +627% y NAT Gateway +107% procesando ~22 TB/mes con picos de 1.07 TB/día). Rastreó vía Cost Explorer, CloudWatch y CloudTrail **31 tasks Fargate (4 vCPU / 30 GB) en loop infinito** por falta de timeout y descargas de imágenes ECR (~785 MB) pasando por NAT Gateway; **mató los procesos perdidos/zombie y creó los VPC Endpoints en producción (`ECR API`, `ECR DKR`, `S3 Gateway`, `Secrets Manager` y `CloudWatch Logs`)**.
   - **Reducción de ~40% en Costos de Logs (CloudWatch / FluentBit / Lambda):** Auditó la ingesta de CloudWatch Logs (2,154 GB/mes), eliminó pods en *CrashLoopBackOff* (`heplify-server` en `dev`), filtró ruido de ingesta y aplicó políticas de retención de 30 días, reduciendo el volumen y gasto de logs en **~40%**.
   - **Right-Sizing de Amazon ElastiCache (−50%):** Confirmó mediante métricas que el clúster Redis principal (`cache.r6g.xlarge`) usaba máximo 33% de su RAM (8.7 GB de 26 GB, `Evictions = 0`) y **redujo la instancia a la mitad (`r6g.large`)** sin degradar rendimiento.
+  - **Optimización de Recursos en Karpenter (EKS):** Adaptó procesos y configuraciones en **Karpenter** para optimizar el aprovisionamiento y consumo de recursos de cómputo en AWS.
   - **Limpieza de EBS y Recursos Huérfanos:** Eliminó volúmenes **EBS huérfanos** (con snapshot previo) y auditó Elastic IPs inactivas, NAT Gateways ociosos y 137 secretos en Secrets Manager.
   - **Diagnóstico Arquitectónico de Costos (Athena / S3 Data Lake / Bedrock):** Diagnosticó mediante Cost Explorer y CloudTrail que el gasto de S3 en el Data Lake provenía de millones de `GET` requests de queries de **Amazon Athena** sobre tablas sin particionar (entregando las recomendaciones de particionamiento y límites `BytesScannedCutoffPerQuery` al equipo de datos), y evaluó oportunidades de ahorro en **Amazon Bedrock** (Llama 3.3 70B vs. 8B).
 
 ---
 
 #### B. Administración AWS Multi-Cuenta, IAM y Gobierno de Accesos
-- **Gobernanza de 4 Cuentas AWS y ~75 Usuarios:** Administra a diario **AWS Organizations**, **IAM Identity Center** y **AWS IAM** para ~75 usuarios (gestión manual por consola y AWS CLI / scripts Boto3).
-- **Diseño de Políticas IAM de Mínimo Privilegio a Medida por Equipo:**
-  - *DynamoDB (Big Data):* Lectura y escritura acotada a una sola tabla de producción, prohibiendo `Scan` y `DeleteItem` y recomendando *Point-in-Time Recovery (PITR)*.
-  - *AWS Glue / Data Lake:* Creación y actualización de tablas y particiones limitada a una base específica del catálogo.
-  - *AWS SES:* Envío permitido únicamente desde dirección y dominio autorizados (`ses:FromAddress`).
-  - *Kubernetes (EKS) & CI/CD:* Creación de políticas IAM (`eks:DescribeCluster` y permisos asociados) para acceso de roles de CodeBuild hacia el clúster EKS.
-  - *Usuarios, MFA y RDS:* Alta de usuarios con contraseña temporal y MFA obligatorio (`aws:MultiFactorAuthPresent`), diagnóstico de errores `AccessDenied` cross-account por ARN, permisos diferenciados con `GRANT` en **MySQL (RDS)** (solo lectura en `prod`, lectura/escritura en `dev`) y gestión de certificados SSL/PFX con `OpenSSL` en Secrets Manager.
+- **Gobernanza de 4 Cuentas AWS y ~75 Usuarios:** Administra a diario **AWS Organizations**, **IAM Identity Center** y **AWS IAM** para ~75 usuarios (gestión por consola, AWS CLI y scripts Python/Boto3).
+- **Gestión de Roles, Grupos y Accesos de Mínimo Privilegio:** Creación y administración de **roles IAM, grupos, usuarios y políticas de mínimo privilegio**, soporte de accesos cross-account y permisos diferenciados en bases de datos **RDS (MySQL)**.
 
 ---
 
@@ -79,12 +75,10 @@
 
 ---
 
-#### D. Seguridad Operativa (SecOps), Correo, Borde (WAF) y OAuth (En Ejecución Activa)
-- **Endurecimiento de Correo, Borde (WAF), SFTPGo y Cumplimiento OAuth (Trabajo Actual — Sep/Nov 2026):**
-  - *Correo (SES / Mailgun / Cloudflare):* Rotación de llaves **DKIM de 1024 a 2048 bits en AWS SES (Easy DKIM)** publicada en Cloudflare en modo `DNS only` (cerrando hallazgo externo de **Bitsight** y requisito de clientes), y configuración de **SPF/DKIM** en **Mailgun**.
-  - *WAF y Borde:* Auditoría de **Cloudflare WAF vs. AWS WAF** (detectando Web ACLs de AWS WAF con **0 reglas** que existían pero no protegían) y aplicación de **Transform Rules** en Cloudflare para cabeceras HTTP de seguridad.
-  - *SFTP Seguro:* Operación de **SFTPGo** detrás de un **AWS Network Load Balancer (NLB)** con restricción de IP por usuario y **Proxy Protocol** para conservar la IP real del cliente.
-  - *Verificación OAuth Delegado:* Liderando el proceso de cumplimiento y verificación de **Google (Gmail API — scope sensible `gmail.send` y evaluación de seguridad CASA)** y **Microsoft (Graph API — `Mail.Send` y verificación de publisher)** para envío de correos desde cuentas de clientes.
+#### D. Seguridad Operativa (SecOps), Correo y Cumplimiento OAuth (En Ejecución Activa)
+- **Endurecimiento de Correo y Cumplimiento OAuth (Trabajo Actual — Sep/Nov 2026):**
+  - *Correo (SES / Mailgun):* Rotación de llaves **DKIM de 1024 a 2048 bits en AWS SES (Easy DKIM)** (cerrando hallazgo externo de **Bitsight** y requisito de clientes), y configuración de **SPF/DKIM** en **Mailgun**.
+  - *Verificación OAuth Delegado:* Participando en el proceso de cumplimiento y verificación de **Google (Gmail API — scope `gmail.send` y evaluación CASA)** y **Microsoft (Graph API — `Mail.Send`)** para envío de correos desde cuentas de clientes.
 - **Stack Corporativo SecOps, Investigación y Phishing Ético (2024 – Presente):**
   - Administración de **Wazuh (SIEM)**, **Bitdefender (EDR/XDR)**, **Action1 (MDM/RMM)**, **Fleet (osquery)** y **pfSense (VPN/Firewall)**.
   - Investigación de alertas GuardDuty (C&C y phishing DNS sobre VPN pfSense), cruzando logs de pfSense, EDR y bloqueo en `pfBlockerNG`.
@@ -94,12 +88,8 @@
 ---
 
 #### E. Automatización con IA Aplicada y Telefonía/VoIP
-- **Sistema de QA de Llamadas con IA en Producción (~10,000 llamadas diarias evaluadas):**
-  - Construyó un sistema automatizado con **n8n, Python y LLMs (GPT-4o)** que llegó a procesar y evaluar **~10,000 llamadas de cobranza diarias**, convirtiendo las transcripciones en evaluaciones estructuradas para dashboards de Business Intelligence (BI) y reemplazando la revisión manual.
-- **Prototipo de Asistente Interno con RAG:**
-  - Prototipo funcional con **Google Gemini** acotado a la documentación corporativa para evitar alucinaciones *(presentar siempre como prototipo)*.
-- **Operación de Telefonía/VoIP:**
-  - **Asterisk / PJSIP y Kamailio** (servidor SIP con Terraform y Ansible), **Twilio** (Verified Caller IDs, trunks, portabilidad, WhatsApp), **DIDWW** (DIDs), **Voximplant** y **WhatsApp Business API (Meta)**.
+- **Trabajo con Automatización IA y QA de Llamadas:** Trabajó con flujos automatizados en **n8n, Python y LLMs (GPT-4o)** orientados a evaluación de llamadas hacia dashboards de Business Intelligence (BI), y en un prototipo interno de asistente **RAG con Google Gemini** *(presentar siempre como prototipo y colaboración/trabajo con estas herramientas, sin exagerar propiedad total)*.
+- **Trabajo con Plataformas de Telefonía/VoIP:** Trabajó con **Asterisk / PJSIP, Kamailio** (Terraform y Ansible), **Twilio**, **DIDWW**, **Voximplant** y **WhatsApp Business API (Meta)**.
 
 ---
 
@@ -125,7 +115,7 @@
 ## 4. Educación y Certificaciones
 
 ### Educación
-- **Ingeniería en Computación e Informática** — *Universidad Andrés Bello (UNAB)* (Titulación: Mayo 2026)
+- **Ingeniería en Computación e Informática** — *Universidad Andrés Bello (UNAB)* (2023 – 2026 | Titulación: Mayo 2026)
 - **Traducción e Interpretación Inglés–Español** — *Instituto Profesional EATRI* (2015 – 2019)
 - **Analista Programador** — *INACAP* (2010 – 2014)
 

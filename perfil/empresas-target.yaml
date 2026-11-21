@@ -4,6 +4,7 @@
 greenhouse:
   # FinOps, Cloud, DevSecOps & Remote-First Global
   - doitintl        # DoiT International (AWS Premier Partner + FinOps líder)
+  - archera         # Plataforma Cloud FinOps / AWS Commitments
   - canonical
   - datadog
   - gitlab
@@ -24,7 +25,17 @@ greenhouse:
   - vercel
   - chainguard      # DevSecOps
   - fivetran
-  # Chile & LatAm Best Places to Work / Fintech / Tech
+  - tines           # SecOps & AI Workflow Automation
+  - torq            # SecOps Automation
+  - expel           # SecOps / Cloud Security
+  - huntress        # Security Operations
+  - launchdarkly
+  - pagerduty
+  - coursera        # Migrado desde Lever (verificado en Greenhouse)
+  # Chile & LatAm Best Places to Work / Fintech / Remote LatAm
+  - turing          # Remote LatAm / Global
+  - wizeline        # Consultora Tech LatAm
+  - sezzle          # Fintech Remote
   - clara           # Fintech LatAm
   - vtex            # Tech LatAm
   - cabify          # Chile / LatAm
@@ -35,13 +46,22 @@ ashby:
   - cloudzero       # Plataforma líder de Cloud FinOps
   - finout          # Plataforma líder de Cloud FinOps
   - vantage         # Plataforma líder de Cloud FinOps
+  - antimetal       # AWS FinOps Automation
+  - ternary         # Plataforma Multi-Cloud FinOps
   # Remote-First Global, AI & DevSecOps
   - supabase        # 100% Work from Anywhere
   - posthog         # 100% Work from Anywhere
   - snyk            # DevSecOps
+  - drata           # Cloud Security & Compliance
+  - vanta           # Cloud Security & Compliance
   - n8n
   - ashby
   - truelogic       # Remote LatAm
+  - andela          # Remote LatAm / Global
+  - flock           # Remote LatAm
+  - lemon-io        # Remote Global
+  - terminal        # Remote LatAm
+  - plaid           # Migrado desde Lever (verificado en Ashby)
   - linear
   - replicate
   - together-ai
@@ -52,6 +72,7 @@ ashby:
   - airbyte
   - astronomer
   # LatAm Fintech & Best Places to Work
+  - toku            # Chile (Fintech — también en Ashby)
   - nubank          # Fintech LatAm
   - belvo           # Open Finance LatAm
   - simetrik        # Fintech LatAm
@@ -59,18 +80,16 @@ ashby:
   - thoughtworks    # GPTW Chile / LatAm
 
 lever:
-  # Chile & LatAm Fintech / Tech
+  # Chile & LatAm Fintech / Tech (verificados vivos)
   - fintual         # Chile (Fintech GPTW)
   - xepelin         # Chile (Fintech Soonicorn)
   - toku            # Chile (Fintech)
   - despegar        # LatAm
   - kavak           # LatAm
-  # Global Remote
-  - klarna
-  - kraken
-  - postman
-  - plaid
-  - coursera
+  - bluecoding      # Remote LatAm
+  # Global Remote & SecOps
+  - toptal          # 100% Global Remote
+  - anomali         # SecOps / SIEM / Threat Intel
 
 teamtailor:
   # Top Fintechs & Tech de Chile (RSS público directo)
@@ -84,9 +103,15 @@ breezy:
   - cumplo          # Chile (Fintech Empresa B)
 
 smartrecruiters:
-  # Chile & LatAm Tech
+  # Chile, LatAm Tech & AWS Partners
   - acidlabs        # Chile (Consultora Tech GPTW)
+  - endava          # Consultora Tech LatAm
+  - nclouds         # AWS Premier Partner
   - uber            # Hub Ingeniería Chile (ex-Cornershop)
+
+workable:
+  # Remote LatAm Tech
+  - azumo           # Consultora Remote LatAm
 
 portales_directos:
   # Portales integrados en rastrear_ats.py (APIs/RSS públicos)
@@ -94,14 +119,16 @@ portales_directos:
     url_base: https://www.getonbrd.com/api/v0/search/jobs
   - nombre: We Work Remotely (DevOps & Backend RSS)
     url_base: https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss
-  - nombre: Jobicy (Remote Tech JSON)
+  - nombre: Jobicy (Remote Tech JSON por tema y LatAm)
     url_base: https://jobicy.com/api/v2/remote-jobs
-  - nombre: RemoteOK
+  - nombre: RemoteOK (por tags devops/cloud/security/aws)
     url_base: https://remoteok.com/api
-  - nombre: Remotive
+  - nombre: Remotive (categorías + búsqueda por tema)
     url_base: https://remotive.com/api/remote-jobs
-  - nombre: Himalayas
-    url_base: https://himalayas.app/jobs/api
+  - nombre: Himalayas (búsqueda por tema + recientes)
+    url_base: https://himalayas.app/jobs/api/search
+  - nombre: Working Nomads (Remote Global JSON)
+    url_base: https://www.workingnomads.com/api/exposed_jobs/
   # Referencia manual / URL Analyzer (sin API JSON abierta aún — top GPTW Chile & FinOps)
   - nombre: Mercado Libre Chile (GPTW #1 Chile)
     url_base: https://mercadolibre.eightfold.ai/careers

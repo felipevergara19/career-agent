@@ -92,6 +92,12 @@ class GenerarCvBasePayload(BaseModel):
     usar_ia: bool = False
 
 
+class GenerarCvOfertaPayload(BaseModel):
+    idioma: str | None = None
+    angulo: str | None = None
+    usar_ia: bool = False
+
+
 def _mask_key(val: str | None) -> str:
     if not val:
         return ""
@@ -218,8 +224,16 @@ def mover_oferta(oferta_id: str, body: MoverPayload):
 
 
 @app.post("/api/ofertas/{oferta_id}/generar-cv")
-def generar_cv_oferta(oferta_id: str):
-    res = _run_py("ensamblar_cv.py", "--oferta", oferta_id)
+def generar_cv_oferta(oferta_id: str, body: GenerarCvOfertaPayload | None = None):
+    cmd_args = ["ensamblar_cv.py", "--oferta", oferta_id]
+    if body:
+        if body.idioma in ("en", "es"):
+            cmd_args.extend(["--idioma", body.idioma])
+        if body.angulo:
+            cmd_args.extend(["--angulo", body.angulo])
+        if body.usar_ia:
+            cmd_args.append("--usar-ia")
+    res = _run_py(*cmd_args)
     if res.returncode != 0 or "Traceback" in (res.stderr or "") or "PermissionError" in (res.stderr or ""):
         raise HTTPException(status_code=400, detail=res.stderr or res.stdout)
     res_sync = _run_py("estado.py", "sincronizar")

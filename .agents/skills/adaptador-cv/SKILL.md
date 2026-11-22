@@ -86,7 +86,7 @@ Chile (100% Remote / Global Mobility) | Bilingual English (C1) & Spanish (Native
 ---
 
 ## PROFESSIONAL SUMMARY
-[Párrafo de 4 líneas conectando el perfil de Felipe con los dolores específicos de la oferta y sus 2-3 métricas estrella]
+[Párrafo de 3–4 líneas presentando a Felipe como profesional integral: Ingeniero DevSecOps enfocado en Cloud FinOps (FOCP), con sólida trayectoria en ciberseguridad y aplicación práctica de Inteligencia Artificial, nombrando su ecosistema de herramientas en AWS, seguridad (Wazuh SIEM, Bitdefender XDR, GuardDuty, IAM), IaC (Terraform, Ansible, Karpenter, incident.io) y automatización/IA (Python, Bash, n8n, LLMs). PROHIBIDO poner aquí "experiencia continua desde 2024 en Colektia", "4 cuentas / ~75 usuarios", ni porcentajes o números sueltos.]
 
 ## CORE TECHNICAL SKILLS
 - **[Categoría 1 más relevante para la oferta]:** [Keywords exactas que cruzan entre la oferta y perfil-maestro.md]

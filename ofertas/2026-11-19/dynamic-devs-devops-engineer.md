@@ -12,7 +12,7 @@ idioma: Español
 salario: $3,000,000 CLP líquidos/mes
 match_score: 84
 prioridad: alta
-estado: postulado
+estado: rechazada
 angulo: devsecops
 cv: cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md
 motivo_descarte: null
@@ -27,9 +27,11 @@ brechas:
 - Modalidad híbrida en Santiago
 notas: 'Postulación enviada vía Get on Board.
 
-  [2026-11-19] Postulación enviada vía Get on Board'
+  [2026-11-19] Postulación enviada vía Get on Board
+
+  [2026-11-20] Rechazada por la empresa'
 fecha_postulacion: '2026-11-19'
-actualizado: '2026-11-19'
+actualizado: '2026-11-20'
 ---
 
 # Dynamic Devs — DevOps Engineer

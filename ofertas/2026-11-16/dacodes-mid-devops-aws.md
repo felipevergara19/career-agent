@@ -14,7 +14,7 @@ match_score: 86
 prioridad: alta
 estado: postulado
 angulo: devsecops
-cv: cvs-generados/2026-11-17/cv-felipe-vergara-dacodes-mid-devops-aws.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-dacodes-mid-devops-aws-en.md
 motivo_descarte: null
 keywords:
 - AWS (IAM, EC2, S3, EKS, Lambda)
@@ -29,7 +29,7 @@ notas: 'Calce Real: Vacante explícitamente Mid-Level (no Senior ni Lead) abiert
 
   [2026-11-17] Ángulo corregido tras CV dedicado (demo multi-agente)'
 fecha_postulacion: '2026-11-19'
-actualizado: '2026-11-19'
+actualizado: '2026-11-21'
 material: postulaciones/material/2026-11-16--dacodes-mid-devops-aws.md
 ---
 

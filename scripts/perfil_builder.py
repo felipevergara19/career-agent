@@ -613,6 +613,8 @@ def _parsear_preferencias_md(texto: str, pref: dict) -> None:
             areas_inf.append({"slug": "secops-siem", "nombre": "SecOps, SIEM & Cloud Security", "keywords": ["secops", "siem", "wazuh", "guardduty", "cloud security", "iam", "incident response"]})
         if any(k in roles_joined for k in ("ai automation", "finops for ai", "n8n", "llm")):
             areas_inf.append({"slug": "ai-automation", "nombre": "AI Automation & Python", "keywords": ["ai automation", "python", "llm", "n8n", "rag", "workflow automation", "boto3"]})
+        if any(k in roles_joined for k in ("ai evaluator", "ai rater", "ai trainer", "rlhf", "prompt evaluator")):
+            areas_inf.append({"slug": "ai-evaluator", "nombre": "AI Evaluator & RLHF (Hourly USD)", "keywords": ["ai evaluator", "ai trainer", "ai tutor", "rlhf", "prompt evaluator", "bilingual spanish", "python"]})
         if areas_inf:
             pref["areas"] = areas_inf
 

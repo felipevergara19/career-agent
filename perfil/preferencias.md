@@ -40,6 +40,19 @@
 - `Cloud Operations (CloudOps) Engineer` / `Platform & Observability Engineer`
 - `AI Automation & Cloud Engineer` / `FinOps for AI Engineer`
 
+### Prioridad 3 — Ingreso Extra por Hora en USD (AI Evaluator / RLHF / Prompt & Code Trainer — Freelance / Part-Time)
+> **Objetivo estratégico:** Generar ingresos extra en dólares ($15 – $75+ USD/hora, 100% asíncrono por horas) sin interferir con el trabajo principal, aprovechando la doble titulación de Felipe (**Ingeniero en Computación e Informática + Traductor Inglés–Español C1**) y su experiencia real evaluando salidas de LLMs (`GPT-4o`, `Gemini RAG`, `Neo4j GraphRAG`, `Python`, `AWS`, `SecOps`).
+- **Nivel 1 (Entrada rápida / Colchón seguro — $15 a $35 USD/hora):**
+  - `AI Evaluator` / `AI Rater` / `AI Trainer (Bilingual Spanish-English / LatAm)`
+  - `Prompt Evaluator & Rubric Grader` / `RLHF Localization & Linguistic Specialist (EN/ES)`
+  - *En qué consiste:* Comparar respuestas (*Model A vs. Model B*), evaluar cumplimiento de instrucciones (*instruction following*), veracidad (*factuality*), tono en español/inglés y redactar la justificación en inglés C1 siguiendo una rúbrica paso a paso.
+- **Nivel 2 (Track Técnico / Coding / DevOps & SecOps — $35 a $75+ USD/hora):**
+  - `AI Coding Evaluator (Python / Bash / SQL)` / `RLHF Software & DevOps Trainer`
+  - `Cloud & Cybersecurity AI Domain Expert` / `Technical Prompt Engineer`
+  - *En qué consiste:* Revisar scripts en Python/Bash, configuraciones AWS/Docker o respuestas de ciberseguridad generadas por IA, detectar errores y explicar la corrección.
+- **Regla especial de evaluación para este ángulo (`ai-evaluator`):**
+  - **NO descartar por no incluir FinOps o AWS:** En este rubro basta con que la vacante sea **100% remota desde Chile/LatAm**, pague en **USD por hora** y pida evaluación de prompts/modelos, bilingüismo **Español–Inglés (C1)**, **Python**, **DevOps/Cloud** o **Cybersecurity/SecOps**.
+
 ---
 
 ## 3. Metas de Compensación Económica
@@ -67,6 +80,15 @@
 5. **Páginas de Careers de Empresas Target (AWS Premier Consulting Partners & Fintechs)**:
    - **AWS Partners en LatAm/US:** Caylent, Rackspace Technology, Morris & Opazo, Escala 24x7, DNX Solutions, CloudHesive, Teracloud, Nub8.
    - **Fintechs & Tech con cultura remota:** Fintoc, Buk, Xepelin, Global66, Mercado Libre, Pomelo, Deel, GitLab.
+6. **Plataformas de AI Evaluation / RLHF (Ingreso Extra por Hora en USD)**:
+   - **DataAnnotation.tech** (`dataannotation.tech` — *Starter Assessment* bilingüe EN/ES y *Coding Assessment* en Python; $20–$75/h).
+   - **Mercor** (`work.mercor.com/explore` — *Language & Audio Expert*, *DevOps / Platform Engineer Talent Network*, *Software Engineering Expert*; $35–$120/h).
+   - **micro1** (`micro1.ai/jobs` — *AI Trainer & Evaluator* bilingüe y técnico con entrevista inicial automatizada con su IA "Zara"; $20–$60+/h).
+   - **Turing** (`turing.com/jobs` y Greenhouse `turing` — *LLM Trainer / RLHF Evaluator / Python & Cloud Domain Expert*; $20–$50+/h).
+   - **Outlier.ai** (`app.outlier.ai` — *Spanish LatAm AI Trainer* y *Coding Expert*; $15–$40/h).
+   - **Alignerr** (`alignerr.com` — respaldado por Labelbox; *Spanish Writer/Evaluator* y *Coding/Cloud Expert*; $20–$75/h).
+   - **Mindrift / Toloka AI** (`mindrift.ai/apply` y Greenhouse `toloka` — *AI Tutor / Prompt Editor* y proyectos técnicos LatAm; $15–$45/h).
+   - **Invisible Technologies** (`invisible.co` — tracks de *AI Trainer* y *RLHF Evaluator*).
 
 ---
 

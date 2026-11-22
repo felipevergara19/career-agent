@@ -14,7 +14,7 @@ match_score: 85
 prioridad: alta
 estado: postulado
 angulo: finops
-cv: cvs-generados/2026-11-19/cv-felipe-vergara-supabase-finops-data-engineer.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-supabase-finops-data-engineer-en.md
 motivo_descarte: null
 keywords:
 - finops
@@ -22,7 +22,8 @@ brechas:
 - Ninguna excluyente identificada
 notas: Capturada automáticamente mediante rastreo directo de API de ATS oficial (enlace verificado 100% en vivo).
 fecha_postulacion: '2026-11-19'
-actualizado: '2026-11-19'
+actualizado: '2026-11-21'
+material: postulaciones/material/2026-11-19--supabase-finops-data-engineer.md
 ---
 
 # Supabase — FinOps Data Engineer 

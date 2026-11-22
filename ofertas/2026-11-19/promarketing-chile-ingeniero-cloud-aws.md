@@ -14,7 +14,7 @@ match_score: 92
 prioridad: alta
 estado: postulado
 angulo: devsecops
-cv: cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-promarketing-chile-ingeniero-cloud-aws-es.md
 motivo_descarte: null
 keywords:
 - aws
@@ -30,7 +30,8 @@ notas: 'Oferta 100% remota en Chile. Pide explícitamente madurez en FinOps y te
 
   [2026-11-19] Postulación enviada vía Get on Board con respuestas al cuestionario técnico de AWS'
 fecha_postulacion: '2026-11-19'
-actualizado: '2026-11-19'
+actualizado: '2026-11-21'
+material: postulaciones/material/2026-11-19--promarketing-chile-ingeniero-cloud-aws.md
 ---
 
 # Promarketing Chile — Ingeniero Cloud (AWS)

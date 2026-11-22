@@ -14,7 +14,7 @@ match_score: 89
 prioridad: alta
 estado: postulado
 angulo: devsecops
-cv: cvs-generados/2026-11-18/cv-felipe-vergara-wazuh-cloud-devops-engineer-wazuh-cloud.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-wazuh-cloud-devops-engineer-wazuh-cloud-en.md
 motivo_descarte: null
 keywords:
 - Cloud DevOps Engineer
@@ -35,7 +35,7 @@ brechas:
 - Operación de Elasticsearch/OpenSearch a escala SaaS multi-tenant (experiencia sólida en instancia productiva propia de Wazuh 4.14.10 + OpenSearch ISM)
 notas: 'Oferta traída directamente por Felipe. Excelente oportunidad porque los requisitos obligatorios son Linux, Python, Bash, inglés fluido y trabajo en equipo, mientras que AWS, Kubernetes, Docker, Elasticsearch, Ansible/Puppet, Git y background en seguridad TI aparecen como Bonus Skills (donde Felipe cumple casi todo + opera Wazuh en producción + suma FinOps FOCP como plus para eficiencia de Wazuh Cloud). Ojo estratégico: coordinar si también postula a Cloud Cost Optimization Specialist en Wazuh.'
 fecha_postulacion: '2026-11-18'
-actualizado: '2026-11-18'
+actualizado: '2026-11-21'
 material: postulaciones/material/2026-11-18--wazuh-cloud-devops-engineer-wazuh-cloud.md
 ---
 

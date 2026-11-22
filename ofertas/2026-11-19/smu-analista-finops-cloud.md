@@ -14,7 +14,7 @@ match_score: 91
 prioridad: alta
 estado: postulado
 angulo: finops
-cv: cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-smu-analista-finops-cloud-es.md
 motivo_descarte: null
 keywords:
 - finops
@@ -30,7 +30,8 @@ notas: 'Postulación enviada vía Laborum con respuestas de formulario sobre FOC
 
   [2026-11-19] Postulación enviada vía Laborum con respuestas de formulario sobre FOCP y ahorro cloud'
 fecha_postulacion: '2026-11-19'
-actualizado: '2026-11-19'
+actualizado: '2026-11-21'
+material: postulaciones/material/2026-11-19--smu-analista-finops-cloud.md
 ---
 
 # SMU S.A. — Analista FinOps Cloud

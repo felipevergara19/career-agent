@@ -380,6 +380,20 @@ def sync_all():
     }
 
 
+@app.post("/api/verificar-links")
+def verificar_links_api():
+    """Verifica contra APIs oficiales (Ashby, Greenhouse, Mercor, micro1) y HTTP en vivo
+    si las ofertas en Evaluada o CV Listo siguen disponibles; descarta automáticamente las cerradas."""
+    res_ver = _run_py("estado.py", "verificar-links", "--auto-descartar", "--limit", "100")
+    res_sync = _run_py("estado.py", "sincronizar")
+    _sync_dbs_best_effort()
+    return {
+        "ok": res_ver.returncode == 0,
+        "output": (res_ver.stdout or "") + (res_ver.stderr or ""),
+        "sync": res_sync.stdout,
+    }
+
+
 @app.post("/api/pipeline/run")
 def run_pipeline(body: PipelinePayload):
     if _pipeline_state["running"]:
@@ -424,7 +438,10 @@ def run_pipeline(body: PipelinePayload):
                     _log("▶ Etapa 1: Rastreo multi-fuente + Filtros Chile/Remoto + Evaluación IA/GraphRAG...")
                     rc = _stream_cmd(cmd)
 
-                _log("▶ Etapa 2: Sincronizando estado canónico, Postgres y Neo4j...")
+                _log("▶ Etapa 2: Verificando que las ofertas activas sigan abiertas en los portales oficiales...")
+                _stream_cmd([sys.executable, str(ROOT / "scripts" / "estado.py"), "verificar-links", "--auto-descartar", "--limit", "100"])
+
+                _log("▶ Etapa 3: Sincronizando estado canónico, Postgres y Neo4j...")
                 _stream_cmd([sys.executable, str(ROOT / "scripts" / "estado.py"), "sincronizar"])
                 _stream_cmd([sys.executable, str(ROOT / "scripts" / "db_sync.py"), "--all"])
                 _pipeline_state["last_exit"] = rc

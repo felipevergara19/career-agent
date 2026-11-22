@@ -14,7 +14,7 @@ match_score: 91
 prioridad: alta
 estado: postulado
 angulo: ai-automation
-cv: cvs-generados/2026-11-16/cv-felipe-vergara-ai-automation-n8n-python.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-neuronhire-nilo-ai-automation-engineer-en.md
 motivo_descarte: null
 keywords:
 - n8n Workflows
@@ -27,7 +27,8 @@ keywords:
 brechas: []
 notas: 'Calce Real (1-3 años): Evalúan prueba práctica de n8n + Python + APIs + LLMs, donde ya tienes experiencia real en producción en Colektia.'
 fecha_postulacion: '2026-11-19'
-actualizado: '2026-11-19'
+actualizado: '2026-11-21'
+material: postulaciones/material/2026-11-16--neuronhire-nilo-ai-automation-engineer.md
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

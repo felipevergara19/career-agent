@@ -14,7 +14,7 @@ match_score: 90
 prioridad: alta
 estado: postulado
 angulo: devsecops
-cv: cvs-generados/base/cv-felipe-vergara-finops-devsecops-es.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-bc-tecnologia-devops-senior-aws-es.md
 motivo_descarte: null
 keywords:
 - aws
@@ -29,7 +29,8 @@ notas: 'Postulación enviada vía Get on Board.
 
   [2026-11-19] Postulación enviada vía Get on Board'
 fecha_postulacion: '2026-11-19'
-actualizado: '2026-11-19'
+actualizado: '2026-11-21'
+material: postulaciones/material/2026-11-19--bc-tecnologia-devops-senior-aws.md
 ---
 
 # BC Tecnología — DevOps Senior – AWS (LATAM)

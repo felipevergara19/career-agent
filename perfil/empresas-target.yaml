@@ -33,7 +33,10 @@ greenhouse:
   - pagerduty
   - coursera        # Migrado desde Lever (verificado en Greenhouse)
   # Chile & LatAm Best Places to Work / Fintech / Remote LatAm
-  - turing          # Remote LatAm / Global
+  - turing          # Remote LatAm / Global (+ AI Evaluator / RLHF tracks)
+  - toloka          # Toloka AI / Mindrift (AI Evaluation, RLHF & Freelance LatAm)
+  - labelbox        # Labelbox / Alignerr (AI Data & RLHF Evaluation)
+  - invisible       # Invisible Technologies (AI Training & Operations Worldwide)
   - wizeline        # Consultora Tech LatAm
   - sezzle          # Fintech Remote
   - clara           # Fintech LatAm
@@ -142,3 +145,18 @@ portales_directos:
     url_base: https://wazuh.com/careers/
   - nombre: FinOps Foundation Job Board
     url_base: https://jobs.finops.org/
+  # Plataformas de Ingreso Extra en USD por Hora (AI Evaluator / RLHF / Prompt & Code Trainer)
+  - nombre: Mercor (AI Expert & Evaluator Networks — Hourly USD)
+    url_base: https://work.mercor.com/explore
+  - nombre: micro1 (Remote AI Training & Agent Evaluation Jobs — Hourly USD)
+    url_base: https://www.micro1.ai/jobs
+  - nombre: Turing (AI Trainer & Domain Experts Network — Hourly USD)
+    url_base: https://www.turing.com/jobs
+  - nombre: DataAnnotation.tech (Bilingual EN/ES & Python Coding AI Evaluator)
+    url_base: https://www.dataannotation.tech/
+  - nombre: Outlier.ai (Scale AI — LatAm Spanish & Coding AI Trainer)
+    url_base: https://app.outlier.ai/en/expert/jobs
+  - nombre: Alignerr (Labelbox — Spanish & Technical AI Trainer)
+    url_base: https://www.alignerr.com/jobs
+  - nombre: Mindrift by Toloka (AI Tutor & Prompt Evaluator)
+    url_base: https://mindrift.ai/apply

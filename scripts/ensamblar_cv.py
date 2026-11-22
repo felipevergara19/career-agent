@@ -117,8 +117,9 @@ def _adaptar_con_ia_si_disponible(
     prompt = f"""Eres un redactor experto en CVs optimizados para ATS (Applicant Tracking Systems).
 Adapta el CV del candidato al idioma **{idioma_txt}** y al objetivo indicado.
 
-REGLA DE VERACIDAD ESTRICTA:
+REGLA DE VERACIDAD ESTRICTA Y ESTILO DEL RESUMEN PROFESIONAL:
 - NUNCA inventes empresas, métricas, años, títulos, ni tecnologías que no estén en el perfil real del candidato.
+- En el `resumen` (Professional Summary / Resumen Profesional): NUNCA menciones nombres de empresas ("desde 2024 en Colektia"), ni "4 cuentas / ~75 usuarios", ni porcentajes o números sueltos. El resumen debe presentar a Felipe como un profesional integral y bilingüe (EN/ES C1), Ingeniero DevSecOps enfocado en Cloud FinOps (FOCP), con sólida experiencia en ciberseguridad y conocimiento/aplicación práctica de Inteligencia Artificial, nombrando sus herramientas reales en AWS, seguridad (Wazuh SIEM, Bitdefender XDR, IAM, GuardDuty), IaC (Terraform, Ansible, Karpenter, incident.io) y automatización/IA (Python, Bash, n8n, LLMs).
 - Solo reordena, traduce con precisión y redacta en formato ATS los hechos reales proporcionados.
 - Nunca dejes oraciones ni palabras cortadas.
 
@@ -501,6 +502,10 @@ def generar_material_base(oferta_meta: dict, idioma: str, angulo: str) -> Path |
         "ai-automation": (
             "Built Python + n8n + LLM automation workflows processing ~10,000 daily calls into BI dashboards, alongside zero-compute local AWS CUR billing audits using DuckDB (httpfs) and Python/Boto3 runbooks.",
             "Construí flujos de automatización con Python, n8n y LLMs procesando ~10.000 llamadas diarias hacia dashboards de BI, además de auditorías de costos AWS CUR a $0 de cómputo cloud con DuckDB local (httpfs) y scripts en Python/Boto3.",
+        ),
+        "ai-evaluator": (
+            "Hold dual degrees in Computer & Information Engineering (B.S.) and English–Spanish Translation (B.A., C1), with hands-on experience working on GPT-4o / Python call-evaluation workflows, a Google Gemini RAG prototype, and building an open-source multi-LLM rubric evaluator with Neo4j GraphRAG.",
+            "Cuento con doble titulación en Ingeniería en Computación e Informática y Traducción Inglés–Español (C1), experiencia práctica en flujos de evaluación con GPT-4o y Python, un prototipo RAG con Google Gemini y el desarrollo de un evaluador multi-LLM por rúbricas con Neo4j GraphRAG.",
         ),
     }
     logro_en, logro_es = logro_por_angulo.get(angulo, logro_por_angulo["finops"])

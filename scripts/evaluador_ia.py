@@ -702,6 +702,7 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
         tiene_finops = bool(re.search(r"\b(finops|cloud cost|cost optimization|savings plans|cur|cost explorer|cloud financial)\b", full))
         tiene_aws = bool(re.search(r"\b(aws|amazon web services|iam|guardduty|cloudwatch|ec2|s3|lambda|boto3)\b", full))
         tiene_secops = bool(re.search(r"\b(devsecops|secops|siem|wazuh|cloud security|incident response|guardduty)\b", full))
+        tiene_ai_eval = bool(re.search(r"\b(ai trainer|ai tutor|ai evaluator|ai rater|rlhf|prompt evaluation|model evaluation|rubric|data annotation)\b", full))
         tiene_ai = bool(re.search(r"\b(ai automation|llm|openai|claude|gemini|python|automation|n8n|workflows?)\b", full))
         if tiene_finops and tiene_aws:
             tecnico, angulo = w_tec, "finops"
@@ -709,6 +710,8 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
             tecnico, angulo = int(w_tec * 0.85), "finops"
         elif tiene_secops and tiene_aws:
             tecnico, angulo = int(w_tec * 0.8), "secops-siem"
+        elif tiene_ai_eval:
+            tecnico, angulo = int(w_tec * 0.8), "ai-evaluator"
         elif tiene_aws and tiene_ai:
             tecnico, angulo = int(w_tec * 0.74), "ai-automation"
         elif tiene_aws:

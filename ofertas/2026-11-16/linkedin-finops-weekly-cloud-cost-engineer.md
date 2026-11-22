@@ -14,7 +14,7 @@ match_score: 88
 prioridad: alta
 estado: postulado
 angulo: finops
-cv: cvs-generados/2026-11-16/cv-felipe-vergara-rackspace-cloud-finops.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-linkedin-finops-weekly-cloud-cost-engineer-en.md
 motivo_descarte: null
 keywords:
 - FinOps
@@ -30,7 +30,8 @@ notas: 'Calce Real: Enfocada en optimización de costos en AWS (donde tus métri
 
   [2026-11-18] Postulado hoy 2026-11-18 vía LinkedIn #4487021551.'
 fecha_postulacion: '2026-11-18'
-actualizado: '2026-11-18'
+actualizado: '2026-11-21'
+material: postulaciones/material/2026-11-16--linkedin-finops-weekly-cloud-cost-engineer.md
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

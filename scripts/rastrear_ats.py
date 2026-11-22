@@ -55,22 +55,28 @@ TITULO_SECOPS = ["devsecops", "secops", "cloud security", "security engineer", "
                  "ciberseguridad", "seguridad", "security operations", "iam engineer", "identity"]
 TITULO_AI_AUTO = ["ai automation", "automation engineer", "workflow automation", "n8n", "ai engineer",
                   "llm engineer", "agentic", "automatizacion", "automatización"]
+TITULO_AI_EVAL = ["ai trainer", "ai tutor", "ai evaluator", "ai rater", "rlhf", "prompt engineer",
+                  "prompt evaluator", "code evaluator", "coding expert", "language expert",
+                  "data annotator", "ai quality", "model evaluator", "llm evaluator", "bilingual spanish"]
 
 # Términos de STACK: suman si aparecen en la descripción (nunca bastan solos para un título no técnico).
 STACK_KEYWORDS = ["aws", "finops", "cost explorer", r"\bcur\b", "savings plans", "reserved instances", "kubecost",
                   "terraform", "kubernetes", r"\beks\b", "cloudwatch", "guardduty", "security hub", r"\biam\b",
                   "wazuh", "siem", "opensearch", "python", "boto3", "lambda", "eventbridge", "n8n", "llm",
-                  "github actions", "devsecops", "incident response", "cloud cost", "cost optimization"]
+                  "github actions", "devsecops", "incident response", "cloud cost", "cost optimization",
+                  "rlhf", "prompt engineering", "model evaluation", "rubric", "data annotation"]
 
 KEYWORDS_FINOPS = TITULO_FINOPS
 KEYWORDS_DEVOPS_AWS = TITULO_DEVOPS_AWS
 KEYWORDS_SECOPS = TITULO_SECOPS
 KEYWORDS_AI_AUTO = TITULO_AI_AUTO
-ALL_KEYWORDS = TITULO_FINOPS + TITULO_DEVOPS_AWS + TITULO_SECOPS + TITULO_AI_AUTO
+KEYWORDS_AI_EVAL = TITULO_AI_EVAL
+ALL_KEYWORDS = TITULO_FINOPS + TITULO_DEVOPS_AWS + TITULO_SECOPS + TITULO_AI_AUTO + TITULO_AI_EVAL
 
 RE_TITULO_TECNICO = re.compile(
     r"\b(engineer|engineering|analyst|developer|specialist|architect|consultant|administrator|admin|sre|"
-    r"devops|ingenier[oa]|analista|desarrollador[a]?|especialista|arquitect[oa]|consultor[a]?)\b",
+    r"devops|ingenier[oa]|analista|desarrollador[a]?|especialista|arquitect[oa]|consultor[a]?|"
+    r"ai trainer|ai tutor|ai evaluator|ai rater|rlhf|prompt|code evaluator)\b",
     re.I,
 )
 RE_TITULO_NO_TECNICO = re.compile(
@@ -119,6 +125,8 @@ def obtener_keywords_dinamicas(foco: str = "todos") -> list[str]:
         "secops-siem": TITULO_SECOPS,
         "ai": TITULO_AI_AUTO,
         "ai-automation": TITULO_AI_AUTO,
+        "ai-evaluator": TITULO_AI_EVAL,
+        "rlhf": TITULO_AI_EVAL,
         "devsecops": TITULO_DEVOPS_AWS + ["devsecops", "cloud security"],
     }.get(foco, ALL_KEYWORDS)
     pref = cargar_preferencias_usuario()
@@ -731,6 +739,284 @@ def consultar_himalayas() -> list[dict]:
     return jobs
 
 
+def consultar_mercor() -> list[dict]:
+    """API SSR (__NEXT_DATA__) de Mercor (work.mercor.com/explore) — filtra estrictamente:
+    1) status == 'active', disableApplications == False, deletedAt is None
+    2) Elegible desde Chile (CHL / LatAm / Remote global) sin restricción US/EU/UK/India-only."""
+    jobs: list[dict] = []
+    try:
+        req = urllib.request.Request("https://work.mercor.com/explore", headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            body = resp.read().decode("utf-8", errors="ignore")
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', body, re.S)
+        if not m:
+            return jobs
+        data = json.loads(m.group(1))
+        listings = []
+        for q in (data.get("props", {}).get("pageProps", {}).get("dehydratedState", {}).get("queries") or []):
+            st = (q.get("state") or {}).get("data")
+            if isinstance(st, dict) and isinstance(st.get("listings"), list):
+                listings = st["listings"]
+                break
+
+        for j in listings:
+            if j.get("status") != "active" or j.get("disableApplications") or j.get("deletedAt"):
+                continue
+            rem_slots = j.get("remainingSlots")
+            if rem_slots is not None and isinstance(rem_slots, int) and rem_slots <= 0:
+                continue
+
+            jid = str(j.get("listingId") or "").strip()
+            title = str(j.get("title") or "").strip()
+            if not jid or not title:
+                continue
+            desc = str(j.get("description") or "").strip()
+            loc = str(j.get("location") or "Remote").strip()
+
+            elig = [str(x).upper() for x in (j.get("eligibleLocation") or j.get("eligibleResidenceLocation") or []) if x]
+            inelig = [str(x).upper() for x in (j.get("ineligibleLocation") or j.get("ineligibleResidenceLocation") or []) if x]
+            if "CHL" in inelig or "CL" in inelig:
+                continue
+            if elig and not any(c in ("CHL", "CL", "LATAM", "WORLDWIDE", "GLOBAL") for c in elig):
+                continue
+
+            # Descartar si location o título indica otro país específico (US, UK, India, APAC, Korea, etc.) sin Chile/LatAm
+            loc_low = f"{title} {loc}".lower()
+            if any(
+                bad in loc_low
+                for bad in (
+                    "united states", "us only", "u.s.", "usa", "uk only", "united kingdom",
+                    "canada", "europe", "apac", "india", "japan", "korea", "germany", "france",
+                    "brazilian portuguese", "portuguese", "italian", "dutch", "french", "german",
+                    "arabic", "hindi", "mandarin", "chinese", "thai", "ukrainian", "vietnamese",
+                    "spanish (spain)", "spanish (mexico)", "mexican spanish", "spanish (colombia)",
+                    "spanish (peru)", "spanish (argentina)", "spanish (venezuela)", "spanish (us)",
+                )
+            ) and not any(ok in loc_low for ok in ("chile", "latin american spanish", "latam")) and "CHL" not in elig:
+                continue
+
+            # Filtrar por dominios relevantes al perfil de Felipe (Prompts, Spanish/Bilingual, DevOps, Cloud, Security, Python, Data, Generalist)
+            rel_txt = f"{title} {desc[:1200]}".lower()
+            if not any(
+                k in rel_txt
+                for k in (
+                    "spanish", "bilingual", "language", "linguistic", "rubric", "prompt",
+                    "generalist", "devops", "platform", "cloud", "aws", "security", "cyber",
+                    "soc", "sre", "site reliability", "software engineer", "python", "data analysis",
+                    "evaluations", "machine learning", "mlops", "llm", "agent",
+                )
+            ):
+                continue
+            if any(
+                irrel in title.lower()
+                for irrel in (
+                    "mechanical", "civil", "electrical", "chemical", "biolog", "medical",
+                    "physician", "lawyer", "legal", "nursing", "accountant", "finance",
+                    "investment banking", "davinci", "unreal engine", "fruitloops", "blender",
+                    "illustrator", "premiere", "photoshop", "macbook", "voice actor",
+                )
+            ):
+                continue
+
+            rmin = j.get("rateMin")
+            rmax = j.get("rateMax")
+            if rmin and rmax:
+                sal = f"${int(rmin)} USD/hr" if rmin == rmax else f"${int(rmin)} - ${int(rmax)} USD/hr"
+            elif j.get("hourlyPayRate"):
+                sal = f"${j['hourlyPayRate']} USD/hr"
+            else:
+                sal = "Tarifa en USD/hr por proyecto"
+
+            slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+            url = f"https://work.mercor.com/jobs/{jid}/{slug}"
+            ubic_real = "100% Remoto (Chile elegible verificado: CHL)" if "CHL" in elig else f"100% Remoto Global ({loc})"
+
+            jobs.append({
+                "empresa": "Mercor",
+                "portal": "Mercor API Oficial (Hourly USD)",
+                "ats": "mercor",
+                "id": jid,
+                "titulo": f"{title} (AI Evaluator / RLHF)",
+                "ubicacion": ubic_real,
+                "workplace_type": "remote",
+                "salario": sal,
+                "url": url,
+                "descripcion": (
+                    f"Mercor AI Evaluator & RLHF Project: {title} ({sal}, {ubic_real}). "
+                    f"Status: ACTIVE (remainingSlots={rem_slots}). "
+                    f"{desc[:7000]}"
+                ),
+            })
+    except Exception:
+        pass
+    return jobs
+
+
+def consultar_micro1() -> list[dict]:
+    """API oficial en vivo de micro1 (prod-api.micro1.ai/api/v1/job/portal) — solo vacantes EXPERT activas
+    y elegibles desde Chile/LatAm."""
+    jobs: list[dict] = []
+    try:
+        all_items: list[dict] = []
+        for page in (1, 2, 3):
+            req = urllib.request.Request(
+                f"https://prod-api.micro1.ai/api/v1/job/portal?page={page}&limit=100&keyword=",
+                data=json.dumps({"action": "get_all_jobs", "filters": {"type": ["EXPERT"]}}).encode("utf-8"),
+                headers={**HEADERS, "Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                batch = data.get("data") or []
+                all_items.extend(batch)
+                if len(batch) < 100:
+                    break
+
+        for j in all_items:
+            jid = str(j.get("job_id") or "").strip()
+            title = str(j.get("job_name") or "").strip()
+            apply_url = str(j.get("apply_url") or "").split("?")[0].strip()
+            if not jid or not title or not apply_url:
+                continue
+
+            low_t = title.lower()
+            # Descartar vacantes restringidas a otro país o idioma ajeno
+            if any(
+                bad in low_t
+                for bad in (
+                    "us only", "us-based", "us based", "us/can", "u.s.", "united states",
+                    "canada", "united kingdom", "great britain", "ireland", "germany",
+                    "france", "australia", "japan", "south korea", "india", "philippines",
+                    "south africa", "nigeria", "egypt", "brazil", "portugal", "belgium",
+                    "switzerland", "spain)", "mexico)", "mexico only", "arabic", "french",
+                    "portuguese", "german", "japanese", "korean", "phd", "physician",
+                    "doctor", "oncologist", "lawyer", "legal", "veterans",
+                )
+            ):
+                continue
+
+            skills = [str(s).strip() for s in (j.get("skills") or []) if str(s).strip()]
+            # Exigir keyword relevante en el TÍTULO del puesto en micro1 (evitar médicos/abogados con skill genérico "data")
+            if not any(
+                k in low_t
+                for k in (
+                    "spanish", "latam", "bilingual", "language", "linguistic", "prompt",
+                    "evaluator", "generalist", "python", "devops", "cloud", "aws", "security",
+                    "cyber", "jailbreak", "red teaming", "software", "backend", "full-stack",
+                    "data analyst", "data scientist", "data engineer", "sql", "linux",
+                    "ai trainer", "llm", "machine learning", "simulation",
+                )
+            ):
+                continue
+            if any(
+                irrel in low_t
+                for irrel in (
+                    "photographer", "sony", "robotics", "drone", "maritime", "imagery",
+                    "federal", "civilian intelligence", "national security", "nuclear",
+                    "aerodynamics", "mechanical", "biology", "chemistry", "physics",
+                    "earth &", "social work", "travel operations", "shopper", "category manager",
+                    "retail", "food delivery", "video data entry", "wearing", "cardiolog",
+                    "medical", "clinical", "nurse", "radiolog", "neurolog", "pathology",
+                )
+            ):
+                continue
+            rate = j.get("ideal_hourly_rate") or {}
+            rmin, rmax = rate.get("min"), rate.get("max")
+            if rmin and rmax:
+                sal = f"${rmin} - ${rmax} USD/hr"
+            else:
+                sal = "Tarifa en USD/hr"
+
+            jobs.append({
+                "empresa": "micro1",
+                "portal": "micro1 API Oficial (Hourly USD)",
+                "ats": "micro1",
+                "id": jid,
+                "titulo": f"{title} (AI Evaluator / RLHF)",
+                "ubicacion": "100% Remoto Global (Chile / LatAm)",
+                "workplace_type": "remote",
+                "salario": sal,
+                "url": apply_url,
+                "descripcion": (
+                    f"micro1 Remote AI Evaluator / Expert Role: {title} ({sal}). "
+                    f"Required skills: {', '.join(skills)}. "
+                    f" Posted: {j.get('date_posted') or 'Active'}. "
+                    f"AI training, prompt & response evaluation, RLHF rubric grading."
+                ),
+            })
+    except Exception:
+        pass
+    return jobs
+
+
+def consultar_plataformas_ai_evaluator() -> list[dict]:
+    """Combina las APIs en vivo de Mercor y micro1 con los portales permanentes verificados
+    (DataAnnotation, Outlier, Mindrift, Alignerr, Turing)."""
+    permanentes = [
+        {
+            "empresa": "DataAnnotation",
+            "portal": "DataAnnotation (Hourly USD)",
+            "ats": "dataannotation",
+            "id": "dataannotation-bilingual-python",
+            "titulo": "AI Evaluator & Prompt/Code Trainer (Bilingual Spanish-English & Python Track)",
+            "ubicacion": "100% Remoto Global (Chile / LatAm)",
+            "workplace_type": "remote",
+            "salario": "$20 - $40+ USD/hora",
+            "url": "https://www.dataannotation.tech/",
+            "descripcion": "Side-by-side prompt evaluation, RLHF model comparison, bilingual English-Spanish translation and Python coding AI trainer.",
+        },
+        {
+            "empresa": "Outlier.ai (Scale AI)",
+            "portal": "Outlier (Hourly USD)",
+            "ats": "outlier",
+            "id": "outlier-latam-trainer",
+            "titulo": "AI Trainer — Bilingual Spanish (Chile/LatAm) & Coding/Prompt Evaluator",
+            "ubicacion": "100% Remoto (Chile / LatAm)",
+            "workplace_type": "remote",
+            "salario": "$15 - $35 USD/hora",
+            "url": "https://app.outlier.ai/en/expert/jobs",
+            "descripcion": "RLHF AI Trainer for Spanish (Chile/LatAm) prompt evaluation, side-by-side response comparison, Python, SQL and Bash.",
+        },
+        {
+            "empresa": "Mindrift (by Toloka AI)",
+            "portal": "Mindrift (Hourly USD)",
+            "ats": "mindrift",
+            "id": "mindrift-ai-tutor",
+            "titulo": "Freelance AI Tutor — Prompt Editor & Technical/Bilingual Evaluator",
+            "ubicacion": "100% Remoto Global (Chile / LatAm)",
+            "workplace_type": "remote",
+            "salario": "$15 - $40 USD/hora",
+            "url": "https://mindrift.ai/apply",
+            "descripcion": "AI Tutor and Prompt Editor evaluating LLM responses against rubrics, fact-checking, bilingual EN/ES and IT domain expertise.",
+        },
+        {
+            "empresa": "Turing",
+            "portal": "Turing (Hourly USD)",
+            "ats": "turing-llm",
+            "id": "turing-llm-trainer",
+            "titulo": "LLM Trainer & RLHF Evaluator (Instruction Quality, Bilingual & Python Track)",
+            "ubicacion": "100% Remoto (Chile / LatAm)",
+            "workplace_type": "remote",
+            "salario": "$20 - $45 USD/hora",
+            "url": "https://www.turing.com/jobs",
+            "descripcion": "LLM Trainer and RLHF Evaluator focusing on instruction following quality, multi-turn prompt evaluation, hallucination detection and Python.",
+        },
+        {
+            "empresa": "Alignerr (by Labelbox)",
+            "portal": "Alignerr (Hourly USD)",
+            "ats": "alignerr",
+            "id": "alignerr-spanish-coding-trainer",
+            "titulo": "AI Trainer — Bilingual Spanish Evaluator & Coding/Cloud Domain Expert",
+            "ubicacion": "100% Remoto Global (Chile / LatAm)",
+            "workplace_type": "remote",
+            "salario": "$20 - $60+ USD/hora",
+            "url": "https://www.alignerr.com/jobs",
+            "descripcion": "Labelbox Alignerr RLHF AI Evaluator and Trainer for bilingual Spanish-English localization, prompt engineering, Python, DevOps and cloud.",
+        },
+    ]
+    return consultar_mercor() + consultar_micro1() + permanentes
+
+
 # -------------------------------------------------------- Pre-filtro estricto
 def pasa_filtros_duros(job: dict) -> tuple[bool, str]:
     """Filtra vacantes incompatibles usando las condiciones no negociables del perfil del usuario."""
@@ -829,6 +1115,45 @@ def filtrar_trabajos(jobs: list[dict], keywords_filtro: list[str] | None = None)
     return coincidencias, stats
 
 
+def verificar_disponibilidad_url(job: dict) -> tuple[bool, str]:
+    """Verifica en vivo (HTTP / API) que la oferta siga disponible y aceptando postulaciones
+    antes de evaluarla con IA o crear su ficha."""
+    url = str(job.get("url") or "").strip()
+    if not url.startswith("http"):
+        return False, "URL inválida"
+
+    # Si viene recién descargada de una API oficial en vivo (Greenhouse, Ashby, Lever, Mercor API, micro1 API, GetOnBoard API),
+    # ya sabemos que existe en el feed activo; solo validamos portales agregadores o páginas individuales si es necesario.
+    ats = (job.get("ats") or "").lower()
+    if ats in ("greenhouse", "ashby", "lever", "mercor", "micro1", "getonboard", "teamtailor", "breezy", "smartrecruiters", "workable"):
+        return True, "API oficial activa"
+
+    re_cerrada = re.compile(
+        r"(no longer accepting|no longer available|job (not found|closed|expired|has been filled)|"
+        r"position has been filled|this (job|position|listing|opportunity) is (closed|no longer)|"
+        r"applications? (are |is )?closed|esta oferta (ha finalizado|ya no está disponible|fue cerrada)|"
+        r"el aviso ya no se encuentra activo)",
+        re.I,
+    )
+    try:
+        req = urllib.request.Request(url, headers=HEADERS)
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            if resp.status >= 400:
+                return False, f"HTTP {resp.status}"
+            body = resp.read(32000).decode("utf-8", errors="ignore")
+            m = re_cerrada.search(body)
+            if m:
+                return False, f"Aviso cerrado ({m.group(0)})"
+            return True, f"HTTP {resp.status}"
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410):
+            return False, f"HTTP {e.code} (No encontrada)"
+        # 403/429 suele ser Cloudflare en portales válidos
+        return True, f"HTTP {e.code}"
+    except Exception as e:
+        return False, f"Error de conexión ({str(e)[:40]})"
+
+
 def ya_existe(url: str) -> bool:
     res = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "estado.py"), "existe", url],
@@ -872,35 +1197,43 @@ def main() -> None:
     todos_los_trabajos: list[dict] = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=14) as ex:
         tasks = []
-        for slug in catalogo.get("ashby", []):
-            if not args.empresa or args.empresa.lower() == slug.lower():
-                tasks.append(ex.submit(consultar_ashby, slug))
-        for slug in catalogo.get("greenhouse", []):
-            if not args.empresa or args.empresa.lower() == slug.lower():
+        solo_ai_eval = args.foco.lower() in ("ai-evaluator", "rlhf")
+        if solo_ai_eval:
+            # En foco ai-evaluator, consultar directamente las APIs en vivo de AI Evaluation (Mercor, micro1, Toloka, Turing, Labelbox, Invisible)
+            tasks.append(ex.submit(consultar_plataformas_ai_evaluator))
+            for slug in ("toloka", "turing", "labelbox", "invisible"):
                 tasks.append(ex.submit(consultar_greenhouse, slug))
-        for slug in catalogo.get("lever", []):
-            if not args.empresa or args.empresa.lower() == slug.lower():
-                tasks.append(ex.submit(consultar_lever, slug))
-        for slug in catalogo.get("teamtailor", []):
-            if not args.empresa or args.empresa.lower() == slug.lower():
-                tasks.append(ex.submit(consultar_teamtailor, slug))
-        for slug in catalogo.get("breezy", []):
-            if not args.empresa or args.empresa.lower() == slug.lower():
-                tasks.append(ex.submit(consultar_breezy, slug))
-        for slug in catalogo.get("smartrecruiters", []):
-            if not args.empresa or args.empresa.lower() == slug.lower():
-                tasks.append(ex.submit(consultar_smartrecruiters, slug))
-        for slug in catalogo.get("workable", []):
-            if not args.empresa or args.empresa.lower() == slug.lower():
-                tasks.append(ex.submit(consultar_workable, slug))
-        if not args.solo_ats and not args.empresa:
-            tasks.append(ex.submit(consultar_getonboard))
-            tasks.append(ex.submit(consultar_wwr))
-            tasks.append(ex.submit(consultar_jobicy))
-            tasks.append(ex.submit(consultar_remotive))
-            tasks.append(ex.submit(consultar_remoteok))
-            tasks.append(ex.submit(consultar_himalayas))
-            tasks.append(ex.submit(consultar_workingnomads))
+        else:
+            for slug in catalogo.get("ashby", []):
+                if not args.empresa or args.empresa.lower() == slug.lower():
+                    tasks.append(ex.submit(consultar_ashby, slug))
+            for slug in catalogo.get("greenhouse", []):
+                if not args.empresa or args.empresa.lower() == slug.lower():
+                    tasks.append(ex.submit(consultar_greenhouse, slug))
+            for slug in catalogo.get("lever", []):
+                if not args.empresa or args.empresa.lower() == slug.lower():
+                    tasks.append(ex.submit(consultar_lever, slug))
+            for slug in catalogo.get("teamtailor", []):
+                if not args.empresa or args.empresa.lower() == slug.lower():
+                    tasks.append(ex.submit(consultar_teamtailor, slug))
+            for slug in catalogo.get("breezy", []):
+                if not args.empresa or args.empresa.lower() == slug.lower():
+                    tasks.append(ex.submit(consultar_breezy, slug))
+            for slug in catalogo.get("smartrecruiters", []):
+                if not args.empresa or args.empresa.lower() == slug.lower():
+                    tasks.append(ex.submit(consultar_smartrecruiters, slug))
+            for slug in catalogo.get("workable", []):
+                if not args.empresa or args.empresa.lower() == slug.lower():
+                    tasks.append(ex.submit(consultar_workable, slug))
+            if not args.solo_ats and not args.empresa:
+                tasks.append(ex.submit(consultar_getonboard))
+                tasks.append(ex.submit(consultar_wwr))
+                tasks.append(ex.submit(consultar_jobicy))
+                tasks.append(ex.submit(consultar_remotive))
+                tasks.append(ex.submit(consultar_remoteok))
+                tasks.append(ex.submit(consultar_himalayas))
+                tasks.append(ex.submit(consultar_workingnomads))
+                tasks.append(ex.submit(consultar_plataformas_ai_evaluator))
 
         for fut in concurrent.futures.as_completed(tasks):
             try:
@@ -937,6 +1270,10 @@ def main() -> None:
             print(f"ℹ Tope --max-eval ({args.max_eval}) alcanzado en esta corrida.")
             break
         if ya_existe(c["url"]):
+            continue
+        ok_vivo, motivo_vivo = verificar_disponibilidad_url(c)
+        if not ok_vivo:
+            print(f"⏭ Omitida por no estar disponible ({motivo_vivo}): {c['empresa']} — {c['titulo']} ({c['url']})")
             continue
 
         evaluadas += 1

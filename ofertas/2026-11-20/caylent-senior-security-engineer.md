@@ -13,8 +13,8 @@ salario: Sueldo por confirmar
 match_score: 75
 prioridad: stretch
 estado: cv_generado
-angulo: secops-siem
-cv: cvs-generados/2026-11-20/cv-felipe-vergara-caylent-senior-security-engineer.md
+angulo: finops
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-caylent-senior-security-engineer-en.md
 motivo_descarte: null
 keywords:
 - AWS Security
@@ -47,7 +47,8 @@ resumen_ia: La oferta es un buen 'stretch' para Felipe, ya que cumple con la mod
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: La oferta es un buen 'stretch' para Felipe, ya que cumple con la modalidad remota global y el stack técnico de seguridad en AWS es muy relevante, aunque el título de 'Senior' y los 4+ años de experiencia requeridos lo posicionan en el límite superior de su seniority actual. La falta de mención explícita de FinOps reduce el puntaje técnico, pero la alineación con SecOps y la automatización en AWS la hacen atractiva.
 fecha_postulacion: null
-actualizado: '2026-11-20'
+actualizado: '2026-11-21'
+material: postulaciones/material/2026-11-20--caylent-senior-security-engineer.md
 ---
 
 # Caylent — Senior Security Engineer

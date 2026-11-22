@@ -14,7 +14,7 @@ match_score: 96
 prioridad: alta
 estado: postulado
 angulo: finops
-cv: cvs-generados/2026-11-18/cv-felipe-vergara-finops-cloud-automation-aws.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-supabase-finops-engineer-aws-python-en.md
 motivo_descarte: null
 keywords:
 - Cloud FinOps Engineer
@@ -31,7 +31,7 @@ notas: 'Tu trabajo soñado (#1): 100% remoto desde cualquier parte del mundo (Su
 
   [2026-11-18] Postulado hoy 2026-11-18 vía Ashby/Jobicy.'
 fecha_postulacion: '2026-11-18'
-actualizado: '2026-11-20'
+actualizado: '2026-11-22'
 material: postulaciones/material/2026-11-18--supabase-finops-engineer-aws-python.md
 ---
 

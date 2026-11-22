@@ -22,12 +22,15 @@
 
 ## 2. Posicionamiento Estratégico y Titulares (Headlines)
 
+- **Resumen Profesional General (ES — Regla obligatoria para el Resumen/Summary del CV):**
+  > Ingeniero **DevSecOps** integral y bilingüe (**EN/ES C1**) con enfoque principal en **Cloud FinOps (certificado FOCP)**, sólida trayectoria en **ciberseguridad** y conocimiento práctico en la aplicación de **Inteligencia Artificial**. Especializado en operar, asegurar y optimizar infraestructuras en **AWS** (*Cost Explorer, Savings Plans, Karpenter, VPC Endpoints, Organizations, IAM, CloudWatch, GuardDuty*), integrando operación SOC (**Wazuh SIEM, Bitdefender XDR, Action1, Fleet, pfSense**), alertas e infraestructura como código (**Terraform, Ansible, EventBridge, SNS, incident.io**) y automatización con **Python, Bash, n8n y LLMs**.
+  > *(Regla de estilo para el Resumen Profesional: NO incluir en el resumen "experiencia continua desde 2024 en Colektia", ni "4 cuentas / ~75 usuarios", ni porcentajes o cifras sueltas; el resumen es la presentación integral del profesional y su stack).*
 - **Titular Principal LinkedIn / CV General (EN):**
-  `Cloud FinOps & DevSecOps Engineer (FOCP Certified) | AWS Cost Optimization, IAM, Security & AI Automation (n8n, Python, LLMs) | Bilingual EN/ES (C1)`
+  `DevSecOps & Cloud FinOps Engineer (FOCP Certified) | AWS, Cybersecurity, Applied AI & Automation (Python, Terraform, SIEM) | Bilingual EN/ES (C1)`
 - **Titular Especializado FinOps & Cloud (EN):**
-  `FinOps Certified Practitioner (FOCP) & AWS Cloud Engineer | Cloud Cost Optimization (~$24k+/yr), Multi-Account AWS Governance & Python/AI Automation`
+  `FinOps Certified Practitioner (FOCP) & DevSecOps / AWS Cloud Engineer | FinOps, Cybersecurity & Applied AI`
 - **Titular Especializado SecOps / SIEM & Cloud Security (EN):**
-  `Cloud Security & SecOps Engineer | AWS IAM, GuardDuty, Wazuh SIEM, Automated Incident Response (incident.io) & Email/Edge Security`
+  `DevSecOps, Cybersecurity & Cloud FinOps Engineer (FOCP) | AWS, Wazuh SIEM, Bitdefender XDR & Applied AI`
 
 ---
 

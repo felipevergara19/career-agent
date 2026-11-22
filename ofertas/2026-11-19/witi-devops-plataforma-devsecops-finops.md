@@ -12,9 +12,9 @@ idioma: Español (Inglés técnico B1)
 salario: Sueldo por confirmar
 match_score: 93
 prioridad: alta
-estado: postulado
+estado: rechazada
 angulo: finops
-cv: cvs-generados/2026-11-19/cv-felipe-vergara-witi-devops-plataforma-devsecops-finops.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-witi-devops-plataforma-devsecops-finops-en.md
 motivo_descarte: null
 keywords:
 - finops
@@ -29,9 +29,12 @@ brechas:
 - Piden 5+ años de experiencia total en DevOps/Plataforma/SRE (Felipe tiene 2+ años con dedicación exclusiva y certificación FOCP, compensable con calce exacto en FinOps y DevSecOps)
 notas: 'Rol transversal para células de retail media e IA de uno de los mayores grupos de retail de Chile/región. Dueño de costos cloud (FinOps), seguridad en ciclo CI/CD y AWS. Exigen o valoran certificación FinOps Foundation (Felipe tiene FOCP).
 
-  [2026-11-19] Postulación enviada vía Get on Board con respuestas de formulario'
+  [2026-11-19] Postulación enviada vía Get on Board con respuestas de formulario
+
+  [2026-11-22] Rechazada por la empresa'
 fecha_postulacion: '2026-11-19'
-actualizado: '2026-11-19'
+actualizado: '2026-11-22'
+material: postulaciones/material/2026-11-19--witi-devops-plataforma-devsecops-finops.md
 ---
 
 # WiTi — DevOps / Plataforma Senior (DevSecOps & FinOps)

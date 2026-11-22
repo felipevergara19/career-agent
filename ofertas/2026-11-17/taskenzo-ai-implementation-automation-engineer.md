@@ -14,7 +14,7 @@ match_score: 88
 prioridad: alta
 estado: postulado
 angulo: ai-automation
-cv: cvs-generados/2026-11-19/cv-felipe-vergara-taskenzo-ai-implementation-automation-engineer.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-taskenzo-ai-implementation-automation-engineer-en.md
 motivo_descarte: null
 keywords:
 - AI implementation
@@ -34,7 +34,8 @@ brechas:
 - posible foco en sales operations o real estate
 notas: Oferta publicada el 2026-11-17; full-time remoto LATAM para compañía US vía Purple, con pago competitivo en USD.
 fecha_postulacion: '2026-11-19'
-actualizado: '2026-11-19'
+actualizado: '2026-11-21'
+material: postulaciones/material/2026-11-17--taskenzo-ai-implementation-automation-engineer.md
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`).

@@ -14,7 +14,7 @@ match_score: 95
 prioridad: alta
 estado: postulado
 angulo: finops
-cv: cvs-generados/2026-11-18/cv-felipe-vergara-wazuh-cloud-cost-optimization-specialist.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-wazuh-cloud-cost-optimization-specialist-aws-en.md
 motivo_descarte: null
 keywords:
 - Cloud Cost Optimization Specialist
@@ -32,7 +32,7 @@ notas: 'Combinación única en el mercado: un rol de FinOps / Cloud Cost Optimiz
 
   [2026-11-18] Postulado hoy 2026-11-18 vía Wazuh Careers.'
 fecha_postulacion: '2026-11-18'
-actualizado: '2026-11-18'
+actualizado: '2026-11-21'
 material: postulaciones/material/2026-11-18--wazuh-cloud-cost-optimization-specialist-aws.md
 ---
 

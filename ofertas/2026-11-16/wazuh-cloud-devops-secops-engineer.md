@@ -14,7 +14,7 @@ match_score: 93
 prioridad: alta
 estado: postulado
 angulo: secops-siem
-cv: cvs-generados/2026-11-16/cv-felipe-vergara-wazuh-secops-cloud.md
+cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-wazuh-cloud-devops-secops-engineer-en.md
 motivo_descarte: null
 keywords:
 - Wazuh SIEM/XDR
@@ -26,7 +26,8 @@ keywords:
 brechas: []
 notas: 'Calce Real (1-3 años): Postular al rol de Support Engineer / Cloud Ops (NO al de Senior DevOps de 5+ años). Tus 2 años con Wazuh en Colektia + 2 años de soporte bilingüe en Trollbox + Inglés C1 calzan al 100%.'
 fecha_postulacion: '2026-11-19'
-actualizado: '2026-11-19'
+actualizado: '2026-11-21'
+material: postulaciones/material/2026-11-16--wazuh-cloud-devops-secops-engineer.md
 ---
 
 > **Metadatos canónicos en el frontmatter** (`match_score`, `prioridad`, `estado`). El desglose de abajo corresponde a la evaluación original de captura.

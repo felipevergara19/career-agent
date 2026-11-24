@@ -11,11 +11,11 @@ modalidad: 100% Remoto (LatAm)
 idioma: Inglés
 salario: Sueldo por confirmar
 match_score: 70
-prioridad: stretch
-estado: cv_generado
-angulo: finops
-cv: cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-lifted-an-upwork-company-133408-senior-finops-analyst-en.md
-motivo_descarte: null
+prioridad: descartada
+estado: descartada
+angulo: devsecops
+cv: cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-lifted-an-upwork-company-133408-senior-finops-analyst-en.md
+motivo_descarte: Exceso de seniority / experiencia requerida
 keywords:
 - FinOps
 - Cloud Cost Management
@@ -43,7 +43,7 @@ resumen_ia: Esta oferta es un 'stretch' debido al seniority de 'Senior FinOps An
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: Esta oferta es un 'stretch' debido al seniority de 'Senior FinOps Analyst', pero el rol es 100% remoto y el stack técnico de FinOps y optimización de costos en AWS coincide muy bien con la experiencia de Felipe. Conviene postular, destacando la experiencia en FinOps y automatización, y abordando el seniority con confianza en las habilidades.
 fecha_postulacion: null
-actualizado: '2026-11-22'
+actualizado: '2026-11-23'
 material: postulaciones/material/2026-11-22--lifted-an-upwork-company-133408-senior-finops-analyst.md
 ---
 

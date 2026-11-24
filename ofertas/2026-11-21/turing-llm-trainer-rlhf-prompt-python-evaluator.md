@@ -12,7 +12,7 @@ idioma: Inglés (C1)
 salario: $20 - $45 USD/hora (Contratos en USD para LatAm vía Turing Talent Network)
 match_score: 84
 prioridad: alta
-estado: cv_generado
+estado: postulado
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-turing-llm-trainer-rlhf-prompt-python-evaluator-en.md
 motivo_descarte: null
@@ -28,8 +28,8 @@ keywords:
 brechas:
 - Algunos proyectos de Turing piden disponibilidad mínima de 15-20 horas semanales (más estructurado que DataAnnotation o Outlier).
 notas: Turing ya estaba en nuestro Greenhouse (37 vacantes), y además tiene su portal directo de LLM Training (turing.com/jobs) para evaluadores de prompts y Python en LatAm.
-fecha_postulacion: null
-actualizado: '2026-11-21'
+fecha_postulacion: '2026-11-23'
+actualizado: '2026-11-23'
 material: postulaciones/material/2026-11-21--turing-llm-trainer-rlhf-prompt-python-evaluator.md
 ---
 

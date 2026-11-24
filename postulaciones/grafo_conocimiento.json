@@ -1,6 +1,6 @@
 {
-  "total_nodos": 873,
-  "total_aristas": 1304,
+  "total_nodos": 970,
+  "total_aristas": 1510,
   "nodos": {
     "perfil:felipe-vergara-penaloza": {
       "id": "perfil:felipe-vergara-penaloza",
@@ -852,7 +852,7 @@
       "id_oferta": "2026-11-21--turing-llm-trainer-rlhf-prompt-python-evaluator",
       "empresa": "Turing",
       "cargo": "LLM Trainer & RLHF Evaluator (Instruction Quality, Bilingual & Python Track)",
-      "estado": "cv_generado",
+      "estado": "postulado",
       "prioridad": "alta",
       "match_score": 84,
       "angulo": "ai-evaluator",
@@ -976,7 +976,7 @@
       "id_oferta": "2026-11-21--micro1-ai-trainer-bilingual-technical-evaluator",
       "empresa": "micro1",
       "cargo": "Prompt & Response Evaluator / Spanish Language Expert LATAM (AI Evaluator)",
-      "estado": "cv_generado",
+      "estado": "postulado",
       "prioridad": "alta",
       "match_score": 88,
       "angulo": "ai-evaluator",
@@ -1105,7 +1105,7 @@
       "id_oferta": "2026-11-21--mercor-devops-platform-engineer-ai-evaluator",
       "empresa": "Mercor",
       "cargo": "DevOps / Platform Engineer Talent Network (AI Model Training & Evaluation)",
-      "estado": "cv_generado",
+      "estado": "postulado",
       "prioridad": "media",
       "match_score": 76,
       "angulo": "ai-evaluator",
@@ -1138,8 +1138,8 @@
       "id_oferta": "2026-11-21--outlier-ai-trainer-bilingual-spanish-coding-latam",
       "empresa": "Outlier.ai (Scale AI)",
       "cargo": "AI Trainer — Bilingual Spanish (Chile/LatAm) & Coding/Prompt Evaluator",
-      "estado": "cv_generado",
-      "prioridad": "alta",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 86,
       "angulo": "ai-evaluator",
       "salario": "$15 - $35 USD/hora ($12-$18/h en Español/Prompts · $25-$35/h en Coding LatAm, pago semanal martes)",
@@ -1396,7 +1396,7 @@
       "id_oferta": "2026-11-21--mercor-ai-evaluation-rubric-auditor-chl",
       "empresa": "Mercor",
       "cargo": "AI Evaluation Rubric Auditor (Prompt & Grading Rubric QA — Chile Elegible)",
-      "estado": "cv_generado",
+      "estado": "postulado",
       "prioridad": "alta",
       "match_score": 91,
       "angulo": "ai-evaluator",
@@ -1520,8 +1520,8 @@
       "id_oferta": "2026-11-21--mercor-language-audio-expert-ai-evaluator",
       "empresa": "Mercor",
       "cargo": "Language & Audio Expert (Bilingual Spanish-English AI Evaluator / Prompt Grader)",
-      "estado": "cv_generado",
-      "prioridad": "alta",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 92,
       "angulo": "ai-evaluator",
       "salario": "$35 - $50 USD/hora (Freelance por horas, pago semanal vía Wise/Stripe)",
@@ -1651,16 +1651,660 @@
       "type": "skill",
       "nombre": "response evaluation"
     },
+    "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua": {
+      "id": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "empresa": "micro1",
+      "cargo": "Software Engineer -  Open Source Contributions (AI Evaluator / RLHF)",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 90,
+      "angulo": "ai-evaluator",
+      "salario": "$50 - $100 USD/hr",
+      "url": "https://jobs.micro1.ai/post/f773a48d-1b5f-4bb6-8b56-a6d72f3fb9c5"
+    },
+    "skill:python3": {
+      "id": "skill:python3",
+      "type": "skill",
+      "nombre": "python3"
+    },
+    "skill:bug fixing": {
+      "id": "skill:bug fixing",
+      "type": "skill",
+      "nombre": "bug fixing"
+    },
+    "skill:feature implementation": {
+      "id": "skill:feature implementation",
+      "type": "skill",
+      "nombre": "feature implementation"
+    },
+    "skill:codebase refactoring": {
+      "id": "skill:codebase refactoring",
+      "type": "skill",
+      "nombre": "codebase refactoring"
+    },
+    "skill:performance optimization": {
+      "id": "skill:performance optimization",
+      "type": "skill",
+      "nombre": "performance optimization"
+    },
+    "brecha:java": {
+      "id": "brecha:java",
+      "type": "brecha",
+      "descripcion": "JAVA"
+    },
+    "brecha:rust": {
+      "id": "brecha:rust",
+      "type": "brecha",
+      "descripcion": "Rust"
+    },
+    "brecha:algorithms": {
+      "id": "brecha:algorithms",
+      "type": "brecha",
+      "descripcion": "Algorithms"
+    },
+    "brecha:basics-c": {
+      "id": "brecha:basics-c",
+      "type": "brecha",
+      "descripcion": "Basics C++"
+    },
+    "brecha:typescript": {
+      "id": "brecha:typescript",
+      "type": "brecha",
+      "descripcion": "Typescript"
+    },
+    "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer": {
+      "id": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "empresa": "Empresa GetOnBoard",
+      "cargo": "DevOps & AI Infrastructure Engineer",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 82,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://www.getonbrd.com/jobs/devops-ai-infrastructure-engineer-crost-ai-remote"
+    },
+    "skill:postgresql": {
+      "id": "skill:postgresql",
+      "type": "skill",
+      "nombre": "postgresql"
+    },
+    "skill:redis": {
+      "id": "skill:redis",
+      "type": "skill",
+      "nombre": "redis"
+    },
+    "skill:ai coding agents": {
+      "id": "skill:ai coding agents",
+      "type": "skill",
+      "nombre": "ai coding agents"
+    },
+    "skill:cloud-hosted infrastructure": {
+      "id": "skill:cloud-hosted infrastructure",
+      "type": "skill",
+      "nombre": "cloud-hosted infrastructure"
+    },
+    "brecha:finops-optimizacion-de-costos-no-es-el": {
+      "id": "brecha:finops-optimizacion-de-costos-no-es-el",
+      "type": "brecha",
+      "descripcion": "FinOps/Optimización de Costos (no es el foco principal)"
+    },
+    "brecha:wazuh-siem": {
+      "id": "brecha:wazuh-siem",
+      "type": "brecha",
+      "descripcion": "Wazuh SIEM"
+    },
+    "brecha:terraform-no-explicitamente-mencionado": {
+      "id": "brecha:terraform-no-explicitamente-mencionado",
+      "type": "brecha",
+      "descripcion": "Terraform (no explícitamente mencionado)"
+    },
+    "oferta:2026-11-23--airtm-infrastructure-engineer": {
+      "id": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--airtm-infrastructure-engineer",
+      "empresa": "Airtm",
+      "cargo": "Infrastructure Engineer",
+      "estado": "evaluada",
+      "prioridad": "stretch",
+      "match_score": 69,
+      "angulo": "devsecops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://jobicy.com/jobs/153737-infrastructure-engineer-4"
+    },
+    "empresa:airtm": {
+      "id": "empresa:airtm",
+      "type": "empresa",
+      "nombre": "Airtm"
+    },
+    "skill:kubernetes (eks)": {
+      "id": "skill:kubernetes (eks)",
+      "type": "skill",
+      "nombre": "kubernetes (eks)"
+    },
+    "skill:ai/llm workloads": {
+      "id": "skill:ai/llm workloads",
+      "type": "skill",
+      "nombre": "ai/llm workloads"
+    },
+    "brecha:4-anos-de-experiencia-felipe-tiene-1-3": {
+      "id": "brecha:4-anos-de-experiencia-felipe-tiene-1-3",
+      "type": "brecha",
+      "descripcion": "4+ años de experiencia (Felipe tiene 1-3 años relevante)"
+    },
+    "brecha:golang-nice-to-have": {
+      "id": "brecha:golang-nice-to-have",
+      "type": "brecha",
+      "descripcion": "Golang (nice to have)"
+    },
+    "brecha:langchain-llamaindex-crewai": {
+      "id": "brecha:langchain-llamaindex-crewai",
+      "type": "brecha",
+      "descripcion": "LangChain, LlamaIndex, CrewAI"
+    },
+    "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "AI Trainer (Life Sciences) (AI Evaluator / RLHF)",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 90,
+      "angulo": "ai-evaluator",
+      "salario": "$60 - $120 USD/hr",
+      "url": "https://jobs.micro1.ai/post/897f0ed9-1fec-447a-a48a-7d188823b207"
+    },
+    "skill:mathematics": {
+      "id": "skill:mathematics",
+      "type": "skill",
+      "nombre": "mathematics"
+    },
+    "skill:ecology": {
+      "id": "skill:ecology",
+      "type": "skill",
+      "nombre": "ecology"
+    },
+    "skill:statistics": {
+      "id": "skill:statistics",
+      "type": "skill",
+      "nombre": "statistics"
+    },
+    "skill:programming skills": {
+      "id": "skill:programming skills",
+      "type": "skill",
+      "nombre": "programming skills"
+    },
+    "brecha:conocimiento-especifico-en-life-sciences": {
+      "id": "brecha:conocimiento-especifico-en-life-sciences",
+      "type": "brecha",
+      "descripcion": "Conocimiento específico en Life Sciences (Biology, Ecology, Materials Sciences, Earth, Climate and Oceans)"
+    },
+    "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract": {
+      "id": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "empresa": "Empresa GetOnBoard",
+      "cargo": "AI Automation Engineer — Contract",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 85,
+      "angulo": "ai-automation",
+      "salario": "$50–75 per hour (USD)",
+      "url": "https://www.getonbrd.com/jobs/ai-automation-engineer-contract-blupax-pharmaceuticals-remote"
+    },
+    "skill:agent systems": {
+      "id": "skill:agent systems",
+      "type": "skill",
+      "nombre": "agent systems"
+    },
+    "skill:automation": {
+      "id": "skill:automation",
+      "type": "skill",
+      "nombre": "automation"
+    },
+    "skill:browser automation": {
+      "id": "skill:browser automation",
+      "type": "skill",
+      "nombre": "browser automation"
+    },
+    "skill:erp data": {
+      "id": "skill:erp data",
+      "type": "skill",
+      "nombre": "erp data"
+    },
+    "skill:guardrails": {
+      "id": "skill:guardrails",
+      "type": "skill",
+      "nombre": "guardrails"
+    },
+    "brecha:foco-principal-en-finops-no-es-el-core-d": {
+      "id": "brecha:foco-principal-en-finops-no-es-el-core-d",
+      "type": "brecha",
+      "descripcion": "Foco principal en FinOps no es el core del rol"
+    },
+    "brecha:n8n-no-es-el-stack-principal-de-la-ofert": {
+      "id": "brecha:n8n-no-es-el-stack-principal-de-la-ofert",
+      "type": "brecha",
+      "descripcion": "n8n no es el stack principal de la oferta"
+    },
+    "brecha:no-se-menciona-aws-explicitamente-como-p": {
+      "id": "brecha:no-se-menciona-aws-explicitamente-como-p",
+      "type": "brecha",
+      "descripcion": "No se menciona AWS explícitamente como plataforma principal"
+    },
+    "oferta:2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "AI Trainer (Physical Sciences) (AI Evaluator / RLHF)",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 90,
+      "angulo": "ai-evaluator",
+      "salario": "$60 - $120 USD/hr",
+      "url": "https://jobs.micro1.ai/post/7d277cc0-9dff-4c17-b08e-2ae37a72c9c8"
+    },
+    "skill:physics": {
+      "id": "skill:physics",
+      "type": "skill",
+      "nombre": "physics"
+    },
+    "brecha:felipe-no-tiene-experiencia-directa-en": {
+      "id": "brecha:felipe-no-tiene-experiencia-directa-en",
+      "type": "brecha",
+      "descripcion": "Felipe no tiene experiencia directa en 'Physical Sciences' como requisito principal, aunque su formación en ingeniería le da una base."
+    },
+    "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "Software Engineer - Backend (AI Evaluator / RLHF)",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 93,
+      "angulo": "ai-evaluator",
+      "salario": "$50 - $100 USD/hr",
+      "url": "https://jobs.micro1.ai/post/e5a0105a-1535-4ea8-97ff-d6ff43441e42"
+    },
+    "skill:java": {
+      "id": "skill:java",
+      "type": "skill",
+      "nombre": "java"
+    },
+    "skill:rust": {
+      "id": "skill:rust",
+      "type": "skill",
+      "nombre": "rust"
+    },
+    "skill:algorithms": {
+      "id": "skill:algorithms",
+      "type": "skill",
+      "nombre": "algorithms"
+    },
+    "skill:c++": {
+      "id": "skill:c++",
+      "type": "skill",
+      "nombre": "c++"
+    },
+    "skill:typescript": {
+      "id": "skill:typescript",
+      "type": "skill",
+      "nombre": "typescript"
+    },
+    "brecha:c": {
+      "id": "brecha:c",
+      "type": "brecha",
+      "descripcion": "C++"
+    },
+    "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "GPU Programming Software Engineer (AI Evaluator / RLHF)",
+      "estado": "evaluada",
+      "prioridad": "media",
+      "match_score": 75,
+      "angulo": "ai-evaluator",
+      "salario": "$50 - $120 USD/hr",
+      "url": "https://jobs.micro1.ai/post/32f53086-51ef-4e17-8865-0b8f0bf8a6fa"
+    },
+    "skill:gpu programming": {
+      "id": "skill:gpu programming",
+      "type": "skill",
+      "nombre": "gpu programming"
+    },
+    "skill:cuda": {
+      "id": "skill:cuda",
+      "type": "skill",
+      "nombre": "cuda"
+    },
+    "skill:webgpu": {
+      "id": "skill:webgpu",
+      "type": "skill",
+      "nombre": "webgpu"
+    },
+    "skill:glsl": {
+      "id": "skill:glsl",
+      "type": "skill",
+      "nombre": "glsl"
+    },
+    "brecha:cuda": {
+      "id": "brecha:cuda",
+      "type": "brecha",
+      "descripcion": "CUDA"
+    },
+    "brecha:webgpu": {
+      "id": "brecha:webgpu",
+      "type": "brecha",
+      "descripcion": "WebGPU"
+    },
+    "brecha:glsl": {
+      "id": "brecha:glsl",
+      "type": "brecha",
+      "descripcion": "GLSL"
+    },
+    "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "AI Trainer (Engineering Sciences) (AI Evaluator / RLHF)",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 90,
+      "angulo": "ai-evaluator",
+      "salario": "$60 - $120 USD/hr",
+      "url": "https://jobs.micro1.ai/post/0e0727e3-482b-4c4a-a26e-ef8ade369688"
+    },
+    "brecha:hardware": {
+      "id": "brecha:hardware",
+      "type": "brecha",
+      "descripcion": "Hardware"
+    },
+    "brecha:aerodynamics": {
+      "id": "brecha:aerodynamics",
+      "type": "brecha",
+      "descripcion": "Aerodynamics"
+    },
+    "brecha:mechanical-engineering": {
+      "id": "brecha:mechanical-engineering",
+      "type": "brecha",
+      "descripcion": "Mechanical Engineering"
+    },
+    "brecha:electrical-engineering": {
+      "id": "brecha:electrical-engineering",
+      "type": "brecha",
+      "descripcion": "Electrical Engineering"
+    },
+    "oferta:2026-11-23--micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "AI Trainer (ML Engineering) (AI Evaluator / RLHF)",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 93,
+      "angulo": "ai-evaluator",
+      "salario": "$60 - $120 USD/hr",
+      "url": "https://jobs.micro1.ai/post/1f738cfe-c245-4f5c-991e-eb3bedc55705"
+    },
+    "skill:ml engineering": {
+      "id": "skill:ml engineering",
+      "type": "skill",
+      "nombre": "ml engineering"
+    },
+    "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "Software Engineer (AI Evaluator / RLHF)",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 90,
+      "angulo": "ai-evaluator",
+      "salario": "$50 - $100 USD/hr",
+      "url": "https://jobs.micro1.ai/post/14f2ea89-1bc3-4cdb-b43a-d26a8d755c00"
+    },
+    "brecha:experiencia-limitada-en-rust": {
+      "id": "brecha:experiencia-limitada-en-rust",
+      "type": "brecha",
+      "descripcion": "Experiencia limitada en Rust"
+    },
+    "brecha:experiencia-limitada-en-java": {
+      "id": "brecha:experiencia-limitada-en-java",
+      "type": "brecha",
+      "descripcion": "Experiencia limitada en Java"
+    },
+    "brecha:experiencia-limitada-en-c": {
+      "id": "brecha:experiencia-limitada-en-c",
+      "type": "brecha",
+      "descripcion": "Experiencia limitada en C++"
+    },
+    "brecha:experiencia-limitada-en-typescript": {
+      "id": "brecha:experiencia-limitada-en-typescript",
+      "type": "brecha",
+      "descripcion": "Experiencia limitada en Typescript"
+    },
+    "oferta:2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "Visual Content Evaluator (AI Evaluator / RLHF)",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 85,
+      "angulo": "ai-evaluator",
+      "salario": "$21 - $45 USD/hr",
+      "url": "https://jobs.micro1.ai/post/e4103061-f0e7-49a2-8fb2-e1a81e762cd0"
+    },
+    "skill:visual content": {
+      "id": "skill:visual content",
+      "type": "skill",
+      "nombre": "visual content"
+    },
+    "skill:image evaluation": {
+      "id": "skill:image evaluation",
+      "type": "skill",
+      "nombre": "image evaluation"
+    },
+    "skill:constructive feedback": {
+      "id": "skill:constructive feedback",
+      "type": "skill",
+      "nombre": "constructive feedback"
+    },
+    "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws": {
+      "id": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "empresa": "Empresa GetOnBoard",
+      "cargo": "Ingeniero Cloud AWS",
+      "estado": "evaluada",
+      "prioridad": "stretch",
+      "match_score": 65,
+      "angulo": "finops",
+      "salario": "Sueldo por confirmar",
+      "url": "https://www.getonbrd.com/jobs/ingeniero-cloud-aws-promarketing-remote-274d"
+    },
+    "skill:python lambda": {
+      "id": "skill:python lambda",
+      "type": "skill",
+      "nombre": "python lambda"
+    },
+    "skill:seguridad en la nube": {
+      "id": "skill:seguridad en la nube",
+      "type": "skill",
+      "nombre": "seguridad en la nube"
+    },
+    "skill:alta disponibilidad": {
+      "id": "skill:alta disponibilidad",
+      "type": "skill",
+      "nombre": "alta disponibilidad"
+    },
+    "skill:vpc": {
+      "id": "skill:vpc",
+      "type": "skill",
+      "nombre": "vpc"
+    },
+    "brecha:experiencia-minima-de-3-anos-felipe-tie": {
+      "id": "brecha:experiencia-minima-de-3-anos-felipe-tie",
+      "type": "brecha",
+      "descripcion": "Experiencia mínima de 3 años (Felipe tiene ~2 años relevante)"
+    },
+    "oferta:2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "AI Trainer (Mathematics & Statistics) (AI Evaluator / RLHF)",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 90,
+      "angulo": "ai-evaluator",
+      "salario": "$60 - $120 USD/hr",
+      "url": "https://jobs.micro1.ai/post/36e76ca9-8c78-4508-ad3a-817e9a12dfea"
+    },
+    "skill:mathematics & statistics": {
+      "id": "skill:mathematics & statistics",
+      "type": "skill",
+      "nombre": "mathematics & statistics"
+    },
+    "brecha:falta-de-experiencia-directa-en-evaluaci": {
+      "id": "brecha:falta-de-experiencia-directa-en-evaluaci",
+      "type": "brecha",
+      "descripcion": "Falta de experiencia directa en evaluación de modelos de matemáticas y estadística"
+    },
+    "oferta:2026-11-23--swapcard-security-engineer-secops-cloud": {
+      "id": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--swapcard-security-engineer-secops-cloud",
+      "empresa": "Swapcard",
+      "cargo": "Security Engineer - SecOps & Cloud",
+      "estado": "evaluada",
+      "prioridad": "stretch",
+      "match_score": 70,
+      "angulo": "secops-siem",
+      "salario": "Sueldo por confirmar",
+      "url": "https://himalayas.app/companies/swapcard/jobs/security-engineer-secops-cloud?utm_source=api"
+    },
+    "empresa:swapcard": {
+      "id": "empresa:swapcard",
+      "type": "empresa",
+      "nombre": "Swapcard"
+    },
+    "skill:edr": {
+      "id": "skill:edr",
+      "type": "skill",
+      "nombre": "edr"
+    },
+    "skill:vulnerability management": {
+      "id": "skill:vulnerability management",
+      "type": "skill",
+      "nombre": "vulnerability management"
+    },
+    "skill:waf": {
+      "id": "skill:waf",
+      "type": "skill",
+      "nombre": "waf"
+    },
+    "skill:incident investigation": {
+      "id": "skill:incident investigation",
+      "type": "skill",
+      "nombre": "incident investigation"
+    },
+    "brecha:experiencia-en-finops-optimizacion-de-co": {
+      "id": "brecha:experiencia-en-finops-optimizacion-de-co",
+      "type": "brecha",
+      "descripcion": "Experiencia en FinOps/Optimización de Costos no es el foco principal"
+    },
+    "brecha:3-anos-de-experiencia-requeridos-felip": {
+      "id": "brecha:3-anos-de-experiencia-requeridos-felip",
+      "type": "brecha",
+      "descripcion": "3+ años de experiencia requeridos (Felipe tiene ~2 años relevantes)"
+    },
+    "brecha:familiaridad-con-edr-mdm-dlp-felipe-t": {
+      "id": "brecha:familiaridad-con-edr-mdm-dlp-felipe-t",
+      "type": "brecha",
+      "descripcion": "Familiaridad con EDR, MDM, DLP (Felipe tiene Bitdefender XDR, Action1, Fleet, pfSense, Wazuh SIEM)"
+    },
+    "brecha:conocimiento-de-container-security-kube": {
+      "id": "brecha:conocimiento-de-container-security-kube",
+      "type": "brecha",
+      "descripcion": "Conocimiento de container security (Kubernetes, Helm) es bonus, Felipe no tiene experiencia directa con Helm"
+    },
+    "oferta:2026-11-23--micro1-machine-learning-researcher-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-machine-learning-researcher-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-machine-learning-researcher-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "Machine Learning Researcher (AI Evaluator / RLHF)",
+      "estado": "descartada",
+      "prioridad": "descartada",
+      "match_score": 95,
+      "angulo": "ai-evaluator",
+      "salario": "$60 - $120 USD/hr",
+      "url": "https://jobs.micro1.ai/post/8dd58c0e-78c8-44b4-a8e3-0bfbfc1f765f"
+    },
+    "oferta:2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "Competitive Data Scientist (Kaggle) (AI Evaluator / RLHF)",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 93,
+      "angulo": "ai-evaluator",
+      "salario": "$60 - $120 USD/hr",
+      "url": "https://jobs.micro1.ai/post/ef804d87-812e-4f58-ab40-768af005ae11"
+    },
+    "skill:data science": {
+      "id": "skill:data science",
+      "type": "skill",
+      "nombre": "data science"
+    },
+    "skill:coding": {
+      "id": "skill:coding",
+      "type": "skill",
+      "nombre": "coding"
+    },
+    "brecha:experiencia-directa-en-ml-engineering-o": {
+      "id": "brecha:experiencia-directa-en-ml-engineering-o",
+      "type": "brecha",
+      "descripcion": "Experiencia directa en ML Engineering o Data Science competitivo (Kaggle)"
+    },
+    "oferta:2026-11-23--micro1-applied-scientists-machine-learning-ai-evaluator-rlhf": {
+      "id": "oferta:2026-11-23--micro1-applied-scientists-machine-learning-ai-evaluator-rlhf",
+      "type": "oferta",
+      "id_oferta": "2026-11-23--micro1-applied-scientists-machine-learning-ai-evaluator-rlhf",
+      "empresa": "micro1",
+      "cargo": "Applied Scientists — Machine Learning (AI Evaluator / RLHF)",
+      "estado": "cv_generado",
+      "prioridad": "alta",
+      "match_score": 90,
+      "angulo": "ai-evaluator",
+      "salario": "$60 - $120 USD/hr",
+      "url": "https://jobs.micro1.ai/post/f65f4c3c-34b6-48bd-96bd-5f274f7dcd09"
+    },
     "oferta:2026-11-22--lifted-an-upwork-company-133408-senior-finops-analyst": {
       "id": "oferta:2026-11-22--lifted-an-upwork-company-133408-senior-finops-analyst",
       "type": "oferta",
       "id_oferta": "2026-11-22--lifted-an-upwork-company-133408-senior-finops-analyst",
       "empresa": "Lifted (an Upwork Company)",
       "cargo": "#133408 - Senior FinOps Analyst",
-      "estado": "cv_generado",
-      "prioridad": "stretch",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 70,
-      "angulo": "finops",
+      "angulo": "devsecops",
       "salario": "Sueldo por confirmar",
       "url": "https://himalayas.app/companies/lifted-an-upwork-company/jobs/133408-senior-finops-analyst?utm_source=api"
     },
@@ -1836,11 +2480,6 @@
       "type": "skill",
       "nombre": "nestjs"
     },
-    "skill:typescript": {
-      "id": "skill:typescript",
-      "type": "skill",
-      "nombre": "typescript"
-    },
     "skill:node.js": {
       "id": "skill:node.js",
       "type": "skill",
@@ -1975,11 +2614,6 @@
       "type": "empresa",
       "nombre": "ZoomInfo"
     },
-    "skill:automation": {
-      "id": "skill:automation",
-      "type": "skill",
-      "nombre": "automation"
-    },
     "skill:ai cost tracking": {
       "id": "skill:ai cost tracking",
       "type": "skill",
@@ -2044,8 +2678,8 @@
       "id_oferta": "2026-11-22--lifted-an-upwork-company-senior-finops-analyst",
       "empresa": "Lifted (an Upwork Company)",
       "cargo": "Senior FinOps Analyst",
-      "estado": "cv_generado",
-      "prioridad": "stretch",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 72,
       "angulo": "finops",
       "salario": "Sueldo por confirmar",
@@ -2067,8 +2701,8 @@
       "id_oferta": "2026-11-20--caylent-senior-security-engineer",
       "empresa": "Caylent",
       "cargo": "Senior Security Engineer",
-      "estado": "cv_generado",
-      "prioridad": "stretch",
+      "estado": "descartada",
+      "prioridad": "descartada",
       "match_score": 75,
       "angulo": "finops",
       "salario": "Sueldo por confirmar",
@@ -3459,11 +4093,6 @@
       "id": "skill:aws cdk",
       "type": "skill",
       "nombre": "aws cdk"
-    },
-    "skill:vulnerability management": {
-      "id": "skill:vulnerability management",
-      "type": "skill",
-      "nombre": "vulnerability management"
     },
     "brecha:restringido-a-contratistas-us-1099-no-a": {
       "id": "brecha:restringido-a-contratistas-us-1099-no-a",
@@ -6935,6 +7564,12 @@
       "weight": 1.0
     },
     {
+      "from": "perfil:felipe-vergara-penaloza",
+      "to": "oferta:2026-11-21--turing-llm-trainer-rlhf-prompt-python-evaluator",
+      "rel": "POSTULO_A",
+      "weight": 3.0
+    },
+    {
       "from": "oferta:2026-11-21--micro1-ai-jailbreak-prompt-injection-security-expert-ai-eval",
       "to": "empresa:micro1",
       "rel": "PERTENECE_A",
@@ -7119,6 +7754,12 @@
       "to": "skill:cloud / cybersecurity",
       "rel": "REQUIERE_SKILL",
       "weight": 1.0
+    },
+    {
+      "from": "perfil:felipe-vergara-penaloza",
+      "to": "oferta:2026-11-21--micro1-ai-trainer-bilingual-technical-evaluator",
+      "rel": "POSTULO_A",
+      "weight": 3.0
     },
     {
       "from": "oferta:2026-11-21--truelogic-devops-security-engineer-entertainment",
@@ -7311,6 +7952,12 @@
       "to": "brecha:los-proyectos-de-100-h-suelen-exigir-d",
       "rel": "TIENE_BRECHA",
       "weight": 1.0
+    },
+    {
+      "from": "perfil:felipe-vergara-penaloza",
+      "to": "oferta:2026-11-21--mercor-devops-platform-engineer-ai-evaluator",
+      "rel": "POSTULO_A",
+      "weight": 3.0
     },
     {
       "from": "oferta:2026-11-21--outlier-ai-trainer-bilingual-spanish-coding-latam",
@@ -7739,6 +8386,12 @@
       "weight": 1.0
     },
     {
+      "from": "perfil:felipe-vergara-penaloza",
+      "to": "oferta:2026-11-21--mercor-ai-evaluation-rubric-auditor-chl",
+      "rel": "POSTULO_A",
+      "weight": 3.0
+    },
+    {
       "from": "oferta:2026-11-21--caylent-senior-security-engineer",
       "to": "empresa:caylent",
       "rel": "PERTENECE_A",
@@ -8101,6 +8754,1218 @@
     {
       "from": "oferta:2026-11-21--micro1-junior-machine-learning-engineer-ai-evaluator-rlhf",
       "to": "skill:rubric grading",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "skill:python3",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "skill:ai training",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "skill:prompt & response evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "skill:rlhf rubric grading",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "skill:bug fixing",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "skill:feature implementation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "skill:codebase refactoring",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "skill:performance optimization",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "brecha:java",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "brecha:rust",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "brecha:algorithms",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "brecha:basics-c",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-open-source-contributions-ai-evalua",
+      "to": "brecha:typescript",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "empresa:empresa-getonboard",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "skill:linux",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "skill:docker",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "skill:git",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "skill:ci/cd",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "skill:postgresql",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "skill:redis",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "skill:bash",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "skill:python",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "skill:ai coding agents",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "skill:cloud-hosted infrastructure",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "brecha:finops-optimizacion-de-costos-no-es-el",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "brecha:wazuh-siem",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer",
+      "to": "brecha:terraform-no-explicitamente-mencionado",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "empresa:airtm",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "skill:terraform",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "skill:kubernetes (eks)",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "skill:ci/cd",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "skill:python",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "skill:bash",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "skill:ai/llm workloads",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "skill:finops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "brecha:4-anos-de-experiencia-felipe-tiene-1-3",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "brecha:typescript",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "brecha:golang-nice-to-have",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--airtm-infrastructure-engineer",
+      "to": "brecha:langchain-llamaindex-crewai",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "to": "skill:ai trainer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "to": "skill:ai evaluator",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "to": "skill:rlhf",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "to": "skill:prompt & response evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "to": "skill:biology",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "to": "skill:mathematics",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "to": "skill:ecology",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "to": "skill:statistics",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "to": "skill:programming skills",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-life-sciences-ai-evaluator-rlhf",
+      "to": "brecha:conocimiento-especifico-en-life-sciences",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "empresa:empresa-getonboard",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "skill:python",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "skill:agent systems",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "skill:automation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "skill:sql",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "skill:ci/cd",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "skill:browser automation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "skill:erp data",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "skill:guardrails",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "brecha:foco-principal-en-finops-no-es-el-core-d",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "brecha:n8n-no-es-el-stack-principal-de-la-ofert",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ai-automation-engineer-contract",
+      "to": "brecha:no-se-menciona-aws-explicitamente-como-p",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf",
+      "to": "skill:ai trainer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf",
+      "to": "skill:ai evaluator",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf",
+      "to": "skill:rlhf",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf",
+      "to": "skill:prompt & response evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf",
+      "to": "skill:physics",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf",
+      "to": "skill:programming skills",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf",
+      "to": "brecha:felipe-no-tiene-experiencia-directa-en",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "skill:python3",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "skill:java",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "skill:rust",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "skill:algorithms",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "skill:c++",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "skill:typescript",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "skill:bug fixing",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "skill:feature implementation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "skill:ai training",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "skill:prompt & response evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "skill:rlhf rubric grading",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "brecha:java",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "brecha:rust",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "brecha:c",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-backend-ai-evaluator-rlhf",
+      "to": "brecha:typescript",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:ai evaluator",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:rlhf",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:gpu programming",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:cuda",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:webgpu",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:glsl",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:c++",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:ai training",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "brecha:cuda",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "brecha:webgpu",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "brecha:glsl",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-gpu-programming-software-engineer-ai-evaluator-rlhf",
+      "to": "brecha:c",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "to": "skill:ai trainer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "to": "skill:ai evaluator",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "to": "skill:rlhf",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "to": "skill:prompt evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "to": "skill:response evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "to": "skill:programming skills",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "to": "brecha:hardware",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "to": "brecha:aerodynamics",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "to": "brecha:mechanical-engineering",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf",
+      "to": "brecha:electrical-engineering",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf",
+      "to": "skill:ai trainer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf",
+      "to": "skill:ml engineering",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf",
+      "to": "skill:ai training",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf",
+      "to": "skill:prompt & response evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf",
+      "to": "skill:rlhf rubric grading",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf",
+      "to": "skill:programming skills",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:python3",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:java",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:rust",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:algorithms",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:c++",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:typescript",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:ai training",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:prompt & response evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "skill:rlhf rubric grading",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "brecha:experiencia-limitada-en-rust",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "brecha:experiencia-limitada-en-java",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "brecha:experiencia-limitada-en-c",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-software-engineer-ai-evaluator-rlhf",
+      "to": "brecha:experiencia-limitada-en-typescript",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf",
+      "to": "skill:ai evaluator",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf",
+      "to": "skill:rlhf",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf",
+      "to": "skill:visual content",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf",
+      "to": "skill:image evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf",
+      "to": "skill:prompt evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf",
+      "to": "skill:constructive feedback",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf",
+      "to": "skill:ai training",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf",
+      "to": "skill:rubric grading",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "empresa:empresa-getonboard",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "skill:aws",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "skill:finops",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "skill:terraform",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "skill:python lambda",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "skill:cloudwatch",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "skill:seguridad en la nube",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "skill:alta disponibilidad",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "skill:vpc",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "skill:iam",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "skill:automatización",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--empresa-getonboard-ingeniero-cloud-aws",
+      "to": "brecha:experiencia-minima-de-3-anos-felipe-tie",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf",
+      "to": "skill:ai trainer",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf",
+      "to": "skill:mathematics & statistics",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf",
+      "to": "skill:ai training",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf",
+      "to": "skill:programming skills",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf",
+      "to": "skill:prompt & response evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf",
+      "to": "skill:rlhf",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf",
+      "to": "skill:rubric grading",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf",
+      "to": "brecha:falta-de-experiencia-directa-en-evaluaci",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "empresa:swapcard",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "skill:aws security",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "skill:iam",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "skill:guardduty",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "skill:cloudtrail",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "skill:edr",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "skill:vulnerability management",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "skill:waf",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "skill:incident investigation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "skill:terraform",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "skill:kubernetes",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "brecha:experiencia-en-finops-optimizacion-de-co",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "brecha:3-anos-de-experiencia-requeridos-felip",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "brecha:familiaridad-con-edr-mdm-dlp-felipe-t",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--swapcard-security-engineer-secops-cloud",
+      "to": "brecha:conocimiento-de-container-security-kube",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-machine-learning-researcher-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-machine-learning-researcher-ai-evaluator-rlhf",
+      "to": "skill:machine learning",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-machine-learning-researcher-ai-evaluator-rlhf",
+      "to": "skill:ai training",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-machine-learning-researcher-ai-evaluator-rlhf",
+      "to": "skill:prompt evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-machine-learning-researcher-ai-evaluator-rlhf",
+      "to": "skill:response evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-machine-learning-researcher-ai-evaluator-rlhf",
+      "to": "skill:rlhf",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-machine-learning-researcher-ai-evaluator-rlhf",
+      "to": "skill:rubric grading",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf",
+      "to": "skill:ai evaluator",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf",
+      "to": "skill:rlhf",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf",
+      "to": "skill:prompt & response evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf",
+      "to": "skill:ml engineering",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf",
+      "to": "skill:data science",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf",
+      "to": "skill:mathematics",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf",
+      "to": "skill:coding",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf",
+      "to": "brecha:experiencia-directa-en-ml-engineering-o",
+      "rel": "TIENE_BRECHA",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-applied-scientists-machine-learning-ai-evaluator-rlhf",
+      "to": "empresa:micro1",
+      "rel": "PERTENECE_A",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-applied-scientists-machine-learning-ai-evaluator-rlhf",
+      "to": "skill:ai evaluator",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-applied-scientists-machine-learning-ai-evaluator-rlhf",
+      "to": "skill:rlhf",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-applied-scientists-machine-learning-ai-evaluator-rlhf",
+      "to": "skill:machine learning",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-applied-scientists-machine-learning-ai-evaluator-rlhf",
+      "to": "skill:prompt evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-applied-scientists-machine-learning-ai-evaluator-rlhf",
+      "to": "skill:response evaluation",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-applied-scientists-machine-learning-ai-evaluator-rlhf",
+      "to": "skill:rubric grading",
+      "rel": "REQUIERE_SKILL",
+      "weight": 1.0
+    },
+    {
+      "from": "oferta:2026-11-23--micro1-applied-scientists-machine-learning-ai-evaluator-rlhf",
+      "to": "skill:ai training",
       "rel": "REQUIERE_SKILL",
       "weight": 1.0
     },

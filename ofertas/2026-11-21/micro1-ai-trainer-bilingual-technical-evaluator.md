@@ -12,7 +12,7 @@ idioma: Inglés (C1) y Español Nativo
 salario: $40 - $70 USD/hora ($40-$70/h en Prompt & Response Evaluator · $16-$45/h en Spanish Language Expert LATAM)
 match_score: 88
 prioridad: alta
-estado: cv_generado
+estado: postulado
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-micro1-ai-trainer-bilingual-technical-evaluator-en.md
 motivo_descarte: null
@@ -27,8 +27,8 @@ keywords:
 - Cloud / Cybersecurity
 brechas: []
 notas: Usa una entrevista inicial de ~15-20 min con su reclutadora de IA ("Zara") en inglés sobre tu CV, y luego te asigna a proyectos de evaluación de prompts o código.
-fecha_postulacion: null
-actualizado: '2026-11-21'
+fecha_postulacion: '2026-11-23'
+actualizado: '2026-11-23'
 material: postulaciones/material/2026-11-21--micro1-ai-trainer-bilingual-technical-evaluator.md
 ---
 

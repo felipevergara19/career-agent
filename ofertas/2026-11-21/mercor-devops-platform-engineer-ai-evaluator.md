@@ -12,7 +12,7 @@ idioma: Inglés (C1)
 salario: $50 - $90+ USD/hora (Rango publicado hasta $70-$150/h según seniority)
 match_score: 76
 prioridad: media
-estado: cv_generado
+estado: postulado
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-mercor-devops-platform-engineer-ai-evaluator-en.md
 motivo_descarte: null
@@ -29,8 +29,8 @@ keywords:
 brechas:
 - Los proyectos de $100+/h suelen exigir debugging complejo de Kubernetes/CI-CD Senior, pero hay sub-proyectos de AWS/Linux/Bash/Docker donde sí calzas.
 notas: 'Nivel 2 (Track Técnico): vale la pena dejar el perfil creado porque evalúa escenarios reales de AWS, Linux, Docker y Terraform/Ansible.'
-fecha_postulacion: null
-actualizado: '2026-11-22'
+fecha_postulacion: '2026-11-23'
+actualizado: '2026-11-23'
 material: postulaciones/material/2026-11-21--mercor-devops-platform-engineer-ai-evaluator.md
 ---
 

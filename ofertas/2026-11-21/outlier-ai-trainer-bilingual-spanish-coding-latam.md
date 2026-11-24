@@ -11,11 +11,11 @@ modalidad: 100% Remoto (Chile / LatAm — Asíncrono por horas)
 idioma: Bilingüe Español (Chile) / Inglés C1
 salario: $15 - $35 USD/hora ($12-$18/h en Español/Prompts · $25-$35/h en Coding LatAm, pago semanal martes)
 match_score: 86
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-outlier-ai-trainer-bilingual-spanish-coding-latam-en.md
-motivo_descarte: null
+motivo_descarte: Oferta cerrada, expirada o enlace roto
 keywords:
 - AI Trainer
 - RLHF
@@ -28,7 +28,7 @@ keywords:
 brechas: []
 notas: La plataforma con más volumen de tareas en Chile/LatAm. Ideal para combinar con DataAnnotation y Mercor y nunca quedarse sin cola.
 fecha_postulacion: null
-actualizado: '2026-11-21'
+actualizado: '2026-11-23'
 material: postulaciones/material/2026-11-21--outlier-ai-trainer-bilingual-spanish-coding-latam.md
 ---
 

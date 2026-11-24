@@ -12,7 +12,7 @@ idioma: Inglés (C1)
 salario: $60 - $85 USD/hora (11 cupos activos hoy en API oficial)
 match_score: 91
 prioridad: alta
-estado: cv_generado
+estado: postulado
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-mercor-ai-evaluation-rubric-auditor-chl-en.md
 motivo_descarte: null
@@ -25,8 +25,8 @@ keywords:
 - English C1
 brechas: []
 notas: 'Paga $60-$85 USD/h SIN exigir programación difícil: se trata de auditar prompts y rúbricas de agentes de IA en tareas cotidianas (shopping/delivery) para ver si la rúbrica califica justo lo que pidió el prompt. Incluye explícitamente a Chile (CHL) y quedan 11 cupos abiertos.'
-fecha_postulacion: null
-actualizado: '2026-11-21'
+fecha_postulacion: '2026-11-23'
+actualizado: '2026-11-23'
 material: postulaciones/material/2026-11-21--mercor-ai-evaluation-rubric-auditor-chl.md
 ---
 

@@ -11,11 +11,11 @@ modalidad: 100% Remoto Global (Asíncrono por horas desde Chile)
 idioma: Bilingüe Español Nativo / Inglés C1
 salario: $35 - $50 USD/hora (Freelance por horas, pago semanal vía Wise/Stripe)
 match_score: 92
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-mercor-language-audio-expert-ai-evaluator-en.md
-motivo_descarte: null
+motivo_descarte: Sueldo bajo o condiciones no convenientes
 keywords:
 - AI Evaluator
 - RLHF
@@ -27,7 +27,7 @@ keywords:
 brechas: []
 notas: 'Nivel 1 ideal para empezar en AI Evaluation: compara prompts/respuestas y evalúa rúbricas bilingües sin exigir debugging de código complejo ($35-$50 USD/h).'
 fecha_postulacion: null
-actualizado: '2026-11-21'
+actualizado: '2026-11-23'
 material: postulaciones/material/2026-11-21--mercor-language-audio-expert-ai-evaluator.md
 ---
 

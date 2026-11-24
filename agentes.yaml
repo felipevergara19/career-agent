@@ -23,14 +23,14 @@ roles:
       claude: sonnet
       cursor: gpt-5.5-medium
       antigravity: flash         # búsqueda web + evaluación con rúbrica
-      api: openrouter/google/gemini-2.5-flash   # usado por scripts/evaluador_ia.py (clasificación + score)
+      api: agy/gemini-2.5-flash   # usado por scripts/evaluador_ia.py (clasificación + score)
   adaptador-cv:
     herramienta: claude
     modelos:
       claude: sonnet
       cursor: claude-sonnet-5-thinking-high
       antigravity: pro           # redacción ATS estricta sin alucinaciones (solo ofertas prioridad alta)
-      api: openrouter/anthropic/claude-sonnet-4.5  # usado por scripts/ensamblar_cv.py --usar-ia
+      api: agy/gemini-2.5-flash  # usado por scripts/ensamblar_cv.py --usar-ia
   preparador-entrevistas:
     herramienta: claude
     modelos:

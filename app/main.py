@@ -139,6 +139,21 @@ def index():
     return html_path.read_text(encoding="utf-8")
 
 
+@app.get("/favicon.svg", include_in_schema=False)
+def favicon_svg():
+    return FileResponse(STATIC_DIR / "favicon.svg", media_type="image/svg+xml")
+
+
+@app.get("/favicon-32x32.png", include_in_schema=False)
+def favicon_png():
+    return FileResponse(STATIC_DIR / "favicon-32x32.png", media_type="image/png")
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon_ico():
+    return FileResponse(STATIC_DIR / "favicon.ico", media_type="image/x-icon")
+
+
 @app.get("/api/health")
 def health():
     pg_ok = False

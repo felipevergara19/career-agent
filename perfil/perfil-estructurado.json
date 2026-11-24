@@ -394,7 +394,15 @@
       "project manager",
       "staff",
       "principal",
-      "lead"
+      "lead",
+      "life sciences",
+      "physical sciences",
+      "mathematics",
+      "biology",
+      "chemistry",
+      "physics",
+      "clinical",
+      "kaggle"
     ],
     "rubrica": {
       "tecnico": 35,

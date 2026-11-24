@@ -93,6 +93,13 @@ DEFAULT_ROLES_CONFIG = {
         "provider": "",
         "model": "",
     },
+    "asistente-postulacion": {
+        "nombre": "Asistente de Postulación",
+        "tier": "Redacción Verídica · Preguntas Portal",
+        "descripcion": "Responde screening questions de portales basadas estrictamente en el perfil real de Felipe.",
+        "provider": "",
+        "model": "",
+    },
 }
 
 
@@ -435,8 +442,9 @@ Responde ÚNICAMENTE con un objeto JSON válido (sin markdown ni texto extra) co
 REGLAS CRÍTICAS:
 1. Evalúa `elegible_chile_remoto` como TRUE solo si la oferta es compatible con la modalidad deseada ({modalidad_pref}) y el país/regiones del candidato ({pais} / {regiones}). Si exige residencia en otro país o viola la modalidad deseada -> elegible_chile_remoto=false, remoto_chile_20=0, prioridad="descartada", match_score <= 35.
 2. Si `solo_ic` es true y el cargo es Manager, Director, VP, Head of, Scrum Master o Project Manager -> es_ic_tecnico=false, prioridad="descartada", match_score <= 25.
-3. Si viola alguna exclusión dura del candidato ({exclusiones or 'ninguna'}) -> prioridad="descartada", match_score <= 35.
-4. match_score debe ser coherente con la suma del desglose (clamp 0..100).
+3. Si viola alguna exclusión dura del candidato ({exclusiones or 'ninguna'}) -> prioridad="descartada", match_score <= 30, motivo_descarte="Coincide con exclusión no negociable".
+4. MEMORIA DE RECHAZO (AI EVALUATION): Si el rol es de AI Evaluator / AI Trainer pero pertenece a disciplinas científicas/académicas no informáticas (ej: Life Sciences, Physical Sciences, Mathematics, Biology, Chemistry, Physics, Medicine, Kaggle/Pure ML Research), márcala OBLIGATORIAMENTE como prioridad="descartada", match_score <= 30 y motivo_descarte="Disciplina ajena a perfil técnico (no afín a Cloud/DevOps/Software/Traducción)".
+5. match_score debe ser coherente con la suma del desglose (clamp 0..100).
 """
 
 

@@ -789,6 +789,9 @@ def consultar_mercor() -> list[dict]:
                     "canada", "europe", "apac", "india", "japan", "korea", "germany", "france",
                     "brazilian portuguese", "portuguese", "italian", "dutch", "french", "german",
                     "arabic", "hindi", "mandarin", "chinese", "thai", "ukrainian", "vietnamese",
+                    "swahili", "greek", "hebrew", "indonesian", "bangla", "polish", "turkish",
+                    "russian", "romanian", "finnish", "danish", "czech", "swedish", "norwegian",
+                    "hungarian", "korean", "japanese", "tagalog", "filipino", "malay",
                     "spanish (spain)", "spanish (mexico)", "mexican spanish", "spanish (colombia)",
                     "spanish (peru)", "spanish (argentina)", "spanish (venezuela)", "spanish (us)",
                 )
@@ -917,6 +920,9 @@ def consultar_micro1() -> list[dict]:
                     "earth &", "social work", "travel operations", "shopper", "category manager",
                     "retail", "food delivery", "video data entry", "wearing", "cardiolog",
                     "medical", "clinical", "nurse", "radiolog", "neurolog", "pathology",
+                    "life science", "life sciences", "physical science", "physical sciences",
+                    "mathematics", "math", "statistics", "kaggle", "biomedical", "genomics",
+                    "biotech", "neuroscience", "materials science",
                 )
             ):
                 continue
@@ -1154,6 +1160,57 @@ def verificar_disponibilidad_url(job: dict) -> tuple[bool, str]:
         return False, f"Error de conexión ({str(e)[:40]})"
 
 
+def limpiar_url_dedup(url: str) -> str:
+    if not url:
+        return ""
+    try:
+        u = urllib.parse.urlparse(url)
+        return f"{u.netloc.lower()}{u.path.rstrip('/')}"
+    except Exception:
+        return url.strip().lower().rstrip("/")
+
+
+def normalizar_slug(texto: str) -> str:
+    t = (texto or "").lower()
+    return re.sub(r"[^a-z0-9]", "", t)
+
+
+def cargar_indice_existentes() -> tuple[set[str], set[tuple[str, str]]]:
+    """Carga todas las ofertas existentes del repo en memoria para deduplicar
+    por URL limpia y por tupla (empresa, cargo) a 0 tokens y sin subprocesos."""
+    urls = set()
+    tuplas = set()
+    try:
+        import estado
+        ofertas, _ = estado.cargar_ofertas()
+        for o in ofertas:
+            u = str(o.get("url") or "").strip()
+            if u:
+                urls.add(limpiar_url_dedup(u))
+                urls.add(u.lower().rstrip("/"))
+            emp = normalizar_slug(str(o.get("empresa") or ""))
+            car = normalizar_slug(str(o.get("cargo") or ""))
+            if emp and car:
+                tuplas.add((emp, car))
+    except Exception:
+        pass
+    return urls, tuplas
+
+
+def ya_existe_oferta(job: dict, urls_existentes: set[str], tuplas_existentes: set[tuple[str, str]]) -> tuple[bool, str]:
+    url = str(job.get("url") or "").strip()
+    u_clean = limpiar_url_dedup(url)
+    if u_clean in urls_existentes or url.lower().rstrip("/") in urls_existentes:
+        return True, "URL ya registrada"
+
+    emp = normalizar_slug(str(job.get("empresa") or ""))
+    car = normalizar_slug(str(job.get("titulo") or ""))
+    if emp and car and (emp, car) in tuplas_existentes:
+        return True, f"vacante de '{job.get('empresa')}' para '{job.get('titulo')}' ya registrada previamente"
+
+    return False, ""
+
+
 def ya_existe(url: str) -> bool:
     res = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "estado.py"), "existe", url],
@@ -1264,12 +1321,14 @@ def main() -> None:
     hoy = datetime.date.today().strftime("%Y-%m-%d")
     evaluadas = 0
     creadas = 0
+    urls_existentes, tuplas_existentes = cargar_indice_existentes()
 
     for c in coincidencias:
         if args.max_eval and evaluadas >= args.max_eval:
             print(f"ℹ Tope --max-eval ({args.max_eval}) alcanzado en esta corrida.")
             break
-        if ya_existe(c["url"]):
+        existe, motivo_dup = ya_existe_oferta(c, urls_existentes, tuplas_existentes)
+        if existe:
             continue
         ok_vivo, motivo_vivo = verificar_disponibilidad_url(c)
         if not ok_vivo:

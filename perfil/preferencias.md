@@ -52,6 +52,11 @@
   - *En qué consiste:* Revisar scripts en Python/Bash, configuraciones AWS/Docker o respuestas de ciberseguridad generadas por IA, detectar errores y explicar la corrección.
 - **Regla especial de evaluación para este ángulo (`ai-evaluator`):**
   - **NO descartar por no incluir FinOps o AWS:** En este rubro basta con que la vacante sea **100% remota desde Chile/LatAm**, pague en **USD por hora** y pida evaluación de prompts/modelos, bilingüismo **Español–Inglés (C1)**, **Python**, **DevOps/Cloud** o **Cybersecurity/SecOps**.
+  - **Exclusiones estrictas de dominio (Descarte Automático):** Descartar inmediatamente roles de disciplinas académicas o científicas ajenas a informática: *Life Sciences, Physical Sciences, Mathematics & Statistics, Biology, Chemistry, Physics, Medicine/Clinical, Kaggle Grandmaster/Pure Data Science*. Felipe NO es científico de laboratorio ni matemático puro; solo se aceptan tracks de:
+    1. *Linguistic / Bilingual Spanish-English / Instruction Following & Factuality*.
+    2. *Software Engineering / Coding (Python, Bash, SQL, Git)*.
+    3. *Cloud & Infrastructure (AWS, Linux, DevOps)*.
+    4. *Cybersecurity & SecOps (IAM, SIEM, Prompt Injection / Jailbreak)*.
 
 ---
 

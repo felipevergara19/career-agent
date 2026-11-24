@@ -11,11 +11,11 @@ modalidad: 100% Remoto Global (Chile / LatAm)
 idioma: Inglés
 salario: $21 - $45 USD/hr
 match_score: 85
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-visual-content-evaluator-ai-evaluator-rlhf-en.md
-motivo_descarte: null
+motivo_descarte: No calza con mi perfil / stack
 keywords:
 - AI Evaluator
 - RLHF
@@ -38,7 +38,7 @@ resumen_ia: Esta oferta es altamente compatible con el perfil de Felipe como AI 
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: Esta oferta es altamente compatible con el perfil de Felipe como AI Evaluator, cumpliendo con la modalidad 100% remota global y su experiencia bilingüe. El puntaje refleja un buen match en el ángulo de ingreso extra por hora, aunque no es su foco principal de FinOps/DevSecOps.
 fecha_postulacion: null
-actualizado: '2026-11-23'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-23--micro1-visual-content-evaluator-ai-evaluator-rlhf.md
 ---
 

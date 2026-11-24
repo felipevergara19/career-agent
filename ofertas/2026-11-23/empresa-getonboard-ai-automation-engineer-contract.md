@@ -11,11 +11,11 @@ modalidad: 100% Remoto (LatAm)
 idioma: Inglés
 salario: $50–75 per hour (USD)
 match_score: 85
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-automation
 cv: cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-empresa-getonboard-ai-automation-engineer-contract-en.md
-motivo_descarte: null
+motivo_descarte: Exceso de seniority / experiencia requerida
 keywords:
 - Python
 - Agent systems
@@ -42,7 +42,7 @@ resumen_ia: La oferta es un buen match para las habilidades de automatización c
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: La oferta es un buen match para las habilidades de automatización con Python y experiencia en sistemas de agentes, aunque el foco principal no es FinOps. Con un salario competitivo y modalidad remota compatible, es una buena opción para postular.
 fecha_postulacion: null
-actualizado: '2026-11-23'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-23--empresa-getonboard-ai-automation-engineer-contract.md
 ---
 

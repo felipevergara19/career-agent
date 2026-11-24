@@ -3521,7 +3521,7 @@
       "salario": "Sueldo por confirmar",
       "match_score": 88,
       "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "estado": "❌ Rechazada por empresa",
       "cv_usado": "cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-alignerr-by-labelbox-ai-trainer-bilingual-spanish-evaluator-en.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
@@ -3534,7 +3534,7 @@
         "Cloud"
       ],
       "brechas": [],
-      "notas": "Esta oferta es un excelente match para Felipe, ya que cumple con la modalidad 100% remota global y su perfil bilingüe, además de su experiencia en Python, DevOps y Cloud. Aunque no es su foco principal de FinOps, se alinea con su objetivo estratégico de generar ingresos extra como AI Evaluator, aprovechando su doble titulación y experiencia con LLMs."
+      "notas": "Esta oferta es un excelente match para Felipe, ya que cumple con la modalidad 100% remota global y su perfil bilingüe, además de su experiencia en Python, DevOps y Cloud. Aunque no es su foco principal de FinOps, se alinea con su objetivo estratégico de generar ingresos extra como AI Evaluator, aprovechando su doble titulación y experiencia con LLMs.\n[2026-11-24] Rechazada por la empresa"
     },
     {
       "id": "2026-11-21--caylent-senior-security-engineer",
@@ -3548,8 +3548,8 @@
       "idioma": "Inglés",
       "salario": "Sueldo por confirmar",
       "match_score": 73,
-      "prioridad": "⚠️ Stretch",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-caylent-senior-security-engineer-en.html",
       "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
       "keywords": [
@@ -3584,8 +3584,8 @@
       "idioma": "Bilingüe Español Nativo / Inglés C1",
       "salario": "$20 - $40+ USD/hora ($20-$25/h en Prompts Bilingües · $40+/h si agregas Python básico)",
       "match_score": 90,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-dataannotation-bilingual-python-ai-evaluator-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -3681,8 +3681,8 @@
       "idioma": "Español",
       "salario": "Sueldo por confirmar",
       "match_score": 80,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-empresa-getonboard-cloud-engineer-mid-sr-es.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
@@ -3752,7 +3752,7 @@
       "salario": "Sueldo por confirmar",
       "match_score": 68,
       "prioridad": "⚠️ Stretch",
-      "estado": "📄 CV Generado",
+      "estado": "🚀 Postulado",
       "cv_usado": "cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-empresa-getonboard-ingeniero-devops-es.html",
       "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
       "keywords": [
@@ -3820,8 +3820,8 @@
       "idioma": "Inglés",
       "salario": "Sueldo por confirmar",
       "match_score": 72,
-      "prioridad": "⚠️ Stretch",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-knack-cloud-engineer-en.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
@@ -3854,8 +3854,8 @@
       "idioma": "Español",
       "salario": "Sueldo por confirmar",
       "match_score": 80,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-knowmad-mood-consultor-a-devsecops-aws-latam-es.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
@@ -3887,8 +3887,8 @@
       "idioma": "Español",
       "salario": "Sueldo por confirmar",
       "match_score": 70,
-      "prioridad": "✅ Prioridad Media",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-knowmad-mood-consultor-a-devsecops-aws-sector-seguros-es.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
@@ -4279,8 +4279,8 @@
       "idioma": "Inglés C1 / Español Nativo",
       "salario": "$15 - $40 USD/hora (Freelance por horas / tarea vía Payoneer o PayPal)",
       "match_score": 85,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-mindrift-toloka-ai-tutor-bilingual-prompt-evaluator-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -4336,8 +4336,8 @@
       "idioma": "Inglés",
       "salario": "Sueldo por confirmar",
       "match_score": 65,
-      "prioridad": "⚠️ Stretch",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-truelogic-devops-security-engineer-entertainment-en.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
@@ -4435,7 +4435,7 @@
       "salario": "Sueldo por confirmar",
       "match_score": 82,
       "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "estado": "🚀 Postulado",
       "cv_usado": "cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-bjak-devsecops-engineer-en.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
@@ -4743,9 +4743,9 @@
       "idioma": "Inglés",
       "salario": "Sueldo por confirmar",
       "match_score": 69,
-      "prioridad": "⚠️ Stretch",
-      "estado": "🔍 Evaluada",
-      "cv_usado": "Ninguno",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "cvs-generados/2026-11-24/cv-felipe-vergara-penaloza-airtm-infrastructure-engineer-en.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
         "AWS",
@@ -4777,8 +4777,8 @@
       "idioma": "Inglés",
       "salario": "$50–75 per hour (USD)",
       "match_score": 85,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-empresa-getonboard-ai-automation-engineer-contract-en.html",
       "angulo_cv": "Ángulo 4: AI Automation, n8n, Python & RAG",
       "keywords": [
@@ -4811,7 +4811,7 @@
       "salario": "Sueldo por confirmar",
       "match_score": 82,
       "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "estado": "🚀 Postulado",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-empresa-getonboard-devops-ai-infrastructure-engineer-en.html",
       "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
       "keywords": [
@@ -4845,8 +4845,8 @@
       "idioma": "Español",
       "salario": "Sueldo por confirmar",
       "match_score": 65,
-      "prioridad": "⚠️ Stretch",
-      "estado": "🔍 Evaluada",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "Ninguno",
       "angulo_cv": "Ángulo 1: Cloud FinOps & AWS Cost Optimization",
       "keywords": [
@@ -4878,8 +4878,8 @@
       "idioma": "Inglés",
       "salario": "$60 - $120 USD/hr",
       "match_score": 90,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-ai-trainer-engineering-sciences-ai-evaluator-rlhf-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -4910,8 +4910,8 @@
       "idioma": "Inglés",
       "salario": "$60 - $120 USD/hr",
       "match_score": 90,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-ai-trainer-life-sciences-ai-evaluator-rlhf-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -4942,8 +4942,8 @@
       "idioma": "Inglés",
       "salario": "$60 - $120 USD/hr",
       "match_score": 90,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-ai-trainer-mathematics-statistics-ai-evaluator-rlhf-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -4972,8 +4972,8 @@
       "idioma": "Inglés",
       "salario": "$60 - $120 USD/hr",
       "match_score": 93,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -4999,8 +4999,8 @@
       "idioma": "Inglés",
       "salario": "$60 - $120 USD/hr",
       "match_score": 90,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -5028,8 +5028,8 @@
       "idioma": "Inglés",
       "salario": "$60 - $120 USD/hr",
       "match_score": 90,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-applied-scientists-machine-learning-ai-evaluator-rlhf-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -5056,8 +5056,8 @@
       "idioma": "Inglés",
       "salario": "$60 - $120 USD/hr",
       "match_score": 93,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -5086,8 +5086,8 @@
       "idioma": "Inglés",
       "salario": "$50 - $120 USD/hr",
       "match_score": 75,
-      "prioridad": "✅ Prioridad Media",
-      "estado": "🔍 Evaluada",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "Ninguno",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -5147,8 +5147,8 @@
       "idioma": "Inglés",
       "salario": "$50 - $100 USD/hr",
       "match_score": 90,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-software-engineer-ai-evaluator-rlhf-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -5182,8 +5182,8 @@
       "idioma": "Inglés",
       "salario": "$50 - $100 USD/hr",
       "match_score": 93,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-software-engineer-backend-ai-evaluator-rlhf-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -5219,8 +5219,8 @@
       "idioma": "Inglés",
       "salario": "$50 - $100 USD/hr",
       "match_score": 90,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-software-engineer-open-source-contributions-ai-evalua-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -5254,8 +5254,8 @@
       "idioma": "Inglés",
       "salario": "$21 - $45 USD/hr",
       "match_score": 85,
-      "prioridad": "🔥 Prioridad Alta",
-      "estado": "📄 CV Generado",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-visual-content-evaluator-ai-evaluator-rlhf-en.html",
       "angulo_cv": "Ángulo 5: AI Evaluator, RLHF, Prompt & Coding/Bilingual Trainer (Hourly USD)",
       "keywords": [
@@ -5283,8 +5283,8 @@
       "idioma": "Inglés",
       "salario": "Sueldo por confirmar",
       "match_score": 70,
-      "prioridad": "⚠️ Stretch",
-      "estado": "🔍 Evaluada",
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
       "cv_usado": "Ninguno",
       "angulo_cv": "Ángulo 3: Wazuh SIEM, SecOps & AWS CloudOps",
       "keywords": [
@@ -5306,6 +5306,44 @@
         "Conocimiento de container security (Kubernetes, Helm) es bonus, Felipe no tiene experiencia directa con Helm"
       ],
       "notas": "La oferta es un buen 'stretch' para Felipe, ya que cumple con la modalidad remota global y su experiencia en SecOps/AWS es muy relevante, aunque el foco en FinOps no es central. El requisito de 3+ años de experiencia lo posiciona como un candidato 'stretch', pero su stack técnico coincide en gran medida."
+    },
+    {
+      "id": "2026-11-24--remote-work-from-home-cloud-engineer-mid-sr-at-alegra",
+      "id_protocolo": "2026-11-24--remote-work-from-home-cloud-engineer-mid-sr-at-alegra",
+      "fecha": "2026-11-24",
+      "empresa": "Remote (work from home)",
+      "cargo": "Cloud Engineer Mid/Sr at Alegra",
+      "portal": "URL Analizada",
+      "url": "https://www.getonbrd.com/empleos/sysadmin-devops-qa/cloud-engineer-mid-sr-alegra-remote",
+      "modalidad": "100% Remoto (LatAm / Global)",
+      "idioma": "Español",
+      "salario": "$1500 - 2500 USD/month",
+      "match_score": 61,
+      "prioridad": "❌ Descartada",
+      "estado": "❌ Descartada",
+      "cv_usado": "Ninguno",
+      "angulo_cv": "Ángulo 2: DevSecOps & AWS Cloud Security",
+      "keywords": [
+        "AWS",
+        "Serverless",
+        "Lambda",
+        "API Gateway",
+        "SQS",
+        "SNS",
+        "IaC",
+        "GitHub Actions",
+        "Seguridad Cloud",
+        "IAM",
+        "CloudWatch",
+        "Terraform",
+        "Docker"
+      ],
+      "brechas": [
+        "Experiencia requerida (4-5 años) es superior a la del candidato (2 años relevante)",
+        "Foco en FinOps es mencionado pero no es el pilar principal del rol",
+        "Nivel de inglés B1/B2 es inferior al C1 del candidato"
+      ],
+      "notas": "La oferta es un 'stretch' debido a que el seniority requerido es de 4-5 años, superando la experiencia del candidato, y el foco en FinOps es secundario. Sin embargo, la modalidad 100% remota global y el stack técnico en AWS, automatización y seguridad son un buen match, lo que la hace una opción interesante para postular."
     }
   ],
   "radar_skills": [

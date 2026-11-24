@@ -11,11 +11,11 @@ modalidad: 100% Remoto (LatAm)
 idioma: Español
 salario: Sueldo por confirmar
 match_score: 70
-prioridad: media
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: devsecops
 cv: cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-knowmad-mood-consultor-a-devsecops-aws-sector-seguros-es.md
-motivo_descarte: null
+motivo_descarte: No calza con mi perfil / stack
 keywords:
 - AWS
 - DevSecOps
@@ -46,7 +46,7 @@ resumen_ia: Esta oferta es un buen match para Felipe, ya que es 100% remota en L
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: Esta oferta es un buen match para Felipe, ya que es 100% remota en LatAm y el rol de Consultor DevSecOps AWS se alinea con su experiencia en AWS, IAM, seguridad y automatización con Terraform y CI/CD. Aunque no menciona FinOps explícitamente, la administración y optimización de servicios AWS, junto con la seguridad, son áreas donde Felipe puede aportar valor y crecer, obteniendo un puntaje de 70.
 fecha_postulacion: null
-actualizado: '2026-11-22'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-21--knowmad-mood-consultor-a-devsecops-aws-sector-seguros.md
 ---
 

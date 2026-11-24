@@ -28,3 +28,18 @@ Hi! Just applied for the DevSecOps Engineer role at Bjak. I'm an FOCP-certified 
 - **Certifications & languages:** FinOps Certified Practitioner (FOCP, Nov 2026), B.S. in Computer Science (UNAB, 2026), AWS SAA-C03 in preparation. English C1 (fluent in technical/vendor calls), Spanish native.
 - **Salary expectations:** $3,000 - $4,000 USD/month (flexible depending on scope and benefits)
 - **Notice period / availability / timezone:** Standard 2 weeks notice (negotiable). Based in Santiago, Chile (CLT, UTC-3/-4 — full overlap with US East / EST), 100% remote since 2019.
+
+## Respuestas a Preguntas del Formulario (Generadas: 2026-11-24)
+*Respuestas adaptadas para Bjak — DevSecOps Engineer con verificación estricta sobre el Perfil Maestro de Felipe.*
+
+### 1. Message to the Hiring Team Let the company know about your interest working there
+
+Dear Bjak Hiring Team,
+
+I am writing to express my strong interest in the DevSecOps Engineer position. My background as a DevSecOps & Cloud FinOps Engineer at Colektia, a fintech operating across Chile, Mexico, and Peru, aligns perfectly with the requirements of this role, particularly given its 100% remote global nature.
+
+I bring extensive experience in securing and optimizing AWS infrastructures, including managing an AWS organization with 4 accounts and achieving significant cost savings, such as leading the renewal of AWS Savings Plans to save ~$2,500 USD monthly. My expertise also covers robust cybersecurity operations with Wazuh SIEM and Bitdefender XDR, infrastructure as code using Terraform, and automation with Python and n8n. I am confident that my skills in DevSecOps, cloud security, and FinOps, coupled with my C1 English proficiency, would be a valuable asset to Bjak.
+
+> **Métricas / Evidencia:** DevSecOps & Cloud FinOps Engineer, 4 AWS accounts, ~$2,500 USD/month Savings Plans savings, Wazuh SIEM, Bitdefender XDR, Python, n8n, Terraform, English C1 · *Felipe es DevSecOps & Cloud FinOps Engineer en Colektia, gestiona 4 cuentas AWS, logró $2,500 USD/mes en ahorros de Savings Plans, tiene experiencia en ciberseguridad (Wazuh SIEM, Bitdefender XDR), automatización (Python, n8n) e IaC (Terraform), y posee inglés C1.*
+
+---

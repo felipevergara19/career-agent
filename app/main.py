@@ -98,6 +98,12 @@ class GenerarCvOfertaPayload(BaseModel):
     usar_ia: bool = False
 
 
+class ResponderPreguntasPayload(BaseModel):
+    preguntas: str
+    idioma: str | None = "auto"
+    guardar: bool = True
+
+
 def _mask_key(val: str | None) -> str:
     if not val:
         return ""
@@ -256,6 +262,50 @@ def generar_cv_oferta(oferta_id: str, body: GenerarCvOfertaPayload | None = None
         raise HTTPException(status_code=500, detail=res_sync.stderr or res_sync.stdout)
     _sync_dbs_best_effort()
     return {"ok": True, "stdout": res.stdout}
+
+
+@app.get("/api/ofertas/{oferta_id}/material")
+def obtener_material_oferta(oferta_id: str):
+    """Retorna el contenido de postulaciones/material/{oferta_id}.md si existe."""
+    mat_path = ROOT / "postulaciones" / "material" / f"{oferta_id}.md"
+    if not mat_path.is_file():
+        candidatos = list((ROOT / "postulaciones" / "material").glob(f"*{oferta_id}*.md"))
+        if candidatos:
+            mat_path = candidatos[0]
+    if mat_path and mat_path.is_file():
+        contenido = mat_path.read_text(encoding="utf-8")
+        return {
+            "existe": True,
+            "path": str(mat_path.relative_to(ROOT)),
+            "contenido": contenido,
+            "tiene_preguntas": (
+                "## Respuestas a Preguntas del Formulario" in contenido
+                or "## Respuestas de Formulario" in contenido
+            ),
+        }
+    return {"existe": False, "path": None, "contenido": "", "tiene_preguntas": False}
+
+
+@app.post("/api/ofertas/{oferta_id}/responder-preguntas")
+def responder_preguntas_api(oferta_id: str, body: ResponderPreguntasPayload):
+    """Genera respuestas para screening questions basadas en la verdad del Perfil Maestro."""
+    import asistente_postulacion
+
+    preguntas_texto = body.preguntas.strip()
+    if not preguntas_texto:
+        raise HTTPException(status_code=400, detail="Ingresa al menos una pregunta a responder")
+    try:
+        resultado = asistente_postulacion.responder_preguntas_oferta(
+            oferta_id_o_slug=oferta_id,
+            preguntas_raw=preguntas_texto,
+            idioma=body.idioma or "auto",
+            guardar=body.guardar,
+        )
+        if not resultado.get("ok"):
+            raise HTTPException(status_code=400, detail=resultado.get("error", "Error procesando preguntas"))
+        return resultado
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Error en asistente de postulación: {exc}")
 
 
 @app.get("/api/ofertas/{oferta_id}/grafo")
@@ -480,6 +530,7 @@ def serve_file(rel_path: str):
         (ROOT / "cvs-generados").resolve(),
         (ROOT / "ofertas").resolve(),
         (ROOT / "perfil" / "documentos").resolve(),
+        (ROOT / "postulaciones" / "material").resolve(),
     ]
     if not any(str(target).startswith(str(base)) for base in allowed_roots):
         raise HTTPException(status_code=404, detail="Archivo no disponible")

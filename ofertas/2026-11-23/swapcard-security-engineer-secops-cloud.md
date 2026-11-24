@@ -11,11 +11,11 @@ modalidad: 100% Remoto (Global)
 idioma: Inglés
 salario: Sueldo por confirmar
 match_score: 70
-prioridad: stretch
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: secops-siem
 cv: null
-motivo_descarte: null
+motivo_descarte: Ubicación o modalidad no compatible
 keywords:
 - AWS security
 - IAM
@@ -30,10 +30,8 @@ keywords:
 brechas:
 - Experiencia en FinOps/Optimización de Costos no es el foco principal
 - 3+ años de experiencia requeridos (Felipe tiene ~2 años relevantes)
-- Familiaridad con EDR, MDM, DLP (Felipe tiene Bitdefender XDR, Action1, Fleet, pfSense,
-  Wazuh SIEM)
-- Conocimiento de container security (Kubernetes, Helm) es bonus, Felipe no tiene
-  experiencia directa con Helm
+- Familiaridad con EDR, MDM, DLP (Felipe tiene Bitdefender XDR, Action1, Fleet, pfSense, Wazuh SIEM)
+- Conocimiento de container security (Kubernetes, Helm) es bonus, Felipe no tiene experiencia directa con Helm
 desglose:
   tecnico_35: 28
   remoto_chile_20: 20
@@ -45,17 +43,11 @@ logros_grafo:
 - Gobernanza de 4 Cuentas AWS y ~75 Usuarios
 - Ejecución de Plan de Reducción de Costos e Higiene Cloud (~$24,000+ USD/año proyectados)
 - Diagnóstico Arquitectónico de Costos (Athena / S3 Data Lake / Bedrock)
-resumen_ia: La oferta es un buen 'stretch' para Felipe, ya que cumple con la modalidad
-  remota global y su experiencia en SecOps/AWS es muy relevante, aunque el foco en
-  FinOps no es central. El requisito de 3+ años de experiencia lo posiciona como un
-  candidato 'stretch', pero su stack técnico coincide en gran medida.
+resumen_ia: La oferta es un buen 'stretch' para Felipe, ya que cumple con la modalidad remota global y su experiencia en SecOps/AWS es muy relevante, aunque el foco en FinOps no es central. El requisito de 3+ años de experiencia lo posiciona como un candidato 'stretch', pero su stack técnico coincide en gran medida.
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
-notas: La oferta es un buen 'stretch' para Felipe, ya que cumple con la modalidad
-  remota global y su experiencia en SecOps/AWS es muy relevante, aunque el foco en
-  FinOps no es central. El requisito de 3+ años de experiencia lo posiciona como un
-  candidato 'stretch', pero su stack técnico coincide en gran medida.
+notas: La oferta es un buen 'stretch' para Felipe, ya que cumple con la modalidad remota global y su experiencia en SecOps/AWS es muy relevante, aunque el foco en FinOps no es central. El requisito de 3+ años de experiencia lo posiciona como un candidato 'stretch', pero su stack técnico coincide en gran medida.
 fecha_postulacion: null
-actualizado: '2026-11-23'
+actualizado: '2026-11-24'
 ---
 
 # Swapcard — Security Engineer - SecOps & Cloud

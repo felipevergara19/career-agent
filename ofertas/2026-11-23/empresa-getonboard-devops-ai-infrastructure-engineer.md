@@ -12,7 +12,7 @@ idioma: Inglés
 salario: Sueldo por confirmar
 match_score: 82
 prioridad: alta
-estado: cv_generado
+estado: postulado
 angulo: devsecops
 cv: cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-empresa-getonboard-devops-ai-infrastructure-engineer-en.md
 motivo_descarte: null
@@ -43,8 +43,8 @@ logros_grafo:
 resumen_ia: Esta oferta es altamente compatible con el perfil de Felipe, especialmente en DevSecOps y automatización con Python, aunque el foco en FinOps no es explícito. La modalidad remota y el seniority son un match perfecto, lo que la convierte en una excelente oportunidad para postular.
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: Esta oferta es altamente compatible con el perfil de Felipe, especialmente en DevSecOps y automatización con Python, aunque el foco en FinOps no es explícito. La modalidad remota y el seniority son un match perfecto, lo que la convierte en una excelente oportunidad para postular.
-fecha_postulacion: null
-actualizado: '2026-11-23'
+fecha_postulacion: '2026-11-24'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-23--empresa-getonboard-devops-ai-infrastructure-engineer.md
 ---
 

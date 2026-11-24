@@ -11,11 +11,11 @@ modalidad: 100% Remoto Global (Freelance por horas desde Chile)
 idioma: Inglés C1 / Español Nativo
 salario: $15 - $40 USD/hora (Freelance por horas / tarea vía Payoneer o PayPal)
 match_score: 85
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-mindrift-toloka-ai-tutor-bilingual-prompt-evaluator-en.md
-motivo_descarte: null
+motivo_descarte: Oferta cerrada, expirada o enlace roto
 keywords:
 - AI Tutor
 - Prompt Engineering
@@ -27,7 +27,7 @@ keywords:
 brechas: []
 notas: Enfocada 100% en creación/edición de prompts y verificación de respuestas paso a paso, sin exigir programación de nivel Senior ($75/h).
 fecha_postulacion: null
-actualizado: '2026-11-21'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-21--mindrift-toloka-ai-tutor-bilingual-prompt-evaluator.md
 ---
 

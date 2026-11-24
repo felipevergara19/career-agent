@@ -11,11 +11,11 @@ modalidad: 100% Remoto (LatAm / Global)
 idioma: Inglés
 salario: Sueldo por confirmar
 match_score: 73
-prioridad: stretch
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: secops-siem
 cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-caylent-senior-security-engineer-en.md
-motivo_descarte: null
+motivo_descarte: Ubicación o modalidad no compatible
 keywords:
 - AWS Security
 - CloudWatch
@@ -48,7 +48,7 @@ resumen_ia: La oferta es un buen 'stretch' para Felipe, ya que Caylent es una em
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: La oferta es un buen 'stretch' para Felipe, ya que Caylent es una empresa global remota y el rol se alinea con su experiencia en SecOps y automatización en AWS, aunque el seniority es un poco alto. Conviene postular por el match técnico y la modalidad, pero debe enfatizar sus logros en FinOps y automatización para compensar la brecha de experiencia.
 fecha_postulacion: null
-actualizado: '2026-11-21'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-21--caylent-senior-security-engineer.md
 ---
 

@@ -11,11 +11,11 @@ modalidad: 100% Remoto Global (Chile / LatAm)
 idioma: Inglés
 salario: $50 - $120 USD/hr
 match_score: 75
-prioridad: media
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: ai-evaluator
 cv: null
-motivo_descarte: null
+motivo_descarte: No calza con mi perfil / stack
 keywords:
 - AI Evaluator
 - RLHF
@@ -38,17 +38,11 @@ desglose:
   seniority_15: 15
   penalizacion_seniority: 0
 logros_grafo: []
-resumen_ia: La oferta es 100% remota global y el salario es atractivo, lo que suma
-  puntos importantes. Sin embargo, el rol de GPU Programming Software Engineer requiere
-  habilidades específicas en CUDA, WebGPU, GLSL y C++ que no están en el perfil principal
-  de Felipe, aunque su experiencia como AI Evaluator es un plus.
+resumen_ia: La oferta es 100% remota global y el salario es atractivo, lo que suma puntos importantes. Sin embargo, el rol de GPU Programming Software Engineer requiere habilidades específicas en CUDA, WebGPU, GLSL y C++ que no están en el perfil principal de Felipe, aunque su experiencia como AI Evaluator es un plus.
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
-notas: La oferta es 100% remota global y el salario es atractivo, lo que suma puntos
-  importantes. Sin embargo, el rol de GPU Programming Software Engineer requiere habilidades
-  específicas en CUDA, WebGPU, GLSL y C++ que no están en el perfil principal de Felipe,
-  aunque su experiencia como AI Evaluator es un plus.
+notas: La oferta es 100% remota global y el salario es atractivo, lo que suma puntos importantes. Sin embargo, el rol de GPU Programming Software Engineer requiere habilidades específicas en CUDA, WebGPU, GLSL y C++ que no están en el perfil principal de Felipe, aunque su experiencia como AI Evaluator es un plus.
 fecha_postulacion: null
-actualizado: '2026-11-23'
+actualizado: '2026-11-24'
 ---
 
 # micro1 — GPU Programming Software Engineer (AI Evaluator / RLHF)

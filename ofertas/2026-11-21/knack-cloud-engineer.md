@@ -11,11 +11,11 @@ modalidad: 100% Remoto (Global / Contractor)
 idioma: Inglés
 salario: Sueldo por confirmar
 match_score: 72
-prioridad: stretch
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: devsecops
 cv: cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-knack-cloud-engineer-en.md
-motivo_descarte: null
+motivo_descarte: Ya postulada
 keywords:
 - AWS
 - Terraform
@@ -45,7 +45,7 @@ resumen_ia: La oferta es un buen 'stretch' para Felipe, ya que cumple con la mod
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: La oferta es un buen 'stretch' para Felipe, ya que cumple con la modalidad remota global y el enfoque técnico en AWS, seguridad y automatización con IA, aunque el seniority es ligeramente superior a su experiencia actual. Conviene postular destacando su experiencia en FinOps y automatización en AWS, que son altamente relevantes para el rol.
 fecha_postulacion: null
-actualizado: '2026-11-22'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-21--knack-cloud-engineer.md
 ---
 

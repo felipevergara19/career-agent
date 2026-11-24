@@ -12,7 +12,7 @@ idioma: Bilingüe
 salario: Sueldo por confirmar
 match_score: 88
 prioridad: alta
-estado: cv_generado
+estado: rechazada
 angulo: devsecops
 cv: cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-alignerr-by-labelbox-ai-trainer-bilingual-spanish-evaluator-en.md
 motivo_descarte: null
@@ -36,9 +36,11 @@ logros_grafo:
 - Gobernanza de 4 Cuentas AWS y ~75 Usuarios
 resumen_ia: Esta oferta es un excelente match para Felipe, ya que cumple con la modalidad 100% remota global y su perfil bilingüe, además de su experiencia en Python, DevOps y Cloud. Aunque no es su foco principal de FinOps, se alinea con su objetivo estratégico de generar ingresos extra como AI Evaluator, aprovechando su doble titulación y experiencia con LLMs.
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
-notas: Esta oferta es un excelente match para Felipe, ya que cumple con la modalidad 100% remota global y su perfil bilingüe, además de su experiencia en Python, DevOps y Cloud. Aunque no es su foco principal de FinOps, se alinea con su objetivo estratégico de generar ingresos extra como AI Evaluator, aprovechando su doble titulación y experiencia con LLMs.
+notas: 'Esta oferta es un excelente match para Felipe, ya que cumple con la modalidad 100% remota global y su perfil bilingüe, además de su experiencia en Python, DevOps y Cloud. Aunque no es su foco principal de FinOps, se alinea con su objetivo estratégico de generar ingresos extra como AI Evaluator, aprovechando su doble titulación y experiencia con LLMs.
+
+  [2026-11-24] Rechazada por la empresa'
 fecha_postulacion: null
-actualizado: '2026-11-22'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-21--alignerr-by-labelbox-ai-trainer-bilingual-spanish-evaluator.md
 ---
 

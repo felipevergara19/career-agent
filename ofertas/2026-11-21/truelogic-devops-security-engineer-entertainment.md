@@ -11,11 +11,11 @@ modalidad: 100% Remoto (LatAm)
 idioma: Inglés
 salario: Sueldo por confirmar
 match_score: 65
-prioridad: stretch
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: devsecops
 cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-truelogic-devops-security-engineer-entertainment-en.md
-motivo_descarte: null
+motivo_descarte: Oferta cerrada, expirada o enlace roto
 keywords:
 - Google Cloud
 - Cloudflare
@@ -44,7 +44,7 @@ resumen_ia: Esta oferta es un 'stretch' debido al requisito de 5+ años de exper
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: Esta oferta es un 'stretch' debido al requisito de 5+ años de experiencia y el enfoque en Google Cloud, aunque el rol es 100% remoto para LatAm y el candidato tiene experiencia relevante en IAM, seguridad y Terraform. Conviene postular si el candidato puede enfatizar su rápido aprendizaje y experiencia en seguridad y automatización, a pesar de la brecha en la plataforma principal de nube.
 fecha_postulacion: null
-actualizado: '2026-11-21'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-21--truelogic-devops-security-engineer-entertainment.md
 ---
 

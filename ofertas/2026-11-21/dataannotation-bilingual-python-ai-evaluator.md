@@ -11,11 +11,11 @@ modalidad: 100% Remoto Global (24/7 Asíncrono por horas desde Chile)
 idioma: Bilingüe Español Nativo / Inglés C1
 salario: $20 - $40+ USD/hora ($20-$25/h en Prompts Bilingües · $40+/h si agregas Python básico)
 match_score: 90
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-dataannotation-bilingual-python-ai-evaluator-en.md
-motivo_descarte: null
+motivo_descarte: Oferta cerrada, expirada o enlace roto
 keywords:
 - AI Evaluator
 - Prompt Comparison
@@ -28,7 +28,7 @@ keywords:
 brechas: []
 notas: 'No tiene entrevista humana: pasas el Starter Assessment comparando respuestas de IA y tienes tablero 24/7 pagado en USD por PayPal.'
 fecha_postulacion: null
-actualizado: '2026-11-21'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-21--dataannotation-bilingual-python-ai-evaluator.md
 ---
 

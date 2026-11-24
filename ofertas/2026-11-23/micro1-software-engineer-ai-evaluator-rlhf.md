@@ -11,11 +11,11 @@ modalidad: 100% Remoto Global (Chile / LatAm)
 idioma: Inglés
 salario: $50 - $100 USD/hr
 match_score: 90
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-software-engineer-ai-evaluator-rlhf-en.md
-motivo_descarte: null
+motivo_descarte: No calza con mi perfil / stack
 keywords:
 - Python3
 - JAVA
@@ -43,7 +43,7 @@ resumen_ia: Esta oferta es altamente compatible con el perfil de Felipe, ya que 
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: Esta oferta es altamente compatible con el perfil de Felipe, ya que cumple con la modalidad 100% remota global y el rol de AI Evaluator se alinea con su doble titulación y experiencia en evaluación de LLMs. Aunque el stack técnico menciona lenguajes con los que Felipe tiene menos experiencia directa, el foco en evaluación de IA y el excelente rango salarial por hora lo hacen una oportunidad muy atractiva para generar ingresos extra.
 fecha_postulacion: null
-actualizado: '2026-11-23'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-23--micro1-software-engineer-ai-evaluator-rlhf.md
 ---
 

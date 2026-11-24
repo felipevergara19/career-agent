@@ -11,11 +11,11 @@ modalidad: 100% Remoto Global
 idioma: Inglés
 salario: $60 - $120 USD/hr
 match_score: 93
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf-en.md
-motivo_descarte: null
+motivo_descarte: No calza con mi perfil / stack
 keywords:
 - AI Evaluator
 - RLHF
@@ -38,7 +38,7 @@ resumen_ia: Esta oferta es altamente compatible con el perfil de Felipe como AI 
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: Esta oferta es altamente compatible con el perfil de Felipe como AI Evaluator, aprovechando su doble titulación y experiencia en evaluación de LLMs. El puntaje es alto debido a la modalidad 100% remota global, el excelente rango salarial por hora y el match con su experiencia en evaluación de IA, aunque el enfoque en 'Competitive Data Scientist (Kaggle)' es una brecha menor.
 fecha_postulacion: null
-actualizado: '2026-11-23'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-23--micro1-competitive-data-scientist-kaggle-ai-evaluator-rlhf.md
 ---
 

@@ -12,7 +12,7 @@ idioma: Inglés
 salario: Sueldo por confirmar
 match_score: 82
 prioridad: alta
-estado: cv_generado
+estado: postulado
 angulo: devsecops
 cv: cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-bjak-devsecops-engineer-en.md
 motivo_descarte: null
@@ -40,8 +40,8 @@ logros_grafo:
 resumen_ia: Esta oferta es un excelente match para Felipe, ya que es 100% remota global y se alinea perfectamente con su experiencia en DevSecOps, AWS, automatización con Python y seguridad. Aunque no menciona FinOps explícitamente, el enfoque en seguridad y optimización de infraestructura en la nube es muy compatible con su perfil.
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: Esta oferta es un excelente match para Felipe, ya que es 100% remota global y se alinea perfectamente con su experiencia en DevSecOps, AWS, automatización con Python y seguridad. Aunque no menciona FinOps explícitamente, el enfoque en seguridad y optimización de infraestructura en la nube es muy compatible con su perfil.
-fecha_postulacion: null
-actualizado: '2026-11-22'
+fecha_postulacion: '2026-11-24'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-22--bjak-devsecops-engineer.md
 ---
 

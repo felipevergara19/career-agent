@@ -11,11 +11,11 @@ modalidad: 100% Remoto Global (Chile / LatAm)
 idioma: Inglés
 salario: $60 - $120 USD/hr
 match_score: 93
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf-en.md
-motivo_descarte: null
+motivo_descarte: No calza con mi perfil / stack
 keywords:
 - AI Trainer
 - ML Engineering
@@ -36,7 +36,7 @@ resumen_ia: Esta oferta es un excelente match para Felipe, ya que cumple con la 
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: Esta oferta es un excelente match para Felipe, ya que cumple con la modalidad 100% remota global, ofrece un buen rango salarial por hora y se alinea perfectamente con su perfil de AI Evaluator/RLHF, aprovechando su doble titulación y experiencia con LLMs. Se recomienda postular con alta prioridad, ya que es una oportunidad ideal para generar ingresos extra en USD de forma asíncrona.
 fecha_postulacion: null
-actualizado: '2026-11-23'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-23--micro1-ai-trainer-ml-engineering-ai-evaluator-rlhf.md
 ---
 

@@ -11,11 +11,11 @@ modalidad: 100% Remoto (LatAm)
 idioma: Inglés
 salario: Sueldo por confirmar
 match_score: 69
-prioridad: stretch
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: devsecops
-cv: null
-motivo_descarte: null
+cv: cvs-generados/2026-11-24/cv-felipe-vergara-penaloza-airtm-infrastructure-engineer-en.md
+motivo_descarte: No calza con mi perfil / stack
 keywords:
 - AWS
 - Terraform
@@ -40,23 +40,14 @@ desglose:
 logros_grafo:
 - Gobernanza de 4 Cuentas AWS y ~75 Usuarios
 - Optimización de Recursos en Karpenter (EKS)
-- Renovación y Optimización de AWS Savings Plans ($2,500 USD/mes de ahorro continuo
-  — 100% liderado por Felipe)
-- Monitoreo Automatizado de Troncales SIP (`Terraform + Ansible + CloudWatch + incident.io`,
-  Jul 2026)
-resumen_ia: La oferta es un 'stretch' debido a que solicita 4+ años de experiencia,
-  lo cual es superior al seniority actual de Felipe, aunque su stack técnico coincide
-  en gran medida con los requisitos. Conviene postular porque la oferta es 100% remota
-  para LATAM, incluye FinOps y AWS, y Felipe tiene logros verificados que se alinean
-  con el rol.
+- Renovación y Optimización de AWS Savings Plans ($2,500 USD/mes de ahorro continuo — 100% liderado por Felipe)
+- Monitoreo Automatizado de Troncales SIP (`Terraform + Ansible + CloudWatch + incident.io`, Jul 2026)
+resumen_ia: La oferta es un 'stretch' debido a que solicita 4+ años de experiencia, lo cual es superior al seniority actual de Felipe, aunque su stack técnico coincide en gran medida con los requisitos. Conviene postular porque la oferta es 100% remota para LATAM, incluye FinOps y AWS, y Felipe tiene logros verificados que se alinean con el rol.
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
-notas: La oferta es un 'stretch' debido a que solicita 4+ años de experiencia, lo
-  cual es superior al seniority actual de Felipe, aunque su stack técnico coincide
-  en gran medida con los requisitos. Conviene postular porque la oferta es 100% remota
-  para LATAM, incluye FinOps y AWS, y Felipe tiene logros verificados que se alinean
-  con el rol.
+notas: La oferta es un 'stretch' debido a que solicita 4+ años de experiencia, lo cual es superior al seniority actual de Felipe, aunque su stack técnico coincide en gran medida con los requisitos. Conviene postular porque la oferta es 100% remota para LATAM, incluye FinOps y AWS, y Felipe tiene logros verificados que se alinean con el rol.
 fecha_postulacion: null
-actualizado: '2026-11-23'
+actualizado: '2026-11-24'
+material: postulaciones/material/2026-11-23--airtm-infrastructure-engineer.md
 ---
 
 # Airtm — Infrastructure Engineer

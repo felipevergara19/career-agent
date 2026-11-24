@@ -11,11 +11,11 @@ modalidad: 100% Remoto (LatAm / Chile)
 idioma: Español
 salario: Sueldo por confirmar
 match_score: 65
-prioridad: stretch
-estado: evaluada
+prioridad: descartada
+estado: descartada
 angulo: finops
 cv: null
-motivo_descarte: null
+motivo_descarte: Ubicación o modalidad no compatible
 keywords:
 - AWS
 - FinOps
@@ -37,24 +37,16 @@ desglose:
   seniority_15: 10
   penalizacion_seniority: -10
 logros_grafo:
-- Renovación y Optimización de AWS Savings Plans ($2,500 USD/mes de ahorro continuo
-  — 100% liderado por Felipe)
+- Renovación y Optimización de AWS Savings Plans ($2,500 USD/mes de ahorro continuo — 100% liderado por Felipe)
 - Ejecución de Plan de Reducción de Costos e Higiene Cloud (~$24,000+ USD/año proyectados)
 - Reducción de ~40% en Costos de Logs (CloudWatch / FluentBit / Lambda)
 - Gobernanza de 4 Cuentas AWS y ~75 Usuarios
-- Monitoreo Automatizado de Troncales SIP (`Terraform + Ansible + CloudWatch + incident.io`,
-  Jul 2026)
-resumen_ia: La oferta es un buen match técnico con un fuerte componente FinOps y AWS,
-  pero el requisito de 3 años de experiencia la posiciona como un 'stretch' para Felipe.
-  Conviene postular debido a la alta coincidencia en el stack técnico y el enfoque
-  en FinOps, a pesar de la ligera brecha en seniority.
+- Monitoreo Automatizado de Troncales SIP (`Terraform + Ansible + CloudWatch + incident.io`, Jul 2026)
+resumen_ia: La oferta es un buen match técnico con un fuerte componente FinOps y AWS, pero el requisito de 3 años de experiencia la posiciona como un 'stretch' para Felipe. Conviene postular debido a la alta coincidencia en el stack técnico y el enfoque en FinOps, a pesar de la ligera brecha en seniority.
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
-notas: La oferta es un buen match técnico con un fuerte componente FinOps y AWS, pero
-  el requisito de 3 años de experiencia la posiciona como un 'stretch' para Felipe.
-  Conviene postular debido a la alta coincidencia en el stack técnico y el enfoque
-  en FinOps, a pesar de la ligera brecha en seniority.
+notas: La oferta es un buen match técnico con un fuerte componente FinOps y AWS, pero el requisito de 3 años de experiencia la posiciona como un 'stretch' para Felipe. Conviene postular debido a la alta coincidencia en el stack técnico y el enfoque en FinOps, a pesar de la ligera brecha en seniority.
 fecha_postulacion: null
-actualizado: '2026-11-23'
+actualizado: '2026-11-24'
 ---
 
 # Empresa GetOnBoard — Ingeniero Cloud AWS

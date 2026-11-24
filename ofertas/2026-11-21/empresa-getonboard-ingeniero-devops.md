@@ -12,7 +12,7 @@ idioma: Español
 salario: Sueldo por confirmar
 match_score: 68
 prioridad: stretch
-estado: cv_generado
+estado: postulado
 angulo: ai-automation
 cv: cvs-generados/2026-11-21/cv-felipe-vergara-penaloza-empresa-getonboard-ingeniero-devops-es.md
 motivo_descarte: null
@@ -41,8 +41,8 @@ logros_grafo:
 resumen_ia: La oferta es un buen match para un Ingeniero DevOps con 3 años de experiencia, permitiendo trabajo 100% remoto desde Chile. Aunque no menciona FinOps explícitamente, el rol de automatización con Terraform y Kubernetes es relevante para el perfil de Felipe, por lo que conviene postular como 'stretch'.
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: La oferta es un buen match para un Ingeniero DevOps con 3 años de experiencia, permitiendo trabajo 100% remoto desde Chile. Aunque no menciona FinOps explícitamente, el rol de automatización con Terraform y Kubernetes es relevante para el perfil de Felipe, por lo que conviene postular como 'stretch'.
-fecha_postulacion: null
-actualizado: '2026-11-21'
+fecha_postulacion: '2026-11-24'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-21--empresa-getonboard-ingeniero-devops.md
 ---
 

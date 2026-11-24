@@ -11,11 +11,11 @@ modalidad: 100% Remoto Global (Chile / LatAm)
 idioma: Inglés
 salario: $60 - $120 USD/hr
 match_score: 90
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: ai-evaluator
 cv: cvs-generados/2026-11-23/cv-felipe-vergara-penaloza-micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf-en.md
-motivo_descarte: null
+motivo_descarte: No calza con mi perfil / stack
 keywords:
 - AI Trainer
 - AI Evaluator
@@ -37,7 +37,7 @@ resumen_ia: Esta oferta es un excelente match para Felipe, ya que cumple con la 
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: Esta oferta es un excelente match para Felipe, ya que cumple con la modalidad 100% remota global, su seniority y su interés en roles de AI Evaluator con un atractivo salario por hora. Aunque el enfoque en 'Physical Sciences' no es su área principal, sus habilidades de programación y evaluación de IA son directamente aplicables.
 fecha_postulacion: null
-actualizado: '2026-11-23'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-23--micro1-ai-trainer-physical-sciences-ai-evaluator-rlhf.md
 ---
 

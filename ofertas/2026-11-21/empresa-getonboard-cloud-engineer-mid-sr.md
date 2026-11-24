@@ -11,11 +11,11 @@ modalidad: 100% Remoto (LatAm / Chile)
 idioma: Español
 salario: Sueldo por confirmar
 match_score: 80
-prioridad: alta
-estado: cv_generado
+prioridad: descartada
+estado: descartada
 angulo: devsecops
 cv: cvs-generados/2026-11-22/cv-felipe-vergara-penaloza-empresa-getonboard-cloud-engineer-mid-sr-es.md
-motivo_descarte: null
+motivo_descarte: Exceso de seniority / experiencia requerida
 keywords:
 - AWS
 - Serverless
@@ -51,7 +51,7 @@ resumen_ia: La oferta es un excelente match para Felipe, ya que cumple con la mo
 evaluado_por: openrouter/google/gemini-2.5-flash + GraphRAG
 notas: La oferta es un excelente match para Felipe, ya que cumple con la modalidad remota desde Chile y su seniority, además de cubrir gran parte de su stack técnico en AWS, seguridad y automatización. Aunque no es un rol de FinOps puro, la mención de monitoreo de costos y la cultura AI-First lo hacen muy atractivo y alineado con sus intereses.
 fecha_postulacion: null
-actualizado: '2026-11-22'
+actualizado: '2026-11-24'
 material: postulaciones/material/2026-11-21--empresa-getonboard-cloud-engineer-mid-sr.md
 ---
 

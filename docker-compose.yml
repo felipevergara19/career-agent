@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-career}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-career_secret_pass}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB:-career_agent}
     ports:
       - "5432:5432"
@@ -22,7 +22,7 @@ services:
     container_name: career-neo4j
     restart: unless-stopped
     environment:
-      NEO4J_AUTH: ${NEO4J_AUTH:-neo4j/career_neo4j_pass}
+      NEO4J_AUTH: ${NEO4J_AUTH}
       NEO4J_PLUGINS: '["apoc"]'
     ports:
       - "7474:7474"   # Neo4j Browser (visualizador de grafos)
@@ -51,9 +51,9 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       HOME: /tmp
-      DATABASE_URL: postgresql://${POSTGRES_USER:-career}:${POSTGRES_PASSWORD:-career_secret_pass}@postgres:5432/${POSTGRES_DB:-career_agent}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-career}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-career_agent}
       NEO4J_URI: bolt://neo4j:7687
-      NEO4J_AUTH: ${NEO4J_AUTH:-neo4j/career_neo4j_pass}
+      NEO4J_AUTH: ${NEO4J_AUTH}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_MODEL: ${OPENROUTER_MODEL:-google/gemini-2.5-flash}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}

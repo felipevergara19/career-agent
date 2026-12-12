@@ -1,44 +1,30 @@
-# Python
 __pycache__/
-*.py[cod]
-*$py.class
-.venv/
-venv/
-ENV/
-.pytest_cache/
-
-# OS & Editors
+*.pyc
 .DS_Store
-Thumbs.db
 ~$*.xlsx
-.vscode/
-.idea/
-*.swp
-*.swo
-
-# Secrets, Credentials & Environment
-.env
-.env.*
-*.pem
-*.key
-*.p12
-*.pfx
-credentials*.json
-token*.json
-rclone.conf
-
-# Runtime, Locks & Logs
 .locks/
 logs/
-postulaciones/.drive-sync.json
-
-# Personal Data & Generated Artifacts (keep templates *.example.md tracked)
-perfil/perfil-maestro.md
-perfil/preferencias.md
-perfil/perfil-estructurado.json
-perfil/documentos/
-cvs-generados/
-ofertas/
-entrevistas/
-postulaciones/
+.env
+.venv/
 postulaciones/.ai-config.json
+
+perfil/documentos/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars.local
+
+# Cloud runtime env
+.env.runtime
+
+# Personal data (never commit PII, CVs, or private job tracking to public repo)
+perfil/*
+!perfil/*.example.md
+!perfil/empresas-target.yaml
+ofertas/
+cvs-generados/
+postulaciones/
+entrevistas/

@@ -26,8 +26,8 @@ OUT_ROOT = ROOT / "cvs-generados" / "muestras-diseno"
 COMMON_HEADER = {
     "name": "Felipe Vergara Peñaloza",
     "location": "Santiago, Chile (100% Remote · CLT/EST)",
-    "email": "felipe.vergara19@gmail.com",
-    "phone": "+56 9 5254 8117",
+    "email": "demo@example.com",
+    "phone": "+00 0 0000 0000",
     "linkedin": "felipevergarap",
     "github": "felipevergara19",
 }

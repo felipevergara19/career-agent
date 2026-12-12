@@ -9,3 +9,22 @@ logs/
 postulaciones/.ai-config.json
 
 perfil/documentos/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars.local
+
+# Cloud runtime env
+.env.runtime
+
+# Personal data (never commit PII, CVs, or private job tracking to public repo)
+perfil/*
+!perfil/*.example.md
+!perfil/empresas-target.yaml
+ofertas/
+cvs-generados/
+postulaciones/
+entrevistas/

@@ -1,0 +1,39 @@
+name: Digger Terraform PRs
+
+on:
+  pull_request:
+    branches: [main, staging]
+    types: [opened, synchronize, reopened, closed]
+  issue_comment:
+    types: [created]
+
+permissions:
+  id-token: write
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  digger:
+    name: Digger Plan & Comment
+    if: github.event_name == 'pull_request' || (github.event_name == 'issue_comment' && github.event.issue.pull_request != null && contains(github.event.comment.body, 'digger'))
+    runs-on: ubuntu-latest
+    env:
+      TF_VAR_allowed_cidr: ${{ secrets.ALLOWED_CIDR }}
+    steps:
+      - name: Configure AWS Credentials (OIDC Plan Role)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_PLAN_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+
+      - name: Run Digger (Backendless Open-Source Mode)
+        uses: diggerhq/digger@v0.6.118
+        with:
+          setup-terraform: true
+          terraform-version: "1.10.5"
+          no-backend: true
+          disable-locking: true
+        env:
+          GITHUB_CONTEXT: ${{ toJson(github) }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

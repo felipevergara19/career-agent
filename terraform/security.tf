@@ -11,18 +11,11 @@ resource "aws_security_group" "app" {
     cidr_blocks = [var.allowed_cidr]
   }
 
+  #trivy:ignore:AWS-0104 -- EC2 requires outbound HTTPS (443) to ECR, SSM, Docker Hub, ATS APIs, and AI providers
   egress {
     description = "HTTPS outbound for ECR, SSM, Docker Hub, ATS APIs, and AI providers"
     from_port   = 443
     to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  egress {
-    description = "HTTP outbound for OS package mirrors"
-    from_port   = 80
-    to_port     = 80
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }

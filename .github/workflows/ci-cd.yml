@@ -1,0 +1,319 @@
+name: Career Agent CI/CD (AWS Free Tier)
+
+on:
+  pull_request:
+    branches: [main, staging]
+  push:
+    branches: [staging, main]
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: "Target environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - prod
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  ci-security:
+    name: CI - Tests, Secret & IaC Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies & test tools
+        run: |
+          pip install -r requirements.txt
+          pip install pytest httpx
+
+      - name: Run Python smoke tests
+        run: PYTHONPATH=. pytest -q tests/test_smoke.py
+
+      - name: Trivy Secret & Terraform Misconfiguration Scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          scanners: "secret,misconfig"
+          severity: "HIGH,CRITICAL"
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Checkov IaC Compliance Scan (SOC 2 / HIPAA / ISO 27001)
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: terraform
+          framework: terraform
+          soft_fail: true
+          quiet: true
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+
+      - name: Terraform Format & Validate
+        working-directory: terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false
+          terraform validate
+
+  deploy-staging:
+    name: Deploy & Test Staging
+    needs: ci-security
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials (OIDC Deploy Role)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+
+      - name: Terraform Init & Apply (Staging)
+        id: tf
+        working-directory: terraform
+        run: |
+          terraform init -backend-config=envs/staging.backend.hcl
+          terraform apply -auto-approve -var-file=envs/staging.tfvars -var="allowed_cidr=${{ secrets.ALLOWED_CIDR }}"
+          echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
+          echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
+          echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
+          echo "dashboard_url=$(terraform output -raw dashboard_url)" >> "$GITHUB_OUTPUT"
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build Docker Image
+        run: |
+          docker build -t "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}" .
+
+      - name: Trivy Container Vulnerability Scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
+          format: "table"
+          severity: "CRITICAL"
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Generate CycloneDX SBOM (SOC 2 / ISO 27001 Supply Chain)
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
+          format: "cyclonedx"
+          output: "sbom.cdx.json"
+
+      - name: Upload SBOM Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: career-agent-sbom-${{ github.sha }}
+          path: sbom.cdx.json
+          retention-days: 30
+
+      - name: Push Docker Image to ECR
+        run: |
+          docker push "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
+
+      - name: Wait for EC2 SSM Agent Online
+        run: |
+          INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
+          for i in $(seq 1 30); do
+            STATUS=$(aws ssm describe-instance-information \
+              --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
+              --query "InstanceInformationList[0].PingStatus" --output text || true)
+            if [ "$STATUS" = "Online" ]; then
+              echo "SSM Agent is Online"
+              exit 0
+            fi
+            echo "Waiting for SSM agent ($i/30): $STATUS"
+            sleep 10
+          done
+          echo "SSM Agent did not come online in time"
+          exit 1
+
+      - name: Deploy & Run Integration Tests via SSM (Staging)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          COMPOSE_B64=$(base64 -w0 docker-compose.cloud.yml)
+          INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
+          ECR_URL="${{ steps.tf.outputs.ecr_url }}"
+          SSM_PREFIX="${{ steps.tf.outputs.ssm_prefix }}"
+          IMAGE_URI="${ECR_URL}:${{ github.sha }}"
+          REGISTRY="${ECR_URL%/*}"
+
+          CMD_ID=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name "AWS-RunShellScript" \
+            --comment "Deploy Career Agent Staging (${{ github.sha }})" \
+            --parameters commands="[
+              \"set -euo pipefail\",
+              \"mkdir -p /opt/career-agent\",
+              \"echo '${COMPOSE_B64}' | base64 -d > /opt/career-agent/docker-compose.cloud.yml\",
+              \"PG_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/postgres_password --with-decryption --query Parameter.Value --output text)\",
+              \"NEO_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/neo4j_password --with-decryption --query Parameter.Value --output text)\",
+              \"cat > /opt/career-agent/.env.runtime <<EOF\",
+              \"POSTGRES_USER=career\",
+              \"POSTGRES_PASSWORD=\${PG_PASS}\",
+              \"POSTGRES_DB=career_agent\",
+              \"NEO4J_AUTH=neo4j/\${NEO_PASS}\",
+              \"CAREER_APP_IMAGE=${IMAGE_URI}\",
+              \"GEMINI_API_KEY=${GEMINI_API_KEY}\",
+              \"OPENROUTER_API_KEY=${OPENROUTER_API_KEY}\",
+              \"EOF\",
+              \"chmod 600 /opt/career-agent/.env.runtime\",
+              \"aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${REGISTRY}\",
+              \"cd /opt/career-agent && docker compose --env-file .env.runtime -f docker-compose.cloud.yml pull\",
+              \"cd /opt/career-agent && docker compose --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
+              \"docker image prune -f\",
+              \"for i in \$(seq 1 24); do if curl -fsS http://localhost:8000/api/health; then break; fi; sleep 5; done\",
+              \"HEALTH=\$(curl -fsS http://localhost:8000/api/health)\",
+              \"echo HEALTH=\$HEALTH\",
+              \"echo \$HEALTH | grep -q '\\\"postgres\\\":true'\",
+              \"echo \$HEALTH | grep -q '\\\"neo4j\\\":true'\",
+              \"curl -fsS http://localhost:8000/api/ofertas > /dev/null\"
+            ]" \
+            --query "Command.CommandId" --output text)
+
+          echo "SSM Command ID: $CMD_ID"
+          aws ssm wait command-executed --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" || true
+          aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID"
+          STATUS=$(aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" --query "Status" --output text)
+          [ "$STATUS" = "Success" ]
+
+      - name: Staging Summary
+        run: echo "Staging deployed and verified at ${{ steps.tf.outputs.dashboard_url }}"
+
+  deploy-production:
+    name: Deploy & Verify Production
+    needs: deploy-staging
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'prod')
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials (OIDC Deploy Role)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+
+      - name: Terraform Init & Apply (Production)
+        id: tf
+        working-directory: terraform
+        run: |
+          terraform init -backend-config=envs/prod.backend.hcl
+          terraform apply -auto-approve -var-file=envs/prod.tfvars -var="allowed_cidr=${{ secrets.ALLOWED_CIDR }}"
+          echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
+          echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
+          echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
+          echo "dashboard_url=$(terraform output -raw dashboard_url)" >> "$GITHUB_OUTPUT"
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build & Push Docker Image (Production)
+        run: |
+          docker build -t "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}" .
+          docker push "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
+
+      - name: Wait for EC2 SSM Agent Online
+        run: |
+          INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
+          for i in $(seq 1 30); do
+            STATUS=$(aws ssm describe-instance-information \
+              --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
+              --query "InstanceInformationList[0].PingStatus" --output text || true)
+            if [ "$STATUS" = "Online" ]; then
+              echo "SSM Agent is Online"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+
+      - name: Deploy & Verify Production via SSM
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          COMPOSE_B64=$(base64 -w0 docker-compose.cloud.yml)
+          INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
+          ECR_URL="${{ steps.tf.outputs.ecr_url }}"
+          SSM_PREFIX="${{ steps.tf.outputs.ssm_prefix }}"
+          IMAGE_URI="${ECR_URL}:${{ github.sha }}"
+          REGISTRY="${ECR_URL%/*}"
+
+          CMD_ID=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name "AWS-RunShellScript" \
+            --comment "Deploy Career Agent Production (${{ github.sha }})" \
+            --parameters commands="[
+              \"set -euo pipefail\",
+              \"mkdir -p /opt/career-agent\",
+              \"echo '${COMPOSE_B64}' | base64 -d > /opt/career-agent/docker-compose.cloud.yml\",
+              \"PG_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/postgres_password --with-decryption --query Parameter.Value --output text)\",
+              \"NEO_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/neo4j_password --with-decryption --query Parameter.Value --output text)\",
+              \"cat > /opt/career-agent/.env.runtime <<EOF\",
+              \"POSTGRES_USER=career\",
+              \"POSTGRES_PASSWORD=\${PG_PASS}\",
+              \"POSTGRES_DB=career_agent\",
+              \"NEO4J_AUTH=neo4j/\${NEO_PASS}\",
+              \"CAREER_APP_IMAGE=${IMAGE_URI}\",
+              \"GEMINI_API_KEY=${GEMINI_API_KEY}\",
+              \"OPENROUTER_API_KEY=${OPENROUTER_API_KEY}\",
+              \"EOF\",
+              \"chmod 600 /opt/career-agent/.env.runtime\",
+              \"aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${REGISTRY}\",
+              \"cd /opt/career-agent && docker compose --env-file .env.runtime -f docker-compose.cloud.yml pull\",
+              \"cd /opt/career-agent && docker compose --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
+              \"docker image prune -f\",
+              \"for i in \$(seq 1 24); do if curl -fsS http://localhost:8000/api/health; then break; fi; sleep 5; done\",
+              \"curl -fsS http://localhost:8000/api/health | grep -q '\\\"status\\\":\\\"ok\\\"'\"
+            ]" \
+            --query "Command.CommandId" --output text)
+
+          echo "SSM Command ID: $CMD_ID"
+          aws ssm wait command-executed --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" || true
+          aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID"
+          STATUS=$(aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" --query "Status" --output text)
+          [ "$STATUS" = "Success" ]
+
+      - name: Production Summary
+        run: echo "Production deployed and verified at ${{ steps.tf.outputs.dashboard_url }}"

@@ -1,0 +1,41 @@
+telemetry: false
+auto_merge: false
+projects:
+  - name: staging
+    dir: terraform
+    workflow: staging
+    include_patterns:
+      - "terraform/**"
+  - name: prod
+    dir: terraform
+    workflow: prod
+    include_patterns:
+      - "terraform/**"
+
+workflows:
+  staging:
+    plan:
+      steps:
+        - init:
+            extra_args: ["-reconfigure", "-backend-config=envs/staging.backend.hcl"]
+        - plan:
+            extra_args: ["-var-file=envs/staging.tfvars"]
+    apply:
+      steps:
+        - init:
+            extra_args: ["-reconfigure", "-backend-config=envs/staging.backend.hcl"]
+        - apply:
+            extra_args: ["-var-file=envs/staging.tfvars"]
+  prod:
+    plan:
+      steps:
+        - init:
+            extra_args: ["-reconfigure", "-backend-config=envs/prod.backend.hcl"]
+        - plan:
+            extra_args: ["-var-file=envs/prod.tfvars"]
+    apply:
+      steps:
+        - init:
+            extra_args: ["-reconfigure", "-backend-config=envs/prod.backend.hcl"]
+        - apply:
+            extra_args: ["-var-file=envs/prod.tfvars"]

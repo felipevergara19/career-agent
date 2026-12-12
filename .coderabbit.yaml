@@ -1,0 +1,37 @@
+# CodeRabbit configuration (free for public repositories)
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "es-ES"
+early_access: false
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+      - staging
+  path_instructions:
+    - path: "terraform/**"
+      instructions: >
+        Review against AWS Well-Architected Security Pillar, SOC 2, HIPAA, and ISO 27001:
+        verify least-privilege IAM, encryption at rest (EBS/ECR/SSM/S3), IMDSv2 enforcement,
+        no hardcoded secrets or public SSH (port 22), and AWS Free Tier compliance.
+    - path: ".github/workflows/**"
+      instructions: >
+        Verify GitHub Actions security best practices: OIDC (no static AWS keys),
+        minimal GITHUB_TOKEN permissions, pinned action versions, and staging-before-production gating.
+    - path: "Dockerfile"
+      instructions: >
+        Verify container security: non-root USER, minimal base image, no embedded secrets or PII.
+    - path: "docker-compose*.yml"
+      instructions: >
+        Verify container hardening: no-new-privileges, memory limits, healthchecks, and no hardcoded passwords.
+
+chat:
+  auto_reply: true

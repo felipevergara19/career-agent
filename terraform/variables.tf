@@ -43,3 +43,9 @@ variable "app_port" {
   type        = number
   default     = 8000
 }
+
+variable "enable_cloudflare_tunnel" {
+  description = "When true, closes all inbound ports on EC2 Security Group (traffic flows exclusively through Cloudflare Tunnel)"
+  type        = bool
+  default     = false
+}

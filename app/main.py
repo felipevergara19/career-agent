@@ -9,18 +9,23 @@ import sys
 import threading
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel
 
+from app.auth import TenantContext, get_current_tenant, resolve_tenant_root
+from app.middleware_security import SecurityAndAuditMiddleware
+
 ROOT = Path(__file__).resolve().parent.parent
+DATA_BASE_DIR = Path(os.environ.get("DATA_BASE_DIR", str(ROOT))).resolve()
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import evaluador_ia  # noqa: E402
 import perfil_builder  # noqa: E402
 
-app = FastAPI(title="Career Agent", version="2.0.0")
+app = FastAPI(title="Career Agent", version="2.1.0")
+app.add_middleware(SecurityAndAuditMiddleware)
 
 _pipeline_lock = threading.Lock()
 _pipeline_state = {
@@ -112,18 +117,35 @@ def _mask_key(val: str | None) -> str:
     return f"{val[:5]}...{val[-4:]}"
 
 
-def _run_py(script: str, *args: str) -> subprocess.CompletedProcess:
+def _tenant_data_dir(tenant: TenantContext | None) -> Path:
+    if tenant is None:
+        return ROOT
+    multi = os.environ.get("MULTI_TENANT_MODE", "").lower() == "true" or bool(os.environ.get("CF_ACCESS_AUD"))
+    if not multi and tenant.tenant_id == "default":
+        return ROOT
+    troot = resolve_tenant_root(DATA_BASE_DIR, tenant.tenant_id)
+    for sub in ("perfil", "ofertas", "cvs-generados", "postulaciones", "entrevistas", "logs", ".locks"):
+        (troot / sub).mkdir(parents=True, exist_ok=True)
+    return troot
+
+
+def _run_py(script: str, *args: str, tenant: TenantContext | None = None) -> subprocess.CompletedProcess:
+    env = os.environ.copy()
+    if tenant is not None:
+        env["CAREER_DATA_DIR"] = str(_tenant_data_dir(tenant))
+        env["CAREER_TENANT_ID"] = tenant.tenant_id
     return subprocess.run(
         [sys.executable, str(ROOT / "scripts" / script), *args],
         cwd=ROOT,
+        env=env,
         text=True,
         capture_output=True,
     )
 
 
-def _sync_dbs_best_effort() -> None:
+def _sync_dbs_best_effort(tenant: TenantContext | None = None) -> None:
     if os.environ.get("DATABASE_URL") or os.environ.get("NEO4J_URI"):
-        _run_py("db_sync.py", "--all")
+        _run_py("db_sync.py", "--all", tenant=tenant)
 
 
 def _neo4j_driver():
@@ -192,8 +214,18 @@ def health():
     }
 
 
+@app.get("/api/me")
+def get_me(tenant: TenantContext = Depends(get_current_tenant)):
+    return {
+        "email": tenant.email,
+        "tenant_id": tenant.tenant_id,
+        "is_demo": tenant.is_demo,
+        "logout_url": "/cdn-cgi/access/logout",
+    }
+
+
 @app.get("/api/ofertas")
-def listar_ofertas():
+def listar_ofertas(tenant: TenantContext = Depends(get_current_tenant)):
     db_url = os.environ.get("DATABASE_URL")
     if db_url:
         try:
@@ -201,15 +233,17 @@ def listar_ofertas():
             from psycopg.rows import dict_row
 
             with psycopg.connect(db_url, row_factory=dict_row, connect_timeout=2) as conn:
+                conn.execute("SELECT set_config('app.current_tenant', %s, true)", (tenant.tenant_id,))
                 rows = conn.execute(
-                    "SELECT * FROM ofertas ORDER BY COALESCE(match_score, -1) DESC, fecha_captura DESC"
+                    "SELECT * FROM ofertas WHERE tenant_id = %s ORDER BY COALESCE(match_score, -1) DESC, fecha_captura DESC",
+                    (tenant.tenant_id,),
                 ).fetchall()
                 if rows:
                     return rows
         except Exception:
             pass
 
-    res = _run_py("estado.py", "listar", "--json")
+    res = _run_py("estado.py", "listar", "--json", tenant=tenant)
     if res.returncode != 0:
         raise HTTPException(status_code=500, detail=res.stderr)
     return json.loads(res.stdout or "[]")
@@ -524,15 +558,16 @@ def pipeline_status():
 
 
 @app.get("/api/files/{rel_path:path}")
-def serve_file(rel_path: str):
-    target = (ROOT / rel_path).resolve()
+def serve_file(rel_path: str, tenant: TenantContext = Depends(get_current_tenant)):
+    data_root = _tenant_data_dir(tenant)
+    target = (data_root / rel_path).resolve()
     allowed_roots = [
-        (ROOT / "cvs-generados").resolve(),
-        (ROOT / "ofertas").resolve(),
-        (ROOT / "perfil" / "documentos").resolve(),
-        (ROOT / "postulaciones" / "material").resolve(),
+        (data_root / "cvs-generados").resolve(),
+        (data_root / "ofertas").resolve(),
+        (data_root / "perfil" / "documentos").resolve(),
+        (data_root / "postulaciones" / "material").resolve(),
     ]
-    if not any(str(target).startswith(str(base)) for base in allowed_roots):
+    if not any(target.is_relative_to(base) for base in allowed_roots):
         raise HTTPException(status_code=404, detail="Archivo no disponible")
 
     # Si piden un PDF que aún no fue renderizado pero existe su .md, renderizarlo al vuelo

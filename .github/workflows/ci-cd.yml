@@ -104,7 +104,9 @@ jobs:
         working-directory: terraform
         run: |
           terraform init -backend-config=envs/staging.backend.hcl
-          terraform apply -auto-approve -var-file=envs/staging.tfvars -var="allowed_cidr=${{ secrets.ALLOWED_CIDR }}"
+          ENABLE_CF="false"
+          if [ -n "${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_STAGING }}" ]; then ENABLE_CF="true"; fi
+          terraform apply -auto-approve -var-file=envs/staging.tfvars -var="allowed_cidr=${{ secrets.ALLOWED_CIDR }}" -var="enable_cloudflare_tunnel=${ENABLE_CF}"
           echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
           echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
           echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
@@ -171,6 +173,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_STAGING }}
+          CF_ACCESS_TEAM_DOMAIN: ${{ vars.CF_ACCESS_TEAM_DOMAIN }}
+          CF_ACCESS_AUD: ${{ secrets.CF_ACCESS_AUD_STAGING }}
+          PRIMARY_OWNER_EMAIL: ${{ vars.PRIMARY_OWNER_EMAIL }}
         run: |
           COMPOSE_B64=$(base64 -w0 docker-compose.cloud.yml)
           INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
@@ -196,13 +202,20 @@ jobs:
               \"POSTGRES_DB=career_agent\",
               \"NEO4J_AUTH=neo4j/\${NEO_PASS}\",
               \"CAREER_APP_IMAGE=${IMAGE_URI}\",
+              \"APP_ENV=staging\",
+              \"MULTI_TENANT_MODE=$([ -n "${CF_ACCESS_AUD}" ] && echo true || echo false)\",
+              \"CF_ACCESS_TEAM_DOMAIN=${CF_ACCESS_TEAM_DOMAIN}\",
+              \"CF_ACCESS_AUD=${CF_ACCESS_AUD}\",
+              \"PRIMARY_OWNER_EMAIL=${PRIMARY_OWNER_EMAIL}\",
+              \"CLOUDFLARE_TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}\",
               \"GEMINI_API_KEY=${GEMINI_API_KEY}\",
               \"OPENROUTER_API_KEY=${OPENROUTER_API_KEY}\",
               \"EOF\",
               \"chmod 600 /opt/career-agent/.env.runtime\",
               \"aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${REGISTRY}\",
-              \"cd /opt/career-agent && docker compose --env-file .env.runtime -f docker-compose.cloud.yml pull\",
-              \"cd /opt/career-agent && docker compose --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
+              \"COMPOSE_PROFILE=$([ -n "${CLOUDFLARE_TUNNEL_TOKEN}" ] && echo '--profile cloudflare' || echo '')\",
+              \"cd /opt/career-agent && docker compose \${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml pull\",
+              \"cd /opt/career-agent && docker compose \${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
               \"docker image prune -f\",
               \"for i in \$(seq 1 24); do if curl -fsS http://localhost:8000/api/health; then break; fi; sleep 5; done\",
               \"HEALTH=\$(curl -fsS http://localhost:8000/api/health)\",
@@ -248,7 +261,9 @@ jobs:
         working-directory: terraform
         run: |
           terraform init -backend-config=envs/prod.backend.hcl
-          terraform apply -auto-approve -var-file=envs/prod.tfvars -var="allowed_cidr=${{ secrets.ALLOWED_CIDR }}"
+          ENABLE_CF="false"
+          if [ -n "${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_PROD }}" ]; then ENABLE_CF="true"; fi
+          terraform apply -auto-approve -var-file=envs/prod.tfvars -var="allowed_cidr=${{ secrets.ALLOWED_CIDR }}" -var="enable_cloudflare_tunnel=${ENABLE_CF}"
           echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
           echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
           echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
@@ -281,6 +296,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_PROD }}
+          CF_ACCESS_TEAM_DOMAIN: ${{ vars.CF_ACCESS_TEAM_DOMAIN }}
+          CF_ACCESS_AUD: ${{ secrets.CF_ACCESS_AUD_PROD }}
+          PRIMARY_OWNER_EMAIL: ${{ vars.PRIMARY_OWNER_EMAIL }}
         run: |
           COMPOSE_B64=$(base64 -w0 docker-compose.cloud.yml)
           INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
@@ -306,13 +325,20 @@ jobs:
               \"POSTGRES_DB=career_agent\",
               \"NEO4J_AUTH=neo4j/\${NEO_PASS}\",
               \"CAREER_APP_IMAGE=${IMAGE_URI}\",
+              \"APP_ENV=staging\",
+              \"MULTI_TENANT_MODE=$([ -n "${CF_ACCESS_AUD}" ] && echo true || echo false)\",
+              \"CF_ACCESS_TEAM_DOMAIN=${CF_ACCESS_TEAM_DOMAIN}\",
+              \"CF_ACCESS_AUD=${CF_ACCESS_AUD}\",
+              \"PRIMARY_OWNER_EMAIL=${PRIMARY_OWNER_EMAIL}\",
+              \"CLOUDFLARE_TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}\",
               \"GEMINI_API_KEY=${GEMINI_API_KEY}\",
               \"OPENROUTER_API_KEY=${OPENROUTER_API_KEY}\",
               \"EOF\",
               \"chmod 600 /opt/career-agent/.env.runtime\",
               \"aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${REGISTRY}\",
-              \"cd /opt/career-agent && docker compose --env-file .env.runtime -f docker-compose.cloud.yml pull\",
-              \"cd /opt/career-agent && docker compose --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
+              \"COMPOSE_PROFILE=$([ -n "${CLOUDFLARE_TUNNEL_TOKEN}" ] && echo '--profile cloudflare' || echo '')\",
+              \"cd /opt/career-agent && docker compose \${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml pull\",
+              \"cd /opt/career-agent && docker compose \${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
               \"docker image prune -f\",
               \"for i in \$(seq 1 24); do if curl -fsS http://localhost:8000/api/health; then break; fi; sleep 5; done\",
               \"curl -fsS http://localhost:8000/api/health | grep -q '\\\"status\\\":\\\"ok\\\"'\"

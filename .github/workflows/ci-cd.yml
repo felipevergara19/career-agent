@@ -44,7 +44,7 @@ jobs:
           pip install pytest httpx
 
       - name: Run Python smoke tests
-        run: pytest -q tests/test_smoke.py
+        run: PYTHONPATH=. pytest -q tests/test_smoke.py
 
       - name: Trivy Secret & Terraform Misconfiguration Scan
         uses: aquasecurity/trivy-action@v0.36.0

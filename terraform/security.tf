@@ -3,12 +3,15 @@ resource "aws_security_group" "app" {
   description = "Least-privilege security group for Career Agent (${var.env}) - no SSH, restricted dashboard access"
   vpc_id      = data.aws_vpc.platform.id
 
-  ingress {
-    description = "Career Agent Web Dashboard and API (restricted CIDR)"
-    from_port   = var.app_port
-    to_port     = var.app_port
-    protocol    = "tcp"
-    cidr_blocks = [var.allowed_cidr]
+  dynamic "ingress" {
+    for_each = var.enable_cloudflare_tunnel ? [] : [1]
+    content {
+      description = "Career Agent Web Dashboard and API (restricted CIDR when Cloudflare Tunnel is disabled)"
+      from_port   = var.app_port
+      to_port     = var.app_port
+      protocol    = "tcp"
+      cidr_blocks = [var.allowed_cidr]
+    }
   }
 
   #trivy:ignore:AWS-0104 -- EC2 requires outbound HTTPS (443) to ECR, SSM, Docker Hub, ATS APIs, and AI providers

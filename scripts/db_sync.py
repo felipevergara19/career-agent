@@ -17,7 +17,9 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-GRAFO_JSON = ROOT / "postulaciones" / "grafo_conocimiento.json"
+DATA_ROOT = Path(os.environ.get("CAREER_DATA_DIR", str(ROOT))).resolve()
+TENANT_ID = os.environ.get("CAREER_TENANT_ID", "default")
+GRAFO_JSON = DATA_ROOT / "postulaciones" / "grafo_conocimiento.json"
 
 
 def _parse_neo4j_auth(raw: str) -> tuple[str, str]:
@@ -30,7 +32,7 @@ def _parse_neo4j_auth(raw: str) -> tuple[str, str]:
 def _leer_extras_frontmatter(rel_archivo: str | None) -> dict:
     if not rel_archivo:
         return {}
-    p = ROOT / rel_archivo
+    p = DATA_ROOT / rel_archivo
     if not p.is_file():
         return {}
     txt = p.read_text(encoding="utf-8", errors="ignore")
@@ -102,10 +104,26 @@ def sync_postgres(database_url: str) -> int:
                     actualizado TEXT,
                     updated_at TIMESTAMPTZ DEFAULT NOW()
                 );
+                ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS tenant_id TEXT NOT NULL DEFAULT 'default';
                 ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS desglose JSONB DEFAULT '{}'::jsonb;
                 ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS logros_grafo JSONB DEFAULT '[]'::jsonb;
                 ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS resumen_ia TEXT DEFAULT '';
                 ALTER TABLE ofertas ADD COLUMN IF NOT EXISTS evaluado_por TEXT DEFAULT '';
+                DO $$
+                BEGIN
+                    IF EXISTS (
+                        SELECT 1 FROM pg_constraint
+                        WHERE conname = 'ofertas_pkey' AND conrelid = 'ofertas'::regclass
+                        AND array_length(conkey, 1) = 1
+                    ) THEN
+                        ALTER TABLE ofertas DROP CONSTRAINT ofertas_pkey;
+                        ALTER TABLE ofertas ADD PRIMARY KEY (tenant_id, id);
+                    END IF;
+                END$$;
+                ALTER TABLE ofertas ENABLE ROW LEVEL SECURITY;
+                DROP POLICY IF EXISTS tenant_isolation ON ofertas;
+                CREATE POLICY tenant_isolation ON ofertas
+                    USING (tenant_id = COALESCE(NULLIF(current_setting('app.current_tenant', true), ''), 'default'));
                 CREATE TABLE IF NOT EXISTS pipeline_runs (
                     id SERIAL PRIMARY KEY,
                     comando TEXT NOT NULL,
@@ -122,15 +140,16 @@ def sync_postgres(database_url: str) -> int:
                 );
                 """
             )
+            cur.execute("SELECT set_config('app.current_tenant', %s, true)", (TENANT_ID,))
             # Sincronizar perfil estructurado si existe
-            sp = ROOT / "perfil" / "perfil-estructurado.json"
+            sp = DATA_ROOT / "perfil" / "perfil-estructurado.json"
             if sp.is_file():
                 try:
                     pdata = json.loads(sp.read_text(encoding="utf-8"))
                     cur.execute(
                         """
                         INSERT INTO perfil_usuario (id, nombre, titular, datos, updated_at)
-                        VALUES ('principal', %s, %s, %s::jsonb, NOW())
+                        VALUES (%s, %s, %s, %s::jsonb, NOW())
                         ON CONFLICT (id) DO UPDATE SET
                             nombre = EXCLUDED.nombre,
                             titular = EXCLUDED.titular,
@@ -138,6 +157,7 @@ def sync_postgres(database_url: str) -> int:
                             updated_at = NOW();
                         """,
                         (
+                            f"principal:{TENANT_ID}",
                             (pdata.get("datos_personales") or {}).get("nombre") or "",
                             pdata.get("titular_principal") or "",
                             json.dumps(pdata, ensure_ascii=False),
@@ -145,26 +165,29 @@ def sync_postgres(database_url: str) -> int:
                     )
                 except Exception:
                     pass
-            # Eliminar filas huérfanas que ya fueron borradas de ofertas/
+            # Eliminar filas huérfanas solo dentro del tenant actual
             if ids_vigentes:
-                cur.execute("DELETE FROM ofertas WHERE id <> ALL(%s)", (ids_vigentes,))
+                cur.execute(
+                    "DELETE FROM ofertas WHERE tenant_id = %s AND id <> ALL(%s)",
+                    (TENANT_ID, ids_vigentes),
+                )
             for o in ofertas:
                 cur.execute(
                     """
                     INSERT INTO ofertas (
-                        id, empresa, cargo, url, portal, fecha_captura, modalidad, idioma,
+                        tenant_id, id, empresa, cargo, url, portal, fecha_captura, modalidad, idioma,
                         salario, match_score, prioridad, estado, angulo, cv, motivo_descarte,
                         keywords, brechas, desglose, logros_grafo, resumen_ia, evaluado_por,
                         notas, fecha_postulacion, actualizado, updated_at
                     ) VALUES (
-                        %(id)s, %(empresa)s, %(cargo)s, %(url)s, %(portal)s, %(fecha_captura)s,
+                        %(tenant_id)s, %(id)s, %(empresa)s, %(cargo)s, %(url)s, %(portal)s, %(fecha_captura)s,
                         %(modalidad)s, %(idioma)s, %(salario)s, %(match_score)s, %(prioridad)s,
                         %(estado)s, %(angulo)s, %(cv)s, %(motivo_descarte)s,
                         %(keywords)s::jsonb, %(brechas)s::jsonb, %(desglose)s::jsonb,
                         %(logros_grafo)s::jsonb, %(resumen_ia)s, %(evaluado_por)s,
                         %(notas)s, %(fecha_postulacion)s, %(actualizado)s, NOW()
                     )
-                    ON CONFLICT (id) DO UPDATE SET
+                    ON CONFLICT (tenant_id, id) DO UPDATE SET
                         empresa = EXCLUDED.empresa,
                         cargo = EXCLUDED.cargo,
                         url = EXCLUDED.url,
@@ -190,6 +213,7 @@ def sync_postgres(database_url: str) -> int:
                         updated_at = NOW();
                     """,
                     {
+                        "tenant_id": TENANT_ID,
                         "id": o["id"],
                         "empresa": o.get("empresa") or "",
                         "cargo": o.get("cargo") or "",

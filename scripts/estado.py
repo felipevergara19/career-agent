@@ -39,10 +39,11 @@ except ImportError:  # pragma: no cover
   sys.exit("Error: falta PyYAML (pip install pyyaml)")
 
 ROOT = Path(__file__).resolve().parents[1]
-OFERTAS_DIR = ROOT / "ofertas"
-CVS_DIR = ROOT / "cvs-generados"
-POST_DIR = ROOT / "postulaciones"
-LOCK_FILE = ROOT / ".locks" / "estado.lock"
+DATA_ROOT = Path(os.environ.get("CAREER_DATA_DIR", str(ROOT))).resolve()
+OFERTAS_DIR = DATA_ROOT / "ofertas"
+CVS_DIR = DATA_ROOT / "cvs-generados"
+POST_DIR = DATA_ROOT / "postulaciones"
+LOCK_FILE = DATA_ROOT / ".locks" / "estado.lock"
 ESTADO_CSV = POST_DIR / "estado-postulaciones.csv"
 HISTORIAL_JSON = POST_DIR / "datos-historial.json"
 TRACKER_MD = POST_DIR / "tracker.md"

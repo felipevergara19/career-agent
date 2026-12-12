@@ -47,7 +47,7 @@ jobs:
         run: pytest -q tests/test_smoke.py
 
       - name: Trivy Secret & Terraform Misconfiguration Scan
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: "fs"
           scan-ref: "."
@@ -116,7 +116,7 @@ jobs:
           docker build -t "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}" .
 
       - name: Trivy Container Vulnerability Scan
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
           format: "table"
@@ -125,7 +125,7 @@ jobs:
           exit-code: "1"
 
       - name: Generate CycloneDX SBOM (SOC 2 / ISO 27001 Supply Chain)
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
           format: "cyclonedx"

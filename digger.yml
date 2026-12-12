@@ -17,25 +17,25 @@ workflows:
     plan:
       steps:
         - init:
-            extra_args: ["-backend-config=envs/staging.backend.hcl"]
+            extra_args: ["-reconfigure", "-backend-config=envs/staging.backend.hcl"]
         - plan:
             extra_args: ["-var-file=envs/staging.tfvars"]
     apply:
       steps:
         - init:
-            extra_args: ["-backend-config=envs/staging.backend.hcl"]
+            extra_args: ["-reconfigure", "-backend-config=envs/staging.backend.hcl"]
         - apply:
             extra_args: ["-var-file=envs/staging.tfvars"]
   prod:
     plan:
       steps:
         - init:
-            extra_args: ["-backend-config=envs/prod.backend.hcl"]
+            extra_args: ["-reconfigure", "-backend-config=envs/prod.backend.hcl"]
         - plan:
             extra_args: ["-var-file=envs/prod.tfvars"]
     apply:
       steps:
         - init:
-            extra_args: ["-backend-config=envs/prod.backend.hcl"]
+            extra_args: ["-reconfigure", "-backend-config=envs/prod.backend.hcl"]
         - apply:
             extra_args: ["-var-file=envs/prod.tfvars"]

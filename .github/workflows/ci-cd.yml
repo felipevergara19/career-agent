@@ -117,12 +117,12 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build -t "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}" .
+          docker build -t "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}" .
 
       - name: Trivy Container Vulnerability Scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
+          image-ref: "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
           format: "table"
           severity: "CRITICAL"
           ignore-unfixed: true
@@ -131,20 +131,20 @@ jobs:
       - name: Generate CycloneDX SBOM (SOC 2 / ISO 27001 Supply Chain)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
+          image-ref: "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
           format: "cyclonedx"
           output: "sbom.cdx.json"
 
       - name: Upload SBOM Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: career-agent-sbom-${{ github.sha }}
+          name: career-agent-sbom-${{ github.sha }}-${{ github.run_number }}
           path: sbom.cdx.json
           retention-days: 30
 
       - name: Push Docker Image to ECR
         run: |
-          docker push "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
+          docker push "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
 
       - name: Ensure Staging EC2 is Running & Wait for SSM
         run: |
@@ -182,7 +182,7 @@ jobs:
           INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
           ECR_URL="${{ steps.tf.outputs.ecr_url }}"
           SSM_PREFIX="${{ steps.tf.outputs.ssm_prefix }}"
-          IMAGE_URI="${ECR_URL}:${{ github.sha }}"
+          IMAGE_URI="${ECR_URL}:${{ github.sha }}-${{ github.run_number }}"
           REGISTRY="${ECR_URL%/*}"
 
           CMD_ID=$(aws ssm send-command \
@@ -274,8 +274,8 @@ jobs:
 
       - name: Build & Push Docker Image (Production)
         run: |
-          docker build -t "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}" .
-          docker push "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
+          docker build -t "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}" .
+          docker push "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
 
       - name: Wait for EC2 SSM Agent Online
         run: |
@@ -305,7 +305,7 @@ jobs:
           INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
           ECR_URL="${{ steps.tf.outputs.ecr_url }}"
           SSM_PREFIX="${{ steps.tf.outputs.ssm_prefix }}"
-          IMAGE_URI="${ECR_URL}:${{ github.sha }}"
+          IMAGE_URI="${ECR_URL}:${{ github.sha }}-${{ github.run_number }}"
           REGISTRY="${ECR_URL%/*}"
 
           CMD_ID=$(aws ssm send-command \

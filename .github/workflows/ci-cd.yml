@@ -82,6 +82,8 @@ jobs:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     environment: staging
+    outputs:
+      instance_id: ${{ steps.tf.outputs.instance_id }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -142,9 +144,15 @@ jobs:
         run: |
           docker push "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
 
-      - name: Wait for EC2 SSM Agent Online
+      - name: Ensure Staging EC2 is Running & Wait for SSM
         run: |
           INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
+          STATE=$(aws ec2 describe-instances --instance-ids "$INSTANCE_ID" --query "Reservations[0].Instances[0].State.Name" --output text)
+          if [ "$STATE" = "stopped" ]; then
+            echo "Starting stopped Staging EC2 ($INSTANCE_ID)..."
+            aws ec2 start-instances --instance-ids "$INSTANCE_ID"
+            aws ec2 wait instance-running --instance-ids "$INSTANCE_ID"
+          fi
           for i in $(seq 1 30); do
             STATUS=$(aws ssm describe-instance-information \
               --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
@@ -317,3 +325,9 @@ jobs:
 
       - name: Production Summary
         run: echo "Production deployed and verified at ${{ steps.tf.outputs.dashboard_url }}"
+
+      - name: Stop Staging EC2 to Preserve Free Tier Hours
+        if: always() && needs.deploy-staging.outputs.instance_id != ''
+        run: |
+          aws ec2 stop-instances --instance-ids "${{ needs.deploy-staging.outputs.instance_id }}" || \
+            echo "Could not auto-stop staging (check ec2:StopInstances permission)"

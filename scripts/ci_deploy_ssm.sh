@@ -3,8 +3,8 @@
 # Required env vars:
 #   APP_ENV, AWS_REGION, INSTANCE_ID, ECR_URL, SSM_PREFIX, IMAGE_URI
 # Optional env vars:
-#   CLOUDFLARE_TUNNEL_TOKEN, CF_ACCESS_TEAM_DOMAIN, CF_ACCESS_AUD,
-#   PRIMARY_OWNER_EMAIL, GEMINI_API_KEY, OPENROUTER_API_KEY
+#   USE_RDS, BACKUPS_BUCKET, CLOUDFLARE_TUNNEL_TOKEN, CF_ACCESS_TEAM_DOMAIN,
+#   CF_ACCESS_AUD, PRIMARY_OWNER_EMAIL, GEMINI_API_KEY, OPENROUTER_API_KEY
 
 set -euo pipefail
 
@@ -23,9 +23,12 @@ if [ -n "${CF_ACCESS_AUD:-}" ]; then
   MULTI_TENANT="true"
 fi
 
-COMPOSE_PROFILE=""
+COMPOSE_PROFILES=""
+if [ "${USE_RDS:-false}" != "true" ]; then
+  COMPOSE_PROFILES="${COMPOSE_PROFILES} --profile local-db"
+fi
 if [ -n "${CLOUDFLARE_TUNNEL_TOKEN:-}" ]; then
-  COMPOSE_PROFILE="--profile cloudflare"
+  COMPOSE_PROFILES="${COMPOSE_PROFILES} --profile cloudflare"
 fi
 
 echo "=== [${APP_ENV}] Ensuring EC2 ${INSTANCE_ID} is running ==="
@@ -68,10 +71,12 @@ CMD_ID="$(aws ssm send-command \
     \"echo '${COMPOSE_B64}' | base64 -d > /opt/career-agent/docker-compose.cloud.yml\",
     \"PG_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/postgres_password --with-decryption --query Parameter.Value --output text)\",
     \"NEO_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/neo4j_password --with-decryption --query Parameter.Value --output text)\",
+    \"DB_URL=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/database_url --with-decryption --query Parameter.Value --output text)\",
     \"cat > /opt/career-agent/.env.runtime <<EOF\",
     \"POSTGRES_USER=career\",
     \"POSTGRES_PASSWORD=\${PG_PASS}\",
     \"POSTGRES_DB=career_agent\",
+    \"DATABASE_URL=\${DB_URL}\",
     \"NEO4J_AUTH=neo4j/\${NEO_PASS}\",
     \"CAREER_APP_IMAGE=${IMAGE_URI}\",
     \"APP_ENV=${APP_ENV}\",
@@ -84,9 +89,10 @@ CMD_ID="$(aws ssm send-command \
     \"OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}\",
     \"EOF\",
     \"chmod 600 /opt/career-agent/.env.runtime\",
+    \"if [ -n '${BACKUPS_BUCKET:-}' ]; then echo '0 3 * * * root tar -czf /tmp/ca-bak.tar.gz -C /opt/career-agent data && aws s3 cp /tmp/ca-bak.tar.gz s3://${BACKUPS_BUCKET}/daily/data-\$(date +\\%F).tar.gz --sse AES256 --region ${AWS_REGION} && rm -f /tmp/ca-bak.tar.gz' > /etc/cron.d/career-agent-backup && chmod 644 /etc/cron.d/career-agent-backup; fi\",
     \"aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${REGISTRY}\",
-    \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml pull\",
-    \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
+    \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILES} --env-file .env.runtime -f docker-compose.cloud.yml pull\",
+    \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILES} --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
     \"docker image prune -f\",
     \"for i in \$(seq 1 24); do if curl -fsS http://localhost:8000/api/health; then break; fi; sleep 5; done\",
     \"HEALTH=\$(curl -fsS http://localhost:8000/api/health)\",

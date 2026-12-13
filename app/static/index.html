@@ -142,8 +142,18 @@
       </nav>
     </div>
 
-    <!-- Footer Estado Servicios -->
+    <!-- Footer Estado Servicios & Sesión -->
     <div class="p-3 hairline-t space-y-2">
+      <div id="user-session-card" class="bg-canvas hairline rounded-lg p-2.5 space-y-1.5 text-[11px]">
+        <div class="flex items-center justify-between gap-1.5">
+          <span id="me-email" class="text-zinc-200 font-medium truncate" title="Usuario conectado">...</span>
+          <span id="me-demo-badge" class="hidden font-mono text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">DEMO</span>
+        </div>
+        <a id="me-logout" href="/cdn-cgi/access/logout" class="w-full flex items-center justify-between pt-1 hairline-t text-zinc-400 hover:text-rose-300 transition-colors">
+          <span>Cerrar sesión (SSO)</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
+        </a>
+      </div>
       <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 px-1">Infraestructura</div>
       <div class="bg-canvas hairline rounded-lg p-2.5 space-y-1.5 text-[11px]">
         <div class="flex items-center justify-between">
@@ -1393,6 +1403,16 @@
       document.getElementById("chk-2").className = `text-[11px] font-mono ${iaOk ? "text-emerald-400" : "text-amber-400"}`;
       document.getElementById("chk-3").textContent = (r.postgres && r.neo4j) ? "✓ ONLINE" : "PARCIAL";
       document.getElementById("chk-3").className = `text-[11px] font-mono ${(r.postgres && r.neo4j) ? "text-emerald-400" : "text-amber-400"}`;
+
+      try {
+        const me = await fetch("/api/me").then(x => x.ok ? x.json() : null);
+        if (me) {
+          document.getElementById("me-email").textContent = me.email || me.tenant_id;
+          document.getElementById("me-email").title = `${me.email} (tenant: ${me.tenant_id})`;
+          document.getElementById("me-demo-badge").classList.toggle("hidden", !me.is_demo);
+          if (me.logout_url) document.getElementById("me-logout").href = me.logout_url;
+        }
+      } catch {}
     }
 
     const ROLE_KEYS = ["perfil-tracker", "buscador-ofertas", "adaptador-cv", "preparador-entrevistas"];

@@ -4,10 +4,6 @@ resource "aws_security_group" "app" {
   vpc_id      = data.aws_vpc.platform.id
   ingress     = []
 
-  lifecycle {
-    create_before_destroy = true
-  }
-
   #trivy:ignore:AWS-0104 -- EC2 requires outbound HTTPS (443) to ECR, SSM, Docker Hub, ATS APIs, and AI providers
   egress {
     description = "HTTPS outbound for ECR, SSM, Docker Hub, ATS APIs, and AI providers"
@@ -24,6 +20,21 @@ resource "aws_security_group" "app" {
     to_port     = 7844
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  dynamic "egress" {
+    for_each = var.enable_rds ? [1] : []
+    content {
+      description     = "PostgreSQL 5432 outbound to Career Agent RDS security group"
+      from_port       = 5432
+      to_port         = 5432
+      protocol        = "tcp"
+      security_groups = [aws_security_group.rds[0].id]
+    }
+  }
+
+  lifecycle {
+    create_before_destroy = true
   }
 
   tags = {

@@ -1,8 +1,12 @@
 resource "aws_security_group" "app" {
   name        = "${local.name_prefix}-sg"
-  description = "Least-privilege security group for Career Agent (${var.env}) - no SSH, restricted or zero inbound"
+  description = "Least-privilege security group for Career Agent (${var.env}) - no SSH, restricted dashboard access"
   vpc_id      = data.aws_vpc.platform.id
   ingress     = []
+
+  lifecycle {
+    create_before_destroy = true
+  }
 
   #trivy:ignore:AWS-0104 -- EC2 requires outbound HTTPS (443) to ECR, SSM, Docker Hub, ATS APIs, and AI providers
   egress {

@@ -334,7 +334,7 @@ jobs:
               \"POSTGRES_DB=career_agent\",
               \"NEO4J_AUTH=neo4j/\${NEO_PASS}\",
               \"CAREER_APP_IMAGE=${IMAGE_URI}\",
-              \"APP_ENV=staging\",
+              \"APP_ENV=prod\",
               \"MULTI_TENANT_MODE=${MULTI_TENANT}\",
               \"CF_ACCESS_TEAM_DOMAIN=${CF_ACCESS_TEAM_DOMAIN}\",
               \"CF_ACCESS_AUD=${CF_ACCESS_AUD}\",

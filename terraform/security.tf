@@ -1,5 +1,5 @@
 resource "aws_security_group" "app" {
-  name        = "${local.name_prefix}-sg"
+  name_prefix = "${local.name_prefix}-sg-"
   description = "Least-privilege security group for Career Agent (${var.env}) - no SSH, restricted dashboard access"
   vpc_id      = data.aws_vpc.platform.id
   ingress     = []

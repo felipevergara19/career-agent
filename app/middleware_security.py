@@ -31,6 +31,11 @@ class SecurityAndAuditMiddleware(BaseHTTPMiddleware):
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         response.headers.setdefault("Permissions-Policy", "geolocation=(), microphone=(), camera=()")
         response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none';",
+        )
 
         if request.url.path.startswith("/api/"):
             tenant_id = getattr(request.state, "tenant_id", "anonymous")

@@ -32,13 +32,27 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PERFIL_DIR = ROOT / "perfil"
+DATA_ROOT = Path(os.environ.get("CAREER_DATA_DIR", str(ROOT))).resolve()
+PERFIL_DIR = DATA_ROOT / "perfil"
 DOCS_DIR = PERFIL_DIR / "documentos"
 DOCS_INDEX_PATH = DOCS_DIR / "index.json"
 STRUCTURED_PATH = PERFIL_DIR / "perfil-estructurado.json"
 PERFIL_MD_PATH = PERFIL_DIR / "perfil-maestro.md"
 PREF_MD_PATH = PERFIL_DIR / "preferencias.md"
-CV_BASE_DIR = ROOT / "cvs-generados" / "base"
+CV_BASE_DIR = DATA_ROOT / "cvs-generados" / "base"
+
+
+def set_data_dir(data_dir: Path) -> None:
+    """Rebind module storage paths to a specific tenant data directory."""
+    global DATA_ROOT, PERFIL_DIR, DOCS_DIR, DOCS_INDEX_PATH, STRUCTURED_PATH, PERFIL_MD_PATH, PREF_MD_PATH, CV_BASE_DIR
+    DATA_ROOT = data_dir.resolve()
+    PERFIL_DIR = DATA_ROOT / "perfil"
+    DOCS_DIR = PERFIL_DIR / "documentos"
+    DOCS_INDEX_PATH = DOCS_DIR / "index.json"
+    STRUCTURED_PATH = PERFIL_DIR / "perfil-estructurado.json"
+    PERFIL_MD_PATH = PERFIL_DIR / "perfil-maestro.md"
+    PREF_MD_PATH = PERFIL_DIR / "preferencias.md"
+    CV_BASE_DIR = DATA_ROOT / "cvs-generados" / "base"
 
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024  # 15 MB
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".md", ".txt", ".json", ".csv", ".html", ".htm"}

@@ -1,4 +1,4 @@
-"""Tests for Cloudflare Access JWT auth, multi-tenant isolation, and security headers."""
+"""Tests for Cloudflare Access JWT auth, multi-tenant isolation, demo read-only, and CSP headers."""
 
 from pathlib import Path
 
@@ -12,13 +12,16 @@ from app.main import app
 client = TestClient(app)
 
 
-def test_security_headers_present():
+def test_security_headers_and_csp_present():
     resp = client.get("/api/health")
     assert resp.status_code == 200
     assert resp.headers.get("X-Content-Type-Options") == "nosniff"
     assert resp.headers.get("X-Frame-Options") == "DENY"
     assert "max-age=31536000" in resp.headers.get("Strict-Transport-Security", "")
     assert resp.headers.get("Referrer-Policy") == "strict-origin-when-cross-origin"
+    csp = resp.headers.get("Content-Security-Policy", "")
+    assert "default-src 'self'" in csp
+    assert "frame-ancestors 'none'" in csp
 
 
 def test_me_endpoint_local_fallback():
@@ -29,12 +32,36 @@ def test_me_endpoint_local_fallback():
     assert data["logout_url"] == "/cdn-cgi/access/logout"
 
 
-def test_cloudflare_access_rejects_missing_jwt(monkeypatch):
+@pytest.mark.parametrize(
+    "method,path",
+    [
+        ("GET", "/api/me"),
+        ("GET", "/api/ofertas"),
+        ("GET", "/api/perfil"),
+        ("GET", "/api/grafo/stats"),
+        ("GET", "/api/config/ia"),
+        ("GET", "/api/pipeline/status"),
+        ("POST", "/api/sync"),
+    ],
+)
+def test_cloudflare_access_rejects_missing_jwt_across_endpoints(monkeypatch, method, path):
     monkeypatch.setenv("CF_ACCESS_AUD", "test-aud-123")
-    monkeypatch.setenv("CF_ACCESS_TEAM_DOMAIN", "dess.cloudflareaccess.com")
-    resp = client.get("/api/me")
+    monkeypatch.setenv("CF_ACCESS_TEAM_DOMAIN", "felipelab.cloudflareaccess.com")
+    resp = client.request(method, path)
     assert resp.status_code == 401
     assert "Missing Cloudflare Access JWT" in resp.json()["detail"]
+
+
+def test_demo_tenant_is_read_only(monkeypatch):
+    monkeypatch.delenv("CF_ACCESS_AUD", raising=False)
+    monkeypatch.setenv("LOCAL_TENANT_ID", "demo")
+    resp_get = client.get("/api/me")
+    assert resp_get.status_code == 200
+    assert resp_get.json()["is_demo"] is True
+
+    resp_post = client.post("/api/sync")
+    assert resp_post.status_code == 403
+    assert "read-only" in resp_post.json()["detail"]
 
 
 def test_tenant_id_derivation_and_path_traversal_protection(tmp_path: Path):

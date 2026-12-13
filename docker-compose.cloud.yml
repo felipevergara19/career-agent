@@ -91,10 +91,11 @@ services:
       - /opt/career-agent/data/.locks:/app/.locks
     mem_limit: 512m
     logging:
-      driver: json-file
+      driver: awslogs
       options:
-        max-size: "10m"
-        max-file: "3"
+        awslogs-region: us-east-1
+        awslogs-group: /career-agent/${APP_ENV:-prod}/app
+        awslogs-stream: career-app
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8000/api/health || exit 1"]
       interval: 15s

@@ -22,3 +22,13 @@ output "ssm_prefix" {
   description = "SSM Parameter Store prefix for runtime secrets"
   value       = local.ssm_prefix
 }
+
+output "backups_bucket_name" {
+  description = "S3 bucket name for encrypted daily backups"
+  value       = aws_s3_bucket.backups.id
+}
+
+output "rds_endpoint" {
+  description = "RDS PostgreSQL endpoint (when enable_rds = true)"
+  value       = var.enable_rds ? aws_db_instance.postgres[0].endpoint : ""
+}

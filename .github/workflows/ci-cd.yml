@@ -117,6 +117,7 @@ jobs:
           echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
           echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
           echo "dashboard_url=$(terraform output -raw dashboard_url)" >> "$GITHUB_OUTPUT"
+          echo "backups_bucket=$(terraform output -raw backups_bucket_name)" >> "$GITHUB_OUTPUT"
 
       - name: Login to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
@@ -155,6 +156,8 @@ jobs:
       - name: Deploy & Verify Staging via Unified SSM Script
         env:
           APP_ENV: staging
+          USE_RDS: "false"
+          BACKUPS_BUCKET: ${{ steps.tf.outputs.backups_bucket }}
           INSTANCE_ID: ${{ steps.tf.outputs.instance_id }}
           ECR_URL: ${{ steps.tf.outputs.ecr_url }}
           SSM_PREFIX: ${{ steps.tf.outputs.ssm_prefix }}
@@ -205,6 +208,7 @@ jobs:
           echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
           echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
           echo "dashboard_url=$(terraform output -raw dashboard_url)" >> "$GITHUB_OUTPUT"
+          echo "backups_bucket=$(terraform output -raw backups_bucket_name)" >> "$GITHUB_OUTPUT"
 
       - name: Login to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
@@ -219,6 +223,8 @@ jobs:
       - name: Deploy & Verify Production via Unified SSM Script
         env:
           APP_ENV: prod
+          USE_RDS: "true"
+          BACKUPS_BUCKET: ${{ steps.tf.outputs.backups_bucket }}
           INSTANCE_ID: ${{ steps.tf.outputs.instance_id }}
           ECR_URL: ${{ steps.tf.outputs.ecr_url }}
           SSM_PREFIX: ${{ steps.tf.outputs.ssm_prefix }}

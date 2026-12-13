@@ -1,6 +1,7 @@
 services:
   postgres:
     image: postgres:16-alpine
+    profiles: ["local-db"]
     container_name: career-postgres
     restart: unless-stopped
     security_opt:
@@ -58,8 +59,6 @@ services:
     cap_drop:
       - ALL
     depends_on:
-      postgres:
-        condition: service_healthy
       neo4j:
         condition: service_healthy
     environment:
@@ -71,7 +70,7 @@ services:
       CF_ACCESS_AUD: ${CF_ACCESS_AUD:-}
       PRIMARY_OWNER_EMAIL: ${PRIMARY_OWNER_EMAIL:-}
       ALLOW_INSECURE_LOCAL_AUTH: ${ALLOW_INSECURE_LOCAL_AUTH:-true}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-career}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}@postgres:5432/${POSTGRES_DB:-career_agent}
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
       NEO4J_URI: bolt://neo4j:7687
       NEO4J_AUTH: ${NEO4J_AUTH:?NEO4J_AUTH is required}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}

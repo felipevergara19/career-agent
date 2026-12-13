@@ -49,3 +49,9 @@ variable "enable_cloudflare_tunnel" {
   type        = bool
   default     = false
 }
+
+variable "enable_rds" {
+  description = "When true, provisions a Free Tier RDS PostgreSQL 16 instance in private subnets (use only in prod to stay within 1 free RDS instance)"
+  type        = bool
+  default     = false
+}

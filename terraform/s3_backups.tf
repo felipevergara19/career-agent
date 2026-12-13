@@ -16,6 +16,7 @@ resource "aws_s3_bucket_public_access_block" "backups" {
   restrict_public_buckets = true
 }
 
+#trivy:ignore:AWS-0132 -- Free Tier ($0): using SSE-S3 (AES256) instead of KMS CMK ($1/mo)
 resource "aws_s3_bucket_server_side_encryption_configuration" "backups" {
   bucket = aws_s3_bucket.backups.id
 

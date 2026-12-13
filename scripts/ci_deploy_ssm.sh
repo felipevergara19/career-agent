@@ -60,7 +60,7 @@ CMD_ID="$(aws ssm send-command \
   --region "${AWS_REGION}" \
   --instance-ids "${INSTANCE_ID}" \
   --document-name "AWS-RunShellScript" \
-  --comment "Deploy Career Agent ${APP_ENV} (${IMAGE_URI})" \
+  --comment "Deploy Career Agent ${APP_ENV}" \
   --parameters commands="[
     \"set -euo pipefail\",
     \"cloud-init status --wait || true\",

@@ -1,18 +1,8 @@
 resource "aws_security_group" "app" {
   name        = "${local.name_prefix}-sg"
-  description = "Least-privilege security group for Career Agent (${var.env}) - no SSH, restricted dashboard access"
+  description = "Least-privilege security group for Career Agent (${var.env}) - no SSH, restricted or zero inbound"
   vpc_id      = data.aws_vpc.platform.id
-
-  dynamic "ingress" {
-    for_each = var.enable_cloudflare_tunnel ? [] : [1]
-    content {
-      description = "Career Agent Web Dashboard and API (restricted CIDR when Cloudflare Tunnel is disabled)"
-      from_port   = var.app_port
-      to_port     = var.app_port
-      protocol    = "tcp"
-      cidr_blocks = [var.allowed_cidr]
-    }
-  }
+  ingress     = []
 
   #trivy:ignore:AWS-0104 -- EC2 requires outbound HTTPS (443) to ECR, SSM, Docker Hub, ATS APIs, and AI providers
   egress {
@@ -23,7 +13,26 @@ resource "aws_security_group" "app" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  #trivy:ignore:AWS-0104 -- Cloudflare Tunnel (cloudflared) requires outbound TCP 7844 to Cloudflare Edge
+  egress {
+    description = "Cloudflare Tunnel (cloudflared) outbound to Cloudflare Edge"
+    from_port   = 7844
+    to_port     = 7844
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
   tags = {
     Name = "${local.name_prefix}-sg"
   }
+}
+
+resource "aws_vpc_security_group_ingress_rule" "app_legacy" {
+  count             = var.enable_cloudflare_tunnel ? 0 : 1
+  security_group_id = aws_security_group.app.id
+  description       = "Career Agent Web Dashboard and API (restricted CIDR when Cloudflare Tunnel is disabled)"
+  from_port         = var.app_port
+  to_port           = var.app_port
+  ip_protocol       = "tcp"
+  cidr_ipv4         = var.allowed_cidr
 }

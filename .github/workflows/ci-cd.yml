@@ -184,6 +184,10 @@ jobs:
           SSM_PREFIX="${{ steps.tf.outputs.ssm_prefix }}"
           IMAGE_URI="${ECR_URL}:${{ github.sha }}-${{ github.run_number }}"
           REGISTRY="${ECR_URL%/*}"
+          MULTI_TENANT="false"
+          if [ -n "${CF_ACCESS_AUD}" ]; then MULTI_TENANT="true"; fi
+          COMPOSE_PROFILE=""
+          if [ -n "${CLOUDFLARE_TUNNEL_TOKEN}" ]; then COMPOSE_PROFILE="--profile cloudflare"; fi
 
           CMD_ID=$(aws ssm send-command \
             --instance-ids "$INSTANCE_ID" \
@@ -203,7 +207,7 @@ jobs:
               \"NEO4J_AUTH=neo4j/\${NEO_PASS}\",
               \"CAREER_APP_IMAGE=${IMAGE_URI}\",
               \"APP_ENV=staging\",
-              \"MULTI_TENANT_MODE=$([ -n "${CF_ACCESS_AUD}" ] && echo true || echo false)\",
+              \"MULTI_TENANT_MODE=${MULTI_TENANT}\",
               \"CF_ACCESS_TEAM_DOMAIN=${CF_ACCESS_TEAM_DOMAIN}\",
               \"CF_ACCESS_AUD=${CF_ACCESS_AUD}\",
               \"PRIMARY_OWNER_EMAIL=${PRIMARY_OWNER_EMAIL}\",
@@ -213,9 +217,8 @@ jobs:
               \"EOF\",
               \"chmod 600 /opt/career-agent/.env.runtime\",
               \"aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${REGISTRY}\",
-              \"COMPOSE_PROFILE=$([ -n "${CLOUDFLARE_TUNNEL_TOKEN}" ] && echo '--profile cloudflare' || echo '')\",
-              \"cd /opt/career-agent && docker compose \${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml pull\",
-              \"cd /opt/career-agent && docker compose \${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
+              \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml pull\",
+              \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
               \"docker image prune -f\",
               \"for i in \$(seq 1 24); do if curl -fsS http://localhost:8000/api/health; then break; fi; sleep 5; done\",
               \"HEALTH=\$(curl -fsS http://localhost:8000/api/health)\",
@@ -307,6 +310,10 @@ jobs:
           SSM_PREFIX="${{ steps.tf.outputs.ssm_prefix }}"
           IMAGE_URI="${ECR_URL}:${{ github.sha }}-${{ github.run_number }}"
           REGISTRY="${ECR_URL%/*}"
+          MULTI_TENANT="false"
+          if [ -n "${CF_ACCESS_AUD}" ]; then MULTI_TENANT="true"; fi
+          COMPOSE_PROFILE=""
+          if [ -n "${CLOUDFLARE_TUNNEL_TOKEN}" ]; then COMPOSE_PROFILE="--profile cloudflare"; fi
 
           CMD_ID=$(aws ssm send-command \
             --instance-ids "$INSTANCE_ID" \
@@ -326,7 +333,7 @@ jobs:
               \"NEO4J_AUTH=neo4j/\${NEO_PASS}\",
               \"CAREER_APP_IMAGE=${IMAGE_URI}\",
               \"APP_ENV=staging\",
-              \"MULTI_TENANT_MODE=$([ -n "${CF_ACCESS_AUD}" ] && echo true || echo false)\",
+              \"MULTI_TENANT_MODE=${MULTI_TENANT}\",
               \"CF_ACCESS_TEAM_DOMAIN=${CF_ACCESS_TEAM_DOMAIN}\",
               \"CF_ACCESS_AUD=${CF_ACCESS_AUD}\",
               \"PRIMARY_OWNER_EMAIL=${PRIMARY_OWNER_EMAIL}\",
@@ -336,9 +343,8 @@ jobs:
               \"EOF\",
               \"chmod 600 /opt/career-agent/.env.runtime\",
               \"aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${REGISTRY}\",
-              \"COMPOSE_PROFILE=$([ -n "${CLOUDFLARE_TUNNEL_TOKEN}" ] && echo '--profile cloudflare' || echo '')\",
-              \"cd /opt/career-agent && docker compose \${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml pull\",
-              \"cd /opt/career-agent && docker compose \${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
+              \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml pull\",
+              \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
               \"docker image prune -f\",
               \"for i in \$(seq 1 24); do if curl -fsS http://localhost:8000/api/health; then break; fi; sleep 5; done\",
               \"curl -fsS http://localhost:8000/api/health | grep -q '\\\"status\\\":\\\"ok\\\"'\"

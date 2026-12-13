@@ -7,6 +7,7 @@ on:
     branches: [staging, main]
     paths-ignore:
       - "*.md"
+      - "docs/**"
   workflow_dispatch:
     inputs:
       target_env:
@@ -45,8 +46,8 @@ jobs:
           pip install -r requirements.txt
           pip install pytest httpx
 
-      - name: Run Python smoke tests
-        run: PYTHONPATH=. pytest -q tests/test_smoke.py
+      - name: Run Python smoke & security tests
+        run: PYTHONPATH=. pytest -q tests/
 
       - name: Trivy Secret & Terraform Misconfiguration Scan
         uses: aquasecurity/trivy-action@v0.36.0
@@ -86,6 +87,7 @@ jobs:
     environment: staging
     outputs:
       instance_id: ${{ steps.tf.outputs.instance_id }}
+      staging_image: ${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -108,7 +110,9 @@ jobs:
           terraform init -backend-config=envs/staging.backend.hcl
           ENABLE_CF="false"
           if [ -n "${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_STAGING }}" ]; then ENABLE_CF="true"; fi
-          terraform apply -auto-approve -var-file=envs/staging.tfvars -var="allowed_cidr=${{ secrets.ALLOWED_CIDR }}" -var="enable_cloudflare_tunnel=${ENABLE_CF}"
+          terraform apply -auto-approve -var-file=envs/staging.tfvars \
+            -var="allowed_cidr=${{ secrets.ALLOWED_CIDR }}" \
+            -var="enable_cloudflare_tunnel=${ENABLE_CF}"
           echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
           echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
           echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
@@ -117,7 +121,7 @@ jobs:
       - name: Login to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Build Docker Image
+      - name: Build Docker Image (Build Once)
         run: |
           docker build -t "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}" .
 
@@ -144,98 +148,24 @@ jobs:
           path: sbom.cdx.json
           retention-days: 30
 
-      - name: Push Docker Image to ECR
+      - name: Push Verified Image to Staging ECR
         run: |
           docker push "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
 
-      - name: Ensure Staging EC2 is Running & Wait for SSM
-        run: |
-          INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
-          STATE=$(aws ec2 describe-instances --instance-ids "$INSTANCE_ID" --query "Reservations[0].Instances[0].State.Name" --output text)
-          if [ "$STATE" = "stopped" ]; then
-            echo "Starting stopped Staging EC2 ($INSTANCE_ID)..."
-            aws ec2 start-instances --instance-ids "$INSTANCE_ID"
-            aws ec2 wait instance-running --instance-ids "$INSTANCE_ID"
-          fi
-          for i in $(seq 1 30); do
-            STATUS=$(aws ssm describe-instance-information \
-              --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
-              --query "InstanceInformationList[0].PingStatus" --output text || true)
-            if [ "$STATUS" = "Online" ]; then
-              echo "SSM Agent is Online"
-              exit 0
-            fi
-            echo "Waiting for SSM agent ($i/30): $STATUS"
-            sleep 10
-          done
-          echo "SSM Agent did not come online in time"
-          exit 1
-
-      - name: Deploy & Run Integration Tests via SSM (Staging)
+      - name: Deploy & Verify Staging via Unified SSM Script
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          APP_ENV: staging
+          INSTANCE_ID: ${{ steps.tf.outputs.instance_id }}
+          ECR_URL: ${{ steps.tf.outputs.ecr_url }}
+          SSM_PREFIX: ${{ steps.tf.outputs.ssm_prefix }}
+          IMAGE_URI: ${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}
           CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_STAGING }}
           CF_ACCESS_TEAM_DOMAIN: ${{ vars.CF_ACCESS_TEAM_DOMAIN }}
           CF_ACCESS_AUD: ${{ secrets.CF_ACCESS_AUD_STAGING }}
           PRIMARY_OWNER_EMAIL: ${{ vars.PRIMARY_OWNER_EMAIL }}
-        run: |
-          COMPOSE_B64=$(base64 -w0 docker-compose.cloud.yml)
-          INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
-          ECR_URL="${{ steps.tf.outputs.ecr_url }}"
-          SSM_PREFIX="${{ steps.tf.outputs.ssm_prefix }}"
-          IMAGE_URI="${ECR_URL}:${{ github.sha }}-${{ github.run_number }}"
-          REGISTRY="${ECR_URL%/*}"
-          MULTI_TENANT="false"
-          if [ -n "${CF_ACCESS_AUD}" ]; then MULTI_TENANT="true"; fi
-          COMPOSE_PROFILE=""
-          if [ -n "${CLOUDFLARE_TUNNEL_TOKEN}" ]; then COMPOSE_PROFILE="--profile cloudflare"; fi
-
-          CMD_ID=$(aws ssm send-command \
-            --instance-ids "$INSTANCE_ID" \
-            --document-name "AWS-RunShellScript" \
-            --comment "Deploy Career Agent Staging (${{ github.sha }})" \
-            --parameters commands="[
-              \"set -euo pipefail\",
-              \"cloud-init status --wait || true\",
-              \"mkdir -p /opt/career-agent\",
-              \"echo '${COMPOSE_B64}' | base64 -d > /opt/career-agent/docker-compose.cloud.yml\",
-              \"PG_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/postgres_password --with-decryption --query Parameter.Value --output text)\",
-              \"NEO_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/neo4j_password --with-decryption --query Parameter.Value --output text)\",
-              \"cat > /opt/career-agent/.env.runtime <<EOF\",
-              \"POSTGRES_USER=career\",
-              \"POSTGRES_PASSWORD=\${PG_PASS}\",
-              \"POSTGRES_DB=career_agent\",
-              \"NEO4J_AUTH=neo4j/\${NEO_PASS}\",
-              \"CAREER_APP_IMAGE=${IMAGE_URI}\",
-              \"APP_ENV=staging\",
-              \"MULTI_TENANT_MODE=${MULTI_TENANT}\",
-              \"CF_ACCESS_TEAM_DOMAIN=${CF_ACCESS_TEAM_DOMAIN}\",
-              \"CF_ACCESS_AUD=${CF_ACCESS_AUD}\",
-              \"PRIMARY_OWNER_EMAIL=${PRIMARY_OWNER_EMAIL}\",
-              \"CLOUDFLARE_TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}\",
-              \"GEMINI_API_KEY=${GEMINI_API_KEY}\",
-              \"OPENROUTER_API_KEY=${OPENROUTER_API_KEY}\",
-              \"EOF\",
-              \"chmod 600 /opt/career-agent/.env.runtime\",
-              \"aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${REGISTRY}\",
-              \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml pull\",
-              \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
-              \"docker image prune -f\",
-              \"for i in \$(seq 1 24); do if curl -fsS http://localhost:8000/api/health; then break; fi; sleep 5; done\",
-              \"HEALTH=\$(curl -fsS http://localhost:8000/api/health)\",
-              \"echo HEALTH=\$HEALTH\",
-              \"echo \$HEALTH | grep -q '\\\"postgres\\\":true'\",
-              \"echo \$HEALTH | grep -q '\\\"neo4j\\\":true'\",
-              \"curl -fsS http://localhost:8000/api/ofertas > /dev/null\"
-            ]" \
-            --query "Command.CommandId" --output text)
-
-          echo "SSM Command ID: $CMD_ID"
-          aws ssm wait command-executed --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" || true
-          aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID"
-          STATUS=$(aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" --query "Status" --output text)
-          [ "$STATUS" = "Success" ]
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: ./scripts/ci_deploy_ssm.sh
 
       - name: Staging Summary
         run: echo "Staging deployed and verified at ${{ steps.tf.outputs.dashboard_url }}"
@@ -268,7 +198,9 @@ jobs:
           terraform init -backend-config=envs/prod.backend.hcl
           ENABLE_CF="false"
           if [ -n "${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_PROD }}" ]; then ENABLE_CF="true"; fi
-          terraform apply -auto-approve -var-file=envs/prod.tfvars -var="allowed_cidr=${{ secrets.ALLOWED_CIDR }}" -var="enable_cloudflare_tunnel=${ENABLE_CF}"
+          terraform apply -auto-approve -var-file=envs/prod.tfvars \
+            -var="allowed_cidr=${{ secrets.ALLOWED_CIDR }}" \
+            -var="enable_cloudflare_tunnel=${ENABLE_CF}"
           echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
           echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
           echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
@@ -277,87 +209,27 @@ jobs:
       - name: Login to Amazon ECR
         uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Build & Push Docker Image (Production)
+      - name: Promote Verified Staging Image to Production ECR (No Rebuild)
         run: |
-          docker build -t "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}" .
-          docker push "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
+          PROD_IMAGE="${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
+          docker pull "${{ needs.deploy-staging.outputs.staging_image }}"
+          docker tag "${{ needs.deploy-staging.outputs.staging_image }}" "${PROD_IMAGE}"
+          docker push "${PROD_IMAGE}"
 
-      - name: Wait for EC2 SSM Agent Online
-        run: |
-          INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
-          for i in $(seq 1 30); do
-            STATUS=$(aws ssm describe-instance-information \
-              --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
-              --query "InstanceInformationList[0].PingStatus" --output text || true)
-            if [ "$STATUS" = "Online" ]; then
-              echo "SSM Agent is Online"
-              exit 0
-            fi
-            sleep 10
-          done
-          exit 1
-
-      - name: Deploy & Verify Production via SSM
+      - name: Deploy & Verify Production via Unified SSM Script
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          APP_ENV: prod
+          INSTANCE_ID: ${{ steps.tf.outputs.instance_id }}
+          ECR_URL: ${{ steps.tf.outputs.ecr_url }}
+          SSM_PREFIX: ${{ steps.tf.outputs.ssm_prefix }}
+          IMAGE_URI: ${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}
           CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_PROD }}
           CF_ACCESS_TEAM_DOMAIN: ${{ vars.CF_ACCESS_TEAM_DOMAIN }}
           CF_ACCESS_AUD: ${{ secrets.CF_ACCESS_AUD_PROD }}
           PRIMARY_OWNER_EMAIL: ${{ vars.PRIMARY_OWNER_EMAIL }}
-        run: |
-          COMPOSE_B64=$(base64 -w0 docker-compose.cloud.yml)
-          INSTANCE_ID="${{ steps.tf.outputs.instance_id }}"
-          ECR_URL="${{ steps.tf.outputs.ecr_url }}"
-          SSM_PREFIX="${{ steps.tf.outputs.ssm_prefix }}"
-          IMAGE_URI="${ECR_URL}:${{ github.sha }}-${{ github.run_number }}"
-          REGISTRY="${ECR_URL%/*}"
-          MULTI_TENANT="false"
-          if [ -n "${CF_ACCESS_AUD}" ]; then MULTI_TENANT="true"; fi
-          COMPOSE_PROFILE=""
-          if [ -n "${CLOUDFLARE_TUNNEL_TOKEN}" ]; then COMPOSE_PROFILE="--profile cloudflare"; fi
-
-          CMD_ID=$(aws ssm send-command \
-            --instance-ids "$INSTANCE_ID" \
-            --document-name "AWS-RunShellScript" \
-            --comment "Deploy Career Agent Production (${{ github.sha }})" \
-            --parameters commands="[
-              \"set -euo pipefail\",
-              \"cloud-init status --wait || true\",
-              \"mkdir -p /opt/career-agent\",
-              \"echo '${COMPOSE_B64}' | base64 -d > /opt/career-agent/docker-compose.cloud.yml\",
-              \"PG_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/postgres_password --with-decryption --query Parameter.Value --output text)\",
-              \"NEO_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/neo4j_password --with-decryption --query Parameter.Value --output text)\",
-              \"cat > /opt/career-agent/.env.runtime <<EOF\",
-              \"POSTGRES_USER=career\",
-              \"POSTGRES_PASSWORD=\${PG_PASS}\",
-              \"POSTGRES_DB=career_agent\",
-              \"NEO4J_AUTH=neo4j/\${NEO_PASS}\",
-              \"CAREER_APP_IMAGE=${IMAGE_URI}\",
-              \"APP_ENV=prod\",
-              \"MULTI_TENANT_MODE=${MULTI_TENANT}\",
-              \"CF_ACCESS_TEAM_DOMAIN=${CF_ACCESS_TEAM_DOMAIN}\",
-              \"CF_ACCESS_AUD=${CF_ACCESS_AUD}\",
-              \"PRIMARY_OWNER_EMAIL=${PRIMARY_OWNER_EMAIL}\",
-              \"CLOUDFLARE_TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}\",
-              \"GEMINI_API_KEY=${GEMINI_API_KEY}\",
-              \"OPENROUTER_API_KEY=${OPENROUTER_API_KEY}\",
-              \"EOF\",
-              \"chmod 600 /opt/career-agent/.env.runtime\",
-              \"aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${REGISTRY}\",
-              \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml pull\",
-              \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILE} --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
-              \"docker image prune -f\",
-              \"for i in \$(seq 1 24); do if curl -fsS http://localhost:8000/api/health; then break; fi; sleep 5; done\",
-              \"curl -fsS http://localhost:8000/api/health | grep -q '\\\"status\\\":\\\"ok\\\"'\"
-            ]" \
-            --query "Command.CommandId" --output text)
-
-          echo "SSM Command ID: $CMD_ID"
-          aws ssm wait command-executed --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" || true
-          aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID"
-          STATUS=$(aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "$INSTANCE_ID" --query "Status" --output text)
-          [ "$STATUS" = "Success" ]
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: ./scripts/ci_deploy_ssm.sh
 
       - name: Production Summary
         run: echo "Production deployed and verified at ${{ steps.tf.outputs.dashboard_url }}"

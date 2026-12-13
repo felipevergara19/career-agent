@@ -51,7 +51,7 @@ resource "aws_db_instance" "postgres" {
   multi_az                  = false
   db_subnet_group_name      = aws_db_subnet_group.postgres[0].name
   vpc_security_group_ids    = [aws_security_group.rds[0].id]
-  backup_retention_period   = 7
+  backup_retention_period   = 1
   skip_final_snapshot       = var.env != "prod"
   final_snapshot_identifier = var.env == "prod" ? "${local.name_prefix}-final-snapshot" : null
   deletion_protection       = false

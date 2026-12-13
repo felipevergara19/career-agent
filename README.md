@@ -1,129 +1,102 @@
 # Career Agent System
 
-Sistema multi-agente open-source para búsqueda inteligente de empleo remoto, evaluación con rúbrica 0–100 asistida por **Neo4j GraphRAG**, generación de CVs optimizados para ATS (Markdown, HTML y PDF) y gestión visual tipo **Command Center** en **Docker Compose**.
+Plataforma **multi-agente y multi-tenant** para búsqueda inteligente de empleo remoto, evaluación con rúbrica 0–100 asistida por **Neo4j GraphRAG**, generación de CVs optimizados para ATS (Markdown, HTML y PDF) y gestión visual tipo **Command Center**.
 
-Diseñado para correr **bajo demanda en tu propio computador** (enciendes Docker cuando buscas/postulas, apagas con `docker compose down` sin perder tus datos) y listo para ejecutarse también en **CI/CD** o desde consola con agentes IA (**Antigravity**, **Claude Code**, **Cursor** o **Gemini CLI**).
-
----
-
-## Características principales
-
-* **Infraestructura Docker desacoplada y persistente:**
-  * **PostgreSQL 16** (`career_pgdata`): persiste ofertas, estados, desglose de puntajes e historial.
-  * **Neo4j 5 Community** (`career_neo4j_data`): grafo de conocimiento `(Perfil)→(Logro)→(Skill)←(Oferta)` usado activamente por la IA (**GraphRAG**) + **Neo4j Browser** en `http://localhost:7474`.
-  * **Career App (FastAPI + Chromium)** (`http://localhost:8000`): Dashboard Web estilo *Linear/Vercel* ([`DESIGN.md`](DESIGN.md)), API REST, rastreador multi-fuente y renderizador HTML→PDF sin dependencias en tu host.
-  * **Bind mounts locales:** tus archivos Markdown (`ofertas/`), perfil (`perfil/`) y PDFs (`cvs-generados/`) viven directamente en tus carpetas locales (cero vendor lock-in).
-* **Rastreo directo en 12 fuentes vivas (0 tokens de captura):**
-  * **ATS oficiales:** Greenhouse, Ashby, Lever, **Teamtailor** (fintechs Chile/LatAm), Breezy y SmartRecruiters — configurables en [`perfil/empresas-target.yaml`](perfil/empresas-target.yaml).
-  * **Portales remotos públicos:** Get on Board, We Work Remotely, Jobicy, RemoteOK, Remotive y Himalayas.
-  * **Filtros duros previos a la IA:** descarta automáticamente vacantes presenciales/híbridas, restringidas a un solo país externo (*US Only / EU Only / UK Only*) y cargos de gestión/seniority excesivo antes de gastar tokens.
-* **Matriz Multi-Agente por Rol (ahorro de tokens):**
-  * Configura un proveedor y modelo distinto para cada agente interno (`perfil-tracker`, `buscador-ofertas`, `adaptador-cv`, `preparador-entrevistas`) directamente desde la web.
-  * Soporta **OpenRouter** (incluidos modelos gratuitos `:free` / `openrouter/free`), **Google Gemini API**, **Anthropic Claude**, **OpenAI**, **Ollama local** y **Antigravity CLI (`agy`)**.
-* **Command Center Web (7 módulos):**
-  1. **Mi Perfil & CV (Onboarding):** Sube tus documentos (**LinkedIn PDF**, CV actual PDF/DOCX, certificados), importa tu GitHub/portafolio o cuenta tu trayectoria libremente; define puestos buscados, áreas/keywords, condiciones no negociables y pesos de rúbrica; sintetiza tu **Perfil Maestro + Impact Log en Neo4j** con veracidad estricta (cero invención) y genera o sube tu **CV Base PDF**.
-  2. **Tablero Kanban:** Drag & Drop entre etapas (`Evaluada → CV Listo → Postulado → Entrevista HR → Técnica/Oferta`), zonas de descarte/rechazo, panel lateral con desglose de rúbrica 0–100, logros coincidentes de Neo4j GraphRAG y **visor PDF embebido**.
-  3. **Buscar y Analizar:** Lanzador de rastreo multi-fuente con consola en vivo + analizador instantáneo de cualquier URL con IA.
-  4. **Radar Neo4j:** Fortalezas cubiertas vs. brechas prioritarias de mercado + consultas Cypher copiables.
-  5. **Rechazados / Archivo:** Historial completo de ofertas rechazadas por empresas y descartadas, con buscador, motivos y restauración en 1 clic.
-  6. **API Keys & IA:** Gestión local de llaves (`postulaciones/.ai-config.json`, ignorado por Git, `chmod 600`), matriz por rol, preset *Ahorro Máximo* y botón **Probar Conexión IA** por rol.
-  7. **Cómo Funciona:** Checklist interactivo de puesta en marcha.
+Diseñada con arquitectura **Cloud-Native, Zero Trust y DevSecOps (100% AWS Free Tier + Cloudflare Free / \$0/mes)**, desplegada mediante **Terraform + GitHub Actions OIDC (Staging → Production)**, y lista también para ejecutarse localmente en **Docker Compose** o desde consola con agentes IA (**Antigravity**, **Claude Code**, **Cursor**, **Gemini CLI**).
 
 ---
 
-## Arquitectura
+## Arquitectura Cloud & Zero Trust
 
 ```mermaid
-flowchart TD
-    UI["Command Center Web (localhost:8000)\nKanban Drag&Drop · URL Analyzer · Radar · API Keys"] --> API["FastAPI (career-app)\nPython 3.12 + Chromium PDF"]
-
-    API --> SRC["Rastreador 12 Fuentes (0 tokens)\nGreenhouse · Ashby · Lever · Teamtailor\nGetOnBoard · WWR · Jobicy · RemoteOK · Remotive · Himalayas"]
-    SRC --> FILTRO["Filtros Duros\n100% Remoto · Elegibilidad · IC Técnico"]
-    FILTRO --> EVAL["Evaluador IA + GraphRAG\n(scripts/evaluador_ia.py)"]
-
-    NEO[("Neo4j 5\nGraphRAG + Browser :7474")] <--> EVAL
-    EVAL --> STATE["Estado Canónico Markdown + YAML\n(scripts/estado.py con locks)"]
-    API --> CV["Ensamblador CV + Chromium PDF\n(scripts/ensamblar_cv.py)"]
-
-    STATE --> PG[("PostgreSQL 16\nOfertas · Desgloses · Historial")]
-    STATE --> NEO
-    CV --> FS["Bind Mounts Locales\nofertas/ · cvs-generados/ · perfil/"]
+flowchart LR
+    U["Usuario (Google / Email OTP)"] -->|HTTPS TLS 1.3| CF["Cloudflare Edge\nDNS · WAF · Zero Trust Access SSO"]
+    CF -->|"Cloudflare Tunnel (0 puertos entrantes en EC2)"| CFD["cloudflared\n(Docker en EC2 t3.micro)"]
+    CFD -->|"Header: Cf-Access-Jwt-Assertion"| APP["FastAPI (career-app)\nValida JWT RS256 · Headers · Audit Log"]
+    APP -->|"RLS SET LOCAL app.current_tenant"| PG[("PostgreSQL 16\nRow-Level Security")]
+    APP --> NEO[("Neo4j 5\nGraphRAG")]
+    APP -->|"data/tenants/{tenant_id}/"| EBS["EBS Cifrado (gp3)"]
 ```
+
+### Pilares de Seguridad, DevSecOps y FinOps (\$0/mes)
+* **Zero Trust & Cero Puertos Entrantes:**
+  * Security Group de EC2 (`terraform/security.tf`) con **0 reglas de ingreso abiertas** (`enable_cloudflare_tunnel = true`); sin SSH (puerto 22 cerrado), administración remota 100% vía **AWS SSM**.
+  * **Cloudflare Access (SSO)** en el borde + validación criptográfica **RS256 JWT** (`Cf-Access-Jwt-Assertion`) en [`app/auth.py`](app/auth.py) contra JWKS de Cloudflare.
+* **Aislamiento Multi-Tenant:**
+  * Derivación segura de `tenant_id` a partir del email verificado (`sha256(email)[:16]`), almacenamiento aislado en `tenants/<tenant_id>/` con protección anti *path-traversal*, y **PostgreSQL Row-Level Security (RLS)** en [`scripts/db_sync.py`](scripts/db_sync.py).
+  * Middleware [`app/middleware_security.py`](app/middleware_security.py) con *Security Headers* (`HSTS`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`) y *Audit Logging* JSON estructurado.
+* **Infraestructura como Código (Terraform Free Tier):**
+  * **Compute & Storage:** EC2 `t3.micro` (15 GB EBS `gp3` cifrado + 2 GB swap), **IMDSv2 obligatorio** (`http_tokens = "required"`), parches automáticos (`dnf-automatic`) y CloudWatch Logs (30 días).
+  * **Registry & Secretos:** Amazon ECR con `IMMUTABLE` tags, `scan_on_push = true` y *lifecycle policy* (máx. 2 imágenes); contraseñas de BD autogeneradas en **AWS SSM Parameter Store (`SecureString`)**.
+  * **State Remoto:** Backend S3 cifrado con locking nativo (`use_lockfile = true`, sin DynamoDB).
+* **Pipeline CI/CD (GitHub Actions + OIDC + Digger + CodeRabbit):**
+  * Autenticación **OIDC sin llaves AWS estáticas**, con roles dedicados de mínimo privilegio (`career-agent-gh-plan` y `career-agent-gh-deploy`).
+  * **Security Gates en PR y push:** `pytest`, **Trivy** (secretos, misconfiguración IaC, vulnerabilidades de imagen y generación de **SBOM CycloneDX**), **Checkov** (SOC 2 / HIPAA / ISO 27001), **GitGuardian**, **Digger** (`terraform plan` por ambiente) y **CodeRabbit**.
+  * **Promoción segura:** `CI` → `Deploy & Test Staging` (pruebas en vivo vía SSM) → `Deploy & Verify Production` (`main`) → **auto-stop de Staging EC2** para mantener el consumo dentro de las 750 h/mes del Free Tier.
 
 ---
 
-## Inicio Rápido (Docker Compose — Recomendado)
+## Características del Motor Career Agent
+
+* **Rastreo directo en 12 fuentes vivas (0 tokens de captura):**
+  * **ATS oficiales:** Greenhouse, Ashby, Lever, **Teamtailor**, Breezy y SmartRecruiters — configurables en [`perfil/empresas-target.yaml`](perfil/empresas-target.yaml).
+  * **Portales remotos públicos:** Get on Board, We Work Remotely, Jobicy, RemoteOK, Remotive y Himalayas.
+  * **Filtros duros previos a la IA:** descarta vacantes presenciales/híbridas, restringidas a un país externo (*US Only / EU Only / UK Only*) y cargos fuera de perfil antes de gastar tokens.
+* **Matriz Multi-Agente por Rol:**
+  * Configura proveedor y modelo distinto por rol (`perfil-tracker`, `buscador-ofertas`, `adaptador-cv`, `preparador-entrevistas`) con **OpenRouter** (incluidos modelos `:free`), **Google Gemini**, **Anthropic Claude**, **OpenAI** u **Ollama local**.
+* **Command Center Web (7 módulos):**
+  1. **Mi Perfil & CV:** ingesta de LinkedIn PDF/CV, síntesis de **Perfil Maestro + Impact Log en Neo4j** con veracidad estricta y generación de CV Base PDF.
+  2. **Tablero Kanban:** Drag & Drop (`Evaluada → CV Listo → Postulado → Entrevista HR → Técnica/Oferta`), desglose 0–100, logros GraphRAG y visor PDF embebido.
+  3. **Buscar y Analizar:** lanzador multi-fuente con consola en vivo + analizador de URLs con IA.
+  4. **Radar Neo4j:** fortalezas cubiertas vs. brechas de mercado + consultas Cypher.
+  5. **Rechazados / Archivo:** historial completo con motivos y restauración en 1 clic.
+  6. **API Keys & IA:** gestión de llaves por rol y prueba de conexión.
+  7. **Cómo Funciona:** checklist interactivo de puesta en marcha.
+
+---
+
+## Inicio Rápido Local (Docker Compose)
 
 ### Requisitos
 * Docker y Docker Compose v2+ (`docker compose version`)
-* Una API Key de IA — recomendada **OpenRouter** (`https://openrouter.ai/keys`, soporta modelos `:free`) o **Google AI Studio** (`https://aistudio.google.com/apikey`, capa gratuita). También puedes usar **Ollama local**.
+* Una API Key de IA — recomendada **OpenRouter** (`https://openrouter.ai/keys`, soporta modelos `:free`) o **Google AI Studio** (`https://aistudio.google.com/apikey`).
 
-### Pasos (3 minutos)
+### Pasos
 
 ```bash
 # 1. Clonar el repositorio
 git clone https://github.com/felipevergara19/career-agent.git
 cd career-agent
 
-# 2. Preparar carpetas locales, .env (con tu UID/GID) y plantillas de perfil
+# 2. Preparar carpetas locales, .env y plantillas de perfil
 chmod +x scripts/setup.sh
 ./scripts/setup.sh
 
-# 3. Edita tu perfil real y tus reglas/rúbrica de búsqueda
-#    - perfil/perfil-maestro.md   (tu stack, logros cuantificados e idiomas)
-#    - perfil/preferencias.md     (país, remoto, rango salarial y rúbrica 0-100)
-#    - perfil/empresas-target.yaml (empresas/ATS que quieres monitorear)
+# 3. Completa tu perfil real (ignorado por Git)
+#    - perfil/perfil-maestro.md
+#    - perfil/preferencias.md
+#    - perfil/empresas-target.yaml
 
-# 4. Construir y levantar la infraestructura desacoplada
+# 4. Construir y levantar PostgreSQL, Neo4j y Career App
 docker compose up -d --build
 
-# 5. Primera sincronización hacia PostgreSQL y Neo4j
+# 5. Sincronizar datos hacia PostgreSQL y Neo4j
 docker compose exec -T career-app python3 scripts/db_sync.py --all
 ```
 
-### Abrir las interfaces
 * **Dashboard Command Center:** `http://localhost:8000`
-  * Ve a **API Keys & IA** en el menú lateral, pega tu key de **OpenRouter** o **Gemini**, elige el **✨ Preset Ahorro Máximo** (o define tus modelos por rol), guarda y pulsa **⚡ Probar Conexión IA**.
-* **Neo4j Browser (visualizador del grafo):** `http://localhost:7474` (credenciales por defecto en `.env.example`: `neo4j` / `career_neo4j_pass`).
-
-### Apagar y volver a encender (sin perder datos)
-```bash
-# Apagar todos los contenedores (mantiene volúmenes Postgres/Neo4j y tus archivos locales)
-docker compose down
-
-# Volver a encender cuando lo necesites
-docker compose up -d
-```
+* **Neo4j Browser:** `http://localhost:7474`
 
 ---
 
-## Uso desde Consola (sin Docker) y Multi-Agente IDE
+## Despliegue en la Nube (AWS Free Tier + Cloudflare Zero Trust)
 
-El sistema también funciona nativamente en tu host Python 3.10+ y es compatible con **Google Antigravity (`agy`)**, **Claude Code**, **Cursor** y **Gemini CLI** mediante [`AGENTS.md`](AGENTS.md) y [`agentes.yaml`](agentes.yaml):
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-# Probar qué proveedor de IA está activo (detecta API keys o `agy` local automáticamente)
-python3 scripts/evaluador_ia.py --status
-
-# Buscar en las 12 fuentes y evaluar hasta 10 vacantes nuevas (sin guardar archivos aún)
-python3 scripts/rastrear_ats.py --buscar --foco finops --max-eval 10
-
-# Buscar, evaluar y guardar en ofertas/YYYY-MM-DD/ las que pasen tu rúbrica
-python3 scripts/rastrear_ats.py --buscar --crear-ofertas --max-eval 15
-
-# Analizar una URL puntual con IA + GraphRAG
-python3 scripts/evaluador_ia.py --url "https://jobs.ashbyhq.com/..." --guardar
-
-# Ensamblar CV Markdown + HTML + PDF para una oferta
-python3 scripts/ensamblar_cv.py --oferta <id-oferta>
-
-# Validar integridad y regenerar tracker.md / CSV / Excel
-python3 scripts/estado.py validar
-python3 scripts/estado.py sincronizar
-```
+1. **Roles OIDC (mínimo privilegio):** crea `career-agent-gh-plan` y `career-agent-gh-deploy` en tu cuenta AWS con `token.actions.githubusercontent.com`.
+2. **GitHub Environments, Variables y Secrets:**
+   * Environments: `staging` y `production`.
+   * Variables: `AWS_REGION`, `CF_ACCESS_TEAM_DOMAIN`, `PRIMARY_OWNER_EMAIL`.
+   * Secrets: `AWS_PLAN_ROLE_ARN`, `AWS_DEPLOY_ROLE_ARN`, `ALLOWED_CIDR` (opcional si usas Tunnel), `CLOUDFLARE_TUNNEL_TOKEN_PROD`, `CF_ACCESS_AUD_PROD`.
+3. **Flujo CI/CD:** abre un PR hacia `main` para validar `Digger` (`staging/plan` y `prod/plan`), `Trivy`, `Checkov`, `GitGuardian` y `pytest`. Al hacer merge a `main`, el pipeline despliega y verifica **Staging** y luego promueve a **Production**.
 
 ---
 
@@ -131,42 +104,35 @@ python3 scripts/estado.py sincronizar
 
 ```text
 .
-├── AGENTS.md                   # Contrato global y protocolo multi-agente
-├── DESIGN.md                   # Sistema de diseño del Dashboard (formato Refero Styles)
-├── agentes.yaml                # Matriz rol → herramienta → modelo para CLI/IDE
-├── Dockerfile                  # Imagen Python 3.12 + Chromium headless + FastAPI
-├── docker-compose.yml          # Servicios desacoplados: postgres, neo4j y career-app
-├── .env.example                # Plantilla de variables de entorno (copiar a .env)
-├── requirements.txt            # Dependencias Python
+├── .github/workflows/
+│   ├── ci-cd.yml                   # CI (pytest, Trivy, Checkov, SBOM) + Staging → Prod vía SSM
+│   └── digger.yml                  # Terraform Plan/Apply en PRs con Digger (Open-Source)
+├── digger.yml                      # Configuración de proyectos staging y prod para Digger
+├── .coderabbit.yaml                # Revisión automática de PRs con reglas DevSecOps
+├── terraform/                      # IaC AWS Free Tier (EC2, ECR, SG 0-ingress, IAM, SSM, CloudWatch)
+│   └── envs/                       # Variables y backends S3 separados para staging y prod
 ├── app/
-│   ├── main.py                 # API FastAPI (Kanban, GraphRAG, URL Analyzer, Config IA, PDFs)
-│   └── static/index.html       # Frontend Command Center (Tailwind + Drag & Drop)
-├── .agents/skills/             # Skills de los 4 roles (buscador, adaptador-cv, entrevista, tracker)
+│   ├── main.py                     # API FastAPI multi-tenant + Dashboard
+│   ├── auth.py                     # Verificación JWT RS256 de Cloudflare Access + aislamiento tenant
+│   ├── middleware_security.py      # Security Headers + Audit Logging JSON
+│   └── static/index.html           # Frontend Command Center
+├── tests/                          # Pruebas smoke y de seguridad/multi-tenant (pytest)
+├── Dockerfile                      # Imagen Python 3.12 non-root (appuser) + Chromium + HEALTHCHECK
+├── docker-compose.yml              # Stack local (postgres, neo4j, career-app)
+├── docker-compose.cloud.yml        # Stack nube hardened (cap_drop ALL, límites RAM, cloudflared)
 ├── perfil/
-│   ├── empresas-target.yaml    # Catálogo verificado de empresas/ATS (Chile, LatAm, FinOps, Global)
-│   ├── perfil-maestro.example.md
-│   └── preferencias.example.md
-└── scripts/
-    ├── setup.sh                # Inicialización rápida para nuevos usuarios
-    ├── perfil_builder.py       # Ingesta de PDFs/DOCX/LinkedIn/historia + síntesis IA + Perfil estructurado
-    ├── estado.py               # Motor de estado canónico con locks (validar, mover, sincronizar)
-    ├── rastrear_ats.py         # Recolector multi-fuente (12 APIs/RSS) + filtros duros
-    ├── evaluador_ia.py         # Evaluador IA multi-proveedor + Neo4j GraphRAG + rúbrica 0-100
-    ├── db_sync.py              # Sincronizador hacia PostgreSQL y Neo4j
-    ├── grafo.py                # Constructor de grafo de conocimiento local
-    ├── ensamblar_cv.py         # Ensamblador determinista de CVs + render PDF
-    ├── pipeline.py             # Orquestador CLI extremo a extremo
-    ├── lanzar.py               # Lanzador headless multi-herramienta
-    └── drive_sync.py           # Sincronización opcional a Google Drive vía rclone
+│   ├── empresas-target.yaml        # Catálogo de empresas/ATS
+│   └── perfil-maestro.example.md   # Plantilla sanitizada de perfil
+├── scripts/                        # Motor Python (estado, rastreador ATS, evaluador IA, db_sync, CV PDF)
+└── AGENTS.md / DESIGN.md           # Protocolo multi-agente y sistema de diseño
 ```
 
 ---
 
-## Personalización y Privacidad
+## Privacidad y Seguridad
 
-* **Tus datos privados nunca se suben a Git:** `.gitignore` excluye `.env`, `postulaciones/.ai-config.json`, `perfil/perfil-maestro.md`, `perfil/preferencias.md`, `ofertas/`, `cvs-generados/`, `entrevistas/` y `postulaciones/`.
-* **Personalizar estilo visual:** edita [`DESIGN.md`](DESIGN.md) o reemplázalo por cualquier archivo `DESIGN.md` exportado desde [Refero Styles](https://styles.refero.design).
-* **Agregar empresas:** edita [`perfil/empresas-target.yaml`](perfil/empresas-target.yaml) o ejecuta `python3 scripts/rastrear_ats.py --descubrir-url "<URL-ATS>"`.
+* **Cero datos personales o secretos en Git:** `.gitignore` excluye `.env`, `.env.runtime`, `postulaciones/.ai-config.json`, `perfil/*` (excepto ejemplos), `ofertas/`, `cvs-generados/`, `entrevistas/` y `postulaciones/`.
+* En la nube, la migración de datos personales se realiza vía transferencia cifrada (S3 privado con SSE-AES256 + URL prefirmada temporal + verificación `SHA-256` por SSM) sin pasar nunca por Git.
 
 ---
 

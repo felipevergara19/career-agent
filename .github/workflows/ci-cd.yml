@@ -5,6 +5,8 @@ on:
     branches: [main, staging]
   push:
     branches: [staging, main]
+    paths-ignore:
+      - "*.md"
   workflow_dispatch:
     inputs:
       target_env:

@@ -43,16 +43,21 @@ def validate_tenant_id(tenant_id: str) -> str:
     return tenant_id
 
 
-def _get_jwks_client(team_domain: str) -> PyJWKClient:
-    jwks_url = f"https://{team_domain}/cdn-cgi/access/certs"
+def _get_jwks_client(jwks_url: str) -> PyJWKClient:
     if jwks_url not in _JWKS_CLIENTS:
-        _JWKS_CLIENTS[jwks_url] = PyJWKClient(jwks_url, cache_jwk_set=True, lifespan=3600)
+        _JWKS_CLIENTS[jwks_url] = PyJWKClient(
+            jwks_url,
+            cache_jwk_set=True,
+            lifespan=3600,
+            headers={"User-Agent": "CareerAgent/2.1"},
+        )
     return _JWKS_CLIENTS[jwks_url]
 
 
-def verify_cloudflare_jwt(token: str, team_domain: str, audience: str) -> dict:
+def verify_cloudflare_jwt(token: str, team_domain: str, audience: str, jwks_url: str | None = None) -> dict:
     """Verify RS256 signature, issuer, expiration, and audience of Cf-Access-Jwt-Assertion."""
-    client = _get_jwks_client(team_domain)
+    url = jwks_url or os.environ.get("CF_ACCESS_JWKS_URL", "").strip() or f"https://{team_domain}/cdn-cgi/access/certs"
+    client = _get_jwks_client(url)
     signing_key = client.get_signing_key_from_jwt(token)
     return jwt.decode(
         token,
@@ -76,8 +81,12 @@ def get_current_tenant(request: Request) -> TenantContext:
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Missing Cloudflare Access JWT",
             )
+        host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(":")[0].strip()
+        jwks_url = os.environ.get("CF_ACCESS_JWKS_URL", "").strip()
+        if not jwks_url and host and "." in host and not host.startswith("localhost"):
+            jwks_url = f"https://{host}/cdn-cgi/access/certs"
         try:
-            claims = verify_cloudflare_jwt(token, team_domain, aud)
+            claims = verify_cloudflare_jwt(token, team_domain, aud, jwks_url=jwks_url or None)
         except Exception as exc:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,

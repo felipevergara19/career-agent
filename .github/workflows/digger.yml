@@ -17,7 +17,7 @@ permissions:
 jobs:
   digger:
     name: Digger Plan & Comment
-    if: github.event_name == 'pull_request' || (github.event_name == 'issue_comment' && github.event.issue.pull_request != null && contains(github.event.comment.body, 'digger'))
+    if: github.event_name == 'pull_request' || (github.event_name == 'issue_comment' && github.event.issue.pull_request != null && github.event.comment.author_association == 'OWNER' && contains(github.event.comment.body, 'digger'))
     runs-on: ubuntu-latest
     env:
       TF_VAR_allowed_cidr: ${{ secrets.ALLOWED_CIDR }}

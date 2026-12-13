@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import jwt
-from fastapi import HTTPException, Request, status
+from fastapi import Depends, HTTPException, Request, status
 from jwt import PyJWKClient
 
 _JWKS_CLIENTS: dict[str, PyJWKClient] = {}
@@ -127,6 +127,16 @@ def get_current_tenant(request: Request) -> TenantContext:
     ctx = TenantContext(tenant_id=dev_tenant, email="local@localhost", is_demo=(dev_tenant == "demo"))
     request.state.tenant_id = ctx.tenant_id
     return ctx
+
+
+def require_writable_tenant(tenant: TenantContext = Depends(get_current_tenant)) -> TenantContext:
+    """Reject mutating operations for read-only demo tenants."""
+    if tenant.is_demo:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Demo workspace is read-only",
+        )
+    return tenant
 
 
 def resolve_tenant_root(base_data_dir: Path, tenant_id: str) -> Path:

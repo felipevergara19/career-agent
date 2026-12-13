@@ -13,7 +13,7 @@ from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, Upload
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel
 
-from app.auth import TenantContext, get_current_tenant, resolve_tenant_root
+from app.auth import TenantContext, get_current_tenant, require_writable_tenant, resolve_tenant_root
 from app.middleware_security import SecurityAndAuditMiddleware
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -250,17 +250,17 @@ def listar_ofertas(tenant: TenantContext = Depends(get_current_tenant)):
 
 
 @app.post("/api/ofertas/{oferta_id}/mover")
-def mover_oferta(oferta_id: str, body: MoverPayload):
+def mover_oferta(oferta_id: str, body: MoverPayload, tenant: TenantContext = Depends(require_writable_tenant)):
     # Si se arrastra directo a cv_generado y no tiene CV todavía, ensamblarlo automáticamente
     if body.estado == "cv_generado":
-        ofertas = listar_ofertas()
+        ofertas = listar_ofertas(tenant=tenant)
         actual = next((o for o in ofertas if o["id"] == oferta_id), None)
         if actual and not actual.get("cv"):
-            res_cv = _run_py("ensamblar_cv.py", "--oferta", oferta_id)
+            res_cv = _run_py("ensamblar_cv.py", "--oferta", oferta_id, tenant=tenant)
             if res_cv.returncode != 0:
                 raise HTTPException(status_code=400, detail=res_cv.stderr or res_cv.stdout)
-            _run_py("estado.py", "sincronizar")
-            _sync_dbs_best_effort()
+            _run_py("estado.py", "sincronizar", tenant=tenant)
+            _sync_dbs_best_effort(tenant=tenant)
             return {"ok": True, "auto_cv": True, "stdout": res_cv.stdout}
 
     args = ["mover", oferta_id, body.estado]
@@ -270,16 +270,20 @@ def mover_oferta(oferta_id: str, body: MoverPayload):
         args.extend(["--nota", body.nota])
     if body.motivo:
         args.extend(["--motivo", body.motivo])
-    res = _run_py("estado.py", *args)
+    res = _run_py("estado.py", *args, tenant=tenant)
     if res.returncode != 0:
         raise HTTPException(status_code=400, detail=res.stderr or res.stdout)
-    _run_py("estado.py", "sincronizar")
-    _sync_dbs_best_effort()
+    _run_py("estado.py", "sincronizar", tenant=tenant)
+    _sync_dbs_best_effort(tenant=tenant)
     return {"ok": True, "stdout": res.stdout}
 
 
 @app.post("/api/ofertas/{oferta_id}/generar-cv")
-def generar_cv_oferta(oferta_id: str, body: GenerarCvOfertaPayload | None = None):
+def generar_cv_oferta(
+    oferta_id: str,
+    body: GenerarCvOfertaPayload | None = None,
+    tenant: TenantContext = Depends(require_writable_tenant),
+):
     cmd_args = ["ensamblar_cv.py", "--oferta", oferta_id]
     if body:
         if body.idioma in ("en", "es"):
@@ -288,29 +292,30 @@ def generar_cv_oferta(oferta_id: str, body: GenerarCvOfertaPayload | None = None
             cmd_args.extend(["--angulo", body.angulo])
         if body.usar_ia:
             cmd_args.append("--usar-ia")
-    res = _run_py(*cmd_args)
+    res = _run_py(*cmd_args, tenant=tenant)
     if res.returncode != 0 or "Traceback" in (res.stderr or "") or "PermissionError" in (res.stderr or ""):
         raise HTTPException(status_code=400, detail=res.stderr or res.stdout)
-    res_sync = _run_py("estado.py", "sincronizar")
+    res_sync = _run_py("estado.py", "sincronizar", tenant=tenant)
     if res_sync.returncode != 0:
         raise HTTPException(status_code=500, detail=res_sync.stderr or res_sync.stdout)
-    _sync_dbs_best_effort()
+    _sync_dbs_best_effort(tenant=tenant)
     return {"ok": True, "stdout": res.stdout}
 
 
 @app.get("/api/ofertas/{oferta_id}/material")
-def obtener_material_oferta(oferta_id: str):
+def obtener_material_oferta(oferta_id: str, tenant: TenantContext = Depends(get_current_tenant)):
     """Retorna el contenido de postulaciones/material/{oferta_id}.md si existe."""
-    mat_path = ROOT / "postulaciones" / "material" / f"{oferta_id}.md"
+    data_root = _tenant_data_dir(tenant)
+    mat_path = data_root / "postulaciones" / "material" / f"{oferta_id}.md"
     if not mat_path.is_file():
-        candidatos = list((ROOT / "postulaciones" / "material").glob(f"*{oferta_id}*.md"))
+        candidatos = list((data_root / "postulaciones" / "material").glob(f"*{oferta_id}*.md"))
         if candidatos:
             mat_path = candidatos[0]
     if mat_path and mat_path.is_file():
         contenido = mat_path.read_text(encoding="utf-8")
         return {
             "existe": True,
-            "path": str(mat_path.relative_to(ROOT)),
+            "path": str(mat_path.relative_to(data_root)),
             "contenido": contenido,
             "tiene_preguntas": (
                 "## Respuestas a Preguntas del Formulario" in contenido
@@ -321,7 +326,11 @@ def obtener_material_oferta(oferta_id: str):
 
 
 @app.post("/api/ofertas/{oferta_id}/responder-preguntas")
-def responder_preguntas_api(oferta_id: str, body: ResponderPreguntasPayload):
+def responder_preguntas_api(
+    oferta_id: str,
+    body: ResponderPreguntasPayload,
+    tenant: TenantContext = Depends(require_writable_tenant),
+):
     """Genera respuestas para screening questions basadas en la verdad del Perfil Maestro."""
     import asistente_postulacion
 
@@ -343,8 +352,9 @@ def responder_preguntas_api(oferta_id: str, body: ResponderPreguntasPayload):
 
 
 @app.get("/api/ofertas/{oferta_id}/grafo")
-def oferta_grafo(oferta_id: str):
+def oferta_grafo(oferta_id: str, tenant: TenantContext = Depends(get_current_tenant)):
     """Consulta Neo4j GraphRAG para traer logros verificados que hacen match con esta oferta."""
+    scoped_oid = f"oferta:{oferta_id}" if tenant.tenant_id == "default" else f"{tenant.tenant_id}:oferta:{oferta_id}"
     try:
         driver = _neo4j_driver()
         if driver:
@@ -358,7 +368,7 @@ def oferta_grafo(oferta_id: str):
                                l.angulo AS angulo, collect(DISTINCT s.nombre) AS skills_match
                         ORDER BY size(skills_match) DESC LIMIT 6
                         """,
-                        oid=f"oferta:{oferta_id}",
+                        oid=scoped_oid,
                     )
                 ]
                 faltantes = [
@@ -369,7 +379,7 @@ def oferta_grafo(oferta_id: str):
                         WHERE NOT (:Logro)-[:DEMUESTRA_SKILL]->(s)
                         RETURN DISTINCT s.nombre AS skill LIMIT 10
                         """,
-                        oid=f"oferta:{oferta_id}",
+                        oid=scoped_oid,
                     )
                 ]
             driver.close()
@@ -379,7 +389,7 @@ def oferta_grafo(oferta_id: str):
         pass
 
     # Fallback: buscar texto de la oferta en grafo local/Neo4j
-    ofertas = listar_ofertas()
+    ofertas = listar_ofertas(tenant=tenant)
     actual = next((o for o in ofertas if o["id"] == oferta_id), None)
     if not actual:
         return {"source": "none", "logros": [], "skills_sin_logro": []}
@@ -392,21 +402,29 @@ def oferta_grafo(oferta_id: str):
 
 
 @app.get("/api/grafo/stats")
-def grafo_stats():
+def grafo_stats(tenant: TenantContext = Depends(get_current_tenant)):
     try:
         driver = _neo4j_driver()
         if driver:
             with driver.session() as session:
-                n_nodes = session.run("MATCH (n:Entity) RETURN count(n) AS c").single()["c"]
-                n_rels = session.run("MATCH ()-[r]->() RETURN count(r) AS c").single()["c"]
+                n_nodes = session.run(
+                    "MATCH (n:Entity) WHERE coalesce(n.tenant_id, 'default') = $tid RETURN count(n) AS c",
+                    tid=tenant.tenant_id,
+                ).single()["c"]
+                n_rels = session.run(
+                    "MATCH (a:Entity)-[r]->(b:Entity) WHERE coalesce(a.tenant_id, 'default') = $tid RETURN count(r) AS c",
+                    tid=tenant.tenant_id,
+                ).single()["c"]
                 top_cubiertos = [
                     {"skill": r["skill"], "demanda": r["demanda"]}
                     for r in session.run(
                         """
                         MATCH (o:Oferta)-[:REQUIERE_SKILL]->(s:Skill)<-[:DEMUESTRA_SKILL]-(:Logro)
+                        WHERE coalesce(o.tenant_id, 'default') = $tid
                         RETURN s.nombre AS skill, count(DISTINCT o) AS demanda
                         ORDER BY demanda DESC LIMIT 8
-                        """
+                        """,
+                        tid=tenant.tenant_id,
                     )
                 ]
                 top_brechas = [
@@ -414,10 +432,11 @@ def grafo_stats():
                     for r in session.run(
                         """
                         MATCH (o:Oferta)-[:REQUIERE_SKILL]->(s:Skill)
-                        WHERE NOT (:Logro)-[:DEMUESTRA_SKILL]->(s)
+                        WHERE coalesce(o.tenant_id, 'default') = $tid AND NOT (:Logro)-[:DEMUESTRA_SKILL]->(s)
                         RETURN s.nombre AS skill, count(DISTINCT o) AS demanda
                         ORDER BY demanda DESC LIMIT 8
-                        """
+                        """,
+                        tid=tenant.tenant_id,
                     )
                 ]
             driver.close()
@@ -431,7 +450,7 @@ def grafo_stats():
     except Exception:
         pass
 
-    grafo_path = ROOT / "postulaciones" / "grafo_conocimiento.json"
+    grafo_path = _tenant_data_dir(tenant) / "postulaciones" / "grafo_conocimiento.json"
     if grafo_path.exists():
         data = json.loads(grafo_path.read_text(encoding="utf-8"))
         return {
@@ -445,7 +464,7 @@ def grafo_stats():
 
 
 @app.post("/api/analizar-url")
-def analizar_url(body: AnalizarUrlPayload):
+def analizar_url(body: AnalizarUrlPayload, tenant: TenantContext = Depends(require_writable_tenant)):
     url = body.url.strip()
     if not url.startswith(("http://", "https://")):
         raise HTTPException(status_code=400, detail="Ingresa una URL válida (http:// o https://)")
@@ -456,8 +475,8 @@ def analizar_url(body: AnalizarUrlPayload):
         if body.guardar:
             fpath, oid = evaluador_ia.guardar_ficha_evaluada(oferta, ev)
             guardado = {"path": str(fpath.relative_to(ROOT)) if fpath else None, "id": oid}
-            _run_py("estado.py", "sincronizar")
-            _sync_dbs_best_effort()
+            _run_py("estado.py", "sincronizar", tenant=tenant)
+            _sync_dbs_best_effort(tenant=tenant)
         return {
             "ok": True,
             "oferta": {k: v for k, v in oferta.items() if k != "descripcion"},
@@ -469,9 +488,9 @@ def analizar_url(body: AnalizarUrlPayload):
 
 
 @app.post("/api/sync")
-def sync_all():
-    res_estado = _run_py("estado.py", "sincronizar")
-    res_db = _run_py("db_sync.py", "--all")
+def sync_all(tenant: TenantContext = Depends(require_writable_tenant)):
+    res_estado = _run_py("estado.py", "sincronizar", tenant=tenant)
+    res_db = _run_py("db_sync.py", "--all", tenant=tenant)
     return {
         "ok": res_estado.returncode == 0,
         "estado": res_estado.stdout,
@@ -480,12 +499,12 @@ def sync_all():
 
 
 @app.post("/api/verificar-links")
-def verificar_links_api():
+def verificar_links_api(tenant: TenantContext = Depends(require_writable_tenant)):
     """Verifica contra APIs oficiales (Ashby, Greenhouse, Mercor, micro1) y HTTP en vivo
     si las ofertas en Evaluada o CV Listo siguen disponibles; descarta automáticamente las cerradas."""
-    res_ver = _run_py("estado.py", "verificar-links", "--auto-descartar", "--limit", "100")
-    res_sync = _run_py("estado.py", "sincronizar")
-    _sync_dbs_best_effort()
+    res_ver = _run_py("estado.py", "verificar-links", "--auto-descartar", "--limit", "100", tenant=tenant)
+    res_sync = _run_py("estado.py", "sincronizar", tenant=tenant)
+    _sync_dbs_best_effort(tenant=tenant)
     return {
         "ok": res_ver.returncode == 0,
         "output": (res_ver.stdout or "") + (res_ver.stderr or ""),
@@ -494,9 +513,12 @@ def verificar_links_api():
 
 
 @app.post("/api/pipeline/run")
-def run_pipeline(body: PipelinePayload):
+def run_pipeline(body: PipelinePayload, tenant: TenantContext = Depends(require_writable_tenant)):
     if _pipeline_state["running"]:
         raise HTTPException(status_code=409, detail="El pipeline ya está corriendo")
+
+    tenant_dir = str(_tenant_data_dir(tenant))
+    tenant_id = tenant.tenant_id
 
     def _log(line: str):
         _pipeline_state["logs"].append(line)
@@ -504,9 +526,13 @@ def run_pipeline(body: PipelinePayload):
             _pipeline_state["logs"] = _pipeline_state["logs"][-200:]
 
     def _stream_cmd(cmd: list[str]) -> int:
+        env = os.environ.copy()
+        env["CAREER_DATA_DIR"] = tenant_dir
+        env["CAREER_TENANT_ID"] = tenant_id
         proc = subprocess.Popen(
             cmd,
             cwd=ROOT,
+            env=env,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
@@ -553,7 +579,7 @@ def run_pipeline(body: PipelinePayload):
 
 
 @app.get("/api/pipeline/status")
-def pipeline_status():
+def pipeline_status(tenant: TenantContext = Depends(get_current_tenant)):
     return _pipeline_state
 
 
@@ -586,7 +612,8 @@ def serve_file(rel_path: str, tenant: TenantContext = Depends(get_current_tenant
 
 
 @app.get("/api/config/ia")
-def get_config_ia():
+def get_config_ia(tenant: TenantContext = Depends(get_current_tenant)):
+    data_root = _tenant_data_dir(tenant)
     evaluador_ia.cargar_config_ia_local()
     prov = evaluador_ia.detectar_proveedor_ia()
     roles_cfg = evaluador_ia.obtener_roles_config()
@@ -606,13 +633,13 @@ def get_config_ia():
         "OLLAMA_MODEL": os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"),
         "roles": roles_cfg,
         "roles_efectivos": roles_efectivos,
-        "has_perfil": (ROOT / "perfil" / "perfil-maestro.md").is_file(),
-        "has_preferencias": (ROOT / "perfil" / "preferencias.md").is_file(),
+        "has_perfil": (data_root / "perfil" / "perfil-maestro.md").is_file(),
+        "has_preferencias": (data_root / "perfil" / "preferencias.md").is_file(),
     }
 
 
 @app.post("/api/config/ia")
-def save_config_ia(body: ConfigIAPayload):
+def save_config_ia(body: ConfigIAPayload, tenant: TenantContext = Depends(require_writable_tenant)):
     evaluador_ia.guardar_config_ia_local(body.model_dump(exclude_none=True))
     roles_cfg = evaluador_ia.obtener_roles_config()
     return {
@@ -623,13 +650,14 @@ def save_config_ia(body: ConfigIAPayload):
 
 
 @app.post("/api/config/ia/test")
-def test_config_ia(rol: str | None = None):
+def test_config_ia(rol: str | None = None, tenant: TenantContext = Depends(require_writable_tenant)):
     return evaluador_ia.probar_conexion_ia(rol=rol)
 
 
 # ------------------------------------------- Onboarding, Perfil & Documentos
 @app.get("/api/perfil")
-def get_perfil():
+def get_perfil(tenant: TenantContext = Depends(get_current_tenant)):
+    perfil_builder.set_data_dir(_tenant_data_dir(tenant))
     perfil = perfil_builder.cargar_perfil_estructurado()
     docs = perfil_builder.listar_documentos()
     historicas = perfil_builder.detectar_fuentes_historicas()
@@ -661,7 +689,9 @@ async def upload_documentos_perfil(
     files: list[UploadFile] = File(...),
     categoria: str = Form("auto"),
     usar_como_cv_base: bool = Form(False),
+    tenant: TenantContext = Depends(require_writable_tenant),
 ):
+    perfil_builder.set_data_dir(_tenant_data_dir(tenant))
     guardados = []
     errores = []
     for f in files:
@@ -682,14 +712,16 @@ async def upload_documentos_perfil(
 
 
 @app.delete("/api/perfil/documentos/{doc_id}")
-def delete_documento_perfil(doc_id: str):
+def delete_documento_perfil(doc_id: str, tenant: TenantContext = Depends(require_writable_tenant)):
+    perfil_builder.set_data_dir(_tenant_data_dir(tenant))
     if not perfil_builder.eliminar_documento(doc_id):
         raise HTTPException(status_code=404, detail="Documento no encontrado")
     return {"ok": True}
 
 
 @app.post("/api/perfil/documentos/{doc_id}/usar-cv-base")
-def set_documento_cv_base(doc_id: str):
+def set_documento_cv_base(doc_id: str, tenant: TenantContext = Depends(require_writable_tenant)):
+    perfil_builder.set_data_dir(_tenant_data_dir(tenant))
     try:
         cv_base = perfil_builder.activar_documento_como_cv_base(doc_id)
         return {"ok": True, "cv_base": cv_base}
@@ -698,7 +730,8 @@ def set_documento_cv_base(doc_id: str):
 
 
 @app.post("/api/perfil/url")
-def importar_url_perfil(body: PerfilUrlPayload):
+def importar_url_perfil(body: PerfilUrlPayload, tenant: TenantContext = Depends(require_writable_tenant)):
+    perfil_builder.set_data_dir(_tenant_data_dir(tenant))
     try:
         res = perfil_builder.importar_url_perfil(body.url, tipo=body.tipo)
         return {"ok": True, **res}
@@ -709,12 +742,13 @@ def importar_url_perfil(body: PerfilUrlPayload):
 
 
 @app.post("/api/perfil/guardar")
-def guardar_perfil(body: PerfilGuardarPayload):
+def guardar_perfil(body: PerfilGuardarPayload, tenant: TenantContext = Depends(require_writable_tenant)):
+    perfil_builder.set_data_dir(_tenant_data_dir(tenant))
     actual = perfil_builder.cargar_perfil_estructurado()
     updates = body.model_dump(exclude_none=True)
     merged = perfil_builder.guardar_perfil_estructurado({**actual, **updates}, regenerar_md=True)
-    _run_py("grafo.py", "--construir")
-    _sync_dbs_best_effort()
+    _run_py("grafo.py", "--construir", tenant=tenant)
+    _sync_dbs_best_effort(tenant=tenant)
     return {
         "ok": True,
         "perfil": merged,
@@ -723,11 +757,12 @@ def guardar_perfil(body: PerfilGuardarPayload):
 
 
 @app.post("/api/perfil/sintetizar")
-def sintetizar_perfil():
+def sintetizar_perfil(tenant: TenantContext = Depends(require_writable_tenant)):
+    perfil_builder.set_data_dir(_tenant_data_dir(tenant))
     try:
         res = perfil_builder.sintetizar_perfil_con_ia()
-        _run_py("grafo.py", "--construir")
-        _sync_dbs_best_effort()
+        _run_py("grafo.py", "--construir", tenant=tenant)
+        _sync_dbs_best_effort(tenant=tenant)
         return {
             "ok": True,
             **res,
@@ -740,11 +775,12 @@ def sintetizar_perfil():
 
 
 @app.post("/api/perfil/generar-cv-base")
-def generar_cv_base(body: GenerarCvBasePayload):
+def generar_cv_base(body: GenerarCvBasePayload, tenant: TenantContext = Depends(require_writable_tenant)):
+    perfil_builder.set_data_dir(_tenant_data_dir(tenant))
     args = ["ensamblar_cv.py", "--base", "--idioma", body.idioma, "--angulo", body.angulo]
     if body.usar_ia:
         args.append("--usar-ia")
-    res = _run_py(*args)
+    res = _run_py(*args, tenant=tenant)
     if res.returncode != 0:
         raise HTTPException(status_code=400, detail=res.stderr or res.stdout)
     perfil = perfil_builder.cargar_perfil_estructurado()
@@ -752,12 +788,13 @@ def generar_cv_base(body: GenerarCvBasePayload):
 
 
 @app.post("/api/perfil/markdown")
-def guardar_perfil_markdown(body: PerfilMarkdownPayload):
+def guardar_perfil_markdown(body: PerfilMarkdownPayload, tenant: TenantContext = Depends(require_writable_tenant)):
+    perfil_builder.set_data_dir(_tenant_data_dir(tenant))
     perfil_builder.PERFIL_DIR.mkdir(parents=True, exist_ok=True)
     if body.perfil_md is not None:
         perfil_builder.PERFIL_MD_PATH.write_text(body.perfil_md, encoding="utf-8")
     if body.preferencias_md is not None:
         perfil_builder.PREF_MD_PATH.write_text(body.preferencias_md, encoding="utf-8")
-    _run_py("grafo.py", "--construir")
-    _sync_dbs_best_effort()
+    _run_py("grafo.py", "--construir", tenant=tenant)
+    _sync_dbs_best_effort(tenant=tenant)
     return {"ok": True}

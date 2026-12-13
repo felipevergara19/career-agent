@@ -254,27 +254,32 @@ def sync_neo4j(uri: str, auth_raw: str) -> tuple[int, int]:
         check=True,
     )
 
+    def _scope_id(raw_id: str) -> str:
+        return raw_id if TENANT_ID == "default" else f"{TENANT_ID}:{raw_id}"
+
     data = json.loads(GRAFO_JSON.read_text(encoding="utf-8"))
     nodos_raw = list(data.get("nodos", {}).values())
     aristas_raw = data.get("aristas", [])
-    ids_vigentes = [n["id"] for n in nodos_raw]
+    ids_vigentes = [_scope_id(n["id"]) for n in nodos_raw]
 
     by_type: dict[str, list[dict]] = {}
     for n in nodos_raw:
         t = (n.get("type") or "Entity").capitalize()
-        safe_props = {}
+        safe_props = {"tenant_id": TENANT_ID}
         for k, v in n.items():
+            if k == "id":
+                continue
             if isinstance(v, (str, int, float, bool)) or (
                 isinstance(v, list) and all(isinstance(x, (str, int, float, bool)) for x in v)
             ):
                 safe_props[k] = v
-        by_type.setdefault(t, []).append({"id": n["id"], "props": safe_props})
+        by_type.setdefault(t, []).append({"id": _scope_id(n["id"]), "props": safe_props})
 
     by_rel: dict[str, list[dict]] = {}
     for e in aristas_raw:
         rel = "".join(c if c.isalnum() or c == "_" else "_" for c in (e.get("rel") or "RELACIONADO")).upper()
         by_rel.setdefault(rel, []).append(
-            {"from": e["from"], "to": e["to"], "weight": float(e.get("weight", 1.0))}
+            {"from": _scope_id(e["from"]), "to": _scope_id(e["to"]), "weight": float(e.get("weight", 1.0))}
         )
 
     user, pwd = _parse_neo4j_auth(auth_raw)
@@ -282,8 +287,12 @@ def sync_neo4j(uri: str, auth_raw: str) -> tuple[int, int]:
     try:
         with driver.session() as session:
             session.run("CREATE CONSTRAINT entity_id IF NOT EXISTS FOR (n:Entity) REQUIRE n.id IS UNIQUE")
-            # Limpiar ofertas borradas
-            session.run("MATCH (n:Entity) WHERE NOT n.id IN $ids DETACH DELETE n", ids=ids_vigentes)
+            # Limpiar ofertas borradas solo dentro del tenant actual
+            session.run(
+                "MATCH (n:Entity) WHERE coalesce(n.tenant_id, 'default') = $tid AND NOT n.id IN $ids DETACH DELETE n",
+                tid=TENANT_ID,
+                ids=ids_vigentes,
+            )
             for label, rows in by_type.items():
                 safe_label = "".join(c for c in label if c.isalnum()) or "Entity"
                 session.run(

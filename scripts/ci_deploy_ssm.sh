@@ -67,7 +67,7 @@ CMD_ID="$(aws ssm send-command \
   --parameters commands="[
     \"set -euo pipefail\",
     \"cloud-init status --wait || true\",
-    \"mkdir -p /opt/career-agent\",
+    \"mkdir -p /opt/career-agent/data && chown -R 1000:1000 /opt/career-agent/data\",
     \"echo '${COMPOSE_B64}' | base64 -d > /opt/career-agent/docker-compose.cloud.yml\",
     \"PG_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/postgres_password --with-decryption --query Parameter.Value --output text)\",
     \"NEO_PASS=\$(aws ssm get-parameter --region ${AWS_REGION} --name ${SSM_PREFIX}/neo4j_password --with-decryption --query Parameter.Value --output text)\",

@@ -1,16 +1,9 @@
 #!/usr/bin/env python3
-"""Evaluador de ofertas con IA real + GraphRAG (Neo4j / grafo local).
+"""Evaluador de ofertas con IA real + GraphRAG (Neo4j / grafo local) — Multi-Tenant.
 
-Aplica estrictamente la rúbrica 0-100 y filtros duros de `perfil/preferencias.md`
-cruzándolos contra el Perfil Maestro y los logros relevantes recuperados desde Neo4j.
-
-Proveedores soportados por orden automático:
-  1. GEMINI_API_KEY (Google AI Studio — REST API nativa, sin SDK extra)
-  2. ANTHROPIC_API_KEY (Anthropic Messages API)
-  3. OPENAI_API_KEY (OpenAI Chat Completions API)
-  4. OLLAMA_URL (modelos locales Ollama)
-  5. agy CLI local (cuando se corre fuera de Docker sin API keys)
-  6. Fallback heurístico transparente (NUNCA hardcodea 85; calcula los 5 criterios)
+Aplica estrictamente la rúbrica 0-100 y filtros duros del usuario activo (`CAREER_DATA_DIR` /
+`paths.get_data_root()`), cruzándolos contra su Perfil Maestro y sus logros verificados en Neo4j
+aislados por `tenant_id` (cero contaminación de `os.environ` ni mezcla de datos entre usuarios).
 """
 
 from __future__ import annotations
@@ -25,28 +18,19 @@ import shutil
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
-PERFIL_PATH = ROOT / "perfil" / "perfil-maestro.md"
-PREF_PATH = ROOT / "perfil" / "preferencias.md"
-STRUCTURED_PERFIL_PATH = ROOT / "perfil" / "perfil-estructurado.json"
-GRAFO_JSON = ROOT / "postulaciones" / "grafo_conocimiento.json"
-AI_CONFIG_PATH = ROOT / "postulaciones" / ".ai-config.json"
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
+import paths  # noqa: E402
 
-def _cargar_perfil_estructurado_safe() -> dict:
-    if not STRUCTURED_PERFIL_PATH.is_file():
-        return {}
-    try:
-        data = json.loads(STRUCTURED_PERFIL_PATH.read_text(encoding="utf-8"))
-        return data if isinstance(data, dict) else {}
-    except Exception:
-        return {}
-
+ROOT = paths.CODE_ROOT
 HEADERS = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0"}
 
 ENV_KEYS_MAP = [
@@ -61,8 +45,10 @@ ENV_KEYS_MAP = [
     "OPENAI_MODEL",
     "OLLAMA_URL",
     "OLLAMA_MODEL",
+    "SERPER_API_KEY",
+    "TAVILY_API_KEY",
+    "JOOBLE_API_KEY",
 ]
-
 
 DEFAULT_ROLES_CONFIG = {
     "perfil-tracker": {
@@ -75,14 +61,21 @@ DEFAULT_ROLES_CONFIG = {
     "buscador-ofertas": {
         "nombre": "Buscador & Evaluador",
         "tier": "Volumen · Rúbrica + GraphRAG",
-        "descripcion": "Evalúa ofertas 0–100 con filtros Chile/Remoto y logros de Neo4j.",
+        "descripcion": "Evalúa ofertas 0–100 con filtros geográficos/remotos y logros de Neo4j.",
         "provider": "",
         "model": "",
     },
     "adaptador-cv": {
         "nombre": "Adaptador de CV",
         "tier": "Redacción ATS · Calidad media-alta",
-        "descripcion": "Personaliza CVs, cover letters y respuestas de postulación.",
+        "descripcion": "Personaliza CVs, cover letters y material ATS sobre hechos reales.",
+        "provider": "",
+        "model": "",
+    },
+    "asistente-postulacion": {
+        "nombre": "Asistente de Postulación",
+        "tier": "Redacción Verídica · Preguntas Portal",
+        "descripcion": "Responde screening questions de portales basadas estrictamente en el perfil activo.",
         "provider": "",
         "model": "",
     },
@@ -93,30 +86,74 @@ DEFAULT_ROLES_CONFIG = {
         "provider": "",
         "model": "",
     },
-    "asistente-postulacion": {
-        "nombre": "Asistente de Postulación",
-        "tier": "Redacción Verídica · Preguntas Portal",
-        "descripcion": "Responde screening questions de portales basadas estrictamente en el perfil real de Felipe.",
+    "espejo-critico": {
+        "nombre": "Espejo Crítico (Hiring Manager)",
+        "tier": "Razonamiento profundo · Conversacional",
+        "descripcion": "Autoevaluación honesta, viabilidad de roles y cierre de brechas basado en tu perfil y mercado real.",
         "provider": "",
         "model": "",
     },
 }
 
 
-def cargar_config_ia_local() -> dict:
-    """Carga configuración guardada desde la UI (postulaciones/.ai-config.json)
-    y la inyecta en os.environ si tiene valores definidos."""
-    if not AI_CONFIG_PATH.is_file():
-        return {}
+def _perfil_path() -> Path:
+    return paths.perfil_dir() / "perfil-maestro.md"
+
+
+def _pref_path() -> Path:
+    return paths.perfil_dir() / "preferencias.md"
+
+
+def _structured_perfil_path() -> Path:
+    return paths.perfil_dir() / "perfil-estructurado.json"
+
+
+def _grafo_json_path() -> Path:
+    return paths.postulaciones_dir() / "grafo_conocimiento.json"
+
+
+def _ai_config_path() -> Path:
+    return paths.postulaciones_dir() / ".ai-config.json"
+
+
+def _cargar_perfil_estructurado_safe() -> dict:
+    sp = _structured_perfil_path()
+    if sp.is_file():
+        try:
+            data = json.loads(sp.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return data
+        except Exception:
+            pass
     try:
-        cfg = json.loads(AI_CONFIG_PATH.read_text(encoding="utf-8"))
-        for k in ENV_KEYS_MAP:
-            v = cfg.get(k)
-            if isinstance(v, str) and v.strip():
-                os.environ[k] = v.strip()
-        return cfg
+        import perfil_builder
+
+        return perfil_builder.cargar_perfil_estructurado()
     except Exception:
         return {}
+
+
+def cargar_config_ia_local() -> dict:
+    """Lee la configuración de IA del tenant activo (`DATA_ROOT/postulaciones/.ai-config.json`)
+    SIN mutar `os.environ` global del proceso para preservar aislamiento multi-tenant."""
+    cfg_path = _ai_config_path()
+    if not cfg_path.is_file():
+        return {}
+    try:
+        cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+        return cfg if isinstance(cfg, dict) else {}
+    except Exception:
+        return {}
+
+
+def obtener_valor_config(key: str, default: str = "") -> str:
+    """Resuelve una variable de configuración priorizando `.ai-config.json` del tenant activo
+    y cayendo a `os.environ` del servidor solo si el tenant no definió un valor propio."""
+    cfg = cargar_config_ia_local()
+    val = cfg.get(key)
+    if isinstance(val, str) and val.strip():
+        return val.strip()
+    return os.environ.get(key, default).strip()
 
 
 def obtener_roles_config() -> dict:
@@ -134,30 +171,22 @@ def obtener_roles_config() -> dict:
 
 
 def guardar_config_ia_local(updates: dict) -> dict:
-    """Guarda configuración de API keys y matriz multi-agente en postulaciones/.ai-config.json (chmod 600, gitignored)."""
-    actual = {}
-    if AI_CONFIG_PATH.is_file():
-        try:
-            actual = json.loads(AI_CONFIG_PATH.read_text(encoding="utf-8"))
-        except Exception:
-            actual = {}
+    """Guarda API keys y matriz multi-agente en `DATA_ROOT/postulaciones/.ai-config.json` (chmod 600)."""
+    cfg_path = _ai_config_path()
+    actual = cargar_config_ia_local()
 
     for k in ENV_KEYS_MAP:
         if k not in updates:
             continue
         val = (updates.get(k) or "").strip()
-        # Si es un valor enmascarado del frontend, conservar el valor anterior
         if "..." in val and k.endswith("_KEY"):
             continue
         if val == "__CLEAR__":
             actual.pop(k, None)
-            os.environ.pop(k, None)
         elif val:
             actual[k] = val
-            os.environ[k] = val
         elif k == "AI_PROVIDER":
             actual.pop(k, None)
-            os.environ.pop(k, None)
 
     if isinstance(updates.get("roles"), dict):
         roles_clean = actual.get("roles") if isinstance(actual.get("roles"), dict) else {}
@@ -169,18 +198,16 @@ def guardar_config_ia_local(updates: dict) -> dict:
                 }
         actual["roles"] = roles_clean
 
-    AI_CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
-    AI_CONFIG_PATH.write_text(json.dumps(actual, indent=2, ensure_ascii=False), encoding="utf-8")
+    cfg_path.parent.mkdir(parents=True, exist_ok=True)
+    cfg_path.write_text(json.dumps(actual, indent=2, ensure_ascii=False), encoding="utf-8")
     try:
-        os.chmod(AI_CONFIG_PATH, 0o600)
+        os.chmod(cfg_path, 0o600)
     except Exception:
         pass
     return actual
 
 
 def _leer_api_desde_agentes_yaml(rol: str | None) -> tuple[str, str]:
-    """Lee proveedor/modelo API por defecto desde agentes.yaml → roles.<rol>.modelos.api
-    (formato 'openrouter/google/gemini-2.5-flash' o 'gemini/gemini-2.5-flash')."""
     if not rol:
         return "", ""
     ag_path = ROOT / "agentes.yaml"
@@ -199,42 +226,50 @@ def _leer_api_desde_agentes_yaml(rol: str | None) -> tuple[str, str]:
 
 def detectar_proveedor_ia(rol: str | None = None) -> dict:
     cfg = cargar_config_ia_local()
+    is_multi_tenant = (
+        os.environ.get("MULTI_TENANT_MODE", "").lower() == "true"
+        or bool(os.environ.get("CF_ACCESS_AUD"))
+        or paths.get_tenant_id() != "default"
+    )
 
     candidatos = {
-        "openrouter": lambda: bool(os.environ.get("OPENROUTER_API_KEY")),
-        "gemini": lambda: bool(os.environ.get("GEMINI_API_KEY")),
-        "anthropic": lambda: bool(os.environ.get("ANTHROPIC_API_KEY")),
-        "openai": lambda: bool(os.environ.get("OPENAI_API_KEY")),
-        "ollama": lambda: bool(os.environ.get("OLLAMA_URL")),
-        "agy": lambda: bool(shutil.which("agy")),
+        "openrouter": lambda: bool(obtener_valor_config("OPENROUTER_API_KEY")),
+        "gemini": lambda: bool(obtener_valor_config("GEMINI_API_KEY")),
+        "anthropic": lambda: bool(obtener_valor_config("ANTHROPIC_API_KEY")),
+        "openai": lambda: bool(obtener_valor_config("OPENAI_API_KEY")),
+        "ollama": lambda: bool(obtener_valor_config("OLLAMA_URL")),
+        "agy": lambda: (not is_multi_tenant) and bool(shutil.which("agy")),
     }
     modelos = {
-        "openrouter": lambda: os.environ.get("OPENROUTER_MODEL", "google/gemini-2.5-flash"),
-        "gemini": lambda: os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
-        "anthropic": lambda: os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5"),
-        "openai": lambda: os.environ.get("OPENAI_MODEL", "gpt-4o-mini"),
-        "ollama": lambda: os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"),
+        "openrouter": lambda: obtener_valor_config("OPENROUTER_MODEL", "google/gemini-2.5-flash") or "google/gemini-2.5-flash",
+        "gemini": lambda: obtener_valor_config("GEMINI_MODEL", "gemini-2.5-flash") or "gemini-2.5-flash",
+        "anthropic": lambda: obtener_valor_config("ANTHROPIC_MODEL", "claude-sonnet-4-5") or "claude-sonnet-4-5",
+        "openai": lambda: obtener_valor_config("OPENAI_MODEL", "gpt-4o-mini") or "gpt-4o-mini",
+        "ollama": lambda: obtener_valor_config("OLLAMA_MODEL", "qwen2.5:7b") or "qwen2.5:7b",
         "agy": lambda: "agy-cli",
     }
 
-    # 1. Si se pide un rol específico y tiene configuración propia en la matriz multi-agente (.ai-config.json)
     role_cfg = (cfg.get("roles") or {}).get(rol, {}) if (rol and isinstance(cfg.get("roles"), dict)) else {}
     r_prov = (role_cfg.get("provider") or "").strip().lower()
     r_model = (role_cfg.get("model") or "").strip()
 
+    if r_prov == "heuristica":
+        return {"provider": "heuristica", "model": "sin-api-key", "rol": rol}
     if r_prov in candidatos and candidatos[r_prov]():
         return {"provider": r_prov, "model": r_model or modelos[r_prov](), "rol": rol}
 
-    # 1b. Si no hay override en .ai-config.json, leer default por rol desde agentes.yaml
+    preferido = obtener_valor_config("AI_PROVIDER").lower()
+    if preferido == "heuristica":
+        return {"provider": "heuristica", "model": "sin-api-key", "rol": rol}
+    if preferido == "agy" and shutil.which("agy"):
+        return {"provider": "agy", "model": r_model or "agy-cli", "rol": rol}
+    if preferido in candidatos and candidatos[preferido]():
+        return {"provider": preferido, "model": r_model or modelos[preferido](), "rol": rol}
+
     if not r_prov and not r_model:
         y_prov, y_model = _leer_api_desde_agentes_yaml(rol)
         if y_prov in candidatos and candidatos[y_prov]():
             return {"provider": y_prov, "model": y_model or modelos[y_prov](), "rol": rol}
-
-    # 2. Proveedor preferido global (pero respetando modelo override del rol si se definió)
-    preferido = (os.environ.get("AI_PROVIDER") or "").strip().lower()
-    if preferido in candidatos and candidatos[preferido]():
-        return {"provider": preferido, "model": r_model or modelos[preferido](), "rol": rol}
 
     for name in ("openrouter", "gemini", "anthropic", "openai", "ollama", "agy"):
         if candidatos[name]():
@@ -243,7 +278,6 @@ def detectar_proveedor_ia(rol: str | None = None) -> dict:
 
 
 def probar_conexion_ia(rol: str | None = None) -> dict:
-    """Envía un prompt mínimo para verificar que la API key / modelo del rol responde."""
     import time
 
     prov = detectar_proveedor_ia(rol=rol)
@@ -258,20 +292,7 @@ def probar_conexion_ia(rol: str | None = None) -> dict:
     t0 = time.time()
     prompt = 'Responde únicamente con este JSON exacto: {"status": "ok"}'
     try:
-        if prov["provider"] == "openrouter":
-            res = _llamar_openrouter(prompt, prov["model"])
-        elif prov["provider"] == "gemini":
-            res = _llamar_gemini(prompt, prov["model"])
-        elif prov["provider"] == "anthropic":
-            res = _llamar_anthropic(prompt, prov["model"])
-        elif prov["provider"] == "openai":
-            res = _llamar_openai(prompt, prov["model"])
-        elif prov["provider"] == "ollama":
-            res = _llamar_ollama(prompt, prov["model"])
-        elif prov["provider"] == "agy":
-            res = _llamar_agy(prompt)
-        else:
-            raise ValueError("Proveedor no soportado")
+        res = llamar_llm_json(prompt, rol=rol)
         ms = int((time.time() - t0) * 1000)
         return {"ok": True, "provider": prov["provider"], "model": prov["model"], "rol": rol, "latency_ms": ms, "response": res}
     except Exception as exc:
@@ -287,11 +308,15 @@ def strip_html(raw: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def consultar_grafo_contexto(texto_oferta: str) -> list[dict]:
-    """GraphRAG: consulta Neo4j (o JSON local fallback) para recuperar logros del
-    Impact Log cuyos skills hacen match directo con el texto de la oferta."""
-    texto_low = texto_oferta.lower()
+def consultar_grafo_contexto(
+    texto_oferta: str,
+    angulo: str | None = None,
+    top_k: int = 5,
+) -> list[dict]:
+    """GraphRAG híbrido aislado por `tenant_id` (Neo4j o `DATA_ROOT/postulaciones/grafo_conocimiento.json`)."""
+    texto_low = (texto_oferta or "").lower()
     neo_uri = os.environ.get("NEO4J_URI")
+    tid = paths.get_tenant_id()
 
     if neo_uri:
         try:
@@ -304,64 +329,109 @@ def consultar_grafo_contexto(texto_oferta: str) -> list[dict]:
                 with driver.session() as session:
                     all_skills = [
                         r["nombre"]
-                        for r in session.run("MATCH (s:Skill) WHERE s.nombre IS NOT NULL RETURN s.nombre AS nombre")
+                        for r in session.run(
+                            "MATCH (s:Skill) WHERE coalesce(s.tenant_id, 'default') = $tid AND s.nombre IS NOT NULL RETURN s.nombre AS nombre",
+                            tid=tid,
+                        )
                     ]
                     matched = [
                         s for s in all_skills
                         if len(s) >= 2 and re.search(r"(?<![a-z0-9])" + re.escape(s.lower()) + r"(?![a-z0-9])", texto_low)
                     ]
-                    if not matched:
-                        return []
-                    rows = session.run(
-                        """
-                        MATCH (l:Logro)-[:DEMUESTRA_SKILL]->(s:Skill)
-                        WHERE toLower(s.nombre) IN $skills
-                        RETURN l.id AS id, l.titulo AS titulo, l.ahorro AS ahorro,
-                               l.angulo AS angulo, collect(DISTINCT s.nombre) AS skills_match
-                        ORDER BY size(skills_match) DESC
-                        LIMIT 5
-                        """,
-                        skills=[m.lower() for m in matched],
-                    )
-                    return [dict(r) for r in rows]
+                    if matched:
+                        rows = session.run(
+                            """
+                            MATCH (l:Logro)-[:DEMUESTRA_SKILL]->(s:Skill)
+                            WHERE coalesce(l.tenant_id, 'default') = $tid
+                              AND coalesce(s.tenant_id, 'default') = $tid
+                              AND toLower(s.nombre) IN $skills
+                            RETURN l.id AS id, l.titulo AS titulo, l.ahorro AS ahorro,
+                                   l.angulo AS angulo, collect(DISTINCT s.nombre) AS skills_match
+                            ORDER BY size(skills_match) DESC
+                            LIMIT $limit
+                            """,
+                            tid=tid,
+                            skills=[m.lower() for m in matched],
+                            limit=top_k,
+                        )
+                        res_neo = [dict(r) for r in rows]
+                        if res_neo:
+                            return res_neo
             finally:
                 driver.close()
         except Exception:
             pass
 
-    # Fallback sobre grafo_conocimiento.json
-    if not GRAFO_JSON.exists():
+    gjson = _grafo_json_path()
+    if not gjson.is_file():
         return []
     try:
-        data = json.loads(GRAFO_JSON.read_text(encoding="utf-8"))
+        import grafo as _grafo_mod
+
+        data = json.loads(gjson.read_text(encoding="utf-8"))
         nodos = data.get("nodos", {})
-        resultados = []
-        for n in nodos.values():
-            if n.get("type") != "logro":
-                continue
-            skills = n.get("skills") or []
-            hits = [
-                s for s in skills
-                if re.search(r"(?<![a-z0-9])" + re.escape(s.lower()) + r"(?![a-z0-9])", texto_low)
-            ]
-            if hits:
-                resultados.append({
-                    "id": n.get("id"),
-                    "titulo": n.get("titulo"),
-                    "ahorro": n.get("ahorro"),
-                    "angulo": n.get("angulo"),
-                    "skills_match": hits,
-                })
-        resultados.sort(key=lambda x: len(x["skills_match"]), reverse=True)
-        return resultados[:5]
+        logros = [n for n in nodos.values() if n.get("type") == "logro"]
+        return _grafo_mod.buscar_logros_hibrido(logros, texto_oferta, angulo=angulo, top_k=top_k)
     except Exception:
         return []
 
 
+def cargar_memoria_rechazos(max_ejemplos: int = 6) -> str:
+    """Lee patrones reales de ofertas descartadas desde `DATA_ROOT/postulaciones/grafo_conocimiento.json`."""
+    gjson = _grafo_json_path()
+    if not gjson.is_file():
+        return "Sin historial de descartes indexado aún."
+    try:
+        data = json.loads(gjson.read_text(encoding="utf-8"))
+        ap = data.get("aprendizaje_descartes") or {}
+        if not ap:
+            return "Sin historial de descartes indexado aún."
+
+        lineas = [f"Total ofertas descartadas históricamente: {ap.get('total_descartadas', 0)}."]
+        motivos = ap.get("motivos_frecuentes") or []
+        if motivos:
+            top_m = ", ".join(f"{m['cantidad']}x {m['motivo']}" for m in motivos[:6])
+            lineas.append(f"- Motivos más frecuentes: {top_m}")
+
+        sen_ej = ap.get("ejemplos_seniority") or []
+        if sen_ej:
+            ej_txt = "; ".join(f"{e['cargo']} ({e['empresa']})" for e in sen_ej[:max_ejemplos])
+            lineas.append(f"- Roles ya descartados por EXCESO DE SENIORITY (NO volver a recomendar perfiles similares): {ej_txt}")
+
+        perf_ej = ap.get("ejemplos_no_calza") or []
+        if perf_ej:
+            ej_txt = "; ".join(f"{e['cargo']} ({e['empresa']})" for e in perf_ej[:max_ejemplos])
+            lineas.append(f"- Roles descartados por el usuario / no calzan con su perfil: {ej_txt}")
+
+        toks = ap.get("tokens_frecuentes_en_descartadas") or []
+        if toks:
+            t_txt = ", ".join(f"{t['token']} ({t['cantidad']})" for t in toks[:8])
+            lineas.append(f"- Términos repetidos en títulos descartados: {t_txt}")
+
+        return "\n".join(lineas)
+    except Exception:
+        return "Sin historial de descartes indexado aún."
+
+
 def _construir_prompt(oferta: dict, logros_grafo: list[dict]) -> str:
-    preferencias = PREF_PATH.read_text(encoding="utf-8")[:5500] if PREF_PATH.exists() else ""
-    perfil = PERFIL_PATH.read_text(encoding="utf-8")[:5000] if PERFIL_PATH.exists() else ""
+    prp = _pref_path()
+    pmp = _perfil_path()
+    preferencias = prp.read_text(encoding="utf-8")[:5500] if prp.is_file() else ""
+    perfil = pmp.read_text(encoding="utf-8")[:5000] if pmp.is_file() else ""
     estructurado = _cargar_perfil_estructurado_safe()
+    if not perfil.strip() and estructurado:
+        perfil = json.dumps(
+            {
+                "titular_principal": estructurado.get("titular_principal"),
+                "resumen_profesional": estructurado.get("resumen_profesional"),
+                "skills": estructurado.get("skills"),
+                "experiencias": estructurado.get("experiencias"),
+                "certificaciones": estructurado.get("certificaciones"),
+            },
+            ensure_ascii=False,
+            indent=2,
+        )[:5000]
+
     pref_json = estructurado.get("preferencias") or {}
     rub = pref_json.get("rubrica") or {}
     w_tec = int(rub.get("tecnico", 35))
@@ -372,7 +442,7 @@ def _construir_prompt(oferta: dict, logros_grafo: list[dict]) -> str:
 
     areas = pref_json.get("areas") or []
     angulos_permitidos = " | ".join([a["slug"] for a in areas if a.get("slug")] + ["base"]) if areas else "finops | devsecops | secops-siem | ai-automation | base"
-    pais = pref_json.get("pais_residencia") or estructurado.get("datos_personales", {}).get("pais") or "Chile / LatAm"
+    pais = pref_json.get("pais_residencia") or (estructurado.get("datos_personales") or {}).get("pais") or "Chile / LatAm"
     regiones = ", ".join(pref_json.get("regiones_aceptadas") or ["LatAm", "Global"])
     modalidad_pref = pref_json.get("modalidad") or "remoto_100"
     solo_ic = pref_json.get("solo_ic", True)
@@ -380,9 +450,10 @@ def _construir_prompt(oferta: dict, logros_grafo: list[dict]) -> str:
     exclusiones = ", ".join(pref_json.get("exclusiones") or [])
 
     grafo_txt = json.dumps(logros_grafo, ensure_ascii=False, indent=2) if logros_grafo else "[]"
+    memoria_rechazos = cargar_memoria_rechazos()
     desc_limpia = (oferta.get("descripcion") or "")[:6500]
 
-    return f"""Eres un evaluador estricto de ofertas laborales para el candidato descrito en el Perfil Maestro.
+    return f"""Eres un evaluador estricto de ofertas laborales para el candidato descrito en el Perfil del Usuario.
 NO infles puntajes ni supongas que una oferta cumple la modalidad o geografía si no lo indica o si restringe residencia fuera del alcance del candidato.
 
 === PREFERENCIAS Y RÚBRICA OBLIGATORIA ===
@@ -402,6 +473,9 @@ Resumen estructurado de filtros duros:
 === LOGROS VERIFICADOS RECUPERADOS DEL GRAFO (Neo4j GraphRAG) ===
 {grafo_txt}
 
+=== MEMORIA DE RECHAZO APRENDIDA DEL HISTORIAL DEL USUARIO ===
+{memoria_rechazos}
+
 === OFERTA A EVALUAR ===
 Empresa: {oferta.get('empresa', '')}
 Cargo: {oferta.get('titulo', '')}
@@ -416,7 +490,7 @@ INSTRUCCIONES DE SALIDA:
 Responde ÚNICAMENTE con un objeto JSON válido (sin markdown ni texto extra) con exactamente estas claves:
 {{
   "elegible_chile_remoto": true/false,
-  "modalidad_real": "string corta, ej: 100% Remoto (LatAm / Global) o Remoto solo EE.UU. o Híbrido (Ciudad)",
+  "modalidad_real": "string corta, ej: 100% Remoto (Chile / LatAm / Global) o Remoto solo EE.UU. o Híbrido (Ciudad)",
   "es_ic_tecnico": true/false,
   "seniority_detectado": "Junior | Mid-Level | Semi-Senior | Senior | Staff/Lead/Principal | Manager",
   "idioma": "Inglés | Español | Bilingüe",
@@ -440,11 +514,13 @@ Responde ÚNICAMENTE con un objeto JSON válido (sin markdown ni texto extra) co
 }}
 
 REGLAS CRÍTICAS:
-1. Evalúa `elegible_chile_remoto` como TRUE solo si la oferta es compatible con la modalidad deseada ({modalidad_pref}) y el país/regiones del candidato ({pais} / {regiones}). Si exige residencia en otro país o viola la modalidad deseada -> elegible_chile_remoto=false, remoto_chile_20=0, prioridad="descartada", match_score <= 35.
-2. Si `solo_ic` es true y el cargo es Manager, Director, VP, Head of, Scrum Master o Project Manager -> es_ic_tecnico=false, prioridad="descartada", match_score <= 25.
-3. Si viola alguna exclusión dura del candidato ({exclusiones or 'ninguna'}) -> prioridad="descartada", match_score <= 30, motivo_descarte="Coincide con exclusión no negociable".
-4. MEMORIA DE RECHAZO (AI EVALUATION): Si el rol es de AI Evaluator / AI Trainer pero pertenece a disciplinas científicas/académicas no informáticas (ej: Life Sciences, Physical Sciences, Mathematics, Biology, Chemistry, Physics, Medicine, Kaggle/Pure ML Research), márcala OBLIGATORIAMENTE como prioridad="descartada", match_score <= 30 y motivo_descarte="Disciplina ajena a perfil técnico (no afín a Cloud/DevOps/Software/Traducción)".
-5. match_score debe ser coherente con la suma del desglose (clamp 0..100).
+1. Evalúa `elegible_chile_remoto` según la modalidad `{modalidad_pref}` y elegibilidad en `{pais}` / `{regiones}` ("Worldwide", "Anywhere", "Global", "Americas", "LatAm" o remoto sin restricción). Si restringe residencia legal fuera de la región del candidato o incumple modalidad -> elegible_chile_remoto=false, remoto_chile_20=0, prioridad="descartada", match_score <= 35.
+2. Si `solo_ic` es true y el TÍTULO del cargo es Manager, Director, VP, Head of, Scrum Master o Project Manager -> es_ic_tecnico=false, prioridad="descartada", match_score <= 25.
+3. CALIBRACIÓN DE IDIOMA (`ingles_15`, máx {w_idi}): Cruza el idioma de la oferta con los idiomas declarados por el candidato. Si cumple el idioma requerido, otorga puntaje alto sin castigar ofertas en español.
+4. CALIBRACIÓN ESTRICTA DE SENIORITY (`seniority_15` y `penalizacion_seniority`):
+   - El seniority objetivo del candidato es `{seniority_obj}`. Si la oferta exige muchos más años excluyentes o Staff/Principal/Lead fuera de su alcance real, aplica `penalizacion_seniority` = -20 a -25, `prioridad: "descartada"` y `motivo_descarte: "Exceso de seniority / experiencia requerida"`.
+   - Solo clasifica como `prioridad: "stretch"` (score 60-74) cuando hay una brecha moderada de años pero >=80% de coincidencia directa con el stack principal del candidato.
+5. `match_score` debe ser la suma exacta de `tecnico_35 + remoto_chile_20 + ingles_15 + salario_empresa_15 + seniority_15 + penalizacion_seniority` (clamp 0..100). Prioridad: `alta` (>=80), `media` (65-79), `stretch` (60-79 con desafío de seniority), `descartada` (<60 o filtro duro incumplido).
 """
 
 
@@ -459,8 +535,10 @@ def _extraer_json(texto: str) -> dict:
     return json.loads(m.group(0))
 
 
-def _llamar_openrouter(prompt: str, model: str) -> dict:
-    api_key = os.environ["OPENROUTER_API_KEY"]
+def _llamar_openrouter_raw(messages: list[dict], model: str, json_mode: bool = True, temperature: float = 0.15) -> str:
+    api_key = obtener_valor_config("OPENROUTER_API_KEY")
+    if not api_key:
+        raise RuntimeError("Falta OPENROUTER_API_KEY")
     headers = {
         "Content-Type": "application/json",
         "Authorization": f"Bearer {api_key}",
@@ -469,11 +547,11 @@ def _llamar_openrouter(prompt: str, model: str) -> dict:
     }
     base_payload = {
         "model": model,
-        "temperature": 0.1,
-        "messages": [{"role": "user", "content": prompt}],
+        "temperature": temperature,
+        "messages": messages,
     }
-    # Algunos modelos en OpenRouter soportan response_format json_object y otros (ej. ciertos :free) no.
-    for use_rf in (True, False):
+    attempts = (True, False) if json_mode else (False,)
+    for use_rf in attempts:
         payload = dict(base_payload)
         if use_rf:
             payload["response_format"] = {"type": "json_object"}
@@ -486,45 +564,68 @@ def _llamar_openrouter(prompt: str, model: str) -> dict:
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-            return _extraer_json(data["choices"][0]["message"]["content"])
+            return str(data["choices"][0]["message"]["content"])
         except urllib.error.HTTPError as err:
             if use_rf and err.code == 400:
                 continue
             detail = err.read().decode("utf-8", errors="ignore")[:300]
             raise RuntimeError(f"HTTP {err.code}: {detail}") from err
-    raise RuntimeError("No se pudo obtener respuesta JSON de OpenRouter")
+    raise RuntimeError("No se pudo obtener respuesta de OpenRouter")
 
 
-def _llamar_gemini(prompt: str, model: str) -> dict:
-    api_key = os.environ["GEMINI_API_KEY"]
+def _llamar_gemini_raw(messages: list[dict], model: str, json_mode: bool = True, temperature: float = 0.15) -> str:
+    api_key = obtener_valor_config("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("Falta GEMINI_API_KEY")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {
-            "temperature": 0.1,
-            "responseMimeType": "application/json",
-        },
-    }
+    contents = []
+    sys_parts = []
+    for m in messages:
+        role = m.get("role", "user")
+        txt = str(m.get("content") or "")
+        if role == "system":
+            sys_parts.append(txt)
+        else:
+            g_role = "model" if role == "assistant" else "user"
+            contents.append({"role": g_role, "parts": [{"text": txt}]})
+    if not contents:
+        contents = [{"role": "user", "parts": [{"text": "\n\n".join(sys_parts)}]}]
+        sys_parts = []
+    gen_cfg: dict = {"temperature": temperature}
+    if json_mode:
+        gen_cfg["responseMimeType"] = "application/json"
+    payload: dict = {"contents": contents, "generationConfig": gen_cfg}
+    if sys_parts:
+        payload["systemInstruction"] = {"parts": [{"text": "\n\n".join(sys_parts)}]}
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=45) as resp:
+    with urllib.request.urlopen(req, timeout=50) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    return _extraer_json(text)
+    return str(data["candidates"][0]["content"]["parts"][0]["text"])
 
 
-def _llamar_anthropic(prompt: str, model: str) -> dict:
-    api_key = os.environ["ANTHROPIC_API_KEY"]
-    payload = {
+def _llamar_anthropic_raw(messages: list[dict], model: str, temperature: float = 0.15) -> str:
+    api_key = obtener_valor_config("ANTHROPIC_API_KEY")
+    if not api_key:
+        raise RuntimeError("Falta ANTHROPIC_API_KEY")
+    sys_txt = "\n\n".join(str(m.get("content") or "") for m in messages if m.get("role") == "system")
+    chat_msgs = [
+        {"role": "assistant" if m.get("role") == "assistant" else "user", "content": str(m.get("content") or "")}
+        for m in messages
+        if m.get("role") != "system"
+    ] or [{"role": "user", "content": sys_txt}]
+    payload: dict = {
         "model": model,
         "max_tokens": 4096,
-        "temperature": 0.1,
-        "messages": [{"role": "user", "content": prompt}],
+        "temperature": temperature,
+        "messages": chat_msgs,
     }
+    if sys_txt and len(messages) > 1:
+        payload["system"] = sys_txt
     req = urllib.request.Request(
         "https://api.anthropic.com/v1/messages",
         data=json.dumps(payload).encode("utf-8"),
@@ -537,37 +638,43 @@ def _llamar_anthropic(prompt: str, model: str) -> dict:
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
-    return _extraer_json(text)
+    return "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
 
 
-def _llamar_openai(prompt: str, model: str) -> dict:
-    api_key = os.environ["OPENAI_API_KEY"]
-    payload = {
+def _llamar_openai_raw(messages: list[dict], model: str, json_mode: bool = True, temperature: float = 0.15) -> str:
+    api_key = obtener_valor_config("OPENAI_API_KEY")
+    if not api_key:
+        raise RuntimeError("Falta OPENAI_API_KEY")
+    payload: dict = {
         "model": model,
-        "temperature": 0.1,
-        "response_format": {"type": "json_object"},
-        "messages": [{"role": "user", "content": prompt}],
+        "temperature": temperature,
+        "messages": messages,
     }
+    if json_mode:
+        payload["response_format"] = {"type": "json_object"}
     req = urllib.request.Request(
         "https://api.openai.com/v1/chat/completions",
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=45) as resp:
+    with urllib.request.urlopen(req, timeout=50) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    return _extraer_json(data["choices"][0]["message"]["content"])
+    return str(data["choices"][0]["message"]["content"])
 
 
-def _llamar_ollama(prompt: str, model: str) -> dict:
-    base = os.environ["OLLAMA_URL"].rstrip("/")
-    payload = {
+def _llamar_ollama_raw(messages: list[dict], model: str, json_mode: bool = True, temperature: float = 0.15) -> str:
+    base = obtener_valor_config("OLLAMA_URL").rstrip("/")
+    if not base:
+        raise RuntimeError("Falta OLLAMA_URL")
+    payload: dict = {
         "model": model,
         "stream": False,
-        "format": "json",
-        "messages": [{"role": "user", "content": prompt}],
+        "options": {"temperature": temperature},
+        "messages": messages,
     }
+    if json_mode:
+        payload["format"] = "json"
     req = urllib.request.Request(
         f"{base}/api/chat",
         data=json.dumps(payload).encode("utf-8"),
@@ -576,49 +683,64 @@ def _llamar_ollama(prompt: str, model: str) -> dict:
     )
     with urllib.request.urlopen(req, timeout=90) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    return _extraer_json(data["message"]["content"])
+    return str(data["message"]["content"])
 
 
-def _llamar_agy(prompt: str) -> dict:
+def _llamar_agy_raw(prompt: str) -> str:
     res = subprocess.run(
         [
             "agy",
             "--disable-slash-commands",
-            "--effort", "low",
-            "--output-format", "text",
-            "-p", prompt,
+            "--effort",
+            "low",
+            "--output-format",
+            "text",
+            "-p",
+            prompt,
         ],
         text=True,
         capture_output=True,
         timeout=90,
         check=True,
     )
-    return _extraer_json(res.stdout)
+    return res.stdout
+
+
+def llamar_llm_mensajes(
+    messages: list[dict],
+    rol: str | None = None,
+    json_mode: bool = False,
+    temperature: float = 0.25,
+) -> str:
+    """Invoca al proveedor IA del rol en modo texto/chat multi-turno o JSON."""
+    prov = detectar_proveedor_ia(rol=rol)
+    if prov["provider"] == "heuristica":
+        raise RuntimeError("No hay proveedor de IA configurado. Agrega una API Key en 'API Keys & IA'.")
+    p_name, model = prov["provider"], prov["model"]
+    if p_name == "openrouter":
+        return _llamar_openrouter_raw(messages, model, json_mode=json_mode, temperature=temperature)
+    if p_name == "gemini":
+        return _llamar_gemini_raw(messages, model, json_mode=json_mode, temperature=temperature)
+    if p_name == "anthropic":
+        return _llamar_anthropic_raw(messages, model, temperature=temperature)
+    if p_name == "openai":
+        return _llamar_openai_raw(messages, model, json_mode=json_mode, temperature=temperature)
+    if p_name == "ollama":
+        return _llamar_ollama_raw(messages, model, json_mode=json_mode, temperature=temperature)
+    if p_name == "agy":
+        joined = "\n\n".join(f"[{m.get('role', 'user').upper()}]\n{m.get('content', '')}" for m in messages)
+        return _llamar_agy_raw(joined)
+    raise ValueError(f"Proveedor no soportado: {p_name}")
 
 
 def llamar_llm_json(prompt: str, rol: str | None = None) -> dict:
     """Invoca al proveedor de IA configurado para el rol indicado y devuelve un JSON parseado."""
-    prov = detectar_proveedor_ia(rol=rol)
-    if prov["provider"] == "heuristica":
-        raise RuntimeError("No hay proveedor de IA configurado. Agrega una API Key en 'API Keys & IA'.")
-    if prov["provider"] == "openrouter":
-        return _llamar_openrouter(prompt, prov["model"])
-    if prov["provider"] == "gemini":
-        return _llamar_gemini(prompt, prov["model"])
-    if prov["provider"] == "anthropic":
-        return _llamar_anthropic(prompt, prov["model"])
-    if prov["provider"] == "openai":
-        return _llamar_openai(prompt, prov["model"])
-    if prov["provider"] == "ollama":
-        return _llamar_ollama(prompt, prov["model"])
-    if prov["provider"] == "agy":
-        return _llamar_agy(prompt)
-    raise ValueError(f"Proveedor no soportado: {prov['provider']}")
+    raw = llamar_llm_mensajes([{"role": "user", "content": prompt}], rol=rol, json_mode=True, temperature=0.1)
+    return _extraer_json(raw)
 
 
 def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
-    """Evaluador determinista honesto (cuando no hay API key de IA configurada).
-    Usa el perfil estructurado del usuario (áreas, skills, modalidad, país, seniority y exclusiones)."""
+    """Evaluador determinista honesto usando el perfil estructurado del usuario activo."""
     titulo = (oferta.get("titulo") or "").lower()
     ubic = (oferta.get("ubicacion") or "").lower()
     wp = (oferta.get("workplace_type") or "").lower()
@@ -636,15 +758,19 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
 
     solo_ic = pref.get("solo_ic", True)
     modalidad_pref = pref.get("modalidad") or "remoto_100"
-    pais = (pref.get("pais_residencia") or estructurado.get("datos_personales", {}).get("pais") or "Chile").lower()
-    regiones = [r.lower() for r in (pref.get("regiones_aceptadas") or ["chile", "latam", "latin america", "worldwide", "anywhere", "global", "americas", "remote", "remoto"])]
+    pais = (pref.get("pais_residencia") or (estructurado.get("datos_personales") or {}).get("pais") or "Chile").lower()
+    regiones = [
+        r.lower()
+        for r in (
+            pref.get("regiones_aceptadas")
+            or ["chile", "latam", "latin america", "worldwide", "anywhere", "global", "americas", "remote", "remoto"]
+        )
+    ]
     if pais and pais not in regiones:
         regiones.append(pais)
 
-    # 1. Filtro IC técnico
     es_manager = solo_ic and any(k in titulo for k in ["manager", "director", "head of", "vp ", "scrum master", "project manager"])
 
-    # 2. Modalidad y elegibilidad geográfica
     es_hibrido_presencial = (
         wp in ("hybrid", "onsite", "on-site")
         or bool(re.search(r"\b(hybrid|on-site|onsite|in-office|presencial|híbrido)\b", f"{ubic} {wp}"))
@@ -657,7 +783,6 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
             f"{ubic} {desc[:2500]}",
         )
     )
-    # Si el usuario reside en EE.UU./EU/UK, no penalizar esa restricción
     if pais in ("usa", "us", "united states", "estados unidos") and "us" in f"{ubic} {desc[:1200]}":
         solo_otro_pais = False
     if pais in ("españa", "spain", "alemania", "germany", "francia", "france") and any(k in f"{ubic} {desc[:1200]}" for k in ("eu", "europe", "spain", "españa")):
@@ -680,12 +805,11 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
     else:
         modalidad_real = f"Ubicación no verificada ({oferta.get('ubicacion') or 'Sin especificar'})"
 
-    # 3. Puntaje Técnico Core dinámico usando áreas y skills del usuario
     areas = pref.get("areas") or []
     skills_user = [
         s.lower()
         for lvl in ("avanzado", "intermedio")
-        for s in (estructurado.get("skills", {}).get(lvl) or [])
+        for s in ((estructurado.get("skills") or {}).get(lvl) or [])
         if isinstance(s, str) and len(s.strip()) >= 2
     ]
 
@@ -706,7 +830,6 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
         ratio = min(1.0, (len(set(matched_skills_user)) + best_area_hits * 1.5) / 6.0)
         tecnico = int(round(w_tec * max(0.2, ratio)))
     else:
-        # Fallback clásico si aún no existe perfil-estructurado.json
         tiene_finops = bool(re.search(r"\b(finops|cloud cost|cost optimization|savings plans|cur|cost explorer|cloud financial)\b", full))
         tiene_aws = bool(re.search(r"\b(aws|amazon web services|iam|guardduty|cloudwatch|ec2|s3|lambda|boto3)\b", full))
         tiene_secops = bool(re.search(r"\b(devsecops|secops|siem|wazuh|cloud security|incident response|guardduty)\b", full))
@@ -729,10 +852,8 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
         else:
             tecnico, angulo = int(w_tec * 0.28), "base"
 
-    # 4. Modalidad / Ubicación
     remoto_pts = w_mod if elegible else 0
 
-    # 5. Idioma
     es_ingles = bool(re.search(r"\b(english|responsibilities|requirements|qualifications|benefits|apply)\b", full))
     idioma = "Inglés" if es_ingles else "Español"
     idiomas_user = " ".join(pref.get("idiomas_trabajo") or ["español", "inglés"]).lower()
@@ -743,7 +864,6 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
     else:
         ingles_pts = int(w_idi * 0.65)
 
-    # 6. Salario / Empresa
     m_sal = re.search(
         r"(\$\s?\d{1,3}(?:,\d{3})+(?:\s*[-–to]+\s*\$?\s?\d{1,3}(?:,\d{3})+)?(?:\s*(?:USD|CLP|EUR|/yr|/year|/mo|/month))?)",
         oferta.get("descripcion") or "",
@@ -752,13 +872,18 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
     salario_txt = m_sal.group(1) if m_sal else (oferta.get("salario") or "Sueldo por confirmar")
     salario_pts = int(w_sal * 0.8) if (es_ingles or m_sal) else int(w_sal * 0.6)
 
-    # 7. Seniority respecto al seniority objetivo del usuario
     sen_obj = (pref.get("seniority_objetivo") or "mid").lower()
+    re_5_plus = re.compile(
+        r"\b(?:[5-9]|1[0-9])\s*\+?\s*(?:years?|yrs?|años)\b|"
+        r"\b(?:at least|minimum(?: of)?|mínimo(?: de)?)\s+(?:[5-9]|1[0-9])\s*(?:years?|yrs?|años)\b|"
+        r"\b[34]\s*[-–to]+\s*(?:[6-9]|1[0-9])\s*(?:years?|yrs?|años)\b",
+        re.I,
+    )
     es_exceso = sen_obj in ("junior", "mid") and (
         any(k in titulo for k in ["staff", "principal", "architect", "lead"])
-        or bool(re.search(r"\b([5-9]|1[0-9])\+?\s*years?\b", desc))
+        or bool(re_5_plus.search(desc))
     )
-    es_senior = "senior" in titulo or "sr." in titulo or bool(re.search(r"\b4\+?\s*years?\b", desc))
+    es_senior = "senior" in titulo or "sr." in titulo or bool(re.search(r"\b4\+?\s*(?:years?|años)\b", desc))
     if es_manager:
         seniority_det = "Manager"
         seniority_pts, pen = 0, -25
@@ -772,14 +897,20 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
         seniority_det = "Senior" if es_senior else "Mid-Level"
         seniority_pts, pen = w_sen, 0
 
-    # 8. Exclusiones duras explícitas
+    TERMS_SOLO_TITULO = {
+        "presencial", "híbrido", "hibrido", "us only", "eu only",
+        "manager", "director", "scrum master", "project manager",
+        "staff", "principal", "lead", "vp", "head of", "chief",
+    }
     excl_hit = None
     for ex in pref.get("exclusiones") or []:
         ex_s = str(ex).strip().lower()
-        if len(ex_s) >= 3 and ex_s not in ("presencial", "híbrido", "hibrido", "us only", "manager", "director"):
-            if re.search(r"\b" + re.escape(ex_s) + r"\b", f"{titulo} {desc[:1500]}"):
-                excl_hit = ex_s
-                break
+        if len(ex_s) < 3 or ex_s in ("presencial", "híbrido", "hibrido", "us only", "eu only"):
+            continue
+        target_txt = titulo if ex_s in TERMS_SOLO_TITULO else f"{titulo} {desc[:600]}"
+        if re.search(r"\b" + re.escape(ex_s) + r"\b", target_txt):
+            excl_hit = ex_s
+            break
 
     raw_score = max(0, min(100, tecnico + remoto_pts + ingles_pts + salario_pts + seniority_pts + pen))
     motivo = None
@@ -800,8 +931,8 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
         motivo = "Exceso de seniority frente a tu objetivo"
     elif raw_score >= 80 and not (es_senior and sen_obj in ("junior", "mid")):
         prioridad = "alta"
-    elif es_senior and sen_obj in ("junior", "mid") and raw_score >= 65:
-        raw_score = min(raw_score, 72)
+    elif es_senior and sen_obj in ("junior", "mid") and raw_score >= 60:
+        raw_score = min(raw_score, 74)
         prioridad = "stretch"
     elif raw_score >= 65:
         prioridad = "media"
@@ -840,7 +971,7 @@ def evaluar_heuristica(oferta: dict, logros_grafo: list[dict]) -> dict:
         "resumen_ia": (
             f"Evaluación heurística (sin API key): {raw_score}/100. "
             f"{'Cumple modalidad/geografía.' if elegible else 'Descartada por modalidad/ubicación.'} "
-            f"Configura una API Key en 'API Keys & IA' para evaluación semántica completa."
+            "Configura una API Key en 'API Keys & IA' para evaluación semántica completa."
         ),
         "evaluado_por": "heuristica (sin API key)",
     }
@@ -857,35 +988,43 @@ def evaluar_oferta(oferta: dict, rol: str = "buscador-ofertas") -> dict:
 
     prompt = _construir_prompt(oferta, logros_grafo)
     try:
-        if prov["provider"] == "openrouter":
-            res = _llamar_openrouter(prompt, prov["model"])
-        elif prov["provider"] == "gemini":
-            res = _llamar_gemini(prompt, prov["model"])
-        elif prov["provider"] == "anthropic":
-            res = _llamar_anthropic(prompt, prov["model"])
-        elif prov["provider"] == "openai":
-            res = _llamar_openai(prompt, prov["model"])
-        elif prov["provider"] == "ollama":
-            res = _llamar_ollama(prompt, prov["model"])
-        elif prov["provider"] == "agy":
-            res = _llamar_agy(prompt)
-        else:
-            return evaluar_heuristica(oferta, logros_grafo)
-
+        res = llamar_llm_json(prompt, rol=rol)
         res["evaluado_por"] = f"{prov['provider']}/{prov['model']} + GraphRAG"
         if not res.get("logros_grafo_match") and logros_grafo:
             res["logros_grafo_match"] = [l["titulo"] for l in logros_grafo[:4]]
-        # Asegurar coherencia de tipos y límites
         res["match_score"] = max(0, min(100, int(res.get("match_score", 0))))
+        prio_raw = str(res.get("prioridad") or "media").strip().lower()
+        if prio_raw not in ("alta", "media", "stretch", "descartada"):
+            prio_raw = "media"
+        res["prioridad"] = prio_raw
+
         if not res.get("elegible_chile_remoto", False) or not res.get("es_ic_tecnico", True):
             res["prioridad"] = "descartada"
             res["match_score"] = min(res["match_score"], 35)
             if not res.get("motivo_descarte"):
-                res["motivo_descarte"] = "No cumple filtros duros (remoto Chile/LatAm o rol IC)"
-        elif res["match_score"] < 65:
-            res["prioridad"] = "descartada"
+                res["motivo_descarte"] = "No cumple filtros duros (modalidad/región o rol IC)"
+        elif res["prioridad"] == "descartada":
             if not res.get("motivo_descarte"):
-                res["motivo_descarte"] = f"Puntaje inferior al mínimo ({res['match_score']}/100)"
+                res["motivo_descarte"] = f"Descartada según rúbrica ({res['match_score']}/100)"
+        elif res["prioridad"] == "stretch":
+            if res["match_score"] < 60:
+                res["prioridad"] = "descartada"
+                res["motivo_descarte"] = res.get("motivo_descarte") or f"Stretch por debajo del umbral ({res['match_score']}/100)"
+        elif res["match_score"] < 65:
+            resumen_low = str(res.get("resumen_ia") or "").lower()
+            if res["match_score"] >= 61 and ("stretch" in resumen_low or "conviene postular" in resumen_low or "interesante para postular" in resumen_low):
+                res["prioridad"] = "stretch"
+                res["motivo_descarte"] = None
+            else:
+                res["prioridad"] = "descartada"
+                if not res.get("motivo_descarte"):
+                    res["motivo_descarte"] = f"Puntaje inferior al mínimo ({res['match_score']}/100)"
+        else:
+            if res["match_score"] >= 80 and res["prioridad"] == "media":
+                res["prioridad"] = "alta"
+            elif res["match_score"] < 80 and res["prioridad"] == "alta":
+                res["prioridad"] = "media"
+            res["motivo_descarte"] = None
         return res
     except Exception as exc:
         fb = evaluar_heuristica(oferta, logros_grafo)
@@ -893,30 +1032,175 @@ def evaluar_oferta(oferta: dict, rol: str = "buscador-ofertas") -> dict:
         return fb
 
 
+def triaje_lote_ofertas(candidatas: list[dict], max_seleccion: int = 20, rol: str = "buscador-ofertas") -> dict:
+    """Triaje semántico rápido en lote (1 llamada JSON barata para 30–50 ofertas)
+    usando dinámicamente el perfil y preferencias del usuario activo."""
+    if not candidatas:
+        return {"seleccionadas": [], "descartadas": []}
+    prov = detectar_proveedor_ia(rol=rol)
+    if prov["provider"] == "heuristica" or len(candidatas) <= max_seleccion:
+        return {"seleccionadas": list(range(min(len(candidatas), max_seleccion))), "descartadas": []}
+
+    estructurado = _cargar_perfil_estructurado_safe()
+    dp = estructurado.get("datos_personales") or {}
+    pref = estructurado.get("preferencias") or {}
+    nombre = dp.get("nombre") or "el candidato"
+    titular = estructurado.get("titular_principal") or "Ingeniero Cloud / Software"
+    pais = pref.get("pais_residencia") or dp.get("pais") or "Chile"
+    regiones = ", ".join(pref.get("regiones_aceptadas") or ["Chile", "LatAm", "Global", "Worldwide"])
+    modalidad = pref.get("modalidad") or "remoto_100"
+    sen_obj = pref.get("seniority_objetivo") or "mid"
+    puestos = ", ".join(pref.get("puestos_objetivo") or []) or titular
+    areas_txt = "; ".join(
+        f"{a.get('nombre') or a.get('slug')}: {', '.join((a.get('keywords') or [])[:6])}"
+        for a in (pref.get("areas") or [])
+    ) or titular
+    exclusiones = ", ".join(pref.get("exclusiones") or []) or "roles de gestión/Manager o fuera de región"
+
+    items_compactos = []
+    for idx, c in enumerate(candidatas[:55]):
+        desc_snip = re.sub(r"\s+", " ", (c.get("descripcion") or ""))[:340]
+        items_compactos.append({
+            "idx": idx,
+            "empresa": c.get("empresa", ""),
+            "titulo": c.get("titulo", ""),
+            "ubicacion": c.get("ubicacion", ""),
+            "portal": c.get("portal", ""),
+            "extracto": desc_snip,
+        })
+
+    memoria_rechazos = cargar_memoria_rechazos(max_ejemplos=5)
+
+    prompt = f"""Eres el reclutador técnico principal de {nombre} ({titular}; reside en {pais}; modalidad `{modalidad}` elegible desde {regiones}).
+Perfil objetivo:
+- Seniority objetivo: `{sen_obj}`
+- Puestos buscados: {puestos}
+- Áreas y tecnologías clave: {areas_txt}
+- Exclusiones duras: {exclusiones}
+
+MEMORIA DE RECHAZO HISTÓRICA (evita estos mismos errores):
+{memoria_rechazos}
+
+Revisa esta lista de {len(items_compactos)} vacantes candidatas y:
+1. Pon en `seleccionadas` hasta {max_seleccion} índices (`idx`) ordenados de MEJOR a MENOR calce real para pasar a evaluación profunda.
+2. Pon en `descartadas` los `idx` que claramente NO sirven (restringidas geográficamente fuera de `{regiones}`, modalidad incompatible con `{modalidad}`, exceso duro de seniority frente a `{sen_obj}`, o stack/disciplina ajena).
+
+CANDIDATAS:
+{json.dumps(items_compactos, ensure_ascii=False)}
+
+Responde ÚNICAMENTE con JSON válido:
+{{
+  "seleccionadas": [lista de enteros idx, máx {max_seleccion}],
+  "descartadas": [{{"idx": entero, "motivo": "string breve"}}]
+}}"""
+    try:
+        res = llamar_llm_json(prompt, rol=rol)
+        sel = [int(i) for i in (res.get("seleccionadas") or []) if isinstance(i, int) and 0 <= i < len(candidatas)]
+        desc_out = []
+        sel_set = set(sel)
+        for d in (res.get("descartadas") or []):
+            if isinstance(d, dict) and isinstance(d.get("idx"), int):
+                i = d["idx"]
+                if 0 <= i < len(candidatas) and i not in sel_set:
+                    desc_out.append({"idx": i, "motivo": str(d.get("motivo") or "Descartada en triaje IA")[:120]})
+        desc_ids = {d["idx"] for d in desc_out}
+        if len(sel) < max_seleccion:
+            for i in range(len(candidatas)):
+                if i not in sel_set and i not in desc_ids:
+                    sel.append(i)
+                    sel_set.add(i)
+                    if len(sel) >= max_seleccion:
+                        break
+        return {"seleccionadas": sel[:max_seleccion], "descartadas": desc_out}
+    except Exception:
+        return {"seleccionadas": list(range(min(len(candidatas), max_seleccion))), "descartadas": []}
+
+
 def descargar_oferta_url(url: str) -> dict:
-    """Descarga una página de oferta laboral y extrae título, empresa y texto limpio."""
+    """Descarga una página de oferta laboral y extrae título, empresa, ubicación y texto limpio."""
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=15) as resp:
         raw = resp.read().decode("utf-8", errors="ignore")
 
-    m_title = re.search(r"<title[^>]*>(.*?)</title>", raw, flags=re.I | re.S)
-    title_raw = strip_html(m_title.group(1)) if m_title else "Oferta Web"
-    parts = re.split(r"\s+[-|–—]\s+", title_raw)
-    titulo = parts[0].strip() if parts else title_raw
-    empresa = parts[1].strip() if len(parts) > 1 else urllib.request.urlparse(url).netloc.replace("www.", "").split(".")[0].capitalize()
+    empresa = ""
+    titulo = ""
+    ubicacion = "Ver descripción"
+    portal = "URL Analizada"
+    desc_clean = ""
+
+    for m_ld in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', raw, flags=re.I | re.S):
+        try:
+            ld = json.loads(m_ld.group(1).strip())
+            nodes = ld if isinstance(ld, list) else (ld.get("@graph") if isinstance(ld, dict) and "@graph" in ld else [ld])
+            for node in nodes or []:
+                if isinstance(node, dict) and node.get("@type") == "JobPosting":
+                    titulo = strip_html(str(node.get("title") or "")).strip()
+                    org = node.get("hiringOrganization")
+                    if isinstance(org, dict):
+                        empresa = strip_html(str(org.get("name") or "")).strip()
+                    elif isinstance(org, str):
+                        empresa = org.strip()
+                    if node.get("description"):
+                        desc_clean = strip_html(str(node.get("description")))
+                    if str(node.get("jobLocationType") or "").upper() == "TELECOMMUTE":
+                        ubicacion = "100% Remoto"
+                    break
+            if titulo and empresa:
+                break
+        except Exception:
+            continue
+
+    if not titulo or not empresa:
+        m_title = re.search(r"<title[^>]*>(.*?)</title>", raw, flags=re.I | re.S)
+        title_raw = strip_html(m_title.group(1)) if m_title else "Oferta Web"
+        for pname, pat in [
+            ("Get on Board", r"\s*[|\-–—]\s*Get on Board.*$"),
+            ("LinkedIn", r"\s*[|\-–—]\s*LinkedIn.*$"),
+            ("Indeed Chile", r"\s*[|\-–—]\s*Indeed.*$"),
+            ("FinOps Jobs", r"\s*[|\-–—]\s*FinOps Jobs.*$"),
+        ]:
+            if re.search(pat, title_raw, re.I):
+                portal = pname
+                title_raw = re.sub(pat, "", title_raw, flags=re.I).strip()
+        title_raw = re.sub(r"^(?:remote\s*\([^)]*\)|remoto(?:\s*\([^)]*\))?)\s*[-|–—:]\s*", "", title_raw, flags=re.I).strip()
+        m_at = re.search(r"^(.+?)\s+(?:at|en|@)\s+([^|\-–—]+)$", title_raw, flags=re.I)
+        if m_at:
+            titulo = titulo or m_at.group(1).strip()
+            empresa = empresa or m_at.group(2).strip()
+        else:
+            parts = [p.strip() for p in re.split(r"\s+[-|–—]\s+", title_raw) if p.strip()]
+            parts_clean = [p for p in parts if not re.match(r"^(remote|remoto|work from home|full[- ]time)\b", p, re.I)] or parts
+            titulo = titulo or (parts_clean[0] if parts_clean else title_raw)
+            if not empresa:
+                empresa = parts_clean[1] if len(parts_clean) > 1 else urllib.parse.urlparse(url).netloc.replace("www.", "").split(".")[0].capitalize()
+
+    ulow = url.lower()
+    if "getonbrd.com" in ulow:
+        portal = "Get on Board"
+    elif "indeed." in ulow:
+        portal = "Indeed Chile" if "cl.indeed" in ulow else "Indeed"
+    elif "buk.cl" in ulow:
+        portal = "BUK Chile"
 
     return {
-        "empresa": empresa,
-        "titulo": titulo,
+        "empresa": empresa or "Empresa",
+        "titulo": titulo or "Oferta Web",
         "url": url,
-        "portal": "URL Analizada",
-        "ubicacion": "Ver descripción",
-        "workplace_type": "",
-        "descripcion": strip_html(raw)[:10000],
+        "portal": portal,
+        "ubicacion": ubicacion,
+        "workplace_type": "remote" if "remoto" in ubicacion.lower() or "remote" in raw[:3000].lower() else "",
+        "descripcion": (desc_clean or strip_html(raw))[:10000],
     }
 
 
-def guardar_ficha_evaluada(oferta: dict, ev: dict, hoy: str | None = None) -> tuple[Path | None, str]:
+def guardar_ficha_evaluada(
+    oferta: dict,
+    ev: dict,
+    hoy: str | None = None,
+    data_root: Path | None = None,
+) -> tuple[Path | None, str]:
+    """Guarda la ficha evaluada estrictamente dentro de `DATA_ROOT/ofertas/<hoy>/`."""
+    droot = paths.get_data_root(data_root)
     hoy = hoy or dt.date.today().strftime("%Y-%m-%d")
     slug_emp = re.sub(r"[^a-z0-9]+", "-", (oferta.get("empresa") or "empresa").lower()).strip("-")
     slug_rol = re.sub(r"[^a-z0-9]+", "-", (oferta.get("titulo") or "rol").lower()).strip("-")
@@ -926,13 +1210,14 @@ def guardar_ficha_evaluada(oferta: dict, ev: dict, hoy: str | None = None) -> tu
     res_ex = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "estado.py"), "existe", oferta["url"]],
         cwd=ROOT,
+        env=paths.tenant_env(droot),
         capture_output=True,
         text=True,
     )
     if res_ex.returncode == 0:
         return None, "ya existe"
 
-    dir_hoy = ROOT / "ofertas" / hoy
+    dir_hoy = paths.ofertas_dir(droot) / hoy
     dir_hoy.mkdir(parents=True, exist_ok=True)
     file_path = dir_hoy / f"{file_slug}.md"
 
@@ -965,8 +1250,12 @@ def guardar_ficha_evaluada(oferta: dict, ev: dict, hoy: str | None = None) -> tu
         "fecha_postulacion": None,
         "actualizado": hoy,
     }
+    if oferta.get("fecha_publicacion"):
+        frontmatter["fecha_publicacion"] = str(oferta["fecha_publicacion"])[:10]
+    if oferta.get("region_origen"):
+        frontmatter["region_origen"] = str(oferta["region_origen"])
     if "heuristica" in (ev.get("evaluado_por") or ""):
-        frontmatter["revisar"] = "Evaluada sin API key (heurística) — configurar GEMINI_API_KEY en .env"
+        frontmatter["revisar"] = "Evaluada sin API key (heurística) — configurar API Key en 'API Keys & IA'"
 
     d = ev.get("desglose") or {}
     body = f"""
@@ -985,10 +1274,10 @@ def guardar_ficha_evaluada(oferta: dict, ev: dict, hoy: str | None = None) -> tu
 
 ## Desglose de Rúbrica
 - Técnico Core (máx 35): **{d.get('tecnico_35', '-')}**
-- Remoto Chile/LatAm (máx 20): **{d.get('remoto_chile_20', '-')}**
-- Inglés C1 (máx 15): **{d.get('ingles_15', '-')}**
+- Remoto / Región (máx 20): **{d.get('remoto_chile_20', '-')}**
+- Idioma (máx 15): **{d.get('ingles_15', '-')}**
 - Salario / Empresa (máx 15): **{d.get('salario_empresa_15', '-')}**
-- Seniority 1–3 años (máx 15): **{d.get('seniority_15', '-')}** (penalización: {d.get('penalizacion_seniority', 0)})
+- Seniority (máx 15): **{d.get('seniority_15', '-')}** (penalización: {d.get('penalizacion_seniority', 0)})
 
 ## Logros del Grafo (Neo4j GraphRAG) que hacen match
 {chr(10).join(f'- {l}' for l in (ev.get('logros_grafo_match') or ['Sin match directo en grafo']))}
@@ -1021,12 +1310,13 @@ def main() -> int:
         p.print_help()
         return 1
 
+    droot = paths.get_data_root()
     oferta = descargar_oferta_url(args.url)
     ev = evaluar_oferta(oferta)
     out = {"oferta": {k: v for k, v in oferta.items() if k != "descripcion"}, "evaluacion": ev}
     if args.guardar:
-        fpath, oid = guardar_ficha_evaluada(oferta, ev)
-        out["guardado"] = {"path": str(fpath.relative_to(ROOT)) if fpath else None, "id": oid}
+        fpath, oid = guardar_ficha_evaluada(oferta, ev, data_root=droot)
+        out["guardado"] = {"path": paths.rel_to_data(fpath, droot) if fpath else None, "id": oid}
     print(json.dumps(out, ensure_ascii=False, indent=2))
     return 0
 

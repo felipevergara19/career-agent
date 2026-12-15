@@ -24,6 +24,14 @@ def test_security_headers_and_csp_present():
     assert "frame-ancestors 'none'" in csp
 
 
+def test_files_endpoint_allows_sameorigin_pdf_embed():
+    resp = client.get("/api/files/cvs-generados/no-existe.pdf")
+    assert resp.status_code == 404
+    assert resp.headers.get("X-Frame-Options") == "SAMEORIGIN"
+    csp = resp.headers.get("Content-Security-Policy", "")
+    assert "frame-ancestors 'self'" in csp
+
+
 def test_me_endpoint_local_fallback():
     resp = client.get("/api/me")
     assert resp.status_code == 200
@@ -41,7 +49,12 @@ def test_me_endpoint_local_fallback():
         ("GET", "/api/grafo/stats"),
         ("GET", "/api/config/ia"),
         ("GET", "/api/pipeline/status"),
+        ("GET", "/api/fuentes"),
+        ("GET", "/api/analytics"),
+        ("GET", "/api/espejo/contexto"),
+        ("GET", "/api/espejo/sesiones"),
         ("POST", "/api/sync"),
+        ("POST", "/api/estado/reparar"),
     ],
 )
 def test_cloudflare_access_rejects_missing_jwt_across_endpoints(monkeypatch, method, path):

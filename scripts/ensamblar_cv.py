@@ -1,15 +1,8 @@
 #!/usr/bin/env python3
 """
 Ensamblador dinámico y bilingüe (ES / EN) de CVs ATS (Markdown + HTML + PDF vía render_cv.py).
-
-Construye el CV desde:
-  1. Bloques curados bilingües en `perfil/cv-bloques.yaml` (si existe y corresponde al perfil),
-     garantizando textos completos sin cortes, 0 tokens, soporte real EN/ES, habilidades blandas
-     y veracidad estricta sobre `perfil/perfil-maestro.md`.
-  2. Fallback genérico desde `perfil/perfil-estructurado.json` (o `perfil/perfil-maestro.md`)
-     para cualquier usuario externo.
-  - Si se indica `--usar-ia` y hay proveedor de IA configurado, adapta redacción a la oferta.
-  - Preserva la etapa actual de ofertas ya en `postulado`, `entrevista_*` u `oferta` al recrear CV.
+100% Multi-Tenant (`CAREER_DATA_DIR` / `paths.get_data_root()`): cero datos personales
+hardcodeados en código; todo proviene del directorio `perfil/` aislado del usuario activo.
 """
 
 from __future__ import annotations
@@ -25,14 +18,17 @@ from typing import Any
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import paths  # noqa: E402
+
+ROOT = paths.CODE_ROOT
 RENDER_SCRIPT = ROOT / ".agents" / "skills" / "adaptador-cv" / "scripts" / "render_cv.py"
-STRUCTURED_PATH = ROOT / "perfil" / "perfil-estructurado.json"
-PERFIL_MD_PATH = ROOT / "perfil" / "perfil-maestro.md"
-CV_BLOQUES_PATH = ROOT / "perfil" / "cv-bloques.yaml"
 
 ESTADOS_PRESERVAR = {"cv_generado", "postulado", "entrevista_hr", "entrevista_tecnica", "oferta"}
-ESTADOS_ARCHIVADOS = {"descartada", "rechazada"}
+ESTADOS_ARCHIVADOS = {"descartada", "rechazada", "sin_respuesta"}
 
 
 def _slug(text: str, fallback: str = "candidato") -> str:
@@ -43,26 +39,30 @@ def _slug(text: str, fallback: str = "candidato") -> str:
     return s[:48] or fallback
 
 
-def _cargar_perfil() -> dict:
-    if STRUCTURED_PATH.is_file():
+def _cargar_perfil(data_root: Path | None = None) -> dict:
+    droot = paths.get_data_root(data_root)
+    sp = paths.perfil_dir(droot) / "perfil-estructurado.json"
+    if sp.is_file():
         try:
-            data = json.loads(STRUCTURED_PATH.read_text(encoding="utf-8"))
+            data = json.loads(sp.read_text(encoding="utf-8"))
             if isinstance(data, dict):
                 return data
         except Exception:
             pass
 
-    sys.path.insert(0, str(ROOT / "scripts"))
     import perfil_builder
 
-    return perfil_builder.cargar_perfil_estructurado()
+    with paths.tenant_scope(droot, paths.get_tenant_id()):
+        return perfil_builder.cargar_perfil_estructurado()
 
 
-def _cargar_bloques_curados(perfil: dict) -> dict[str, Any] | None:
-    if not CV_BLOQUES_PATH.is_file():
+def _cargar_bloques_curados(perfil: dict, data_root: Path | None = None) -> dict[str, Any] | None:
+    droot = paths.get_data_root(data_root)
+    cv_bloques_path = paths.perfil_dir(droot) / "cv-bloques.yaml"
+    if not cv_bloques_path.is_file():
         return None
     try:
-        data = yaml.safe_load(CV_BLOQUES_PATH.read_text(encoding="utf-8")) or {}
+        data = yaml.safe_load(cv_bloques_path.read_text(encoding="utf-8")) or {}
     except Exception:
         return None
     if not isinstance(data, dict) or not isinstance(data.get("angulos"), dict):
@@ -92,8 +92,7 @@ def _adaptar_con_ia_si_disponible(
     angulo: str,
     idioma: str,
 ) -> dict | None:
-    """Pide al rol `adaptador-cv` adaptar titular, resumen y bullets usando SOLO hechos reales."""
-    sys.path.insert(0, str(ROOT / "scripts"))
+    """Pide al rol `adaptador-cv` adaptar titular, resumen y bullets usando SOLO hechos reales del perfil del usuario."""
     import evaluador_ia
 
     prov = evaluador_ia.detectar_proveedor_ia(rol="adaptador-cv")
@@ -104,11 +103,16 @@ def _adaptar_con_ia_si_disponible(
     oferta_ctx = json.dumps(oferta_meta, ensure_ascii=False, indent=2) if oferta_meta else f"Base CV focused on area '{angulo}'"
     perfil_ctx = json.dumps(
         {
+            "datos_personales": {
+                "nombre": (perfil.get("datos_personales") or {}).get("nombre"),
+                "idiomas": (perfil.get("datos_personales") or {}).get("idiomas"),
+            },
             "titular_principal": perfil.get("titular_principal"),
             "resumen_profesional": perfil.get("resumen_profesional"),
             "skills": perfil.get("skills"),
             "experiencias": perfil.get("experiencias"),
             "impact_log": perfil.get("impact_log"),
+            "certificaciones": perfil.get("certificaciones"),
         },
         ensure_ascii=False,
         indent=2,
@@ -119,7 +123,7 @@ Adapta el CV del candidato al idioma **{idioma_txt}** y al objetivo indicado.
 
 REGLA DE VERACIDAD ESTRICTA Y ESTILO DEL RESUMEN PROFESIONAL:
 - NUNCA inventes empresas, métricas, años, títulos, ni tecnologías que no estén en el perfil real del candidato.
-- En el `resumen` (Professional Summary / Resumen Profesional): NUNCA menciones nombres de empresas ("desde 2024 en Colektia"), ni "4 cuentas / ~75 usuarios", ni porcentajes o números sueltos. El resumen debe presentar a Felipe como un profesional integral y bilingüe (EN/ES C1), Ingeniero DevSecOps enfocado en Cloud FinOps (FOCP), con sólida experiencia en ciberseguridad y conocimiento/aplicación práctica de Inteligencia Artificial, nombrando sus herramientas reales en AWS, seguridad (Wazuh SIEM, Bitdefender XDR, IAM, GuardDuty), IaC (Terraform, Ansible, Karpenter, incident.io) y automatización/IA (Python, Bash, n8n, LLMs).
+- En el `resumen` (Professional Summary / Resumen Profesional): NUNCA menciones nombres de empleadores ni números sueltos fuera de contexto. Presenta al candidato como un profesional integral destacando su especialidad principal, certificaciones vigentes, idiomas y stack real comprobado en `PERFIL REAL DEL CANDIDATO`.
 - Solo reordena, traduce con precisión y redacta en formato ATS los hechos reales proporcionados.
 - Nunca dejes oraciones ni palabras cortadas.
 
@@ -132,14 +136,14 @@ REGLA DE VERACIDAD ESTRICTA Y ESTILO DEL RESUMEN PROFESIONAL:
 Responde ÚNICAMENTE con un JSON válido:
 {{
   "titular": "Titular ATS de 1 línea en {idioma_txt}",
-  "resumen": "Resumen profesional de 3 líneas completas en {idioma_txt} con negritas en logros reales",
+  "resumen": "Resumen profesional de 3 líneas completas en {idioma_txt} con énfasis en capacidades reales",
   "experiencias": [
     {{
       "empresa": "Nombre exacto",
       "cargo": "Cargo traducido/exacto en {idioma_txt}",
       "periodo": "Periodo exacto",
       "ubicacion": "Ubicación",
-      "bullets": ["3-5 bullets ATS concisos en {idioma_txt} priorizando lo más relevante al objetivo"]
+      "bullets": ["3-5 bullets ATS concisos en {idioma_txt} priorizando logros reales alineados al objetivo"]
     }}
   ]
 }}
@@ -215,7 +219,6 @@ def _ensamblar_desde_bloques(
         sub_parts = [p for p in (ubic, periodo) if p]
         sub = f"*{' | '.join(sub_parts)}*" if sub_parts else ""
         raw_bullets = [str(b).strip() for b in (exp.get("bullets") or []) if str(b).strip()]
-        # En la primera experiencia, priorizar suavemente solo si la oferta trae keywords específicas
         bullets = _priorizar_por_keywords(raw_bullets, kws_target) if (idx_e == 0 and kws_target and len(raw_bullets) > 1) else raw_bullets
         b_md = "\n".join(f"- {b}" for b in bullets)
         exp_blocks.append("\n".join(p for p in (header, sub, b_md) if p))
@@ -309,13 +312,15 @@ def ensamblar_cv(
     oferta_meta: dict | None = None,
     usar_ia: bool = False,
     es_base: bool = False,
+    data_root: Path | None = None,
 ) -> tuple[str, str]:
-    perfil = _cargar_perfil()
+    droot = paths.get_data_root(data_root)
+    perfil = _cargar_perfil(droot)
     idioma = "en" if str(idioma).lower().startswith("en") else "es"
 
     ia_data = _adaptar_con_ia_si_disponible(perfil, oferta_meta, angulo, idioma) if usar_ia else None
 
-    bloques = _cargar_bloques_curados(perfil)
+    bloques = _cargar_bloques_curados(perfil, droot)
     if bloques is not None:
         return _ensamblar_desde_bloques(
             bloques=bloques,
@@ -328,10 +333,9 @@ def ensamblar_cv(
             es_base=es_base,
         )
 
-    # Fallback genérico para cualquier usuario externo sin cv-bloques.yaml
     dp = perfil.get("datos_personales") or {}
     pref = perfil.get("preferencias") or {}
-    nombre = (dp.get("nombre") or "TU NOMBRE COMPLETO").strip()
+    nombre = (dp.get("nombre") or "CANDIDATO").strip()
     nombre_slug = _slug(nombre, fallback="candidato")
 
     partes_contacto = []
@@ -468,50 +472,91 @@ def ensamblar_cv(
     return "\n".join(md_parts), nombre_slug
 
 
-def generar_material_base(oferta_meta: dict, idioma: str, angulo: str) -> Path | None:
-    """Genera postulaciones/material/<id>.md a 0 tokens si aún no existe, pre-llenando
-    las respuestas repetitivas de formularios (link, salario, timezone, certificaciones, logro clave)."""
+def _resumen_logro_perfil(perfil: dict, angulo: str, idioma: str) -> str:
+    """Extrae el logro real más representativo del perfil del tenant activo (0 tokens, cero datos ajenos)."""
+    logros = [lg for lg in (perfil.get("impact_log") or []) if isinstance(lg, dict) and lg.get("titulo")]
+    seleccion = next((lg for lg in logros if str(lg.get("angulo") or "").lower() == angulo.lower()), None)
+    if not seleccion and logros:
+        seleccion = logros[0]
+    if seleccion:
+        desc = str(seleccion.get("descripcion") or seleccion.get("titulo") or "").strip()
+        ahorro = str(seleccion.get("ahorro") or seleccion.get("metricas") or "").strip()
+        if ahorro and ahorro.lower() not in desc.lower():
+            return f"{desc} ({ahorro})"
+        return desc
+    exps = perfil.get("experiencias") or []
+    if exps and isinstance(exps[0], dict):
+        bullets = [str(b).strip() for b in (exps[0].get("bullets") or []) if str(b).strip()]
+        if bullets:
+            return bullets[0]
+    return (
+        "Delivered measurable technical and operational improvements across production environments."
+        if idioma == "en"
+        else "Entregué mejoras técnicas y operacionales medibles en entornos productivos."
+    )
+
+
+def generar_material_base(
+    oferta_meta: dict,
+    idioma: str,
+    angulo: str,
+    perfil: dict | None = None,
+    data_root: Path | None = None,
+) -> Path | None:
+    """Genera postulaciones/material/<id>.md dentro de DATA_ROOT a 0 tokens,
+    usando exclusivamente los datos reales del perfil del usuario activo."""
     oid = str(oferta_meta.get("id") or "").strip()
     if not oid:
         return None
-    mat_dir = ROOT / "postulaciones" / "material"
+    droot = paths.get_data_root(data_root)
+    mat_dir = paths.postulaciones_dir(droot) / "material"
     mat_dir.mkdir(parents=True, exist_ok=True)
     mat_path = mat_dir / f"{oid}.md"
     if mat_path.exists():
         return mat_path
+
+    perfil_data = perfil or _cargar_perfil(droot)
+    dp = perfil_data.get("datos_personales") or {}
+    pref = perfil_data.get("preferencias") or {}
+    nombre = str(dp.get("nombre") or "Candidato").strip()
+    titular = str(perfil_data.get("titular_principal") or "Specialist").strip()
+    ubicacion = str(dp.get("ubicacion") or dp.get("pais") or "Remote").strip()
+    tz = str(dp.get("zona_horaria") or "").strip()
+    ubic_txt = f"{ubicacion} ({tz})" if tz and tz not in ubicacion else ubicacion
+
+    exps = [e for e in (perfil_data.get("experiencias") or []) if isinstance(e, dict)]
+    emp_actual = str(exps[0].get("empresa") or "").strip() if exps else ""
+    rol_actual = str(exps[0].get("cargo") or titular).strip() if exps else titular
+
+    certs = [str(c.get("nombre")).strip() for c in (perfil_data.get("certificaciones") or []) if isinstance(c, dict) and c.get("nombre")]
+    idiomas_txt = ", ".join(
+        f"{i.get('idioma')} ({i.get('nivel', '')})".strip()
+        for i in (dp.get("idiomas") or [])
+        if isinstance(i, dict) and i.get("idioma")
+    ) or ("English / Spanish" if idioma == "en" else "Español / Inglés")
+    skills_top = ", ".join(list((perfil_data.get("skills") or {}).get("avanzado") or [])[:5]) or titular
+
+    sal_min = pref.get("salario_min_usd")
+    sal_obj = pref.get("salario_objetivo_usd")
+    sal_clp = pref.get("salario_min_clp")
+    if sal_min and sal_obj:
+        sal_pref_en = f"${sal_min:,} - ${sal_obj:,} USD/month (flexible based on scope and benefits)"
+        sal_pref_es = f"${sal_min:,} - ${sal_obj:,} USD/mes" + (f" (o desde ${sal_clp:,} CLP líquidos)" if sal_clp else "") + " conversable según alcance"
+    else:
+        sal_pref_en = "Open to discussion based on role scope and total compensation package"
+        sal_pref_es = "Conversable según el alcance del rol y estructura de compensación"
 
     empresa = str(oferta_meta.get("empresa") or "la empresa").strip()
     cargo = str(oferta_meta.get("cargo") or "el cargo").strip()
     url = str(oferta_meta.get("url") or "").strip()
     salario = str(oferta_meta.get("salario") or "").strip()
     hoy = datetime.date.today().strftime("%Y-%m-%d")
-
-    logro_por_angulo = {
-        "finops": (
-            "Led an AWS Compute Savings Plan renewal saving ~$2,500 USD/month (99.3% utilization), traced a +145% NAT Gateway/ECS Fargate spike down to 31 stuck tasks and deployed production VPC Endpoints, and cut CloudWatch/Lambda logging spend by ~40% and ElastiCache by 50%.",
-            "Lideré la renovación de AWS Compute Savings Plans ahorrando ~$2.500 USD/mes (99,3% de utilización), diagnostiqué un alza de +145% en NAT Gateway/ECS Fargate eliminando 31 tasks zombie y desplegando VPC Endpoints en producción, y reduje ~40% el gasto en CloudWatch/Lambda y 50% en ElastiCache.",
-        ),
-        "devsecops": (
-            "Designed an event-driven AWS incident pipeline (CloudWatch, GuardDuty, EventBridge, SNS, incident.io) with on-call routing to Slack, enforced IAM least-privilege across a 4-account AWS Organization (~75 users), and deployed VPC Endpoints in production.",
-            "Diseñé una arquitectura event-driven de incidentes en AWS (CloudWatch, GuardDuty, EventBridge, SNS, incident.io) con ruteo on-call a Slack, apliqué IAM least-privilege en una AWS Organization de 4 cuentas (~75 usuarios) y desplegué VPC Endpoints en producción.",
-        ),
-        "secops-siem": (
-            "Hardened and remediated a production Wazuh 4.14.10 / OpenSearch SIEM cluster, eradicated a cryptomining incident (devil-miner), reduced disk saturation from ~111 GB down to ~30%, and automated GuardDuty + EventBridge security alerting.",
-            "Realicé hardening y remediación en producción de un SIEM Wazuh 4.14.10 / OpenSearch, erradiqué un incidente de criptominería (devil-miner), reduje la saturación de disco de ~111 GB a ~30% y automaticé alertas de seguridad con GuardDuty y EventBridge.",
-        ),
-        "ai-automation": (
-            "Built Python + n8n + LLM automation workflows processing ~10,000 daily calls into BI dashboards, alongside zero-compute local AWS CUR billing audits using DuckDB (httpfs) and Python/Boto3 runbooks.",
-            "Construí flujos de automatización con Python, n8n y LLMs procesando ~10.000 llamadas diarias hacia dashboards de BI, además de auditorías de costos AWS CUR a $0 de cómputo cloud con DuckDB local (httpfs) y scripts en Python/Boto3.",
-        ),
-        "ai-evaluator": (
-            "Hold dual degrees in Computer & Information Engineering (B.S.) and English–Spanish Translation (B.A., C1), with hands-on experience working on GPT-4o / Python call-evaluation workflows, a Google Gemini RAG prototype, and building an open-source multi-LLM rubric evaluator with Neo4j GraphRAG.",
-            "Cuento con doble titulación en Ingeniería en Computación e Informática y Traducción Inglés–Español (C1), experiencia práctica en flujos de evaluación con GPT-4o y Python, un prototipo RAG con Google Gemini y el desarrollo de un evaluador multi-LLM por rúbricas con Neo4j GraphRAG.",
-        ),
-    }
-    logro_en, logro_es = logro_por_angulo.get(angulo, logro_por_angulo["finops"])
+    logro_txt = _resumen_logro_perfil(perfil_data, angulo, idioma)
+    certs_txt = ", ".join(certs[:4]) if certs else ("Continuous technical training" if idioma == "en" else "Formación técnica continua")
 
     if idioma == "en":
-        sal_txt = salario if (salario and "confirmar" not in salario.lower()) else "$3,000 - $4,000 USD/month (flexible depending on scope and benefits)"
+        sal_txt = salario if (salario and "confirmar" not in salario.lower()) else sal_pref_en
+        actual_clause = f"currently working as {rol_actual} at {emp_actual}" if emp_actual else f"focused on {titular}"
         contenido = f"""---
 tipo: material
 oferta: {oid}
@@ -526,25 +571,26 @@ generado: '{hoy}'
 ## Cover letter (borrador base — personaliza 1 detalle de {empresa} antes de enviar)
 Hi {empresa} team,
 
-I just applied for the {cargo} role. I am a FinOps Certified Practitioner (FOCP) and DevSecOps/AWS Engineer based in Chile (100% remote, EST/CLT overlap), currently managing a 4-account AWS environment at Colektia.
+I just applied for the {cargo} role. I am a {titular} based in {ubic_txt}, {actual_clause}.
 
-In my current role, I {logro_en[0].lower() + logro_en[1:]}
+Relevant highlight from my recent work: {logro_txt}
 
 Happy to share concrete details from those projects if helpful.
 
-Felipe Vergara Peñaloza
+{nombre}
 
 ## Nota para el recruiter / Hiring Manager en LinkedIn (≤ 260 caracteres)
-Hi! Just applied for the {cargo} role at {empresa}. I'm an FOCP-certified AWS DevSecOps/FinOps Engineer (remote from Chile, EST overlap) with hands-on work in AWS cost optimization, IAM, and automation. Happy to connect.
+Hi! Just applied for the {cargo} role at {empresa}. I work as {rol_actual} ({ubicacion}) with hands-on experience in {skills_top}. Happy to connect!
 
 ## Respuestas a preguntas frecuentes del formulario
-- **Relevant project / achievement:** {logro_en}
-- **Certifications & languages:** FinOps Certified Practitioner (FOCP, Nov 2026), B.S. in Computer Science (UNAB, 2026), AWS SAA-C03 in preparation. English C1 (fluent in technical/vendor calls), Spanish native.
+- **Relevant project / achievement:** {logro_txt}
+- **Certifications & languages:** {certs_txt}. Languages: {idiomas_txt}.
 - **Salary expectations:** {sal_txt}
-- **Notice period / availability / timezone:** Standard 2 weeks notice (negotiable). Based in Santiago, Chile (CLT, UTC-3/-4 — full overlap with US East / EST), 100% remote since 2019.
+- **Notice period / availability / timezone:** Standard 2 weeks notice (negotiable). Based in {ubic_txt}, 100% remote ready.
 """
     else:
-        sal_txt = salario if (salario and "confirmar" not in salario.lower()) else "$2.600.000 - $3.200.000 CLP líquidos (o $3.000 - $4.000 USD/mes, conversable según alcance)"
+        sal_txt = salario if (salario and "confirmar" not in salario.lower()) else sal_pref_es
+        actual_clause = f"actualmente desempeñándome como {rol_actual} en {emp_actual}" if emp_actual else f"con foco en {titular}"
         contenido = f"""---
 tipo: material
 oferta: {oid}
@@ -559,22 +605,22 @@ generado: '{hoy}'
 ## Cover letter (borrador base — personaliza 1 detalle de {empresa} antes de enviar)
 Hola equipo de {empresa},
 
-Acabo de postular al cargo de {cargo}. Soy Ingeniero en Computación e Informática, FinOps Certified Practitioner (FOCP) y DevSecOps/Cloud AWS Engineer en Colektia, donde administro un entorno AWS multi-cuenta (4 cuentas).
+Acabo de postular al cargo de {cargo}. Soy {titular} ubicado en {ubic_txt}, {actual_clause}.
 
-En mi rol actual, {logro_es[0].lower() + logro_es[1:]}
+Como referencia directa de mi trabajo reciente: {logro_txt}
 
-Si les resulta útil, feliz de contarles en detalle cómo abordamos esos proyectos.
+Si les resulta útil, feliz de conversar en detalle sobre cómo abordamos esos proyectos.
 
-Felipe Vergara Peñaloza
+{nombre}
 
 ## Nota para el recruiter / Hiring Manager en LinkedIn (≤ 260 caracteres)
-Hola! Acabo de postular a {cargo} en {empresa}. Soy DevSecOps & Cloud FinOps Engineer (FOCP) con foco práctico en AWS, costos cloud, IAM y automatización en Python. Quedo atento por si hace sentido conversar.
+Hola! Acabo de postular a {cargo} en {empresa}. Me desempeño como {rol_actual} con experiencia práctica en {skills_top}. Quedo atento por si hace sentido conversar.
 
 ## Respuestas a preguntas frecuentes del formulario
-- **Proyecto / logro relevante:** {logro_es}
-- **Certificaciones e idiomas:** FinOps Certified Practitioner (FOCP, nov 2026), Ingeniería en Computación e Informática (UNAB, 2026), AWS SAA-C03 en preparación. Inglés C1 avanzado, español nativo.
+- **Proyecto / logro relevante:** {logro_txt}
+- **Certificaciones e idiomas:** {certs_txt}. Idiomas: {idiomas_txt}.
 - **Expectativas salariales:** {sal_txt}
-- **Disponibilidad / modalidad / zona horaria:** Aviso estándar de 2 semanas (conversable). Ubicado en Santiago, Chile (CLT / overlap completo con EST), trabajando 100% remoto desde 2019.
+- **Disponibilidad / modalidad / zona horaria:** Aviso estándar de 2 semanas (conversable). Ubicado en {ubic_txt}, disponibilidad 100% remota.
 """
     mat_path.write_text(contenido, encoding="utf-8")
     return mat_path
@@ -594,6 +640,9 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
+    droot = paths.get_data_root()
+    sub_env = paths.tenant_env(droot)
+
     angulo_explicit = bool(args.angulo)
     angulo = args.angulo or "base"
     idioma = args.idioma or "es"
@@ -602,17 +651,25 @@ def main() -> int:
 
     if args.oferta:
         oferta_path = Path(args.oferta)
-        if not oferta_path.exists():
+        if not oferta_path.is_file():
+            try:
+                cand = paths.resolve_in_data(args.oferta, droot)
+                if cand.is_file():
+                    oferta_path = cand
+            except ValueError:
+                pass
+        if not oferta_path.is_file():
             res = subprocess.run(
                 [sys.executable, str(ROOT / "scripts" / "estado.py"), "listar", "--json"],
                 capture_output=True,
                 text=True,
                 cwd=ROOT,
+                env=sub_env,
             )
             if res.returncode == 0 and res.stdout.strip():
                 for o in json.loads(res.stdout):
                     if args.oferta in (o.get("id"), o.get("legacy_id"), o.get("archivo")):
-                        oferta_path = ROOT / o["archivo"]
+                        oferta_path = paths.resolve_in_data(o["archivo"], droot)
                         break
 
         if oferta_path.is_file():
@@ -626,6 +683,7 @@ def main() -> int:
                     idioma = "en" if ("ingl" in idioma_str or "english" in idioma_str) else "es"
                 oferta_basename = oferta_path.stem
 
+    perfil = _cargar_perfil(droot)
     cv_md, nombre_slug = ensamblar_cv(
         angulo=angulo,
         idioma=idioma,
@@ -634,18 +692,19 @@ def main() -> int:
         oferta_meta=oferta_meta,
         usar_ia=args.usar_ia,
         es_base=args.base,
+        data_root=droot,
     )
 
     hoy = datetime.date.today().strftime("%Y-%m-%d")
     if args.output:
-        out_file = Path(args.output)
+        out_file = Path(args.output).resolve()
     elif args.base:
-        out_dir = ROOT / "cvs-generados" / "base"
+        out_dir = paths.cvs_dir(droot) / "base"
         out_dir.mkdir(parents=True, exist_ok=True)
         ang_suffix = _slug(angulo, "base")
         out_file = out_dir / f"cv-{nombre_slug}-{ang_suffix}-{idioma}.md"
     else:
-        out_dir = ROOT / "cvs-generados" / hoy
+        out_dir = paths.cvs_dir(droot) / hoy
         out_dir.mkdir(parents=True, exist_ok=True)
         suffix = oferta_basename or _slug(angulo, "base")
         out_file = out_dir / f"cv-{nombre_slug}-{suffix}-{idioma}.md"
@@ -657,39 +716,39 @@ def main() -> int:
 
     out_file.parent.mkdir(parents=True, exist_ok=True)
     out_file.write_text(cv_md, encoding="utf-8")
-    print(f"✓ CV ensamblado en Markdown: {out_file.relative_to(ROOT)}")
+    print(f"✓ CV ensamblado en Markdown: {paths.rel_to_data(out_file, droot)}")
 
     if args.render and RENDER_SCRIPT.is_file():
         print("⚙ Renderizando HTML y PDF con render_cv.py...")
-        res = subprocess.run([sys.executable, str(RENDER_SCRIPT), str(out_file)], cwd=ROOT)
+        res = subprocess.run([sys.executable, str(RENDER_SCRIPT), str(out_file)], cwd=ROOT, env=sub_env)
         if res.returncode == 0:
             print("✓ HTML y PDF generados correctamente.")
         else:
             print("⚠ Error al renderizar PDF.", file=sys.stderr)
             return 1
 
-    if args.base and STRUCTURED_PATH.is_file():
+    sp = paths.perfil_dir(droot) / "perfil-estructurado.json"
+    if args.base and sp.is_file():
         try:
-            data = json.loads(STRUCTURED_PATH.read_text(encoding="utf-8"))
-            pdf_rel = out_file.with_suffix(".pdf").relative_to(ROOT).as_posix()
-            md_rel = out_file.relative_to(ROOT).as_posix()
+            data = json.loads(sp.read_text(encoding="utf-8"))
+            pdf_rel = paths.rel_to_data(out_file.with_suffix(".pdf"), droot)
+            md_rel = paths.rel_to_data(out_file, droot)
             data["cv_base"] = {
                 "modo": "generado",
                 "ruta": pdf_rel if out_file.with_suffix(".pdf").is_file() else md_rel,
                 "doc_id": None,
                 "nombre_archivo": out_file.with_suffix(".pdf").name if out_file.with_suffix(".pdf").is_file() else out_file.name,
             }
-            STRUCTURED_PATH.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+            sp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
         except Exception:
             pass
 
     if args.oferta:
-        rel_cv = out_file.relative_to(ROOT).as_posix()
-        mat_path = generar_material_base(oferta_meta, idioma, _slug(angulo, "base")) if oferta_meta else None
+        rel_cv = paths.rel_to_data(out_file, droot)
+        mat_path = generar_material_base(oferta_meta, idioma, _slug(angulo, "base"), perfil=perfil, data_root=droot) if oferta_meta else None
         if mat_path:
-            print(f"✓ Material base disponible en: {mat_path.relative_to(ROOT)}")
+            print(f"✓ Material base disponible en: {paths.rel_to_data(mat_path, droot)}")
         estado_actual = str((oferta_meta or {}).get("estado") or "evaluada")
-        # Preservar la etapa actual si ya está en postulado / entrevistas / oferta / archivo
         if estado_actual in ESTADOS_PRESERVAR or estado_actual in ESTADOS_ARCHIVADOS:
             target_estado = estado_actual
         else:
@@ -704,13 +763,13 @@ def main() -> int:
             rel_cv,
         ]
         if mat_path and mat_path.is_file():
-            cmd.extend(["--material", mat_path.relative_to(ROOT).as_posix()])
+            cmd.extend(["--material", paths.rel_to_data(mat_path, droot)])
         if angulo_explicit:
             cmd.extend(["--angulo", _slug(angulo, "base")])
         if estado_actual in ESTADOS_ARCHIVADOS:
             cmd.append("--forzar")
         print(f"⚙ Vinculando CV a oferta ({estado_actual} → {target_estado})...")
-        mv = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+        mv = subprocess.run(cmd, cwd=ROOT, env=sub_env, capture_output=True, text=True)
         if mv.returncode != 0:
             print(mv.stderr or mv.stdout, file=sys.stderr)
             return mv.returncode

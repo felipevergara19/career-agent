@@ -1,5 +1,6 @@
 __pycache__/
 *.pyc
+.pytest_cache/
 .DS_Store
 ~$*.xlsx
 .locks/
@@ -17,8 +18,9 @@ perfil/documentos/
 crash.log
 *.tfvars.local
 
-# Cloud runtime env
+# Cloud runtime env & multi-tenant data directory
 .env.runtime
+data/
 
 # Personal data (never commit PII, CVs, or private job tracking to public repo)
 perfil/*

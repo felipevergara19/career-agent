@@ -9,12 +9,14 @@ No requiere librerías externas (genera .xlsx nativo OpenXML con múltiples hoja
 
 import csv
 import json
+import os
 from pathlib import Path
 from xml.sax.saxutils import escape
 import zipfile
 
 BASE_DIR = Path(__file__).resolve().parents[4]
-POSTULACIONES_DIR = BASE_DIR / "postulaciones"
+DATA_ROOT = Path(os.environ.get("CAREER_DATA_DIR", str(BASE_DIR))).resolve()
+POSTULACIONES_DIR = DATA_ROOT / "postulaciones"
 DATA_JSON = POSTULACIONES_DIR / "datos-historial.json"
 XLSX_PATH = POSTULACIONES_DIR / "control-carrera-felipe.xlsx"
 CSV_OFERTAS = POSTULACIONES_DIR / "ofertas-y-postulaciones.csv"

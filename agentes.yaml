@@ -44,6 +44,13 @@ roles:
       cursor: claude-sonnet-5-thinking-high
       antigravity: flash
       api: agy/gemini-2.5-flash  # screening questions y respuestas para formularios
+  espejo-critico:
+    herramienta: claude
+    modelos:
+      claude: opus
+      cursor: claude-opus-5-5-medium
+      antigravity: pro           # autoevaluación crítica / simulación Hiring Manager
+      api: agy/gemini-2.5-flash
   director:                      # /pipeline y /corrida-diaria dentro de una sesión
     herramienta: claude
     modelos:
@@ -57,6 +64,7 @@ comandos:                        # comando → rol que lo ejecuta
   adaptar-cv: adaptador-cv
   entrevista: preparador-entrevistas
   postulacion: asistente-postulacion
+  espejo: espejo-critico
   tracker: perfil-tracker
   corrida-diaria: director
   pipeline: director

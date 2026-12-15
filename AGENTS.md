@@ -85,10 +85,10 @@ Frontmatter de un CV: `tipo: cv`, `angulo`, `idioma: en|es`, `base: true|false`,
 ```
 evaluada ──► cv_generado ──► postulado ──► entrevista_hr ──► entrevista_tecnica ──► oferta
     │             │              │                │                    │
-    └─────────────┴──────────────┴────► descartada (nosotros) / rechazada (la empresa)
+    └─────────────┴──────────────┴────────────────┴────────────────────┴──► descartada / rechazada / sin_respuesta
 ```
-- Cambia estados **solo** con `python3 scripts/estado.py mover <id|legacy_id> <estado> [--cv RUTA] [--prep RUTA] [--motivo TXT] [--nota TXT]`. El script valida la transición, completa `fecha_postulacion` y usa un lock.
-- `cv_generado` en adelante exige `cv`. `descartada` exige `motivo_descarte`.
+- Cambia estados **solo** con `python3 scripts/estado.py mover <id|legacy_id> <estado> [--cv RUTA] [--prep RUTA] [--motivo TXT] [--nota TXT]`. El script valida la transición, completa `fecha_postulacion` y usa un lock dentro de `$CAREER_DATA_DIR` (en modo local = raíz del repo; en modo cloud multi-tenant = `/app/data/tenants/<tenant_id>`).
+- `cv_generado` en adelante exige `cv`. `descartada` exige `motivo_descarte`. Adjuntos históricos ausentes en disco se reportan como `[AVISO]` sin bloquear `sincronizar` (usa `python3 scripts/estado.py reparar` para rescatar huérfanos y regenerar CVs de ofertas activas).
 
 ### 2.4 Propiedad de archivos (quién escribe qué)
 
@@ -117,7 +117,8 @@ evaluada ──► cv_generado ──► postulado ──► entrevista_hr ─�
 | Adaptador de CV | [adaptador-cv](.agents/skills/adaptador-cv/SKILL.md) | ID de oferta + `perfil-maestro.md` | `cvs-generados/<hoy>/cv-...{md,html,pdf}` + `postulaciones/material/<id>.md` | `cv_generado` (+ `material`) |
 | Asistente de Postulación | [asistente-postulacion](.agents/skills/asistente-postulacion/SKILL.md) | ID de oferta + screening questions del portal | Respuestas verídicas en `postulaciones/material/<id>.md` y UI | (no altera estado; enriquece `material`) |
 | Preparador de entrevistas | [preparador-entrevistas](.agents/skills/preparador-entrevistas/SKILL.md) | ID de oferta + su CV + perfil | `entrevistas/<id>.md` | (no cambia estado; agrega `prep_entrevista`) |
-| Perfil y seguimiento | [perfil-tracker](.agents/skills/perfil-tracker/SKILL.md) | Novedades de Felipe, todas las ofertas | Perfil, mejoras, radar, sincronización | `postulado`, `entrevista_*`, `oferta`, `rechazada` |
+| Espejo Crítico (Hiring Manager) | [espejo-critico](.agents/skills/espejo-critico/SKILL.md) | Pregunta + perfil + grafo + historial (+ oferta/rol opcional) | `postulaciones/conversaciones-espejo.json` | (no cambia estado; diagnóstico crítico) |
+| Perfil y seguimiento | [perfil-tracker](.agents/skills/perfil-tracker/SKILL.md) | Novedades del usuario, todas las ofertas | Perfil, mejoras, radar, sincronización | `postulado`, `entrevista_*`, `oferta`, `rechazada`, `sin_respuesta` |
 
 ### Comandos (mismos nombres en todas las herramientas)
 
@@ -128,6 +129,7 @@ evaluada ──► cv_generado ──► postulado ──► entrevista_hr ─�
 | `/adaptar-cv <id>` | adaptador-cv | Genera CV adaptado para una oferta |
 | `/postulacion <id> [preguntas]` | asistente-postulacion | Responde screening questions de portales con veracidad estricta |
 | `/entrevista <id>` | preparador-entrevistas | Guía de preparación de entrevista |
+| `/espejo [pregunta]` | espejo-critico | Conversación honesta como Hiring Manager (`¿me contratarías?`, `¿sirvo para X?`, `¿qué me falta?`) |
 | `/tracker [novedad]` | perfil-tracker | Registra novedades, revisa follow-ups y sincroniza |
 | `/corrida-diaria` | todos | Flujo completo (sección 4) |
 | `/pipeline [foco] [max N] [sin-busqueda] [drive]` | director | Igual que la corrida, sin intervención entre etapas, CVs en paralelo y subida a Drive |
@@ -141,6 +143,7 @@ evaluada ──► cv_generado ──► postulado ──► entrevista_hr ─�
 | adaptador-cv | Redacción ATS / material | `flash` *(o `pro` si se pide)* | `sonnet` | `claude-sonnet-5-thinking-high` | Claude Code |
 | asistente-postulacion | Screening questions / veracidad | `flash` | `sonnet` | `claude-sonnet-5-thinking-high` | Claude Code |
 | preparador-entrevistas | Razonamiento profundo | `pro` | `opus` | `claude-opus-5-5-medium` | Claude Code |
+| espejo-critico | Autoevaluación / Hiring Manager | `pro` | `opus` | `claude-opus-5-5-medium` | Claude Code |
 | director (`/pipeline`) | Orquestación | `inherit` (sesión principal) | `sonnet` | `auto` | Claude Code |
 
 Para cambiar un modelo, edita `agentes.yaml`, actualiza el `model:` del subagente en `.claude/agents/` (si aplica a Claude) y comprueba con `python3 scripts/lanzar.py --verificar`.

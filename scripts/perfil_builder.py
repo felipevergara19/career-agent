@@ -31,28 +31,66 @@ import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA_ROOT = Path(os.environ.get("CAREER_DATA_DIR", str(ROOT))).resolve()
-PERFIL_DIR = DATA_ROOT / "perfil"
-DOCS_DIR = PERFIL_DIR / "documentos"
-DOCS_INDEX_PATH = DOCS_DIR / "index.json"
-STRUCTURED_PATH = PERFIL_DIR / "perfil-estructurado.json"
-PERFIL_MD_PATH = PERFIL_DIR / "perfil-maestro.md"
-PREF_MD_PATH = PERFIL_DIR / "preferencias.md"
-CV_BASE_DIR = DATA_ROOT / "cvs-generados" / "base"
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import paths  # noqa: E402
+
+ROOT = paths.CODE_ROOT
+
+
+def _data_root() -> Path:
+    return paths.get_data_root()
+
+
+def _perfil_dir() -> Path:
+    return paths.perfil_dir()
+
+
+def _docs_dir() -> Path:
+    return _perfil_dir() / "documentos"
+
+
+def _docs_index_path() -> Path:
+    return _docs_dir() / "index.json"
+
+
+def _structured_path() -> Path:
+    return _perfil_dir() / "perfil-estructurado.json"
+
+
+def _perfil_md_path() -> Path:
+    return _perfil_dir() / "perfil-maestro.md"
+
+
+def _pref_md_path() -> Path:
+    return _perfil_dir() / "preferencias.md"
+
+
+def _cv_base_dir() -> Path:
+    return paths.cvs_dir() / "base"
 
 
 def set_data_dir(data_dir: Path) -> None:
-    """Rebind module storage paths to a specific tenant data directory."""
-    global DATA_ROOT, PERFIL_DIR, DOCS_DIR, DOCS_INDEX_PATH, STRUCTURED_PATH, PERFIL_MD_PATH, PREF_MD_PATH, CV_BASE_DIR
-    DATA_ROOT = data_dir.resolve()
-    PERFIL_DIR = DATA_ROOT / "perfil"
-    DOCS_DIR = PERFIL_DIR / "documentos"
-    DOCS_INDEX_PATH = DOCS_DIR / "index.json"
-    STRUCTURED_PATH = PERFIL_DIR / "perfil-estructurado.json"
-    PERFIL_MD_PATH = PERFIL_DIR / "perfil-maestro.md"
-    PREF_MD_PATH = PERFIL_DIR / "preferencias.md"
-    CV_BASE_DIR = DATA_ROOT / "cvs-generados" / "base"
+    """Fija el DATA_ROOT en el ContextVar del hilo/request actual (sin mutar globales compartidos)."""
+    paths._DATA_ROOT_VAR.set(Path(data_dir).resolve())
+
+
+def __getattr__(name: str):
+    mapping = {
+        "DATA_ROOT": _data_root,
+        "PERFIL_DIR": _perfil_dir,
+        "DOCS_DIR": _docs_dir,
+        "DOCS_INDEX_PATH": _docs_index_path,
+        "STRUCTURED_PATH": _structured_path,
+        "PERFIL_MD_PATH": _perfil_md_path,
+        "PREF_MD_PATH": _pref_md_path,
+        "CV_BASE_DIR": _cv_base_dir,
+    }
+    if name in mapping:
+        return mapping[name]()
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 MAX_UPLOAD_BYTES = 15 * 1024 * 1024  # 15 MB
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".md", ".txt", ".json", ".csv", ".html", ".htm"}
@@ -160,25 +198,28 @@ def _deep_merge(base: dict, override: dict) -> dict:
 
 # ------------------------------------------------------------ Document Vault
 def _cargar_indice_docs() -> list[dict]:
-    if not DOCS_INDEX_PATH.is_file():
+    idx_path = _docs_index_path()
+    if not idx_path.is_file():
         return []
     try:
-        data = json.loads(DOCS_INDEX_PATH.read_text(encoding="utf-8"))
+        data = json.loads(idx_path.read_text(encoding="utf-8"))
         return data if isinstance(data, list) else []
     except Exception:
         return []
 
 
 def _guardar_indice_docs(docs: list[dict]) -> None:
-    DOCS_DIR.mkdir(parents=True, exist_ok=True)
-    DOCS_INDEX_PATH.write_text(json.dumps(docs, indent=2, ensure_ascii=False), encoding="utf-8")
+    ddir = _docs_dir()
+    ddir.mkdir(parents=True, exist_ok=True)
+    _docs_index_path().write_text(json.dumps(docs, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def listar_documentos() -> list[dict]:
     docs = _cargar_indice_docs()
+    droot = _data_root()
     out = []
     for d in docs:
-        txt_path = ROOT / d.get("ruta_texto", "") if d.get("ruta_texto") else None
+        txt_path = paths.resolve_in_data(d["ruta_texto"], droot) if d.get("ruta_texto") else None
         preview = ""
         if txt_path and txt_path.is_file():
             preview = txt_path.read_text(encoding="utf-8", errors="ignore")[:320]
@@ -261,15 +302,17 @@ def guardar_documento(
     if ext not in ALLOWED_EXTENSIONS:
         raise ValueError(f"Formato '{ext}' no soportado. Usa PDF, DOCX, MD, TXT, JSON o HTML.")
 
-    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    ddir = _docs_dir()
+    droot = _data_root()
+    ddir.mkdir(parents=True, exist_ok=True)
     doc_id = f"doc-{dt.datetime.now().strftime('%Y%m%d%H%M%S')}-{uuid.uuid4().hex[:6]}"
     safe_stem = slugify(Path(orig_name).stem, fallback="documento")
     stored_name = f"{doc_id}-{safe_stem}{ext}"
-    stored_path = DOCS_DIR / stored_name
+    stored_path = ddir / stored_name
     stored_path.write_bytes(content)
 
     extracted = extraer_texto_bytes(content, orig_name)
-    txt_path = DOCS_DIR / f"{doc_id}.txt"
+    txt_path = ddir / f"{doc_id}.txt"
     txt_path.write_text(extracted, encoding="utf-8")
 
     # Heurística simple si la categoría vino en auto
@@ -293,8 +336,8 @@ def guardar_documento(
         "extension": ext,
         "bytes": len(content),
         "caracteres_extraidos": len(extracted),
-        "ruta_archivo": str(stored_path.relative_to(ROOT).as_posix()),
-        "ruta_texto": str(txt_path.relative_to(ROOT).as_posix()),
+        "ruta_archivo": paths.rel_to_data(stored_path, droot),
+        "ruta_texto": paths.rel_to_data(txt_path, droot),
         "subido_el": dt.datetime.now().isoformat(timespec="seconds"),
     }
 
@@ -315,19 +358,21 @@ def activar_documento_como_cv_base(doc_id: str) -> dict:
     if not doc:
         raise FileNotFoundError(f"Documento '{doc_id}' no encontrado.")
 
-    src = ROOT / doc["ruta_archivo"]
+    droot = _data_root()
+    src = paths.resolve_in_data(doc["ruta_archivo"], droot)
     if not src.is_file():
         raise FileNotFoundError("El archivo original ya no existe en disco.")
 
-    CV_BASE_DIR.mkdir(parents=True, exist_ok=True)
+    cvb = _cv_base_dir()
+    cvb.mkdir(parents=True, exist_ok=True)
     ext = Path(doc["nombre_original"]).suffix.lower()
-    dest = CV_BASE_DIR / f"cv-base-subido{ext}"
+    dest = cvb / f"cv-base-subido{ext}"
     shutil.copy2(src, dest)
 
     perfil = cargar_perfil_estructurado()
     perfil["cv_base"] = {
         "modo": "subido",
-        "ruta": str(dest.relative_to(ROOT).as_posix()),
+        "ruta": paths.rel_to_data(dest, droot),
         "doc_id": doc_id,
         "nombre_archivo": doc["nombre_original"],
     }
@@ -341,10 +386,14 @@ def eliminar_documento(doc_id: str) -> bool:
     if not target:
         return False
 
+    droot = _data_root()
     for key in ("ruta_archivo", "ruta_texto"):
         rel = target.get(key)
         if rel:
-            (ROOT / rel).unlink(missing_ok=True)
+            try:
+                paths.resolve_in_data(rel, droot).unlink(missing_ok=True)
+            except ValueError:
+                pass
 
     docs = [d for d in docs if d["id"] != doc_id]
     _guardar_indice_docs(docs)
@@ -466,8 +515,12 @@ def detectar_fuentes_historicas() -> list[dict]:
     """Lista los archivos históricos reales que el usuario ya tenía en el repo
     (perfil-maestro.md, preferencias.md y CVs en cvs-generados/base/)."""
     fuentes: list[dict] = []
-    if PERFIL_MD_PATH.is_file():
-        txt = PERFIL_MD_PATH.read_text(encoding="utf-8", errors="ignore")
+    droot = _data_root()
+    pmd = _perfil_md_path()
+    prmd = _pref_md_path()
+    cvb = _cv_base_dir()
+    if pmd.is_file():
+        txt = pmd.read_text(encoding="utf-8", errors="ignore")
         if txt.strip() and not _es_plantilla_ejemplo(txt):
             fuentes.append({
                 "tipo": "perfil_md",
@@ -476,8 +529,8 @@ def detectar_fuentes_historicas() -> list[dict]:
                 "caracteres": len(txt),
                 "descripcion": "Perfil Maestro histórico del repositorio",
             })
-    if PREF_MD_PATH.is_file():
-        txt = PREF_MD_PATH.read_text(encoding="utf-8", errors="ignore")
+    if prmd.is_file():
+        txt = prmd.read_text(encoding="utf-8", errors="ignore")
         if txt.strip() and not _es_plantilla_ejemplo(txt):
             fuentes.append({
                 "tipo": "preferencias_md",
@@ -486,12 +539,12 @@ def detectar_fuentes_historicas() -> list[dict]:
                 "caracteres": len(txt),
                 "descripcion": "Preferencias, no negociables y rúbrica histórica",
             })
-    if CV_BASE_DIR.is_dir():
-        for f in sorted(CV_BASE_DIR.glob("*.pdf"), key=lambda p: p.stat().st_mtime, reverse=True):
+    if cvb.is_dir():
+        for f in sorted(cvb.glob("*.pdf"), key=lambda p: p.stat().st_mtime, reverse=True):
             fuentes.append({
                 "tipo": "cv_base_pdf",
                 "nombre": f.name,
-                "ruta": str(f.relative_to(ROOT).as_posix()),
+                "ruta": paths.rel_to_data(f, droot),
                 "caracteres": f.stat().st_size,
                 "descripcion": "CV Base PDF existente en cvs-generados/base/",
             })
@@ -656,8 +709,9 @@ def _seed_desde_markdown_existente() -> dict:
     dp = perfil["datos_personales"]
 
     # 1. Leer perfil/perfil-maestro.md si es real (no plantilla de ejemplo)
-    if PERFIL_MD_PATH.is_file():
-        texto = PERFIL_MD_PATH.read_text(encoding="utf-8", errors="ignore")
+    pmd = _perfil_md_path()
+    if pmd.is_file():
+        texto = pmd.read_text(encoding="utf-8", errors="ignore")
         if texto.strip() and not _es_plantilla_ejemplo(texto):
             def _campo(label: str) -> str:
                 m = re.search(rf"^\s*-\s*\*\*{label}:\*\*\s*`?([^`\n]+)`?", texto, flags=re.M | re.I)
@@ -864,21 +918,24 @@ def _seed_desde_markdown_existente() -> dict:
             perfil["sintetizado_por"] = "perfil-maestro.md histórico (detectado automáticamente)"
 
     # 2. Leer perfil/preferencias.md si es real
-    if PREF_MD_PATH.is_file():
-        pref_txt = PREF_MD_PATH.read_text(encoding="utf-8", errors="ignore")
+    prmd = _pref_md_path()
+    if prmd.is_file():
+        pref_txt = prmd.read_text(encoding="utf-8", errors="ignore")
         _parsear_preferencias_md(pref_txt, perfil["preferencias"])
 
     if not perfil["preferencias"].get("pais_residencia") and dp.get("pais"):
         perfil["preferencias"]["pais_residencia"] = dp["pais"]
 
     # 3. Auto-detectar CV Base ya existente en cvs-generados/base/
-    if CV_BASE_DIR.is_dir():
-        pdfs = sorted(CV_BASE_DIR.glob("*.pdf"), key=lambda p: p.stat().st_mtime, reverse=True)
+    cvb = _cv_base_dir()
+    droot = _data_root()
+    if cvb.is_dir():
+        pdfs = sorted(cvb.glob("*.pdf"), key=lambda p: p.stat().st_mtime, reverse=True)
         if pdfs:
             top = pdfs[0]
             perfil["cv_base"] = {
                 "modo": "historico",
-                "ruta": str(top.relative_to(ROOT).as_posix()),
+                "ruta": paths.rel_to_data(top, droot),
                 "doc_id": None,
                 "nombre_archivo": top.name,
             }
@@ -887,18 +944,21 @@ def _seed_desde_markdown_existente() -> dict:
 
 
 def cargar_perfil_estructurado() -> dict:
-    if STRUCTURED_PATH.is_file():
+    sp = _structured_path()
+    cvb = _cv_base_dir()
+    droot = _data_root()
+    if sp.is_file():
         try:
-            raw = json.loads(STRUCTURED_PATH.read_text(encoding="utf-8"))
+            raw = json.loads(sp.read_text(encoding="utf-8"))
             if isinstance(raw, dict):
                 merged = _deep_merge(DEFAULT_PERFIL, raw)
                 # Si aún no tiene cv_base pero existe uno histórico en cvs-generados/base/, vincularlo
-                if not (merged.get("cv_base") or {}).get("ruta") and CV_BASE_DIR.is_dir():
-                    pdfs = sorted(CV_BASE_DIR.glob("*.pdf"), key=lambda p: p.stat().st_mtime, reverse=True)
+                if not (merged.get("cv_base") or {}).get("ruta") and cvb.is_dir():
+                    pdfs = sorted(cvb.glob("*.pdf"), key=lambda p: p.stat().st_mtime, reverse=True)
                     if pdfs:
                         merged["cv_base"] = {
                             "modo": "historico",
-                            "ruta": str(pdfs[0].relative_to(ROOT).as_posix()),
+                            "ruta": paths.rel_to_data(pdfs[0], droot),
                             "doc_id": None,
                             "nombre_archivo": pdfs[0].name,
                         }
@@ -979,12 +1039,13 @@ def guardar_perfil_estructurado(perfil: dict, regenerar_md: bool = True) -> dict
         )
     merged["impact_log"] = logros_clean
 
-    PERFIL_DIR.mkdir(parents=True, exist_ok=True)
-    STRUCTURED_PATH.write_text(json.dumps(merged, indent=2, ensure_ascii=False), encoding="utf-8")
+    pdir = _perfil_dir()
+    pdir.mkdir(parents=True, exist_ok=True)
+    _structured_path().write_text(json.dumps(merged, indent=2, ensure_ascii=False), encoding="utf-8")
 
     if regenerar_md:
-        PERFIL_MD_PATH.write_text(render_perfil_maestro_md(merged), encoding="utf-8")
-        PREF_MD_PATH.write_text(render_preferencias_md(merged), encoding="utf-8")
+        _perfil_md_path().write_text(render_perfil_maestro_md(merged), encoding="utf-8")
+        _pref_md_path().write_text(render_preferencias_md(merged), encoding="utf-8")
 
     return merged
 
@@ -1171,22 +1232,26 @@ def _recopilar_corpus_usuario(perfil: dict) -> str:
     partes: list[str] = []
     # 1. Documentos subidos en la bóveda
     docs = _cargar_indice_docs()
+    droot = _data_root()
     for d in docs:
-        txt_path = ROOT / d.get("ruta_texto", "")
-        if txt_path.is_file():
+        rel_txt = d.get("ruta_texto", "")
+        txt_path = paths.resolve_in_data(rel_txt, droot) if rel_txt else None
+        if txt_path and txt_path.is_file():
             txt = txt_path.read_text(encoding="utf-8", errors="ignore").strip()
             if txt:
                 partes.append(
                     f"--- DOCUMENTO [{d.get('categoria', 'otro').upper()}]: {d.get('nombre_original')} ---\n{txt[:9000]}"
                 )
 
-    # 2. Fuentes históricas reales ya existentes en el repositorio
-    if PERFIL_MD_PATH.is_file():
-        txt_p = PERFIL_MD_PATH.read_text(encoding="utf-8", errors="ignore").strip()
+    # 2. Fuentes históricas reales ya existentes en el directorio del usuario
+    pmd = _perfil_md_path()
+    prmd = _pref_md_path()
+    if pmd.is_file():
+        txt_p = pmd.read_text(encoding="utf-8", errors="ignore").strip()
         if txt_p and not _es_plantilla_ejemplo(txt_p):
             partes.append(f"--- PERFIL MAESTRO HISTÓRICO (perfil/perfil-maestro.md) ---\n{txt_p[:12000]}")
-    if PREF_MD_PATH.is_file():
-        txt_pr = PREF_MD_PATH.read_text(encoding="utf-8", errors="ignore").strip()
+    if prmd.is_file():
+        txt_pr = prmd.read_text(encoding="utf-8", errors="ignore").strip()
         if txt_pr and not _es_plantilla_ejemplo(txt_pr):
             partes.append(f"--- PREFERENCIAS HISTÓRICAS (perfil/preferencias.md) ---\n{txt_pr[:6000]}")
 

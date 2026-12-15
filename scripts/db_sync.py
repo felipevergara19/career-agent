@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Sincronizador de estado hacia PostgreSQL (relacional) y Neo4j (grafo de conocimiento).
+"""Sincronizador Multi-Tenant de estado hacia PostgreSQL (con RLS) y Neo4j (GraphRAG).
 
-Lee el estado canónico generado por `estado.py` y `grafo.py` y lo persiste en las
-bases de datos de Docker Compose para consultas rápidas, UI y agentes IA (GraphRAG).
+Lee el estado canónico generado por `estado.py` y `grafo.py` dentro de `CAREER_DATA_DIR`
+y lo persiste aislado por `CAREER_TENANT_ID` en PostgreSQL y Neo4j.
 """
 
 from __future__ import annotations
@@ -16,10 +16,13 @@ from pathlib import Path
 
 import yaml
 
-ROOT = Path(__file__).resolve().parent.parent
-DATA_ROOT = Path(os.environ.get("CAREER_DATA_DIR", str(ROOT))).resolve()
-TENANT_ID = os.environ.get("CAREER_TENANT_ID", "default")
-GRAFO_JSON = DATA_ROOT / "postulaciones" / "grafo_conocimiento.json"
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import paths  # noqa: E402
+
+ROOT = paths.CODE_ROOT
 
 
 def _parse_neo4j_auth(raw: str) -> tuple[str, str]:
@@ -29,10 +32,13 @@ def _parse_neo4j_auth(raw: str) -> tuple[str, str]:
     return "neo4j", raw
 
 
-def _leer_extras_frontmatter(rel_archivo: str | None) -> dict:
+def _leer_extras_frontmatter(rel_archivo: str | None, data_root: Path) -> dict:
     if not rel_archivo:
         return {}
-    p = DATA_ROOT / rel_archivo
+    try:
+        p = paths.resolve_in_data(rel_archivo, data_root)
+    except ValueError:
+        return {}
     if not p.is_file():
         return {}
     txt = p.read_text(encoding="utf-8", errors="ignore")
@@ -53,25 +59,30 @@ def _leer_extras_frontmatter(rel_archivo: str | None) -> dict:
         return {}
 
 
-def cargar_ofertas_json() -> list[dict]:
+def cargar_ofertas_json(data_root: Path | None = None, tenant_id: str | None = None) -> list[dict]:
+    droot = paths.get_data_root(data_root)
+    tid = paths.get_tenant_id(tenant_id)
     res = subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "estado.py"), "listar", "--json"],
         cwd=ROOT,
+        env=paths.tenant_env(droot, tid),
         text=True,
         capture_output=True,
         check=True,
     )
     ofertas = json.loads(res.stdout or "[]")
     for o in ofertas:
-        extras = _leer_extras_frontmatter(o.get("archivo"))
+        extras = _leer_extras_frontmatter(o.get("archivo"), droot)
         o.update(extras)
     return ofertas
 
 
-def sync_postgres(database_url: str) -> int:
+def sync_postgres(database_url: str, data_root: Path | None = None, tenant_id: str | None = None) -> int:
     import psycopg
 
-    ofertas = cargar_ofertas_json()
+    droot = paths.get_data_root(data_root)
+    tid = paths.get_tenant_id(tenant_id)
+    ofertas = cargar_ofertas_json(droot, tid)
     ids_vigentes = [o["id"] for o in ofertas]
     with psycopg.connect(database_url) as conn:
         with conn.cursor() as cur:
@@ -124,40 +135,56 @@ def sync_postgres(database_url: str) -> int:
                 DROP POLICY IF EXISTS tenant_isolation ON ofertas;
                 CREATE POLICY tenant_isolation ON ofertas
                     USING (tenant_id = COALESCE(NULLIF(current_setting('app.current_tenant', true), ''), 'default'));
+
                 CREATE TABLE IF NOT EXISTS pipeline_runs (
                     id SERIAL PRIMARY KEY,
+                    tenant_id TEXT NOT NULL DEFAULT 'default',
                     comando TEXT NOT NULL,
                     estado TEXT NOT NULL,
                     detalle TEXT,
                     created_at TIMESTAMPTZ DEFAULT NOW()
                 );
+                ALTER TABLE pipeline_runs ADD COLUMN IF NOT EXISTS tenant_id TEXT NOT NULL DEFAULT 'default';
+                ALTER TABLE pipeline_runs ENABLE ROW LEVEL SECURITY;
+                DROP POLICY IF EXISTS tenant_isolation_runs ON pipeline_runs;
+                CREATE POLICY tenant_isolation_runs ON pipeline_runs
+                    USING (tenant_id = COALESCE(NULLIF(current_setting('app.current_tenant', true), ''), 'default'));
+
                 CREATE TABLE IF NOT EXISTS perfil_usuario (
                     id TEXT PRIMARY KEY,
+                    tenant_id TEXT NOT NULL DEFAULT 'default',
                     nombre TEXT,
                     titular TEXT,
                     datos JSONB DEFAULT '{}'::jsonb,
                     updated_at TIMESTAMPTZ DEFAULT NOW()
                 );
+                ALTER TABLE perfil_usuario ADD COLUMN IF NOT EXISTS tenant_id TEXT NOT NULL DEFAULT 'default';
+                ALTER TABLE perfil_usuario ENABLE ROW LEVEL SECURITY;
+                DROP POLICY IF EXISTS tenant_isolation_perfil ON perfil_usuario;
+                CREATE POLICY tenant_isolation_perfil ON perfil_usuario
+                    USING (tenant_id = COALESCE(NULLIF(current_setting('app.current_tenant', true), ''), 'default'));
                 """
             )
-            cur.execute("SELECT set_config('app.current_tenant', %s, true)", (TENANT_ID,))
-            # Sincronizar perfil estructurado si existe
-            sp = DATA_ROOT / "perfil" / "perfil-estructurado.json"
+            cur.execute("SELECT set_config('app.current_tenant', %s, true)", (tid,))
+
+            sp = paths.perfil_dir(droot) / "perfil-estructurado.json"
             if sp.is_file():
                 try:
                     pdata = json.loads(sp.read_text(encoding="utf-8"))
                     cur.execute(
                         """
-                        INSERT INTO perfil_usuario (id, nombre, titular, datos, updated_at)
-                        VALUES (%s, %s, %s, %s::jsonb, NOW())
+                        INSERT INTO perfil_usuario (id, tenant_id, nombre, titular, datos, updated_at)
+                        VALUES (%s, %s, %s, %s, %s::jsonb, NOW())
                         ON CONFLICT (id) DO UPDATE SET
+                            tenant_id = EXCLUDED.tenant_id,
                             nombre = EXCLUDED.nombre,
                             titular = EXCLUDED.titular,
                             datos = EXCLUDED.datos,
                             updated_at = NOW();
                         """,
                         (
-                            f"principal:{TENANT_ID}",
+                            f"principal:{tid}",
+                            tid,
                             (pdata.get("datos_personales") or {}).get("nombre") or "",
                             pdata.get("titular_principal") or "",
                             json.dumps(pdata, ensure_ascii=False),
@@ -165,12 +192,15 @@ def sync_postgres(database_url: str) -> int:
                     )
                 except Exception:
                     pass
-            # Eliminar filas huérfanas solo dentro del tenant actual
+
             if ids_vigentes:
                 cur.execute(
                     "DELETE FROM ofertas WHERE tenant_id = %s AND id <> ALL(%s)",
-                    (TENANT_ID, ids_vigentes),
+                    (tid, ids_vigentes),
                 )
+            else:
+                cur.execute("DELETE FROM ofertas WHERE tenant_id = %s", (tid,))
+
             for o in ofertas:
                 cur.execute(
                     """
@@ -213,7 +243,7 @@ def sync_postgres(database_url: str) -> int:
                         updated_at = NOW();
                     """,
                     {
-                        "tenant_id": TENANT_ID,
+                        "tenant_id": tid,
                         "id": o["id"],
                         "empresa": o.get("empresa") or "",
                         "cargo": o.get("cargo") or "",
@@ -227,7 +257,7 @@ def sync_postgres(database_url: str) -> int:
                         "prioridad": o.get("prioridad"),
                         "estado": o.get("estado") or "evaluada",
                         "angulo": o.get("angulo"),
-                        "cv": o.get("cv"),
+                        "cv": paths.strip_legacy_tenant_prefix(str(o["cv"])) if o.get("cv") else None,
                         "motivo_descarte": o.get("motivo_descarte"),
                         "keywords": json.dumps(o.get("keywords") or []),
                         "brechas": json.dumps(o.get("brechas") or []),
@@ -244,20 +274,24 @@ def sync_postgres(database_url: str) -> int:
     return len(ofertas)
 
 
-def sync_neo4j(uri: str, auth_raw: str) -> tuple[int, int]:
+def sync_neo4j(uri: str, auth_raw: str, data_root: Path | None = None, tenant_id: str | None = None) -> tuple[int, int]:
     from neo4j import GraphDatabase
 
+    droot = paths.get_data_root(data_root)
+    tid = paths.get_tenant_id(tenant_id)
     subprocess.run(
         [sys.executable, str(ROOT / "scripts" / "grafo.py"), "--construir"],
         cwd=ROOT,
+        env=paths.tenant_env(droot, tid),
         capture_output=True,
         check=True,
     )
 
     def _scope_id(raw_id: str) -> str:
-        return raw_id if TENANT_ID == "default" else f"{TENANT_ID}:{raw_id}"
+        return raw_id if tid == "default" else f"{tid}:{raw_id}"
 
-    data = json.loads(GRAFO_JSON.read_text(encoding="utf-8"))
+    grafo_json = paths.postulaciones_dir(droot) / "grafo_conocimiento.json"
+    data = json.loads(grafo_json.read_text(encoding="utf-8"))
     nodos_raw = list(data.get("nodos", {}).values())
     aristas_raw = data.get("aristas", [])
     ids_vigentes = [_scope_id(n["id"]) for n in nodos_raw]
@@ -265,7 +299,7 @@ def sync_neo4j(uri: str, auth_raw: str) -> tuple[int, int]:
     by_type: dict[str, list[dict]] = {}
     for n in nodos_raw:
         t = (n.get("type") or "Entity").capitalize()
-        safe_props = {"tenant_id": TENANT_ID}
+        safe_props = {"tenant_id": tid}
         for k, v in n.items():
             if k == "id":
                 continue
@@ -287,10 +321,9 @@ def sync_neo4j(uri: str, auth_raw: str) -> tuple[int, int]:
     try:
         with driver.session() as session:
             session.run("CREATE CONSTRAINT entity_id IF NOT EXISTS FOR (n:Entity) REQUIRE n.id IS UNIQUE")
-            # Limpiar ofertas borradas solo dentro del tenant actual
             session.run(
                 "MATCH (n:Entity) WHERE coalesce(n.tenant_id, 'default') = $tid AND NOT n.id IN $ids DETACH DELETE n",
-                tid=TENANT_ID,
+                tid=tid,
                 ids=ids_vigentes,
             )
             for label, rows in by_type.items():
@@ -330,24 +363,32 @@ def main() -> int:
     run_pg = args.all or args.postgres or (not args.postgres and not args.neo4j)
     run_neo = args.all or args.neo4j or (not args.postgres and not args.neo4j)
 
+    rc = 0
     if run_pg:
         db_url = os.environ.get("DATABASE_URL")
-        if not db_url:
-            print("DATABASE_URL no definido; omitiendo PostgreSQL.")
+        if db_url:
+            try:
+                n = sync_postgres(db_url)
+                print(f"✓ PostgreSQL sincronizado: {n} ofertas (tenant={paths.get_tenant_id()}).")
+            except Exception as exc:
+                print(f"[ERROR] PostgreSQL sync falló: {exc}", file=sys.stderr)
+                rc = 1
         else:
-            total = sync_postgres(db_url)
-            print(f"✓ PostgreSQL sincronizado: {total} ofertas")
+            print("[SKIP] DATABASE_URL no configurada.")
 
     if run_neo:
-        uri = os.environ.get("NEO4J_URI")
-        auth = os.environ.get("NEO4J_AUTH", "neo4j/career_neo4j_pass")
-        if not uri:
-            print("NEO4J_URI no definido; omitiendo Neo4j.")
+        neo_uri = os.environ.get("NEO4J_URI")
+        if neo_uri:
+            try:
+                nn, ne = sync_neo4j(neo_uri, os.environ.get("NEO4J_AUTH", "neo4j/career_neo4j_pass"))
+                print(f"✓ Neo4j sincronizado: {nn} nodos, {ne} aristas (tenant={paths.get_tenant_id()}).")
+            except Exception as exc:
+                print(f"[ERROR] Neo4j sync falló: {exc}", file=sys.stderr)
+                rc = 1
         else:
-            nodos, aristas = sync_neo4j(uri, auth)
-            print(f"✓ Neo4j sincronizado: {nodos} nodos, {aristas} aristas")
+            print("[SKIP] NEO4J_URI no configurada.")
 
-    return 0
+    return rc
 
 
 if __name__ == "__main__":

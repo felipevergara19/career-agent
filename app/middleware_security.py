@@ -25,16 +25,18 @@ class SecurityAndAuditMiddleware(BaseHTTPMiddleware):
         response: Response = await call_next(request)
         duration_ms = round((time.monotonic() - start) * 1000, 2)
 
-        # Standard security headers
+        # Standard security headers (allow same-origin iframe preview ONLY for /api/files/ PDF viewer)
+        is_file_preview = request.url.path.startswith("/api/files/")
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
-        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("X-Frame-Options", "SAMEORIGIN" if is_file_preview else "DENY")
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         response.headers.setdefault("Permissions-Policy", "geolocation=(), microphone=(), camera=()")
         response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+        frame_ancestors = "'self'" if is_file_preview else "'none'"
         response.headers.setdefault(
             "Content-Security-Policy",
             "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; "
-            "style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none';",
+            f"style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; frame-ancestors {frame_ancestors};",
         )
 
         if request.url.path.startswith("/api/"):

@@ -9,7 +9,8 @@ tests
 logs
 __pycache__
 *.pyc
-perfil
+perfil/*
+!perfil/empresas-target.yaml
 ofertas
 cvs-generados
 postulaciones

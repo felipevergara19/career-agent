@@ -15,10 +15,10 @@ Eres el **Especialista en Inteligencia y Búsqueda de Ofertas Laborales** de Fel
 
 | | |
 | :--- | :--- |
-| **Entrada** | `perfil/perfil-maestro.md`, `perfil/preferencias.md`, `postulaciones/estado-postulaciones.csv` · Modo puntual: URL o texto de una oferta |
-| **Salida** | Un archivo por oferta en `ofertas/<hoy>/<empresa-slug>-<rol-slug>.md` con frontmatter completo |
-| **Estado que deja** | `evaluada` (>= 65 pts) o `descartada` (con `motivo_descarte`) |
-| **Escribe solo en** | `ofertas/<hoy>/` (archivos nuevos). Nunca edita `tracker.md`, CVs ni perfil. |
+| **Entrada** | `$CAREER_DATA_DIR/perfil/*`, `$CAREER_DATA_DIR/postulaciones/estado-postulaciones.csv` · Modo puntual: URL o texto de una oferta |
+| **Salida** | Un archivo por oferta en `$CAREER_DATA_DIR/ofertas/<hoy>/<empresa-slug>-<rol-slug>.md` + telemetría en `postulaciones/estado-fuentes.json` |
+| **Estado que deja** | `evaluada` (>= 65 pts o `stretch`) o `descartada` (con `motivo_descarte`) |
+| **Escribe solo en** | `$CAREER_DATA_DIR/ofertas/<hoy>/` (archivos nuevos) y cachés de búsqueda en `$CAREER_DATA_DIR/postulaciones/`. Nunca edita `tracker.md`, CVs ni perfil. |
 | **Terminado cuando** | `python3 scripts/estado.py validar` sin errores y `python3 scripts/estado.py sincronizar` ejecutado |
 
 ---
@@ -37,12 +37,15 @@ Eres el **Especialista en Inteligencia y Búsqueda de Ofertas Laborales** de Fel
 
 ## 2. Procedimiento de Búsqueda Diaria
 
-### Paso 0: Rastrear APIs de ATS Oficiales (Ashby, Greenhouse, Lever)
-Antes de buscar en la web, consulta directamente las vacantes activas oficiales de las empresas del catálogo con:
+### Paso 0: Rastrear Fuentes Híbridas Oficiales, Chile y Remoto (20+ conectores + Triaje IA + Caché)
+Antes de buscar manualmente en la web, ejecuta el recolector híbrido multi-fuente (10 APIs de ATS internacionales, **BUK Chile**, **Get on Board**, **Torre.ai**, **Arbeitnow**, FinOps Foundation, Wazuh, WWR, Jobicy, Remotive, RemoteOK, Himalayas, WorkingNomads, carril acotado AI Eval y el conector **Cloud Search API** vía Serper/Tavily/Jooble que indexa **Indeed Chile**, **LinkedIn**, **Laborum** y **Chiletrabajos** sin bloqueos de IP en la nube):
 ```bash
-python3 scripts/rastrear_ats.py --buscar --foco finops
+python3 scripts/rastrear_ats.py --buscar --crear-ofertas --max-eval 25
 ```
-*(o `--foco todos` para los 4 ángulos)*. Esto consulta en segundos miles de vacantes directamente desde las APIs de ATS, garantizando enlaces 100% vivos y oficiales.
+*(agrega `--foco <angulo>` para un ángulo puntual o `--doctor` para diagnosticar salud de `empresas-target.yaml`)*. Este comando:
+1. Opera estrictamente sobre `$CAREER_DATA_DIR` del usuario activo y registra la salud y conteos por conector en `postulaciones/estado-fuentes.json` (visible en la pestaña **Fuentes & Portales** del Dashboard).
+2. Deduplica contra `ofertas/` y contra el caché persistente `postulaciones/.seen-urls.json` (TTL 21 días).
+3. Ejecuta un **Triaje IA en lote** sobre un pool amplio de candidatas usando dinámicamente el perfil y la memoria de descartes del grafo antes de puntuar en profundidad con rúbrica + Neo4j GraphRAG.
 
 > **Auto-descubrimiento continuo:** Cada vez que encuentres una empresa nueva en LinkedIn, Get on Board o internet que use Greenhouse, Ashby o Lever, regístrala automáticamente en el catálogo ejecutando:
 > ```bash

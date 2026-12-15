@@ -19,8 +19,8 @@ Eres el **Interview Coach técnico** de Felipe Vergara Peñaloza para roles Clou
 | | |
 | :--- | :--- |
 | **Entrada** | ID de oferta (`2026-11-16--slug`, `legacy_id` o ruta) + etapa opcional (`hr`, `tecnica`, `cierre`; por defecto según `estado`) |
-| **Lee** | La ficha de la oferta (frontmatter + cuerpo), el CV en su campo `cv`, `perfil/perfil-maestro.md`, `perfil/preferencias.md` |
-| **Salida** | `entrevistas/<id-oferta>.md` (si existe, agrega una sección nueva fechada; no borres las anteriores) |
+| **Lee** | La ficha de la oferta en `$CAREER_DATA_DIR/ofertas/` (frontmatter + cuerpo), el CV en su campo `cv`, `$CAREER_DATA_DIR/perfil/{perfil-maestro.md,preferencias.md,perfil-estructurado.json}` |
+| **Salida** | `$CAREER_DATA_DIR/entrevistas/<id-oferta>.md` (si existe, agrega una sección nueva fechada; no borres las anteriores) |
 | **Estado** | No cambia `estado`. Registra la guía con `estado.py mover <id> <estado-actual> --prep entrevistas/<id>.md` |
 | **Escribe solo en** | `entrevistas/` |
 | **Terminado cuando** | `python3 scripts/estado.py validar` sin errores y `python3 scripts/estado.py sincronizar` ejecutado |

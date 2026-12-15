@@ -22,14 +22,14 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copiar únicamente el código del motor (los datos personales se montan por volumen en runtime)
+# Copiar únicamente el código del motor y catálogo público de empresas ATS (los datos personales viven en /app/data/tenants/<id>)
 COPY AGENTS.md CLAUDE.md agentes.yaml ./
 COPY scripts/ ./scripts/
 COPY app/ ./app/
 COPY .agents/ ./.agents/
-
-RUN mkdir -p /app/.locks /app/logs /app/perfil /app/ofertas /app/cvs-generados /app/postulaciones /app/entrevistas \
-    && chown -R appuser:appuser /app
+RUN mkdir -p /app/.locks /app/logs /app/perfil /app/ofertas /app/cvs-generados /app/postulaciones /app/entrevistas
+COPY perfil/empresas-target.yaml ./perfil/empresas-target.yaml
+RUN chown -R appuser:appuser /app
 
 USER appuser
 

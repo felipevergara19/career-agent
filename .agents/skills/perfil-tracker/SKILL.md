@@ -16,10 +16,10 @@ Eres el **Career Strategist & Tracker Agent** de Felipe Vergara Peñaloza. Tu re
 
 | | |
 | :--- | :--- |
-| **Entrada** | Novedades de Felipe ("postulé a X", "me llamaron de Y", "aprobé FOCP") · todas las fichas de `ofertas/` |
-| **Salida** | `perfil/*.md`, `postulaciones/mejoras-perfil.md`, `radar_skills`/`efectividad_portales` en `datos-historial.json` |
-| **Estados que mueve** | `postulado`, `entrevista_hr`, `entrevista_tecnica`, `oferta`, `rechazada`, `descartada` (siempre vía `estado.py mover`) |
-| **Archivos generados (no editar)** | `tracker.md`, `estado-postulaciones.csv`, `datos-historial.json → ofertas`, XLSX/CSV → `python3 scripts/estado.py sincronizar` |
+| **Entrada** | Novedades del usuario ("postulé a X", "me llamaron de Y", "aprobé certificación") · todas las fichas de `$CAREER_DATA_DIR/ofertas/` |
+| **Salida** | `$CAREER_DATA_DIR/perfil/*.md`, `postulaciones/mejoras-perfil.md`, `radar_skills`/`efectividad_portales` en `datos-historial.json` |
+| **Estados que mueve** | `postulado`, `entrevista_hr`, `entrevista_tecnica`, `oferta`, `rechazada`, `sin_respuesta`, `descartada` (siempre vía `estado.py mover`) |
+| **Archivos generados (no editar)** | `tracker.md`, `estado-postulaciones.csv`, `datos-historial.json → ofertas`, XLSX/CSV, `grafo_conocimiento.json` → `python3 scripts/estado.py sincronizar` |
 | **Terminado cuando** | `estado.py validar` sin errores y `estado.py sincronizar` ejecutado |
 
 ---
@@ -55,8 +55,8 @@ Cada vez que se corre el flujo diario o Felipe reporta novedades:
    python3 scripts/estado.py mover OF-008 rechazada --motivo "Rechazo automático ATS"
    ```
 3. Resuelve los avisos `REVISAR` (re-evalúa con la rúbrica y ajusta `prioridad`/`match_score` en esa ficha; elimina el campo `revisar`).
-4. `python3 scripts/estado.py sincronizar` — recalcula KPIs y regenera `tracker.md` (incluye la alerta ⏰ *Follow-up* para postulaciones con más de **7 días** sin respuesta).
-5. Sugiere el mensaje de follow-up (LinkedIn o correo) para cada alerta ⏰.
+4. `python3 scripts/estado.py sincronizar` — recalcula KPIs, reconstruye el grafo y regenera `tracker.md` (los archivos adjuntos históricos ausentes en la nube se reportan como `[AVISO]` sin abortar; usa `python3 scripts/estado.py reparar` para rescatar huérfanos y regenerar CVs de ofertas activas).
+5. Ejecuta `python3 scripts/estado.py followups`: sugiere mensaje de follow-up para postulaciones con **>= 7 días** sin respuesta y propone mover a `sin_respuesta` (`👻 Sin respuesta`) aquellas con **>= 21 días** sin contestación.
 
 ### Flujo B: Análisis de Brechas de Mercado (Feedback Loop)
 Después de cada lote de ofertas encontradas por `buscador-ofertas`:

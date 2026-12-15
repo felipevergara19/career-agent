@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Motor de estado del protocolo multi-agente de career-agent.
+"""Motor de estado del protocolo multi-agente de career-agent (Multi-Tenant Cloud Ready).
 
-Fuente de verdad: el frontmatter YAML de cada `ofertas/YYYY-MM-DD/<slug>.md`.
+Fuente de verdad: el frontmatter YAML de cada `ofertas/YYYY-MM-DD/<slug>.md` dentro
+del `DATA_ROOT` activo (`CAREER_DATA_DIR` o raíz del repositorio en modo local).
 Todo lo demás (tracker.md, estado-postulaciones.csv, datos-historial.json[ofertas],
-CSV/XLSX) es DERIVADO y se regenera con `sincronizar`.
+CSV/XLSX y grafo_conocimiento.json) es DERIVADO y se regenera con `sincronizar`.
 
 Uso:
   python3 scripts/estado.py validar
   python3 scripts/estado.py sincronizar
+  python3 scripts/estado.py reparar [--sin-cvs]
   python3 scripts/estado.py listar [--estado E] [--prioridad P] [--sin-cv] [--json]
   python3 scripts/estado.py existe <texto>          # deduplicación por url/empresa/cargo
   python3 scripts/estado.py mover <id> <estado> [--cv RUTA] [--prep RUTA]
@@ -38,16 +40,48 @@ try:
 except ImportError:  # pragma: no cover
   sys.exit("Error: falta PyYAML (pip install pyyaml)")
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA_ROOT = Path(os.environ.get("CAREER_DATA_DIR", str(ROOT))).resolve()
-OFERTAS_DIR = DATA_ROOT / "ofertas"
-CVS_DIR = DATA_ROOT / "cvs-generados"
-POST_DIR = DATA_ROOT / "postulaciones"
-LOCK_FILE = DATA_ROOT / ".locks" / "estado.lock"
-ESTADO_CSV = POST_DIR / "estado-postulaciones.csv"
-HISTORIAL_JSON = POST_DIR / "datos-historial.json"
-TRACKER_MD = POST_DIR / "tracker.md"
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+  sys.path.insert(0, str(SCRIPT_DIR))
+
+import paths  # noqa: E402
+
+ROOT = paths.CODE_ROOT
 EXCEL_SCRIPT = ROOT / ".agents/skills/perfil-tracker/scripts/actualizar_excel.py"
+GRAFO_SCRIPT = ROOT / "scripts/grafo.py"
+
+
+def _data_root() -> Path:
+  return paths.get_data_root()
+
+
+def _ofertas_dir() -> Path:
+  return paths.ofertas_dir()
+
+
+def _cvs_dir() -> Path:
+  return paths.cvs_dir()
+
+
+def _post_dir() -> Path:
+  return paths.postulaciones_dir()
+
+
+def _lock_file() -> Path:
+  return paths.locks_dir() / "estado.lock"
+
+
+def _estado_csv() -> Path:
+  return _post_dir() / "estado-postulaciones.csv"
+
+
+def _historial_json() -> Path:
+  return _post_dir() / "datos-historial.json"
+
+
+def _tracker_md() -> Path:
+  return _post_dir() / "tracker.md"
+
 
 ESTADOS = {
     "evaluada": "🔍 Evaluada",
@@ -57,16 +91,19 @@ ESTADOS = {
     "entrevista_tecnica": "🛠️ Entrevista Técnica",
     "oferta": "🏆 Oferta",
     "rechazada": "❌ Rechazada por empresa",
+    "sin_respuesta": "👻 Sin respuesta",
     "descartada": "❌ Descartada",
 }
+ESTADOS_CERRADOS = {"descartada", "rechazada", "sin_respuesta"}
 TRANSICIONES = {
     "evaluada": {"cv_generado", "postulado", "descartada"},
     "cv_generado": {"postulado", "descartada"},
-    "postulado": {"entrevista_hr", "entrevista_tecnica", "rechazada", "descartada"},
-    "entrevista_hr": {"entrevista_tecnica", "oferta", "rechazada", "descartada"},
-    "entrevista_tecnica": {"entrevista_tecnica", "oferta", "rechazada", "descartada"},
+    "postulado": {"entrevista_hr", "entrevista_tecnica", "rechazada", "sin_respuesta", "descartada"},
+    "entrevista_hr": {"entrevista_tecnica", "oferta", "rechazada", "sin_respuesta", "descartada"},
+    "entrevista_tecnica": {"entrevista_tecnica", "oferta", "rechazada", "sin_respuesta", "descartada"},
     "oferta": {"descartada"},
-    "rechazada": set(),
+    "rechazada": {"entrevista_hr", "postulado", "descartada"},
+    "sin_respuesta": {"postulado", "entrevista_hr", "entrevista_tecnica", "rechazada", "descartada"},
     "descartada": {"evaluada"},
 }
 REQUIERE_CV = {"cv_generado", "postulado", "entrevista_hr", "entrevista_tecnica", "oferta"}
@@ -90,7 +127,7 @@ ANGULOS = {
 
 def cargar_angulos_dinamicos() -> dict[str, str]:
   ang = dict(ANGULOS)
-  p = ROOT / "perfil" / "perfil-estructurado.json"
+  p = paths.perfil_dir() / "perfil-estructurado.json"
   if p.is_file():
     try:
       data = json.loads(p.read_text(encoding="utf-8"))
@@ -101,6 +138,19 @@ def cargar_angulos_dinamicos() -> dict[str, str]:
     except Exception:
       pass
   return ang
+
+
+def _nombre_corto_candidato() -> str:
+  p = paths.perfil_dir() / "perfil-estructurado.json"
+  if p.is_file():
+    try:
+      data = json.loads(p.read_text(encoding="utf-8"))
+      nombre = str((data.get("datos_personales") or {}).get("nombre") or "").strip()
+      if nombre:
+        return nombre.split()[0]
+    except Exception:
+      pass
+  return "Candidato"
 
 
 SLUG_ANGULO_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,48}$")
@@ -120,7 +170,7 @@ def hoy() -> str:
 
 
 def rel(path: Path) -> str:
-  return path.relative_to(ROOT).as_posix()
+  return paths.rel_to_data(path, _data_root())
 
 
 def leer_frontmatter(path: Path) -> tuple[dict, str]:
@@ -158,9 +208,10 @@ def escribir_frontmatter(path: Path, meta: dict, cuerpo: str) -> None:
 
 @contextmanager
 def lock(timeout_s: float = 30.0):
-  """Lock exclusivo para que dos agentes (p.ej. paneles de Herdr) no escriban a la vez."""
-  LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
-  with LOCK_FILE.open("w") as fh:
+  """Lock exclusivo por tenant para que dos agentes no escriban a la vez."""
+  lf = _lock_file()
+  lf.parent.mkdir(parents=True, exist_ok=True)
+  with lf.open("w") as fh:
     inicio = dt.datetime.now()
     while True:
       try:
@@ -168,7 +219,7 @@ def lock(timeout_s: float = 30.0):
         break
       except BlockingIOError:
         if (dt.datetime.now() - inicio).total_seconds() > timeout_s:
-          print(f"Error: lock ocupado ({rel(LOCK_FILE)}). Otro agente está escribiendo; reintenta.")
+          print(f"Error: lock ocupado ({rel(lf)}). Otro agente está escribiendo; reintenta.")
           sys.exit(2)
         import time
         time.sleep(0.5)
@@ -182,7 +233,10 @@ def lock(timeout_s: float = 30.0):
 
 # ------------------------------------------------------------------- carga
 def archivos_oferta() -> list[Path]:
-  return sorted(p for p in OFERTAS_DIR.glob("*/*.md") if FECHA_RE.match(p.parent.name))
+  odir = _ofertas_dir()
+  if not odir.is_dir():
+    return []
+  return sorted(p for p in odir.glob("*/*.md") if FECHA_RE.match(p.parent.name))
 
 
 def cargar_ofertas() -> tuple[list[dict], list[str]]:
@@ -203,6 +257,9 @@ def validar_ofertas(ofertas: list[dict]) -> tuple[list[str], list[str]]:
   errores, avisos = [], []
   ids, urls = {}, {}
   cvs_referenciados = set()
+  droot = _data_root()
+  angulos_validos = cargar_angulos_dinamicos()
+
   for o in ofertas:
     path: Path = o["_path"]
     r = rel(path)
@@ -225,7 +282,6 @@ def validar_ofertas(ofertas: list[dict]) -> tuple[list[str], list[str]]:
       errores.append(f"{r}: estado '{estado}' inválido; usa {list(ESTADOS)}")
     if prio not in PRIORIDADES:
       errores.append(f"{r}: prioridad '{prio}' inválida; usa {list(PRIORIDADES)}")
-    angulos_validos = cargar_angulos_dinamicos()
     if o["angulo"] is not None and o["angulo"] not in angulos_validos and not SLUG_ANGULO_RE.match(str(o["angulo"])):
       errores.append(f"{r}: angulo '{o['angulo']}' inválido; usa slug minúsculas o null")
     if score is None:
@@ -244,10 +300,21 @@ def validar_ofertas(ofertas: list[dict]) -> tuple[list[str], list[str]]:
     for campo in ("cv", "prep_entrevista", "material"):
       ruta = o.get(campo)
       if ruta:
-        if not (ROOT / ruta).is_file():
-          errores.append(f"{r}: {campo} apunta a archivo inexistente '{ruta}'")
+        ruta_norm = paths.strip_legacy_tenant_prefix(str(ruta))
+        try:
+          target_file = paths.resolve_in_data(ruta_norm, droot)
+        except ValueError:
+          errores.append(f"{r}: {campo} apunta a ruta inválida '{ruta}'")
+          continue
+        if not target_file.is_file():
+          # Resiliencia Cloud: archivos adjuntos históricos ausentes se degradan a AVISO
+          # para jamás bloquear `sincronizar` ni las bases de datos.
+          avisos.append(
+              f"{r}: {campo} apunta a archivo ausente en disco '{ruta_norm}' "
+              f"(usa `estado.py reparar` si requiere regeneración)"
+          )
         elif campo == "cv":
-          cvs_referenciados.add(ruta)
+          cvs_referenciados.add(ruta_norm)
     for campo in ("keywords", "brechas"):
       if not isinstance(o[campo], list):
         errores.append(f"{r}: {campo} debe ser lista")
@@ -264,24 +331,25 @@ def validar_ofertas(ofertas: list[dict]) -> tuple[list[str], list[str]]:
         avisos.append(f"{r}: misma URL que {urls[url]} (¿duplicado o URL genérica?)")
       urls[url] = r
 
-  for cv in sorted(CVS_DIR.glob("*/cv-*.md")):
-    r = rel(cv)
-    try:
-      meta, _ = leer_frontmatter(cv)
-    except (ValueError, yaml.YAMLError) as exc:
-      errores.append(f"{r}: {exc}")
-      continue
-    if meta.get("tipo") != "cv":
-      errores.append(f"{r}: tipo debe ser 'cv'")
-    angulos_validos = cargar_angulos_dinamicos()
-    if meta.get("angulo") not in angulos_validos and not SLUG_ANGULO_RE.match(str(meta.get("angulo") or "")):
-      errores.append(f"{r}: angulo inválido '{meta.get('angulo')}'")
-    if meta.get("idioma") not in ("en", "es"):
-      errores.append(f"{r}: idioma debe ser 'en' o 'es'")
-    if not cv.with_suffix(".html").exists():
-      avisos.append(f"{r}: falta .html (ejecuta render_cv.py)")
-    if not meta.get("base") and r not in cvs_referenciados:
-      avisos.append(f"{r}: CV no referenciado por ninguna oferta")
+  cdir = _cvs_dir()
+  if cdir.is_dir():
+    for cv in sorted(cdir.glob("*/cv-*.md")):
+      r = rel(cv)
+      try:
+        meta, _ = leer_frontmatter(cv)
+      except (ValueError, yaml.YAMLError) as exc:
+        errores.append(f"{r}: {exc}")
+        continue
+      if meta.get("tipo") != "cv":
+        errores.append(f"{r}: tipo debe ser 'cv'")
+      if meta.get("angulo") not in angulos_validos and not SLUG_ANGULO_RE.match(str(meta.get("angulo") or "")):
+        errores.append(f"{r}: angulo inválido '{meta.get('angulo')}'")
+      if meta.get("idioma") not in ("en", "es"):
+        errores.append(f"{r}: idioma debe ser 'en' o 'es'")
+      if not cv.with_suffix(".html").exists():
+        avisos.append(f"{r}: falta .html (ejecuta render_cv.py)")
+      if not meta.get("base") and r not in cvs_referenciados:
+        avisos.append(f"{r}: CV no referenciado por ninguna oferta")
   return errores, avisos
 
 
@@ -309,7 +377,9 @@ def dias_desde(fecha: str | None) -> int | None:
 
 
 def link(desde: Path, destino: str | Path, etiqueta: str) -> str:
-  destino = ROOT / destino if isinstance(destino, str) else destino
+  droot = _data_root()
+  if isinstance(destino, str):
+    destino = paths.resolve_in_data(destino, droot)
   return f"[{etiqueta}]({os.path.relpath(destino, desde).replace(os.sep, '/')})"
 
 
@@ -318,15 +388,19 @@ def celda(txt) -> str:
 
 
 def generar_tracker(ofertas: list[dict]) -> str:
-  base = TRACKER_MD.parent
+  base = _tracker_md().parent
   por_score = sorted(ofertas, key=lambda o: (-(o["match_score"] or -1), o["id"]))
   cuenta = lambda pred: sum(1 for o in ofertas if pred(o))
-  activas = [o for o in ofertas if o["estado"] not in ("descartada", "rechazada")]
-  postuladas = cuenta(lambda o: o["estado"] in PIPELINE or o["estado"] == "rechazada")
+  activas = [o for o in ofertas if o["estado"] not in ESTADOS_CERRADOS]
+  postuladas = cuenta(lambda o: o["estado"] in PIPELINE or o["estado"] in ("rechazada", "sin_respuesta"))
   entrevistas = cuenta(lambda o: o["estado"] in ("entrevista_hr", "entrevista_tecnica", "oferta"))
 
   def fila_cv(o):
-    return link(base, o["cv"], Path(o["cv"]).stem.replace("cv-felipe-vergara-", "")) if o["cv"] else "—"
+    if not o["cv"]:
+      return "—"
+    stem = Path(o["cv"]).stem
+    stem = re.sub(r"^cv-[a-z]+-[a-z]+(?:-[a-z]+)?-", "", stem)
+    return link(base, o["cv"], stem or Path(o["cv"]).stem)
 
   out = [
       "# Registro Maestro de Postulaciones (Tracker)",
@@ -340,7 +414,7 @@ def generar_tracker(ofertas: list[dict]) -> str:
       "| Métrica | Total |",
       "| :--- | :---: |",
       f"| Ofertas registradas | {len(ofertas)} |",
-      f"| Activas (no descartadas/rechazadas) | {len(activas)} |",
+      f"| Activas (no descartadas/rechazadas/sin respuesta) | {len(activas)} |",
       f"| 🔥 Prioridad alta activas | {cuenta(lambda o: o['prioridad'] == 'alta' and o in activas)} |",
       f"| ⚠️ Stretch activas | {cuenta(lambda o: o['prioridad'] == 'stretch' and o in activas)} |",
   ]
@@ -389,13 +463,14 @@ def generar_tracker(ofertas: list[dict]) -> str:
     out += [f"- {link(base, o['_path'], o['id'])}: {o['revisar']}" for o in revisar]
     out.append("")
 
-  cerradas = [o for o in ofertas if o["estado"] in ("descartada", "rechazada")]
-  out += ["## ❌ Descartadas / Rechazadas", ""]
+  cerradas = [o for o in ofertas if o["estado"] in ESTADOS_CERRADOS]
+  out += ["## ❌ Descartadas / Rechazadas / Sin Respuesta", ""]
   if cerradas:
-    out += ["| ID | Empresa | Cargo | Estado | Motivo |", "| :--- | :--- | :--- | :--- | :--- |"]
+    out += ["| ID | Empresa | Cargo | Estado | Motivo / Nota |", "| :--- | :--- | :--- | :--- | :--- |"]
     for o in cerradas:
+      motivo_o_nota = o.get("motivo_descarte") or o.get("notas") or ""
       out.append(f"| {link(base, o['_path'], o['legacy_id'] or o['id'])} | {celda(o['empresa'])} | "
-                 f"{celda(o['cargo'])} | {ESTADOS[o['estado']]} | {celda(o['motivo_descarte'])} |")
+                 f"{celda(o['cargo'])} | {ESTADOS[o['estado']]} | {celda(motivo_o_nota)} |")
   else:
     out.append("_Sin ofertas._")
   out.append("")
@@ -403,7 +478,9 @@ def generar_tracker(ofertas: list[dict]) -> str:
 
 
 def a_historial(o: dict) -> dict:
-  cv_html = re.sub(r"\.md$", ".html", o["cv"]) if o["cv"] else "Ninguno"
+  angulos_map = cargar_angulos_dinamicos()
+  cv_clean = paths.strip_legacy_tenant_prefix(str(o["cv"])) if o.get("cv") else ""
+  cv_html = re.sub(r"\.md$", ".html", cv_clean) if cv_clean else "Ninguno"
   return {
       "id": o["legacy_id"] or o["id"],
       "id_protocolo": o["id"],
@@ -419,7 +496,7 @@ def a_historial(o: dict) -> dict:
       "prioridad": PRIORIDADES[o["prioridad"]],
       "estado": ESTADOS[o["estado"]],
       "cv_usado": cv_html,
-      "angulo_cv": ANGULOS.get(o["angulo"], "N/A"),
+      "angulo_cv": angulos_map.get(o["angulo"], o.get("angulo") or "N/A"),
       "keywords": o["keywords"],
       "brechas": o["brechas"],
       "notas": o["notas"] or (o["motivo_descarte"] or ""),
@@ -429,7 +506,7 @@ def a_historial(o: dict) -> dict:
 def cmd_sincronizar(_args=None) -> int:
   with lock():
     if cmd_validar(silencioso_ok=True):
-      print("Sincronización abortada: corrige los errores primero.")
+      print("Sincronización abortada: corrige los errores estructurales primero.")
       return 1
     ofertas, _ = cargar_ofertas()
     ofertas.sort(key=lambda o: (o["fecha_captura"], o["id"]))
@@ -442,30 +519,107 @@ def cmd_sincronizar(_args=None) -> int:
     w.writerow(cols)
     for o in ofertas:
       w.writerow([o.get(c) if c != "archivo" else rel(o["_path"]) for c in cols])
-    escribir_atomico(ESTADO_CSV, buf.getvalue())
+    ecsv = _estado_csv()
+    escribir_atomico(ecsv, buf.getvalue())
 
-    historial = json.loads(HISTORIAL_JSON.read_text(encoding="utf-8")) if HISTORIAL_JSON.exists() else {}
+    hjson = _historial_json()
+    historial = json.loads(hjson.read_text(encoding="utf-8")) if hjson.exists() else {}
     historial["ultima_actualizacion"] = hoy()
     historial["ofertas"] = [a_historial(o) for o in ofertas]
     historial.setdefault("radar_skills", [])
     historial.setdefault("efectividad_portales", [])
-    escribir_atomico(HISTORIAL_JSON, json.dumps(historial, ensure_ascii=False, indent=2) + "\n")
+    escribir_atomico(hjson, json.dumps(historial, ensure_ascii=False, indent=2) + "\n")
 
-    escribir_atomico(TRACKER_MD, generar_tracker(ofertas))
+    tmd = _tracker_md()
+    escribir_atomico(tmd, generar_tracker(ofertas))
 
-    res = subprocess.run([sys.executable, str(EXCEL_SCRIPT)], capture_output=True, text=True)
+    sub_env = paths.tenant_env()
+    res = subprocess.run([sys.executable, str(EXCEL_SCRIPT)], env=sub_env, capture_output=True, text=True)
     if res.returncode != 0:
       print(f"[ERROR] actualizar_excel.py falló:\n{res.stderr}")
       return 1
-    print(f"✓ Sincronizado: {len(ofertas)} ofertas → {rel(ESTADO_CSV)}, {rel(HISTORIAL_JSON)}, "
-          f"{rel(TRACKER_MD)}, XLSX/CSV")
+
+    if GRAFO_SCRIPT.is_file():
+      g_res = subprocess.run([sys.executable, str(GRAFO_SCRIPT), "--construir"], env=sub_env, capture_output=True, text=True)
+      if g_res.returncode != 0:
+        print(f"[WARN] grafo.py --construir falló:\n{g_res.stderr}")
+
+    print(f"✓ Sincronizado: {len(ofertas)} ofertas → {rel(ecsv)}, {rel(hjson)}, "
+          f"{rel(tmd)}, XLSX/CSV y grafo")
     return 0
+
+
+def cmd_reparar(args) -> int:
+  """Rescata archivos huérfanos para el tenant default, limpia prefijos legacy y
+  regenera CVs faltantes de ofertas activas."""
+  droot = _data_root()
+  tid = paths.get_tenant_id()
+  rescatados = 0
+
+  # 1. Si estamos en `<base>/tenants/default`, rescatar huérfanos desde `<base>` y `CODE_ROOT`
+  if tid == "default" and droot.name == "default" and droot.parent.name == "tenants":
+    base_data = droot.parent.parent
+    stats = paths.migrar_huerfanos_raiz_a_tenant(base_data, "default", extra_roots=[ROOT])
+    rescatados = stats.get("rescatados", 0)
+    if rescatados:
+      print(f"✓ Rescatados {rescatados} archivo(s) huérfanos hacia {droot}: {stats}")
+
+  # 2. Normalizar rutas legacy en frontmatter y detectar ofertas activas cuyo CV falta en disco
+  ofertas, _ = cargar_ofertas()
+  normalizadas = 0
+  faltan_cv_activas: list[str] = []
+
+  with lock():
+    for o in ofertas:
+      path: Path = o["_path"]
+      meta, cuerpo = leer_frontmatter(path)
+      changed = False
+      for campo in ("cv", "prep_entrevista", "material"):
+        val = meta.get(campo)
+        if val:
+          clean = paths.strip_legacy_tenant_prefix(str(val))
+          if clean != val:
+            meta[campo] = clean
+            changed = True
+      if changed:
+        escribir_frontmatter(path, meta, cuerpo)
+        normalizadas += 1
+
+      estado = meta.get("estado")
+      cv_rel = meta.get("cv")
+      if estado in REQUIERE_CV:
+        if not cv_rel or not paths.resolve_in_data(cv_rel, droot).is_file():
+          faltan_cv_activas.append(meta["id"])
+      elif estado == "evaluada" and cv_rel and not paths.resolve_in_data(cv_rel, droot).is_file():
+        faltan_cv_activas.append(meta["id"])
+
+  regenerados = 0
+  if not getattr(args, "sin_cvs", False) and faltan_cv_activas:
+    ensamblar_script = ROOT / "scripts" / "ensamblar_cv.py"
+    sub_env = paths.tenant_env()
+    for oid in faltan_cv_activas:
+      res_cv = subprocess.run(
+          [sys.executable, str(ensamblar_script), "--oferta", oid],
+          cwd=ROOT,
+          env=sub_env,
+          capture_output=True,
+          text=True,
+      )
+      if res_cv.returncode == 0:
+        regenerados += 1
+      else:
+        print(f"[WARN] No se pudo regenerar CV para {oid}: {(res_cv.stderr or res_cv.stdout).strip()[:200]}")
+
+  rc = cmd_sincronizar()
+  print(f"✓ Reparación completada (rescatados={rescatados}, rutas_normalizadas={normalizadas}, cvs_regenerados={regenerados}/{len(faltan_cv_activas)}).")
+  return rc
 
 
 # -------------------------------------------------------- consultas / mover
 def buscar_oferta(ofertas: list[dict], ident: str) -> dict | None:
+  ident_clean = paths.strip_legacy_tenant_prefix(ident)
   for o in ofertas:
-    if ident in (o.get("id"), o.get("legacy_id")) or ident == rel(o["_path"]):
+    if ident in (o.get("id"), o.get("legacy_id")) or ident_clean == rel(o["_path"]):
       return o
   return None
 
@@ -473,7 +627,7 @@ def buscar_oferta(ofertas: list[dict], ident: str) -> dict | None:
 def cmd_listar(args) -> int:
   ofertas, errores = cargar_ofertas()
   for e in errores:
-    print(f"[ERROR] {e}")
+    print(f"[ERROR] {e}", file=sys.stderr)
   filas = [o for o in ofertas
            if (not args.estado or o.get("estado") == args.estado)
            and (not args.prioridad or o.get("prioridad") == args.prioridad)
@@ -504,6 +658,7 @@ def cmd_mover(args) -> int:
   if args.estado not in ESTADOS:
     print(f"Error: estado '{args.estado}' inválido; usa {list(ESTADOS)}")
     return 1
+  droot = _data_root()
   with lock():
     ofertas, _ = cargar_ofertas()
     o = buscar_oferta(ofertas, args.id)
@@ -518,20 +673,23 @@ def cmd_mover(args) -> int:
             f"(permitidas: {sorted(TRANSICIONES.get(actual, set()))}). Usa --forzar si es intencional.")
       return 1
     if args.cv:
-      if not (ROOT / args.cv).is_file():
-        print(f"Error: CV inexistente '{args.cv}'")
+      cv_rel = paths.strip_legacy_tenant_prefix(args.cv)
+      if not paths.resolve_in_data(cv_rel, droot).is_file():
+        print(f"Error: CV inexistente '{cv_rel}' en {droot}")
         return 1
-      meta["cv"] = args.cv
+      meta["cv"] = cv_rel
     for opcion, campo in (("prep", "prep_entrevista"), ("material", "material")):
       ruta = getattr(args, opcion)
       if ruta:
-        if not (ROOT / ruta).is_file():
-          print(f"Error: {campo} apunta a archivo inexistente '{ruta}'")
+        ruta_rel = paths.strip_legacy_tenant_prefix(ruta)
+        if not paths.resolve_in_data(ruta_rel, droot).is_file():
+          print(f"Error: {campo} apunta a archivo inexistente '{ruta_rel}' en {droot}")
           return 1
-        meta[campo] = ruta
+        meta[campo] = ruta_rel
     if args.angulo:
-      if args.angulo not in ANGULOS:
-        print(f"Error: angulo '{args.angulo}' inválido; usa {list(ANGULOS)}")
+      angulos_validos = cargar_angulos_dinamicos()
+      if args.angulo not in angulos_validos and not SLUG_ANGULO_RE.match(str(args.angulo)):
+        print(f"Error: angulo '{args.angulo}' inválido; usa {list(angulos_validos)}")
         return 1
       meta["angulo"] = args.angulo
     if args.estado in REQUIERE_CV and not meta.get("cv"):
@@ -544,6 +702,12 @@ def cmd_mover(args) -> int:
         print("Error: descartar requiere --motivo")
         return 1
       meta["prioridad"] = "descartada"
+    elif meta.get("prioridad") == "descartada" and args.estado != "descartada":
+      sc = meta.get("match_score")
+      if isinstance(sc, int):
+        meta["prioridad"] = "alta" if sc >= 80 else ("media" if sc >= 65 else "stretch")
+      else:
+        meta["prioridad"] = "media"
     if args.motivo:
       meta["motivo_descarte"] = args.motivo
     if args.nota:
@@ -561,6 +725,7 @@ def cmd_followups(args) -> int:
   un mensaje corto y humano listo para copiar/pegar (0 tokens)."""
   hoy_d = dt.date.today()
   ofertas, _ = cargar_ofertas()
+  firma = _nombre_corto_candidato()
   pendientes = []
   for meta in ofertas:
     if meta.get("estado") != "postulado":
@@ -587,16 +752,19 @@ def cmd_followups(args) -> int:
     if es_en:
       msg = (
           f"Hi {emp} team, following up on my application for {cargo} from {m.get('fecha_postulacion')}. "
-          f"Still very interested in the role and happy to share any extra context on my AWS/FinOps work if helpful. Best, Felipe"
+          f"Still very interested in the role and happy to share any extra context on my background if helpful. Best, {firma}"
       )
     else:
       msg = (
           f"Hola equipo de {emp}, hago un breve seguimiento a mi postulación para {cargo} del {m.get('fecha_postulacion')}. "
-          f"Sigo muy interesado en el rol y feliz de compartir más detalle de mi experiencia en AWS/FinOps si sirve. Saludos, Felipe"
+          f"Sigo muy interesado en el rol y feliz de compartir más detalle de mi experiencia si sirve. Saludos, {firma}"
       )
     print(f"• [{dias}d] {m['id']} · {emp} — {cargo}")
     print(f"  Link: {m.get('url')}")
-    print(f"  Mensaje: {msg}\n")
+    print(f"  Mensaje: {msg}")
+    if dias >= 21:
+      print(f"  Sugerencia (>21d): python3 scripts/estado.py mover {m['id']} sin_respuesta --nota \"Sin respuesta tras {dias} días\"")
+    print()
   return 0
 
 
@@ -605,6 +773,7 @@ def cmd_verificar_links(args) -> int:
   si las ofertas siguen abiertas o dieron 404/cerrada. Con --auto-descartar mueve las caídas en
   evaluada/cv_generado a descartada automáticamente."""
   import concurrent.futures as cf
+  import threading
   import urllib.error
   import urllib.request
 
@@ -625,12 +794,9 @@ def cmd_verificar_links(args) -> int:
     print("✓ No hay ofertas activas con URL para verificar.")
     return 0
 
-  # Cache de APIs oficiales para no pedir el mismo tablero 2 veces
   ashby_cache: dict[str, set[str]] = {}
   mercor_cache: dict[str, dict] = {}
   micro1_cache: set[str] | None = None
-  cache_lock = cf.thread. threading.Lock() if hasattr(cf, "thread") else None
-  import threading
   tlock = threading.Lock()
 
   def _ashby_ids(slug: str) -> set[str] | None:
@@ -705,7 +871,6 @@ def cmd_verificar_links(args) -> int:
 
   def _check(m: dict) -> tuple[dict, str, str]:
     url = str(m["url"])
-    # 1. Ashby API check
     m_ash = re.search(r"jobs\.ashbyhq\.com/([^/]+)/([a-f0-9-]{20,})", url)
     if m_ash:
       ids = _ashby_ids(m_ash.group(1))
@@ -714,7 +879,6 @@ def cmd_verificar_links(args) -> int:
           return m, "CERRADA", "No figura en API activa de Ashby"
         return m, "OK", "Activa en API Ashby"
 
-    # 2. Greenhouse API check
     m_gh = re.search(r"greenhouse\.io/([^/]+)/jobs/(\d+)", url)
     if m_gh:
       try:
@@ -728,23 +892,21 @@ def cmd_verificar_links(args) -> int:
         if e.code in (404, 410):
           return m, "CERRADA", f"Cerrada en API Greenhouse (HTTP {e.code})"
 
-    # 3. Mercor API check
     m_mc = re.search(r"work\.mercor\.com/jobs/(list_[A-Za-z0-9_-]+)", url)
     if m_mc:
-       lid = m_mc.group(1)
-       mmap = _mercor_map()
-       if mmap:
-         item = mmap.get(lid)
-         if not item:
-           return m, "CERRADA", "Listing ya no existe en Mercor Explore API"
-         if item.get("status") != "active" or item.get("disableApplications") or item.get("deletedAt"):
-           return m, "CERRADA", f"Mercor status={item.get('status')}, disableApplications={item.get('disableApplications')}"
-         slots = item.get("remainingSlots")
-         if slots is not None and isinstance(slots, int) and slots <= 0:
-           return m, "CERRADA", "Mercor remainingSlots=0 (cupos agotados)"
-         return m, "OK", f"Activa en Mercor API (slots={slots if slots is not None else 'abierto'})"
+      lid = m_mc.group(1)
+      mmap = _mercor_map()
+      if mmap:
+        item = mmap.get(lid)
+        if not item:
+          return m, "CERRADA", "Listing ya no existe en Mercor Explore API"
+        if item.get("status") != "active" or item.get("disableApplications") or item.get("deletedAt"):
+          return m, "CERRADA", f"Mercor status={item.get('status')}, disableApplications={item.get('disableApplications')}"
+        slots = item.get("remainingSlots")
+        if slots is not None and isinstance(slots, int) and slots <= 0:
+          return m, "CERRADA", "Mercor remainingSlots=0 (cupos agotados)"
+        return m, "OK", f"Activa en Mercor API (slots={slots if slots is not None else 'abierto'})"
 
-    # 4. micro1 API check
     m_m1 = re.search(r"jobs\.micro1\.ai/post/([a-f0-9-]{20,})", url)
     if m_m1:
       ids = _micro1_ids()
@@ -753,7 +915,6 @@ def cmd_verificar_links(args) -> int:
           return m, "CERRADA", "Vacante ya no figura en API activa de micro1"
         return m, "OK", "Activa en API micro1"
 
-    # 5. HTTP + Body check general
     try:
       req = urllib.request.Request(url, headers=headers)
       with urllib.request.urlopen(req, timeout=8) as resp:
@@ -814,6 +975,9 @@ def main() -> int:
   sub = p.add_subparsers(dest="cmd", required=True)
   sub.add_parser("validar").set_defaults(fn=cmd_validar)
   sub.add_parser("sincronizar").set_defaults(fn=cmd_sincronizar)
+  pr = sub.add_parser("reparar", help="rescata huérfanos, normaliza rutas y regenera CVs faltantes de ofertas activas")
+  pr.add_argument("--sin-cvs", action="store_true", help="solo rescatar/normalizar sin re-ensamblar CVs faltantes")
+  pr.set_defaults(fn=cmd_reparar)
   pl = sub.add_parser("listar")
   pl.add_argument("--estado", choices=list(ESTADOS))
   pl.add_argument("--prioridad", choices=list(PRIORIDADES))
@@ -829,7 +993,7 @@ def main() -> int:
   pm.add_argument("--cv")
   pm.add_argument("--prep")
   pm.add_argument("--material", help="ruta a postulaciones/material/<id>.md")
-  pm.add_argument("--angulo", help="finops | devsecops | secops-siem | ai-automation | base")
+  pm.add_argument("--angulo", help="finops | devsecops | secops-siem | ai-automation | base | slug personalizado")
   pm.add_argument("--motivo")
   pm.add_argument("--nota")
   pm.add_argument("--forzar", action="store_true")

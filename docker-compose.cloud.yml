@@ -81,13 +81,6 @@ services:
       - "8000:8000"
     volumes:
       - /opt/career-agent/data:/app/data
-      - /opt/career-agent/data/perfil:/app/perfil
-      - /opt/career-agent/data/ofertas:/app/ofertas
-      - /opt/career-agent/data/cvs-generados:/app/cvs-generados
-      - /opt/career-agent/data/postulaciones:/app/postulaciones
-      - /opt/career-agent/data/entrevistas:/app/entrevistas
-      - /opt/career-agent/data/logs:/app/logs
-      - /opt/career-agent/data/.locks:/app/.locks
     mem_limit: 512m
     logging:
       driver: awslogs

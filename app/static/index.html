@@ -89,6 +89,14 @@
           <span id="nav-perfil-pct" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 tabular">...</span>
         </button>
 
+        <button onclick="showView('espejo')" id="nav-espejo" class="nav-item nav-idle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6 3.2-2.4A9 9 0 1 0 4 12c0 1.8.5 3.5 1.5 4.9L4 20Z"/></svg>
+            Espejo Crítico
+          </span>
+          <span class="font-mono text-[10px] text-emerald-400">Coach</span>
+        </button>
+
         <div class="px-2.5 pt-3 pb-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Operación</div>
 
         <button onclick="showView('kanban')" id="nav-kanban" class="nav-item nav-active w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium">
@@ -97,6 +105,14 @@
             Tablero Kanban
           </span>
           <span id="nav-count-activas" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-800/90 text-zinc-300 tabular">-</span>
+        </button>
+
+        <button onclick="showView('fuentes')" id="nav-fuentes" class="nav-item nav-idle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9Zm-8.5 9h17M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+            Fuentes &amp; Portales
+          </span>
+          <span id="nav-count-fuentes" class="font-mono text-[10px] text-indigo-300">🇨🇱/🌎</span>
         </button>
 
         <button onclick="showView('buscar')" id="nav-buscar" class="nav-item nav-idle w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium">
@@ -179,12 +195,13 @@
       <span class="text-sm font-semibold">Career Agent</span>
       <div class="flex gap-1.5 text-xs overflow-x-auto">
         <button onclick="showView('perfil')" class="px-2 py-1 rounded bg-elevated">Perfil</button>
+        <button onclick="showView('espejo')" class="px-2 py-1 rounded bg-elevated">Espejo</button>
         <button onclick="showView('kanban')" class="px-2 py-1 rounded bg-elevated">Kanban</button>
+        <button onclick="showView('fuentes')" class="px-2 py-1 rounded bg-elevated">Fuentes</button>
         <button onclick="showView('buscar')" class="px-2 py-1 rounded bg-elevated">Buscar</button>
         <button onclick="showView('radar')" class="px-2 py-1 rounded bg-elevated">Radar</button>
         <button onclick="showView('archivo')" class="px-2 py-1 rounded bg-elevated">Archivo</button>
         <button onclick="showView('config')" class="px-2 py-1 rounded bg-elevated">IA</button>
-        <button onclick="showView('guia')" class="px-2 py-1 rounded bg-elevated">Guía</button>
       </div>
     </div>
 
@@ -651,7 +668,10 @@
           <h1 class="text-xl font-semibold tracking-tight text-zinc-50">Tablero de Postulaciones</h1>
           <p class="text-xs text-zinc-400 mt-0.5">Arrastra tarjetas entre columnas para actualizar el estado. Haz clic en una oferta para ver desglose, GraphRAG y CV PDF.</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="repararAlmacenamiento()" id="btn-repair-state" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated hover:bg-zinc-800 hairline text-amber-300" title="Rescata ofertas/CVs previos y regenera CVs PDF faltantes de ofertas activas">
+            🔧 Reparar CVs &amp; Rutas
+          </button>
           <button onclick="verificarLinksVivos()" id="btn-verify-links" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated hover:bg-zinc-800 hairline text-emerald-300" title="Verifica en las APIs oficiales qué vacantes siguen abiertas y archiva las cerradas">
             ✓ Limpiar Cerradas / 404
           </button>
@@ -698,7 +718,15 @@
           <option value="ai-evaluator">AI Evaluator (Hourly USD)</option>
         </select>
 
-        <div class="ml-auto flex items-center gap-2">
+        <div class="ml-auto flex flex-wrap items-center gap-2">
+          <div id="ghost-zone"
+               ondragover="onDragOver(event, true)"
+               ondragleave="onDragLeave(event)"
+               ondrop="onDrop(event, 'sin_respuesta')"
+               class="border border-dashed border-zinc-700 bg-zinc-900/50 text-zinc-300 rounded-lg px-2.5 py-1.5 text-xs font-medium flex items-center gap-1.5 transition"
+               title="Arrastra aquí postulaciones sin contestación (>21 días)">
+            👻 Sin respuesta
+          </div>
           <div id="reject-zone"
                ondragover="onDragOver(event, true)"
                ondragleave="onDragLeave(event)"
@@ -715,6 +743,21 @@
             Descartar
           </div>
         </div>
+      </div>
+
+      <!-- Barra de Filtros Rápidos por Origen / Portal (Chile vs Remoto Global) -->
+      <div id="kanban-origin-pills" class="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <span class="text-zinc-500 mr-1 font-medium">Origen:</span>
+        <button type="button" onclick="setOrigenFilter('')" data-origen="" class="origen-pill px-2.5 py-1 rounded-full bg-indigo-600/25 border border-indigo-500/50 text-indigo-200 font-medium">Todas</button>
+        <button type="button" onclick="setOrigenFilter('region:chile')" data-origen="region:chile" class="origen-pill px-2.5 py-1 rounded-full bg-surface hairline text-zinc-400 hover:text-zinc-100">🇨🇱 Chile</button>
+        <button type="button" onclick="setOrigenFilter('region:remoto')" data-origen="region:remoto" class="origen-pill px-2.5 py-1 rounded-full bg-surface hairline text-zinc-400 hover:text-zinc-100">🌎 Remoto Global / LatAm</button>
+        <button type="button" onclick="setOrigenFilter('Indeed')" data-origen="Indeed" class="origen-pill px-2.5 py-1 rounded-full bg-surface hairline text-zinc-400 hover:text-zinc-100">Indeed</button>
+        <button type="button" onclick="setOrigenFilter('Get on Board')" data-origen="Get on Board" class="origen-pill px-2.5 py-1 rounded-full bg-surface hairline text-zinc-400 hover:text-zinc-100">Get on Board</button>
+        <button type="button" onclick="setOrigenFilter('BUK')" data-origen="BUK" class="origen-pill px-2.5 py-1 rounded-full bg-surface hairline text-zinc-400 hover:text-zinc-100">BUK Chile</button>
+        <button type="button" onclick="setOrigenFilter('LinkedIn')" data-origen="LinkedIn" class="origen-pill px-2.5 py-1 rounded-full bg-surface hairline text-zinc-400 hover:text-zinc-100">LinkedIn</button>
+        <button type="button" onclick="setOrigenFilter('Torre')" data-origen="Torre" class="origen-pill px-2.5 py-1 rounded-full bg-surface hairline text-zinc-400 hover:text-zinc-100">Torre.ai</button>
+        <button type="button" onclick="setOrigenFilter('ATS')" data-origen="ATS" class="origen-pill px-2.5 py-1 rounded-full bg-surface hairline text-zinc-400 hover:text-zinc-100">ATS Directo</button>
+        <button type="button" onclick="showView('fuentes')" class="ml-auto text-[11px] text-indigo-400 hover:text-indigo-300 font-medium">Gestionar Fuentes &amp; Portales →</button>
       </div>
 
       <!-- Columnas Kanban -->
@@ -884,8 +927,9 @@
           <h1 class="text-xl font-semibold tracking-tight text-zinc-50">Historial de Rechazados y Descartados</h1>
           <p class="text-xs text-zinc-400 mt-0.5">Se preserva todo tu historial para analítica de mercado, motivos de descarte y evitar repostular a lo mismo. Puedes restaurar cualquier oferta en 1 clic.</p>
         </div>
-        <div class="flex items-center gap-2 text-xs font-mono tabular">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono tabular">
           <span class="px-2.5 py-1 rounded-lg bg-surface hairline text-zinc-300">Total: <strong id="arch-total">0</strong></span>
+          <span class="px-2.5 py-1 rounded-lg bg-zinc-800/80 border border-zinc-700 text-zinc-200">👻 Sin respuesta: <strong id="arch-sinresp">0</strong></span>
           <span class="px-2.5 py-1 rounded-lg bg-amber-950/40 border border-amber-800/50 text-amber-300">Rechazadas: <strong id="arch-rech">0</strong></span>
           <span class="px-2.5 py-1 rounded-lg bg-rose-950/40 border border-rose-800/50 text-rose-300">Descartadas: <strong id="arch-desc">0</strong></span>
         </div>
@@ -895,7 +939,8 @@
         <input id="arch-search" oninput="renderArchivo()" type="text" placeholder="Buscar por empresa, rol o motivo..."
                class="bg-surface hairline rounded-lg px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 w-72 focus:outline-none focus:border-indigo-500" />
         <select id="arch-filter" onchange="renderArchivo()" class="bg-surface hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200">
-          <option value="">Todas (Rechazadas + Descartadas)</option>
+          <option value="">Todas (Archivo completo)</option>
+          <option value="sin_respuesta">Solo 👻 Sin respuesta (Ghosted)</option>
           <option value="rechazada">Solo Rechazadas (por la empresa)</option>
           <option value="descartada">Solo Descartadas (por nosotros / filtro)</option>
         </select>
@@ -915,6 +960,169 @@
           </thead>
           <tbody id="arch-tbody" class="divide-y divide-white/[0.06]"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- ======================== VISTA 3C: FUENTES & PORTALES (CHILE + REMOTO) ======================== -->
+    <section id="view-fuentes" class="hidden p-6 max-w-[1360px] w-full mx-auto space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-semibold tracking-tight text-zinc-50">Fuentes de Empleo: Chile &amp; Remoto Global</h1>
+          <p class="text-xs text-zinc-400 mt-0.5">Monitorea dónde se están capturando tus ofertas, filtra por portal en 1 clic y agrega nuevas empresas o portales ATS sin tocar archivos YAML.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="fuentes-last-run" class="text-[11px] font-mono text-zinc-500">Última corrida: —</span>
+          <button onclick="repararAlmacenamiento()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated hover:bg-zinc-800 hairline text-amber-300">
+            🔧 Reparar Almacenamiento &amp; CVs
+          </button>
+          <button onclick="showView('buscar')" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">
+            ▶ Lanzar Rastreo Ahora
+          </button>
+        </div>
+      </div>
+
+      <!-- Resumen por Región + Portales con vacantes activas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div onclick="irAKanbanConOrigen('region:chile')" class="cursor-pointer bg-surface hairline hover:border-indigo-500/50 rounded-xl p-4 space-y-1 transition">
+          <div class="text-[11px] text-zinc-400">🇨🇱 Ofertas Activas Origen Chile</div>
+          <div id="f-kpi-chile" class="text-2xl font-mono font-semibold text-emerald-400 tabular">0</div>
+          <div class="text-[11px] text-zinc-500">Get on Board · BUK Chile · Indeed Chile · Laborum · Chiletrabajos</div>
+        </div>
+        <div onclick="irAKanbanConOrigen('region:remoto')" class="cursor-pointer bg-surface hairline hover:border-indigo-500/50 rounded-xl p-4 space-y-1 transition">
+          <div class="text-[11px] text-zinc-400">🌎 Ofertas Activas Remoto Global / LatAm</div>
+          <div id="f-kpi-remoto" class="text-2xl font-mono font-semibold text-indigo-400 tabular">0</div>
+          <div class="text-[11px] text-zinc-500">Torre.ai · FinOps · Wazuh · WWR · Jobicy · Himalayas · ATS</div>
+        </div>
+        <div class="bg-surface hairline rounded-xl p-4 space-y-1">
+          <div class="text-[11px] text-zinc-400">🏢 Empresas en Catálogo ATS Directo</div>
+          <div id="f-kpi-empresas" class="text-2xl font-mono font-semibold text-zinc-100 tabular">0</div>
+          <div class="text-[11px] text-zinc-500">11 motores ATS verificados (0 tokens de captura)</div>
+        </div>
+      </div>
+
+      <!-- Distribución actual en tu Kanban por Portal -->
+      <div class="bg-surface hairline rounded-xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold text-zinc-100">Ofertas activas en tu tablero por Portal (haz clic para verlas en Kanban)</h2>
+        </div>
+        <div id="fuentes-portales-activos" class="flex flex-wrap gap-2 text-xs"></div>
+      </div>
+
+      <!-- Estado de Conectores -->
+      <div class="space-y-3">
+        <h2 class="text-sm font-semibold text-zinc-100">Estado y Telemetría de Conectores</h2>
+        <div id="fuentes-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- Formulario para agregar nueva empresa / URL ATS -->
+      <div class="bg-surface hairline rounded-xl p-5 space-y-4 border-l-2 border-l-emerald-500">
+        <div>
+          <h2 class="text-sm font-semibold text-zinc-50">Agregar Nueva Empresa o Portal ATS (Chile o Internacional)</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">Pega el link de empleos de cualquier empresa en <strong>BUK Chile</strong> (<code class="font-mono">empresa.buk.cl/trabajos</code>), <strong>Teamtailor</strong>, <strong>Greenhouse</strong>, <strong>Ashby</strong>, <strong>Lever</strong>, <strong>Workable</strong>, <strong>Recruitee</strong>, <strong>Rippling</strong> o <strong>Pinpoint</strong>, y se sumará a tu monitoreo diario.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 text-xs">
+          <input id="fuente-url-input" type="url" placeholder="Ej: https://empresa.buk.cl/trabajos o https://jobs.ashbyhq.com/empresa"
+                 class="lg:col-span-6 bg-canvas hairline rounded-lg px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-emerald-500" />
+          <select id="fuente-ats-select" class="lg:col-span-2 bg-canvas hairline rounded-lg px-2.5 py-2 text-zinc-200">
+            <option value="">o elegir ATS...</option>
+            <option value="buk">BUK Chile</option>
+            <option value="teamtailor">Teamtailor</option>
+            <option value="greenhouse">Greenhouse</option>
+            <option value="ashby">Ashby</option>
+            <option value="lever">Lever</option>
+            <option value="smartrecruiters">SmartRecruiters</option>
+            <option value="workable">Workable</option>
+            <option value="recruitee">Recruitee</option>
+            <option value="rippling">Rippling</option>
+            <option value="pinpoint">Pinpoint</option>
+            <option value="breezy">Breezy</option>
+          </select>
+          <input id="fuente-slug-input" type="text" placeholder="slug (ej: fintual)"
+                 class="lg:col-span-2 bg-canvas hairline rounded-lg px-3 py-2 font-mono text-zinc-100 placeholder-zinc-500" />
+          <button onclick="agregarEmpresaFuente()" class="lg:col-span-2 px-4 py-2 font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white">
+            + Agregar Fuente
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== VISTA 3D: ESPEJO CRÍTICO (HIRING MANAGER CHAT) ======================== -->
+    <section id="view-espejo" class="hidden p-6 max-w-[1400px] w-full mx-auto space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-semibold tracking-tight text-zinc-50">🪞 Espejo Crítico — Conversación Honesta sobre tu Perfil</h1>
+          <p class="text-xs text-zinc-400 mt-0.5">Pregúntate sin filtro si te contratarías para un rol, qué objeciones vería un Hiring Manager y qué evidencia concreta te falta según tus datos reales y Neo4j GraphRAG.</p>
+        </div>
+        <button onclick="nuevaSesionEspejo()" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-elevated hover:bg-zinc-800 hairline text-zinc-100">
+          + Nueva Conversación
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Columna izquierda: Sesiones + Pulso de Evidencia -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-surface hairline rounded-xl p-4 space-y-3">
+            <div class="text-xs font-semibold text-zinc-200">Anclar Evaluación a Oferta o Rol Meta (Opcional)</div>
+            <select id="espejo-oferta-select" onchange="actualizarAnclaEspejo()" class="w-full bg-canvas hairline rounded-lg px-2.5 py-2 text-xs text-zinc-200">
+              <option value="">Evaluación general de mi perfil frente al mercado</option>
+            </select>
+            <input id="espejo-rol-input" type="text" placeholder="O escribe un rol soñado (ej: Senior FinOps AWS en US)"
+                   class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500" />
+          </div>
+
+          <div class="bg-surface hairline rounded-xl p-4 space-y-2.5">
+            <div class="text-xs font-semibold text-zinc-200">Evidencia viva que está leyendo el Espejo</div>
+            <div id="espejo-context-summary" class="text-[11px] text-zinc-400 space-y-2">Cargando radiografía de tu perfil...</div>
+          </div>
+
+          <div class="bg-surface hairline rounded-xl p-4 space-y-2.5">
+            <div class="text-xs font-semibold text-zinc-200">Conversaciones Guardadas</div>
+            <div id="espejo-sesiones-list" class="space-y-1.5 max-h-64 overflow-y-auto text-xs"></div>
+          </div>
+        </div>
+
+        <!-- Columna principal: Chat Multi-turno -->
+        <div class="lg:col-span-8 bg-surface hairline rounded-xl flex flex-col h-[660px]">
+          <!-- Lentes rápidas -->
+          <div class="p-3.5 hairline-b flex flex-wrap items-center gap-2 bg-canvas/40 rounded-t-xl">
+            <span class="text-[11px] text-zinc-500 font-medium">Lentes rápidas:</span>
+            <button type="button" onclick="dispararLenteEspejo('hiring_manager', 'Sé brutalmente honesto como Hiring Manager revisando mi perfil en 30 segundos: ¿me contratarías hoy para este objetivo, qué te convence y qué te haría descartarme?')"
+                    class="px-2.5 py-1 text-[11px] rounded-lg bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-200">
+              🔍 ¿Me contratarías hoy?
+            </button>
+            <button type="button" onclick="dispararLenteEspejo('viabilidad_rol', 'Evalúa con frialdad si realmente sirvo hoy para este rol/dirección: qué porcentaje cubro con experiencia real, qué es transferible y dónde estoy vendiendo humo o apuntando muy alto/bajo.')"
+                    class="px-2.5 py-1 text-[11px] rounded-lg bg-emerald-600/15 hover:bg-emerald-600/25 border border-emerald-500/35 text-emerald-200">
+              🧭 ¿Sirvo para este rol?
+            </button>
+            <button type="button" onclick="dispararLenteEspejo('cierre_brechas', 'Según las brechas reales más repetidas en mis ofertas y mi perfil actual, ¿cuáles son las 3 cosas concretas que me faltan y qué proyecto o evidencia debo construir para demostrarlas sin mentir?')"
+                    class="px-2.5 py-1 text-[11px] rounded-lg bg-violet-600/20 hover:bg-violet-600/30 border border-violet-500/40 text-violet-200">
+              🛠️ ¿Qué me falta y cómo lo cierro?
+            </button>
+          </div>
+
+          <!-- Mensajes -->
+          <div id="espejo-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs leading-relaxed">
+            <div class="bg-canvas hairline rounded-xl p-4 text-zinc-400 space-y-1.5">
+              <div class="font-semibold text-zinc-200">🪞 Bienvenido al Espejo Crítico</div>
+              <p>Selecciona opcionalmente una oferta de tu tablero (o escribe un puesto objetivo a la izquierda), elige una lente rápida arriba o hazme cualquier pregunta sobre tu perfil, seniority, salario o brechas técnicas.</p>
+            </div>
+          </div>
+
+          <!-- Input -->
+          <form onsubmit="enviarEspejoChat(event)" class="p-3.5 hairline-t flex gap-2 bg-canvas/50 rounded-b-xl">
+            <select id="espejo-lente-select" class="bg-surface hairline rounded-lg px-2.5 py-2 text-xs text-zinc-300 shrink-0">
+              <option value="libre">💬 Libre</option>
+              <option value="hiring_manager">🔍 Hiring Manager</option>
+              <option value="viabilidad_rol">🧭 Viabilidad Rol</option>
+              <option value="cierre_brechas">🛠️ Cierre Brechas</option>
+            </select>
+            <input id="espejo-input" type="text" placeholder="Pregunta sobre tu perfil (ej: ¿Estoy pidiendo mucho sueldo para mi experiencia real?)"
+                   class="flex-1 bg-canvas hairline rounded-lg px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-500" />
+            <button type="submit" id="btn-espejo-send" class="px-4 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white shrink-0">
+              Preguntar
+            </button>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -1075,6 +1283,34 @@
           </div>
         </div>
 
+        <!-- Conectores Cloud Search para Indeed Chile, LinkedIn, Laborum y Chiletrabajos -->
+        <div class="bg-surface hairline rounded-xl p-5 space-y-3 border-l-2 border-l-emerald-500">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-semibold">Conectores de Empleo Chile &amp; Portales Cerrados (Opcional)</h3>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-medium">Indeed Chile · LinkedIn · Laborum · Chiletrabajos</span>
+              </div>
+              <p class="text-xs text-zinc-400 mt-0.5">Evita bloqueos anti-bot de IPs AWS EC2 indexando vacantes frescas vía API oficial. Basta con configurar <strong>una sola</strong> (recomendado: Serper.dev capa gratuita de 2.500 búsquedas).</p>
+            </div>
+            <a href="https://serper.dev" target="_blank" class="text-xs text-emerald-400 hover:underline">Obtener SERPER_API_KEY gratis ↗</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">SERPER_API_KEY (Google Jobs Chile)</label>
+              <input id="cfg-serper-key" type="password" placeholder="gl=cl (Indeed/Laborum/LinkedIn)" class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-100" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">TAVILY_API_KEY (Web Search)</label>
+              <input id="cfg-tavily-key" type="password" placeholder="tvly-..." class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-100" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">JOOBLE_API_KEY (Agregador Empleo)</label>
+              <input id="cfg-jooble-key" type="password" placeholder="Jooble API key" class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs font-mono text-zinc-100" />
+            </div>
+          </div>
+        </div>
+
         <div class="flex justify-end gap-2">
           <button type="submit" class="px-5 py-2 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">
             Guardar Configuración
@@ -1157,6 +1393,9 @@
       <div class="flex flex-wrap items-center gap-2">
         <a id="d-url" href="#" target="_blank" class="px-3.5 py-1.5 text-xs font-medium rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white">Postular en Portal ↗</a>
         <a id="d-pdf-link" href="#" target="_blank" class="hidden px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated hover:bg-zinc-800 hairline text-emerald-300">Abrir PDF ↗</a>
+        <button type="button" onclick="abrirEspejoConOfertaSeleccionada()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-violet-600/20 hover:bg-violet-600/30 border border-violet-500/40 text-violet-200" title="Evaluar honestamente con Espejo Crítico si te contratarían para esta oferta">
+          🪞 ¿Me contratarían?
+        </button>
         <select id="d-move-select" onchange="moverDesdeDrawer(this.value)" class="bg-canvas hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200">
           <option value="evaluada">Etapa: Evaluada</option>
           <option value="cv_generado">Etapa: CV Listo</option>
@@ -1164,6 +1403,7 @@
           <option value="entrevista_hr">Etapa: Entrevista HR</option>
           <option value="entrevista_tecnica">Etapa: Entrevista Técnica</option>
           <option value="oferta">Etapa: Oferta</option>
+          <option value="sin_respuesta">Etapa: 👻 Sin respuesta</option>
           <option value="rechazada">Etapa: Rechazada (empresa)</option>
           <option value="descartada">Etapa: Descartada (nosotros)</option>
         </select>
@@ -1372,9 +1612,13 @@
       toast("Consulta Cypher copiada al portapapeles", "ok");
     }
 
+    let ORIGEN_FILTER = "";
+    let ESPEJO_SESION_ID = null;
+
     function showView(name) {
-      for (const v of ["perfil", "kanban", "buscar", "radar", "archivo", "config", "guia"]) {
-        document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
+      for (const v of ["perfil", "espejo", "kanban", "fuentes", "buscar", "radar", "archivo", "config", "guia"]) {
+        const el = document.getElementById("view-" + v);
+        if (el) el.classList.toggle("hidden", v !== name);
         const nav = document.getElementById("nav-" + v);
         if (nav) {
           nav.classList.toggle("nav-active", v === name);
@@ -1384,6 +1628,8 @@
       if (name === "perfil") loadPerfil();
       if (name === "config" || name === "guia") loadConfigIA();
       if (name === "archivo") renderArchivo();
+      if (name === "fuentes") loadFuentes();
+      if (name === "espejo") loadEspejo();
     }
 
     async function loadHealth() {
@@ -1415,7 +1661,7 @@
       } catch {}
     }
 
-    const ROLE_KEYS = ["perfil-tracker", "buscador-ofertas", "adaptador-cv", "preparador-entrevistas"];
+    const ROLE_KEYS = ["perfil-tracker", "buscador-ofertas", "adaptador-cv", "asistente-postulacion", "preparador-entrevistas", "espejo-critico"];
 
     function renderRolesMatrix(rolesCfg, rolesEf) {
       const wrap = document.getElementById("roles-matrix");
@@ -1464,7 +1710,9 @@
         "perfil-tracker": { provider: "openrouter", model: "openrouter/free" },
         "buscador-ofertas": { provider: "openrouter", model: "google/gemini-2.5-flash" },
         "adaptador-cv": { provider: "openrouter", model: "anthropic/claude-sonnet-4" },
+        "asistente-postulacion": { provider: "openrouter", model: "google/gemini-2.5-flash" },
         "preparador-entrevistas": { provider: "openrouter", model: "google/gemini-2.5-pro" },
+        "espejo-critico": { provider: "openrouter", model: "google/gemini-2.5-pro" },
       };
       for (const rk of ROLE_KEYS) {
         const p = document.getElementById(`role-prov-${rk}`);
@@ -1489,6 +1737,9 @@
       document.getElementById("cfg-openai-model").value = c.OPENAI_MODEL || "gpt-4o-mini";
       document.getElementById("cfg-ollama-url").value = c.OLLAMA_URL || "";
       document.getElementById("cfg-ollama-model").value = c.OLLAMA_MODEL || "qwen2.5:7b";
+      if (document.getElementById("cfg-serper-key")) document.getElementById("cfg-serper-key").value = c.SERPER_API_KEY || "";
+      if (document.getElementById("cfg-tavily-key")) document.getElementById("cfg-tavily-key").value = c.TAVILY_API_KEY || "";
+      if (document.getElementById("cfg-jooble-key")) document.getElementById("cfg-jooble-key").value = c.JOOBLE_API_KEY || "";
 
       renderRolesMatrix(c.roles, c.roles_efectivos);
 
@@ -1517,6 +1768,9 @@
         OPENAI_MODEL: document.getElementById("cfg-openai-model").value,
         OLLAMA_URL: document.getElementById("cfg-ollama-url").value,
         OLLAMA_MODEL: document.getElementById("cfg-ollama-model").value,
+        SERPER_API_KEY: document.getElementById("cfg-serper-key")?.value || "",
+        TAVILY_API_KEY: document.getElementById("cfg-tavily-key")?.value || "",
+        JOOBLE_API_KEY: document.getElementById("cfg-jooble-key")?.value || "",
         roles,
       };
       const r = await fetch("/api/config/ia", {
@@ -1557,8 +1811,9 @@
         fetch("/api/grafo/stats").then(x => x.json()),
       ]);
       OFERTAS = ofertas;
-      const activas = ofertas.filter(o => !["descartada", "rechazada"].includes(o.estado));
-      const archivadas = ofertas.filter(o => ["descartada", "rechazada"].includes(o.estado));
+      const ARCHIVADOS_SET = ["descartada", "rechazada", "sin_respuesta"];
+      const activas = ofertas.filter(o => !ARCHIVADOS_SET.includes(o.estado));
+      const archivadas = ofertas.filter(o => ARCHIVADOS_SET.includes(o.estado));
       document.getElementById("nav-count-activas").textContent = activas.length;
       document.getElementById("nav-count-archivo").textContent = archivadas.length;
       document.getElementById("kpi-total").textContent = activas.length;
@@ -1612,6 +1867,7 @@
       }
       const body = { estado: targetEstado, forzar: true };
       if (targetEstado === "rechazada") body.nota = "Rechazada por la empresa";
+      if (targetEstado === "sin_respuesta") body.nota = "Marcada sin respuesta (ghosted)";
       await ejecutarMovimiento(id, body);
     }
 
@@ -1635,8 +1891,11 @@
       if (!tbody) return;
       const q = (document.getElementById("arch-search")?.value || "").toLowerCase();
       const f = document.getElementById("arch-filter")?.value || "";
-      const all = OFERTAS.filter(o => ["descartada", "rechazada"].includes(o.estado));
+      const all = OFERTAS.filter(o => ["descartada", "rechazada", "sin_respuesta"].includes(o.estado));
       document.getElementById("arch-total").textContent = all.length;
+      if (document.getElementById("arch-sinresp")) {
+        document.getElementById("arch-sinresp").textContent = all.filter(o => o.estado === "sin_respuesta").length;
+      }
       document.getElementById("arch-rech").textContent = all.filter(o => o.estado === "rechazada").length;
       document.getElementById("arch-desc").textContent = all.filter(o => o.estado === "descartada").length;
 
@@ -1651,10 +1910,12 @@
         return;
       }
       tbody.innerHTML = list.map(o => {
-        const isRech = o.estado === "rechazada";
-        const badge = isRech
-          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 border border-amber-500/30 text-amber-300">rechazada</span>'
-          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-rose-500/15 border border-rose-500/30 text-rose-300">descartada</span>';
+        let badge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-rose-500/15 border border-rose-500/30 text-rose-300">descartada</span>';
+        if (o.estado === "rechazada") {
+          badge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 border border-amber-500/30 text-amber-300">rechazada</span>';
+        } else if (o.estado === "sin_respuesta") {
+          badge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-zinc-700/50 border border-zinc-600 text-zinc-200">👻 sin respuesta</span>';
+        }
         const motivo = o.motivo_descarte || o.notas || "Sin motivo registrado";
         return `
           <tr class="hover:bg-elevated/50 transition">
@@ -1691,16 +1952,41 @@
       toast("Oferta restaurada al Kanban", "ok");
     }
 
+    function _matchesOrigenFilter(o, f) {
+      if (!f) return true;
+      const portal = String(o.portal || "").toLowerCase();
+      const url = String(o.url || "").toLowerCase();
+      const mod = String(o.modalidad || "").toLowerCase();
+      const reg = String(o.region_origen || "").toLowerCase();
+      const isChile = reg === "chile" || /chile|santiago|get on board|getonbrd|buk|chiletrabajos|laborum|cl\.indeed/.test(`${portal} ${url} ${mod}`);
+      if (f === "region:chile") return isChile;
+      if (f === "region:remoto") return !isChile;
+      if (f === "ATS") return /greenhouse|ashby|lever|teamtailor|workable|recruitee|rippling|pinpoint|smartrecruiters|breezy/.test(`${portal} ${url}`);
+      return `${portal} ${url}`.includes(f.toLowerCase());
+    }
+
+    function setOrigenFilter(val) {
+      ORIGEN_FILTER = val || "";
+      document.querySelectorAll(".origen-pill").forEach(btn => {
+        const active = (btn.getAttribute("data-origen") || "") === ORIGEN_FILTER;
+        btn.className = active
+          ? "origen-pill px-2.5 py-1 rounded-full bg-indigo-600/25 border border-indigo-500/50 text-indigo-200 font-medium"
+          : "origen-pill px-2.5 py-1 rounded-full bg-surface hairline text-zinc-400 hover:text-zinc-100";
+      });
+      renderBoard();
+    }
+
     function renderBoard() {
       const q = document.getElementById("search").value.toLowerCase();
       const prio = document.getElementById("filter-prio").value;
       const ang = document.getElementById("filter-angulo").value;
 
       const filtered = OFERTAS.filter(o => {
-        if (["descartada", "rechazada"].includes(o.estado)) return false;
+        if (["descartada", "rechazada", "sin_respuesta"].includes(o.estado)) return false;
         if (prio && o.prioridad !== prio) return false;
         if (ang && o.angulo !== ang) return false;
-        if (q && !`${o.empresa} ${o.cargo} ${o.modalidad || ""} ${(o.keywords || []).join(" ")}`.toLowerCase().includes(q)) return false;
+        if (!_matchesOrigenFilter(o, ORIGEN_FILTER)) return false;
+        if (q && !`${o.empresa} ${o.cargo} ${o.portal || ""} ${o.modalidad || ""} ${(o.keywords || []).join(" ")}`.toLowerCase().includes(q)) return false;
         return true;
       });
 
@@ -1749,9 +2035,12 @@
             </div>
             <div class="text-[13px] font-medium text-zinc-100 leading-snug line-clamp-2">${o.cargo}</div>
             <div class="text-[11px] text-zinc-500 truncate">${o.modalidad || "Por confirmar"}</div>
-            <div class="flex items-center justify-between pt-1 hairline-t text-[10px] text-zinc-500">
-              <span class="font-mono px-1.5 py-0.5 rounded bg-canvas hairline text-zinc-400">${o.angulo || "base"}</span>
-              <div class="flex items-center gap-2">
+            <div class="flex items-center justify-between pt-1 hairline-t text-[10px] text-zinc-500 gap-1">
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="font-mono px-1.5 py-0.5 rounded bg-canvas hairline text-zinc-400 shrink-0">${o.angulo || "base"}</span>
+                <span class="px-1.5 py-0.5 rounded bg-elevated text-zinc-300 truncate" title="${(o.portal || 'Web').replace(/"/g, '&quot;')}">${_matchesOrigenFilter(o, 'region:chile') ? '🇨🇱' : '🌎'} ${(o.portal || 'Web').split('(')[0].trim()}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
                 ${o.cv ? `<span class="text-emerald-400 font-medium">PDF</span>` : ""}
                 ${o.url ? `<a href="${o.url}" target="_blank" onclick="event.stopPropagation()" class="hover:text-indigo-400">↗</a>` : ""}
               </div>
@@ -2742,6 +3031,260 @@ ${r.respuesta}
       if (!r.ok) return toast("Error guardando Markdown", "err");
       toast("Archivos Markdown guardados y grafo re-sincronizado", "ok");
       await Promise.all([loadPerfil(), loadData()]);
+    }
+
+    // ======================== FUENTES & REPARACIÓN ========================
+    async function repararAlmacenamiento() {
+      const btn = document.getElementById("btn-repair-state");
+      if (btn) { btn.disabled = true; btn.textContent = "Reparando..."; }
+      toast("Rescatando ofertas/CVs y regenerando PDFs activos...");
+      try {
+        const r = await fetch("/api/estado/reparar", { method: "POST" });
+        const data = await r.json();
+        if (!r.ok || !data.ok) {
+          toast("Aviso en reparación: " + (data.output || data.detail || ""), "err");
+        } else {
+          toast("✓ Almacenamiento reparado, CVs regenerados y DB sincronizada", "ok");
+        }
+        await loadData();
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "🔧 Reparar CVs & Rutas"; }
+      }
+    }
+
+    function irAKanbanConOrigen(filtro) {
+      showView("kanban");
+      setOrigenFilter(filtro);
+    }
+
+    async function loadFuentes() {
+      const r = await fetch("/api/fuentes");
+      if (!r.ok) return;
+      const d = await r.json();
+      document.getElementById("fuentes-last-run").textContent = d.ultima_corrida ? `Última corrida: ${d.ultima_corrida}` : "Aún sin telemetría de corrida";
+      const reg = d.ofertas_activas_por_region || {};
+      document.getElementById("f-kpi-chile").textContent = reg.chile || 0;
+      document.getElementById("f-kpi-remoto").textContent = (reg["remoto-global"] || 0) + (reg.latam || 0);
+      document.getElementById("f-kpi-empresas").textContent = d.total_empresas_ats || 0;
+
+      const portWrap = document.getElementById("fuentes-portales-activos");
+      const portales = d.ofertas_activas_por_portal || [];
+      portWrap.innerHTML = portales.length
+        ? portales.map(p => `
+            <button type="button" onclick="irAKanbanConOrigen('${escHtml(p.portal.split('(')[0].trim())}')"
+                    class="px-3 py-1.5 rounded-lg bg-canvas hairline hover:border-indigo-500/50 text-zinc-200 flex items-center gap-2 transition">
+              <span>${escHtml(p.portal)}</span>
+              <strong class="font-mono text-indigo-300 tabular">${p.activas}</strong>
+            </button>`).join("")
+        : '<span class="text-zinc-500">Aún no hay ofertas activas. Lanza un rastreo desde Buscar y Analizar.</span>';
+
+      const grid = document.getElementById("fuentes-grid");
+      grid.innerHTML = (d.fuentes || []).map(f => {
+        const isKeyMissing = f.estado === "requiere_api_key_opcional";
+        const badge = isKeyMissing
+          ? `<button onclick="showView('config')" class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/15 border border-amber-500/30 text-amber-300">Configurar API Key gratis →</button>`
+          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">${escHtml(f.estado || 'activa')}</span>`;
+        const statsLine = (f.capturadas_brutas !== undefined)
+          ? `<div class="text-[11px] font-mono text-zinc-400 pt-1 hairline-t flex items-center justify-between">
+               <span>Capturadas: <strong class="text-zinc-200">${f.capturadas_brutas}</strong> · Aptas: <strong class="text-emerald-300">${f.pasaron_filtro || 0}</strong></span>
+               <span>${f.latencia_ms ? f.latencia_ms + ' ms' : ''}</span>
+             </div>`
+          : "";
+        return `
+          <div class="bg-surface hairline rounded-xl p-4 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs font-semibold text-zinc-100">${escHtml(f.nombre)}</div>
+                <div class="text-[11px] text-zinc-500">${escHtml(f.region || '')} · ${escHtml(f.tipo || '')}</div>
+              </div>
+              ${badge}
+            </div>
+            ${statsLine}
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button type="button" onclick="irAKanbanConOrigen('${escHtml(f.filtro_kanban || '')}')" class="text-[11px] text-indigo-400 hover:text-indigo-300">Ver ofertas en Kanban →</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function agregarEmpresaFuente() {
+      const url = document.getElementById("fuente-url-input").value.trim();
+      const ats = document.getElementById("fuente-ats-select").value;
+      const slug = document.getElementById("fuente-slug-input").value.trim();
+      const r = await fetch("/api/fuentes/empresa", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: url || null, ats: ats || null, slug: slug || null }),
+      });
+      const data = await r.json();
+      if (!r.ok) return toast(data.detail || "No se pudo agregar la fuente", "err");
+      toast(`✓ Fuente registrada: ${data.ats}:${data.slug}`, "ok");
+      document.getElementById("fuente-url-input").value = "";
+      document.getElementById("fuente-slug-input").value = "";
+      await loadFuentes();
+    }
+
+    // ======================== ESPEJO CRÍTICO (CHAT MULTI-TURNO) ========================
+    function renderMarkdownSimple(md) {
+      const safe = escHtml(md || "");
+      return safe
+        .replace(/^#### (.*)$/gm, '<div class="font-semibold text-zinc-100 mt-2.5">$1</div>')
+        .replace(/^### (.*)$/gm, '<div class="text-sm font-semibold text-indigo-300 mt-2">$1</div>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="text-zinc-100">$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="font-mono text-[11px] px-1 py-0.5 rounded bg-elevated text-emerald-300">$1</code>')
+        .replace(/\n/g, "<br>");
+    }
+
+    async function loadEspejo() {
+      // Poblar selector de ofertas activas
+      const sel = document.getElementById("espejo-oferta-select");
+      if (sel) {
+        const cur = sel.value;
+        const activas = OFERTAS.filter(o => !["descartada", "rechazada", "sin_respuesta"].includes(o.estado));
+        sel.innerHTML = '<option value="">Evaluación general de mi perfil frente al mercado</option>' +
+          activas.slice(0, 60).map(o => `<option value="${escHtml(o.id)}">[${o.match_score ?? '-'}] ${escHtml(o.empresa)} — ${escHtml(o.cargo)}</option>`).join("");
+        if (cur && [...sel.options].some(op => op.value === cur)) sel.value = cur;
+      }
+      await Promise.all([actualizarAnclaEspejo(), cargarSesionesEspejo()]);
+    }
+
+    async function actualizarAnclaEspejo() {
+      const oid = document.getElementById("espejo-oferta-select")?.value || "";
+      const rol = document.getElementById("espejo-rol-input")?.value || "";
+      const qs = new URLSearchParams();
+      if (oid) qs.set("oferta_id", oid);
+      if (rol) qs.set("rol_objetivo", rol);
+      const r = await fetch("/api/espejo/contexto?" + qs.toString());
+      if (!r.ok) return;
+      const c = await r.json();
+      const emb = c.embudo || {};
+      const forts = (c.top_fortalezas || []).slice(0, 4).map(x => `<span class="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-300 font-mono">${escHtml(x.skill)} (${x.demanda})</span>`).join(" ");
+      const brechas = (c.top_brechas || []).slice(0, 4).map(x => `<span class="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-300 font-mono">${escHtml(x.brecha)} (${x.frecuencia})</span>`).join(" ");
+      document.getElementById("espejo-context-summary").innerHTML = `
+        <div class="text-zinc-200 font-medium">${escHtml(c.candidato || 'Candidato')} · <span class="text-zinc-400 font-normal">${escHtml(c.titular || '')}</span></div>
+        <div class="font-mono text-[10px] text-zinc-400">Embudo: ${emb.total_ofertas || 0} evaluadas · ${emb.postuladas_acumuladas || 0} postuladas · ${emb.entrevistas_logradas || 0} entrevistas (${emb.tasa_conversion_entrevista || 0}%) · ${emb.sin_respuesta || 0} sin resp.</div>
+        ${forts ? `<div class="pt-1"><div class="text-[10px] text-zinc-500 mb-1">Fortalezas con tracción:</div><div class="flex flex-wrap gap-1">${forts}</div></div>` : ""}
+        ${brechas ? `<div class="pt-1"><div class="text-[10px] text-zinc-500 mb-1">Brechas más pedidas:</div><div class="flex flex-wrap gap-1">${brechas}</div></div>` : ""}
+      `;
+    }
+
+    async function cargarSesionesEspejo() {
+      const r = await fetch("/api/espejo/sesiones");
+      if (!r.ok) return;
+      const d = await r.json();
+      const list = d.sesiones || [];
+      const wrap = document.getElementById("espejo-sesiones-list");
+      if (!list.length) {
+        wrap.innerHTML = '<div class="text-zinc-500 text-[11px]">Sin sesiones previas guardadas.</div>';
+        return;
+      }
+      wrap.innerHTML = list.map(s => `
+        <div class="flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-lg cursor-pointer ${s.id === ESPEJO_SESION_ID ? 'bg-indigo-600/20 border border-indigo-500/40 text-indigo-100' : 'bg-canvas hairline text-zinc-300 hover:text-white'}"
+             onclick='seleccionarSesionEspejo(${JSON.stringify(s.id)})'>
+          <div class="truncate">
+            <div class="font-medium truncate">${escHtml(s.titulo || 'Conversación')}</div>
+            <div class="text-[10px] text-zinc-500 font-mono">${escHtml((s.actualizada_el || '').replace('T', ' ').slice(0, 16))}</div>
+          </div>
+          <button type="button" onclick='event.stopPropagation(); borrarSesionEspejo(${JSON.stringify(s.id)})' class="text-zinc-500 hover:text-rose-400 px-1">✕</button>
+        </div>
+      `).join("");
+    }
+
+    async function seleccionarSesionEspejo(id) {
+      const r = await fetch("/api/espejo/sesiones");
+      if (!r.ok) return;
+      const d = await r.json();
+      const s = (d.sesiones || []).find(x => x.id === id);
+      if (!s) return;
+      ESPEJO_SESION_ID = s.id;
+      if (document.getElementById("espejo-oferta-select")) document.getElementById("espejo-oferta-select").value = s.oferta_id || "";
+      if (document.getElementById("espejo-rol-input")) document.getElementById("espejo-rol-input").value = s.rol_objetivo || "";
+      pintarMensajesEspejo(s.mensajes || []);
+      await Promise.all([cargarSesionesEspejo(), actualizarAnclaEspejo()]);
+    }
+
+    function nuevaSesionEspejo() {
+      ESPEJO_SESION_ID = null;
+      document.getElementById("espejo-messages").innerHTML = `
+        <div class="bg-canvas hairline rounded-xl p-4 text-zinc-400 space-y-1.5">
+          <div class="font-semibold text-zinc-200">🪞 Nueva sesión de Espejo Crítico lista</div>
+          <p>Elige una lente rápida arriba o escribe tu pregunta abajo.</p>
+        </div>`;
+      cargarSesionesEspejo();
+    }
+
+    async function borrarSesionEspejo(id) {
+      await fetch(`/api/espejo/sesiones/${encodeURIComponent(id)}`, { method: "DELETE" });
+      if (ESPEJO_SESION_ID === id) nuevaSesionEspejo();
+      else await cargarSesionesEspejo();
+    }
+
+    function pintarMensajesEspejo(msgs) {
+      const box = document.getElementById("espejo-messages");
+      box.innerHTML = msgs.map(m => m.role === "user"
+        ? `<div class="ml-auto max-w-[85%] bg-indigo-600/25 border border-indigo-500/40 text-indigo-100 rounded-xl px-3.5 py-2.5">${escHtml(m.content)}</div>`
+        : `<div class="mr-auto max-w-[95%] bg-canvas hairline text-zinc-200 rounded-xl p-4 space-y-1">${renderMarkdownSimple(m.content)}</div>`
+      ).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function dispararLenteEspejo(lente, texto) {
+      document.getElementById("espejo-lente-select").value = lente;
+      document.getElementById("espejo-input").value = texto;
+      await enviarEspejoChat(new Event("submit"));
+    }
+
+    async function enviarEspejoChat(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      const inp = document.getElementById("espejo-input");
+      const msg = inp.value.trim();
+      if (!msg) return;
+      const btn = document.getElementById("btn-espejo-send");
+      const lente = document.getElementById("espejo-lente-select").value;
+      const oferta_id = document.getElementById("espejo-oferta-select").value || null;
+      const rol_objetivo = document.getElementById("espejo-rol-input").value.trim() || null;
+
+      inp.value = "";
+      btn.disabled = true;
+      btn.textContent = "Analizando...";
+      const box = document.getElementById("espejo-messages");
+      box.innerHTML += `<div class="ml-auto max-w-[85%] bg-indigo-600/25 border border-indigo-500/40 text-indigo-100 rounded-xl px-3.5 py-2.5">${escHtml(msg)}</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const r = await fetch("/api/espejo/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mensaje: msg, sesion_id: ESPEJO_SESION_ID, lente, oferta_id, rol_objetivo }),
+        });
+        const data = await r.json();
+        if (!r.ok) {
+          toast(data.detail || "Error en Espejo Crítico", "err");
+          return;
+        }
+        ESPEJO_SESION_ID = data.sesion.id;
+        pintarMensajesEspejo(data.sesion.mensajes || []);
+        await cargarSesionesEspejo();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Preguntar";
+      }
+    }
+
+    async function abrirEspejoConOfertaSeleccionada() {
+      if (!SELECTED) return;
+      const oid = SELECTED.id;
+      closeDrawer();
+      ESPEJO_SESION_ID = null;
+      showView("espejo");
+      await loadEspejo();
+      const sel = document.getElementById("espejo-oferta-select");
+      if (sel) sel.value = oid;
+      await actualizarAnclaEspejo();
+      await dispararLenteEspejo(
+        "hiring_manager",
+        `Evalúame sin filtro como Hiring Manager de ${SELECTED.empresa} para el puesto de ${SELECTED.cargo}: ¿me llamarías a entrevista hoy, qué es lo más sólido que tengo para ellos y qué brecha me podría dejar fuera?`
+      );
     }
 
     loadHealth();

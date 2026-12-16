@@ -727,6 +727,13 @@ def main() -> int:
             print("⚠ Error al renderizar PDF.", file=sys.stderr)
             return 1
 
+    try:
+        import s3_store
+
+        s3_store.upload_cv_bundle(out_file, data_root=droot, tenant_id=paths.get_tenant_id())
+    except Exception:
+        pass
+
     sp = paths.perfil_dir(droot) / "perfil-estructurado.json"
     if args.base and sp.is_file():
         try:
@@ -748,6 +755,12 @@ def main() -> int:
         mat_path = generar_material_base(oferta_meta, idioma, _slug(angulo, "base"), perfil=perfil, data_root=droot) if oferta_meta else None
         if mat_path:
             print(f"✓ Material base disponible en: {paths.rel_to_data(mat_path, droot)}")
+            try:
+                import s3_store
+
+                s3_store.upload_tenant_file(mat_path, data_root=droot, tenant_id=paths.get_tenant_id())
+            except Exception:
+                pass
         estado_actual = str((oferta_meta or {}).get("estado") or "evaluada")
         if estado_actual in ESTADOS_PRESERVAR or estado_actual in ESTADOS_ARCHIVADOS:
             target_estado = estado_actual

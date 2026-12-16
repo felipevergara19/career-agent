@@ -78,6 +78,8 @@ CMD_ID="$(aws ssm send-command \
     \"POSTGRES_DB=career_agent\",
     \"DATABASE_URL=\${DB_URL}\",
     \"NEO4J_AUTH=neo4j/\${NEO_PASS}\",
+    \"BACKUPS_BUCKET=${BACKUPS_BUCKET:-}\",
+    \"AWS_REGION=${AWS_REGION}\",
     \"CAREER_APP_IMAGE=${IMAGE_URI}\",
     \"APP_ENV=${APP_ENV}\",
     \"MULTI_TENANT_MODE=${MULTI_TENANT}\",
@@ -89,7 +91,7 @@ CMD_ID="$(aws ssm send-command \
     \"OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}\",
     \"EOF\",
     \"chmod 600 /opt/career-agent/.env.runtime\",
-    \"if [ -n '${BACKUPS_BUCKET:-}' ]; then echo '0 3 * * * root tar -czf /tmp/ca-bak.tar.gz -C /opt/career-agent data && aws s3 cp /tmp/ca-bak.tar.gz s3://${BACKUPS_BUCKET}/daily/data-\$(date +\\%F).tar.gz --sse AES256 --region ${AWS_REGION} && rm -f /tmp/ca-bak.tar.gz' > /etc/cron.d/career-agent-backup && chmod 644 /etc/cron.d/career-agent-backup; fi\",
+    \"if [ -n '${BACKUPS_BUCKET:-}' ]; then mkdir -p /etc/cron.d && echo '0 3 * * * root tar -czf /tmp/ca-bak.tar.gz -C /opt/career-agent data && aws s3 cp /tmp/ca-bak.tar.gz s3://${BACKUPS_BUCKET}/daily/data-\$(date +\\%F).tar.gz --sse AES256 --region ${AWS_REGION} && rm -f /tmp/ca-bak.tar.gz' > /etc/cron.d/career-agent-backup && chmod 644 /etc/cron.d/career-agent-backup; fi\",
     \"aws ecr get-login-password --region ${AWS_REGION} | docker login --username AWS --password-stdin ${REGISTRY}\",
     \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILES} --env-file .env.runtime -f docker-compose.cloud.yml pull\",
     \"cd /opt/career-agent && docker compose ${COMPOSE_PROFILES} --env-file .env.runtime -f docker-compose.cloud.yml up -d --remove-orphans\",
@@ -104,7 +106,16 @@ CMD_ID="$(aws ssm send-command \
   --query "Command.CommandId" --output text)"
 
 echo "SSM Command ID: ${CMD_ID}"
-aws ssm wait command-executed --region "${AWS_REGION}" --command-id "${CMD_ID}" --instance-id "${INSTANCE_ID}" || true
+EXEC_STATUS="InProgress"
+for i in $(seq 1 30); do
+  EXEC_STATUS="$(aws ssm get-command-invocation --region "${AWS_REGION}" --command-id "${CMD_ID}" --instance-id "${INSTANCE_ID}" --query "Status" --output text 2>/dev/null || echo "Pending")"
+  case "${EXEC_STATUS}" in
+    Success|Failed|Cancelled|TimedOut|Undeliverable|Terminated)
+      break
+      ;;
+  esac
+  echo "Waiting for SSM command (${i}/30): ${EXEC_STATUS}"
+  sleep 10
+done
 aws ssm get-command-invocation --region "${AWS_REGION}" --command-id "${CMD_ID}" --instance-id "${INSTANCE_ID}"
-EXEC_STATUS="$(aws ssm get-command-invocation --region "${AWS_REGION}" --command-id "${CMD_ID}" --instance-id "${INSTANCE_ID}" --query "Status" --output text)"
 [ "${EXEC_STATUS}" = "Success" ]

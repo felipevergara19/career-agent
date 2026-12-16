@@ -57,6 +57,10 @@ resource "aws_instance" "app" {
 
   user_data_replace_on_change = false
 
+  lifecycle {
+    ignore_changes = [ami]
+  }
+
   tags = {
     Name = "${local.name_prefix}-ec2"
   }

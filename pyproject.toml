@@ -1,0 +1,16 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+# Reglas críticas de sintaxis/bugs (E9, F63, F7, F82) y seguridad de alto impacto
+# (secretos hardcodeados, shell=True, eval/exec, pickle, yaml inseguro, SSL deshabilitado)
+select = [
+    "E9", "F63", "F7", "F82",
+    "S105", "S106", "S107", "S108",
+    "S301", "S307", "S501", "S506", "S602",
+]
+ignore = [
+    "E501",  # line length handled progressively
+    "S101",  # assert used in pytest
+]

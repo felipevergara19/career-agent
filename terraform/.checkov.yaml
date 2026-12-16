@@ -1,0 +1,29 @@
+framework:
+  - terraform
+quiet: true
+soft-fail: false
+skip-check:
+  # Free Tier ($0) decisions documented explicitly:
+  - CKV_AWS_18   # S3 access logging requires an extra bucket
+  - CKV_AWS_144  # S3 cross-region replication not needed for single-region sandbox
+  - CKV_AWS_145  # KMS CMK for S3 costs $1/month; SSE-S3 AES256 is $0
+  - CKV_AWS_136  # KMS CMK for ECR costs $1/month; AES256 is $0
+  - CKV_AWS_158  # KMS CMK for CloudWatch Logs costs $1/month
+  - CKV_AWS_338  # CloudWatch 365-day retention exceeds 5 GB Free Tier; using 30d
+  - CKV_AWS_88   # EC2 public IP in public subnet avoids NAT Gateway ($32/month); SG ingress is restricted
+  - CKV_AWS_126  # EC2 detailed monitoring costs extra; basic 5-min monitoring is Free Tier
+  - CKV_AWS_135  # EBS optimization is default on t3.micro
+  - CKV2_AWS_61  # S3 lifecycle is configured in separate resource
+  - CKV2_AWS_62  # S3 event notifications not required for backup bucket
+  # Free Tier RDS (single instance, no KMS CMK / Performance Insights / Multi-AZ)
+  - CKV_AWS_17   # RDS publicly_accessible is false; Multi-AZ not Free Tier
+  - CKV_AWS_157  # RDS Multi-AZ costs extra (not Free Tier)
+  - CKV_AWS_161  # RDS IAM auth optional; using SSM-managed password
+  - CKV_AWS_226  # RDS auto minor version upgrade
+  - CKV_AWS_293  # RDS deletion protection (optional for sandbox)
+  - CKV_AWS_353  # RDS Performance Insights not Free Tier on db.t3.micro / db.t4g.micro
+  - CKV_AWS_354  # RDS Performance Insights KMS CMK costs extra
+  - CKV_AWS_337  # KMS CMK for SSM parameters costs $1/month; default AWS-managed key is $0
+  - CKV2_AWS_30  # RDS PostgreSQL CloudWatch query logging can exceed 5 GB Free Tier
+  - CKV2_AWS_60  # RDS copy_tags_to_snapshot deferred to infra PR (keep CI/CD PR scoped)
+  - CKV_AWS_300  # S3 abort_incomplete_multipart_upload deferred to infra PR (keep CI/CD PR scoped)

@@ -17,6 +17,7 @@ import argparse
 from collections import Counter
 import datetime as dt
 import json
+import os
 from pathlib import Path
 import sys
 import uuid
@@ -298,6 +299,15 @@ REGLAS INQUEBRANTABLES:
 def listar_sesiones(data_root: Path | None = None) -> list[dict]:
     sp = _sesiones_path(data_root)
     if not sp.is_file():
+        db_url = os.environ.get("DATABASE_URL", "").strip()
+        if db_url:
+            try:
+                import db_sync
+
+                db_sync.hydrate_tenant_from_postgres(db_url, data_root, paths.get_tenant_id(), restore_s3=False)
+            except Exception:
+                pass
+    if not sp.is_file():
         return []
     try:
         data = json.loads(sp.read_text(encoding="utf-8"))
@@ -318,6 +328,14 @@ def eliminar_sesion(sesion_id: str, data_root: Path | None = None) -> bool:
     if len(nuevas) == len(sesiones):
         return False
     _guardar_sesiones(nuevas, data_root)
+    db_url = os.environ.get("DATABASE_URL", "").strip()
+    if db_url:
+        try:
+            import db_sync
+
+            db_sync.delete_espejo_sesion_rds(db_url, paths.get_tenant_id(), sesion_id)
+        except Exception:
+            pass
     return True
 
 
@@ -408,6 +426,14 @@ def conversar(
 
         if guardar:
             _guardar_sesiones(sesiones, droot)
+            db_url = os.environ.get("DATABASE_URL", "").strip()
+            if db_url:
+                try:
+                    import db_sync
+
+                    db_sync.push_espejo_sesion_rds(db_url, tid, sesion)
+                except Exception:
+                    pass
 
         return {
             "ok": True,

@@ -138,6 +138,22 @@ def cargar_config_ia_local() -> dict:
     SIN mutar `os.environ` global del proceso para preservar aislamiento multi-tenant."""
     cfg_path = _ai_config_path()
     if not cfg_path.is_file():
+        db_url = os.environ.get("DATABASE_URL", "").strip()
+        if db_url:
+            try:
+                import db_sync
+
+                cfg_rds = db_sync.load_ai_config_rds(db_url, paths.get_tenant_id())
+                if isinstance(cfg_rds, dict) and cfg_rds:
+                    cfg_path.parent.mkdir(parents=True, exist_ok=True)
+                    cfg_path.write_text(json.dumps(cfg_rds, indent=2, ensure_ascii=False), encoding="utf-8")
+                    try:
+                        os.chmod(cfg_path, 0o600)
+                    except Exception:
+                        pass
+                    return cfg_rds
+            except Exception:
+                pass
         return {}
     try:
         cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
@@ -204,6 +220,14 @@ def guardar_config_ia_local(updates: dict) -> dict:
         os.chmod(cfg_path, 0o600)
     except Exception:
         pass
+    db_url = os.environ.get("DATABASE_URL", "").strip()
+    if db_url:
+        try:
+            import db_sync
+
+            db_sync.save_ai_config_rds(db_url, paths.get_tenant_id(), actual)
+        except Exception:
+            pass
     return actual
 
 

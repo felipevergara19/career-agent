@@ -213,15 +213,6 @@ jobs:
       - name: Staging Summary
         run: echo "Staging deployed and verified at ${{ steps.tf.outputs.dashboard_url }}"
 
-      - name: Sync main branch (best-effort if unprotected)
-        if: github.ref == 'refs/heads/staging'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git fetch origin main
-          git push --force-with-lease origin HEAD:refs/heads/main || \
-            echo "::warning::No se pudo sincronizar main automáticamente (branch protection activa); deploy-prod continuará en este mismo flujo."
-
   deploy-prod:
     name: Promote Digest, Deploy Prod & Destroy Staging EC2
     needs: [detect-tf-changes, build-and-publish, deploy-staging]
@@ -319,3 +310,39 @@ jobs:
           terraform init -reconfigure -backend-config=envs/staging.backend.hcl
           terraform destroy -auto-approve -target=aws_instance.app -var-file=envs/staging.tfvars || \
             echo "Could not destroy staging EC2 (may already be destroyed)"
+
+  promote-main-pr:
+    name: Auto-Promote staging -> main (PR)
+    needs: [deploy-prod]
+    if: github.ref == 'refs/heads/staging' && needs.deploy-prod.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Create and auto-merge PR staging -> main
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "${GH_TOKEN}" ]; then
+            echo "::warning::Secret GH_PAT no configurado. Crea un Fine-grained PAT (Contents + Pull requests R/W) como secret GH_PAT para automatizar el PR staging -> main."
+            exit 0
+          fi
+          git fetch origin main staging
+          AHEAD_COUNT=$(git rev-list --count origin/main..origin/staging)
+          if [ "${AHEAD_COUNT}" = "0" ]; then
+            echo "main ya está al día con staging."
+            exit 0
+          fi
+          PR_URL=$(gh pr list --base main --head staging --state open --json url --jq '.[0].url // empty')
+          if [ -z "${PR_URL}" ]; then
+            PR_URL=$(gh pr create \
+              --base main \
+              --head staging \
+              --title "chore(release): promote staging to main" \
+              --body "Promoción automática tras deploy exitoso en staging y prod (run #${{ github.run_number }}).")
+          fi
+          echo "PR activo: ${PR_URL}"
+          gh pr merge "${PR_URL}" --auto --rebase || gh pr merge "${PR_URL}" --rebase || true

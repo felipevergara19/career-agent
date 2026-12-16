@@ -389,6 +389,12 @@ generado: '{hoy}'
         nuevo_contenido = header + md_respuestas
 
     target.write_text(nuevo_contenido, encoding="utf-8")
+    try:
+        import s3_store
+
+        s3_store.upload_tenant_file(target, data_root=droot, tenant_id=paths.get_tenant_id())
+    except Exception:
+        pass
     return target
 
 

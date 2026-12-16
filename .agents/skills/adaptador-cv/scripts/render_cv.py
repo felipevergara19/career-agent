@@ -20,6 +20,7 @@ y vistas previas en navegador.
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 import re
 import shutil
@@ -280,7 +281,9 @@ def render_with_typst_engine(
 
 
 def find_chrome_binary() -> str | None:
+    env_bin = os.environ.get("CHROME_BIN")
     candidates = [
+        env_bin,
         shutil.which("google-chrome"),
         shutil.which("google-chrome-stable"),
         shutil.which("chromium"),
@@ -383,7 +386,8 @@ def main():
         else:
             print(
                 f"[WARN] Chrome no pudo exportar el PDF directamente ({res.stderr.strip()}). "
-                f"Puedes abrir {html_path} y presionar Ctrl+P -> Guardar como PDF."
+                f"HTML disponible en {html_path}.",
+                file=sys.stderr,
             )
     else:
         print(f"[INFO] HTML listo en {html_path} (abre en cualquier navegador y guarda como PDF).")

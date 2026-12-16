@@ -345,6 +345,16 @@ def guardar_documento(
     docs.insert(0, entry)
     _guardar_indice_docs(docs)
 
+    try:
+        import s3_store
+
+        tid = paths.get_tenant_id()
+        s3_store.upload_tenant_file(stored_path, data_root=droot, tenant_id=tid)
+        s3_store.upload_tenant_file(txt_path, data_root=droot, tenant_id=tid)
+        s3_store.upload_tenant_file(_docs_index_path(), data_root=droot, tenant_id=tid)
+    except Exception:
+        pass
+
     if usar_como_cv_base or (cat == "cv_actual" and not cargar_perfil_estructurado().get("cv_base", {}).get("ruta")):
         activar_documento_como_cv_base(doc_id)
 
@@ -1046,6 +1056,15 @@ def guardar_perfil_estructurado(perfil: dict, regenerar_md: bool = True) -> dict
     if regenerar_md:
         _perfil_md_path().write_text(render_perfil_maestro_md(merged), encoding="utf-8")
         _pref_md_path().write_text(render_preferencias_md(merged), encoding="utf-8")
+
+    db_url = os.environ.get("DATABASE_URL", "").strip()
+    if db_url:
+        try:
+            import db_sync
+
+            db_sync.push_perfil_rds(db_url, _data_root(), paths.get_tenant_id())
+        except Exception:
+            pass
 
     return merged
 

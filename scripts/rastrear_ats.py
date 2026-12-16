@@ -274,6 +274,14 @@ def agregar_empresa(ats: str, slug: str) -> bool:
     if slug not in cat[ats]:
         cat[ats].append(slug)
         guardar_catalogo(cat)
+        db_url = os.environ.get("DATABASE_URL", "").strip()
+        if db_url:
+            try:
+                import db_sync
+
+                db_sync.push_empresas_target_rds(db_url, paths.get_data_root(), paths.get_tenant_id())
+            except Exception:
+                pass
         print(f"✓ Agregada empresa '{slug}' a {ats} en {_tenant_catalogo_path()}")
         return True
     print(f"ℹ '{slug}' ya estaba registrada en {ats}")

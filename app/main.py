@@ -32,11 +32,40 @@ if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
 import asistente_postulacion  # noqa: E402
+import db_sync  # noqa: E402
 import espejo_critico  # noqa: E402
 import evaluador_ia  # noqa: E402
 import paths  # noqa: E402
 import perfil_builder  # noqa: E402
 import rastrear_ats  # noqa: E402
+import s3_store  # noqa: E402
+
+
+def _bootstrap_cloud_persistence() -> None:
+    db_url = os.environ.get("DATABASE_URL", "").strip()
+    if not db_url:
+        return
+    multi = (
+        os.environ.get("MULTI_TENANT_MODE", "").lower() == "true"
+        or bool(os.environ.get("CF_ACCESS_AUD"))
+        or bool(os.environ.get("DATA_BASE_DIR"))
+        or bool(os.environ.get("DATA_DIR"))
+    )
+    neo_uri = os.environ.get("NEO4J_URI", "").strip()
+    neo_auth = os.environ.get("NEO4J_AUTH", "neo4j/career_neo4j_pass")
+    try:
+        tenants = db_sync.discover_tenants_in_postgres(db_url)
+        for tid in tenants:
+            tdir = ROOT if (not multi and tid == "default") else resolve_tenant_root(_get_data_base_dir(), tid)
+            paths.ensure_tenant_dirs(tdir)
+            db_sync.hydrate_tenant_from_postgres(db_url, tdir, tid, restore_s3=True)
+            if neo_uri and not db_sync.neo4j_has_nodes(neo_uri, neo_auth, tid):
+                try:
+                    db_sync.sync_neo4j(neo_uri, neo_auth, tdir, tid)
+                except Exception:
+                    pass
+    except Exception:
+        pass
 
 
 @asynccontextmanager
@@ -47,6 +76,8 @@ async def lifespan(_app: FastAPI):
             paths.migrar_huerfanos_raiz_a_tenant(_get_data_base_dir(), "default", extra_roots=[ROOT])
         except Exception:
             pass
+    if os.environ.get("DATABASE_URL", "").strip():
+        threading.Thread(target=_bootstrap_cloud_persistence, daemon=True).start()
     yield
 
 
@@ -189,6 +220,22 @@ def _tenant_data_dir(tenant: TenantContext | None) -> Path:
 
 def _tenant_scope(tenant: TenantContext):
     return paths.tenant_scope(_tenant_data_dir(tenant), tenant.tenant_id)
+
+
+def _hydrate_tenant_if_needed(tenant: TenantContext) -> Path:
+    data_root = _tenant_data_dir(tenant)
+    db_url = os.environ.get("DATABASE_URL", "").strip()
+    if not db_url:
+        return data_root
+    sp = data_root / "perfil" / "perfil-estructurado.json"
+    odir = data_root / "ofertas"
+    has_offers = odir.is_dir() and any(odir.glob("*/*.md"))
+    if not sp.is_file() or not has_offers:
+        try:
+            db_sync.hydrate_tenant_from_postgres(db_url, data_root, tenant.tenant_id, restore_s3=True)
+        except Exception:
+            pass
+    return data_root
 
 
 def _run_py(script: str, *args: str, tenant: TenantContext | None = None) -> subprocess.CompletedProcess:
@@ -722,7 +769,7 @@ def verificar_links_api(tenant: TenantContext = Depends(require_writable_tenant)
 # --------------------------------------------------- Fuentes & Portales (Chile + Remoto)
 @app.get("/api/fuentes")
 def obtener_fuentes_api(tenant: TenantContext = Depends(get_current_tenant)):
-    data_root = _tenant_data_dir(tenant)
+    data_root = _hydrate_tenant_if_needed(tenant)
     with _tenant_scope(tenant):
         catalogo = rastrear_ats.cargar_catalogo()
         fuentes_base = rastrear_ats.obtener_catalogo_fuentes_base()
@@ -797,7 +844,7 @@ def espejo_contexto_api(
     rol_objetivo: str | None = None,
     tenant: TenantContext = Depends(get_current_tenant),
 ):
-    data_root = _tenant_data_dir(tenant)
+    data_root = _hydrate_tenant_if_needed(tenant)
     with _tenant_scope(tenant):
         ctx = espejo_critico.construir_context_pack(oferta_id=oferta_id, rol_objetivo=rol_objetivo, data_root=data_root)
         prov = evaluador_ia.detectar_proveedor_ia(rol="espejo-critico")
@@ -942,8 +989,17 @@ def serve_file(rel_path: str, tenant: TenantContext = Depends(get_current_tenant
     if not any(target.is_relative_to(base) for base in allowed_roots):
         raise HTTPException(status_code=404, detail="Archivo no disponible")
 
+    if not target.is_file():
+        s3_store.download_tenant_file(clean_rel, data_root=data_root, tenant_id=tenant.tenant_id)
+
     if target.suffix.lower() == ".pdf" and not target.is_file():
         md_sibling = target.with_suffix(".md")
+        if not md_sibling.is_file():
+            s3_store.download_tenant_file(
+                paths.rel_to_data(md_sibling, data_root),
+                data_root=data_root,
+                tenant_id=tenant.tenant_id,
+            )
         if md_sibling.is_file():
             render_script = ROOT / ".agents" / "skills" / "adaptador-cv" / "scripts" / "render_cv.py"
             subprocess.run(
@@ -952,6 +1008,8 @@ def serve_file(rel_path: str, tenant: TenantContext = Depends(get_current_tenant
                 env=paths.tenant_env(data_root, tenant.tenant_id),
                 capture_output=True,
             )
+            if target.is_file():
+                s3_store.upload_tenant_file(target, data_root=data_root, tenant_id=tenant.tenant_id)
         if not target.is_file() and target.with_suffix(".html").is_file():
             return FileResponse(target.with_suffix(".html"))
 
@@ -962,7 +1020,7 @@ def serve_file(rel_path: str, tenant: TenantContext = Depends(get_current_tenant
 
 @app.get("/api/config/ia")
 def get_config_ia(tenant: TenantContext = Depends(get_current_tenant)):
-    data_root = _tenant_data_dir(tenant)
+    data_root = _hydrate_tenant_if_needed(tenant)
     with _tenant_scope(tenant):
         prov = evaluador_ia.detectar_proveedor_ia()
         roles_cfg = evaluador_ia.obtener_roles_config()
@@ -1011,6 +1069,7 @@ def test_config_ia(rol: str | None = None, tenant: TenantContext = Depends(requi
 # ------------------------------------------- Onboarding, Perfil & Documentos
 @app.get("/api/perfil")
 def get_perfil(tenant: TenantContext = Depends(get_current_tenant)):
+    _hydrate_tenant_if_needed(tenant)
     with _tenant_scope(tenant):
         perfil = perfil_builder.cargar_perfil_estructurado()
         docs = perfil_builder.listar_documentos()

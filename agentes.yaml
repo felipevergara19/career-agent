@@ -31,6 +31,13 @@ roles:
       cursor: claude-sonnet-5-thinking-high
       antigravity: pro           # redacción ATS estricta sin alucinaciones (solo ofertas prioridad alta)
       api: agy/gemini-2.5-flash  # usado por scripts/ensamblar_cv.py --usar-ia
+  cv-tailor-ats:
+    herramienta: claude
+    modelos:
+      claude: sonnet
+      cursor: claude-sonnet-5-thinking-high
+      antigravity: pro           # sastrería ATS profunda bajo demanda
+      api: agy/gemini-2.5-pro    # usado por scripts/cv_tailor_ats.py
   preparador-entrevistas:
     herramienta: claude
     modelos:

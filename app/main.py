@@ -174,6 +174,13 @@ class GenerarCvOfertaPayload(BaseModel):
     usar_ia: bool = False
 
 
+class TailorCvAtsPayload(BaseModel):
+    idioma: str | None = None
+    angulo: str | None = None
+    layout: str | None = None
+    extra_context: str = ""
+
+
 class ResponderPreguntasPayload(BaseModel):
     preguntas: str
     idioma: str | None = "auto"
@@ -409,6 +416,45 @@ def mover_oferta(oferta_id: str, body: MoverPayload, tenant: TenantContext = Dep
     return {"ok": True, "stdout": res.stdout}
 
 
+@app.post("/api/ofertas/{oferta_id}/tailor-cv-ats")
+def tailor_cv_ats_oferta(
+    oferta_id: str,
+    body: TailorCvAtsPayload | None = None,
+    tenant: TenantContext = Depends(require_writable_tenant),
+):
+    cmd_args = ["cv_tailor_ats.py", "--oferta", oferta_id, "--json-out"]
+    if body:
+        if body.idioma in ("en", "es"):
+            cmd_args.extend(["--idioma", body.idioma])
+        if body.angulo:
+            cmd_args.extend(["--angulo", body.angulo])
+        if body.layout in ("bento", "editorial", "tech-banner"):
+            cmd_args.extend(["--layout", body.layout])
+        if body.extra_context and body.extra_context.strip():
+            cmd_args.extend(["--extra-context", body.extra_context.strip()])
+
+    res = _run_py(*cmd_args, tenant=tenant)
+    parsed: dict | None = None
+    for line in reversed((res.stdout or "").splitlines()):
+        line = line.strip()
+        if line.startswith("{") and line.endswith("}"):
+            try:
+                parsed = json.loads(line)
+                break
+            except Exception:
+                pass
+
+    if res.returncode != 0 or not parsed or not parsed.get("ok"):
+        err_msg = (parsed or {}).get("error") or res.stderr or res.stdout or "Error ejecutando cv_tailor_ats.py"
+        raise HTTPException(status_code=400, detail=err_msg)
+
+    res_sync = _run_py("estado.py", "sincronizar", tenant=tenant)
+    if res_sync.returncode != 0:
+        raise HTTPException(status_code=500, detail=res_sync.stderr or res_sync.stdout)
+    _sync_dbs_best_effort(tenant=tenant)
+    return parsed
+
+
 @app.get("/api/ofertas/{oferta_id}/keyword-gap")
 def keyword_gap_oferta(oferta_id: str, tenant: TenantContext = Depends(get_current_tenant)):
     """Chequeo ATS determinista (0 tokens) dentro del DATA_ROOT aislado del usuario."""
@@ -528,6 +574,45 @@ def generar_cv_oferta(
         raise HTTPException(status_code=500, detail=res_sync.stderr or res_sync.stdout)
     _sync_dbs_best_effort(tenant=tenant)
     return {"ok": True, "stdout": res.stdout}
+
+
+@app.post("/api/ofertas/{oferta_id}/tailor-cv-ats")
+def tailor_cv_ats_oferta(
+    oferta_id: str,
+    body: TailorCvAtsPayload | None = None,
+    tenant: TenantContext = Depends(require_writable_tenant),
+):
+    cmd_args = ["cv_tailor_ats.py", "--oferta", oferta_id, "--json-out"]
+    if body:
+        if body.idioma in ("en", "es"):
+            cmd_args.extend(["--idioma", body.idioma])
+        if body.angulo:
+            cmd_args.extend(["--angulo", body.angulo])
+        if body.layout in ("bento", "editorial", "tech-banner"):
+            cmd_args.extend(["--layout", body.layout])
+        if body.extra_context and body.extra_context.strip():
+            cmd_args.extend(["--extra-context", body.extra_context.strip()])
+
+    res = _run_py(*cmd_args, tenant=tenant)
+    parsed: dict | None = None
+    for line in reversed((res.stdout or "").splitlines()):
+        line = line.strip()
+        if line.startswith("{") and line.endswith("}"):
+            try:
+                parsed = json.loads(line)
+                break
+            except Exception:
+                pass
+
+    if res.returncode != 0 or not parsed or not parsed.get("ok"):
+        err_msg = (parsed or {}).get("error") or res.stderr or res.stdout or "Error ejecutando cv_tailor_ats.py"
+        raise HTTPException(status_code=400, detail=err_msg)
+
+    res_sync = _run_py("estado.py", "sincronizar", tenant=tenant)
+    if res_sync.returncode != 0:
+        raise HTTPException(status_code=500, detail=res_sync.stderr or res_sync.stdout)
+    _sync_dbs_best_effort(tenant=tenant)
+    return parsed
 
 
 @app.get("/api/ofertas/{oferta_id}/material")

@@ -1361,6 +1361,36 @@ def compile_cv(
     return True, png_paths, "OK"
 
 
+def count_typst_pages(
+    data: dict[str, Any],
+    angulo: str,
+    layout: str | None = None,
+) -> int:
+    """Cuenta cuántas páginas genera el CV en Typst (1 = ideal, >1 = overflow)."""
+    import tempfile
+
+    ang = (angulo or "finops").strip().lower()
+    chosen_layout = layout or DEFAULT_LAYOUT_BY_ANGULO.get(ang, "editorial")
+    pal = THEME_PALETTES.get(ang, THEME_PALETTES["finops"])
+
+    if chosen_layout == "bento":
+        src = _build_bento_typst(data, pal)
+    elif chosen_layout == "editorial":
+        src = _build_editorial_typst(data, pal)
+    elif chosen_layout == "tech-banner":
+        src = _build_tech_banner_typst(data, pal)
+    else:
+        return 1
+
+    with tempfile.NamedTemporaryFile("w", suffix=".typ", encoding="utf-8", delete=True) as tmp:
+        tmp.write(src)
+        tmp.flush()
+        pages = typst.compile(tmp.name, font_paths=FONT_PATHS, format="png", ppi=72.0)
+        if isinstance(pages, bytes):
+            return 1
+        return len(pages)
+
+
 def _cli() -> int:
     parser = argparse.ArgumentParser(description="Compila un CV Markdown o JSON a PDF Typst 1-página.")
     parser.add_argument("--md", help="Ruta al CV Markdown con frontmatter YAML")

@@ -72,6 +72,13 @@ DEFAULT_ROLES_CONFIG = {
         "provider": "",
         "model": "",
     },
+    "cv-tailor-ats": {
+        "nombre": "CV Tailor ATS (IA Profunda)",
+        "tier": "Sastrería ATS · Uso bajo demanda",
+        "descripcion": "Recrea el CV completo (Titular, Resumen, Core Skills y Bullets) sobre la JD completa y valida 1 página.",
+        "provider": "",
+        "model": "",
+    },
     "asistente-postulacion": {
         "nombre": "Asistente de Postulación",
         "tier": "Redacción Verídica · Preguntas Portal",

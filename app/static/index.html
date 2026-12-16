@@ -1068,6 +1068,10 @@
             </select>
             <input id="espejo-rol-input" type="text" placeholder="O escribe un rol soñado (ej: Senior FinOps AWS en US)"
                    class="w-full bg-canvas hairline rounded-lg px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500" />
+            <button id="espejo-btn-tailor-ats" type="button" onclick="abrirTailorDesdeEspejo()"
+                    class="hidden w-full py-2 px-3 text-xs font-semibold rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white shadow">
+              ✨ Optimizar CV ATS para esta oferta
+            </button>
           </div>
 
           <div class="bg-surface hairline rounded-xl p-4 space-y-2.5">
@@ -1427,6 +1431,10 @@
         <button id="d-btn-gen-cv" onclick="generarCvDrawer()" class="ml-auto px-3.5 py-1.5 text-xs font-medium rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white">
           Generar CV PDF
         </button>
+        <button id="d-btn-tailor-ats" onclick="abrirModalTailorAts()" title="Recrea el CV completo con IA (Titular, Resumen, Core Skills y Bullets) optimizado para filtros ATS y 1 página"
+                class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white shadow">
+          ✨ Optimizar CV (ATS IA)
+        </button>
       </div>
     </div>
 
@@ -1549,6 +1557,65 @@
     </div>
   </aside>
 
+  <!-- Modal Tailor CV ATS con IA -->
+  <div id="tailor-ats-modal" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-black/75 backdrop-blur-[2px]" onclick="if (event.target === this) cerrarModalTailorAts()">
+    <div class="w-full max-w-2xl bg-surface hairline rounded-2xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-indigo-400">Sastrería ATS · Zero Hallucination</div>
+          <h3 id="tailor-ats-title" class="text-sm font-semibold text-zinc-100 mt-0.5">Optimizar CV con IA para filtros ATS</h3>
+        </div>
+        <button onclick="cerrarModalTailorAts()" class="p-1 rounded-lg bg-elevated hover:bg-zinc-800 text-zinc-400 hover:text-white text-xs">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Idioma</label>
+          <select id="tailor-ats-idioma" class="w-full bg-canvas hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200">
+            <option value="en">English (EN)</option>
+            <option value="es">Español (ES)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Ángulo / Paleta</label>
+          <select id="tailor-ats-angulo" class="w-full bg-canvas hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200">
+            <option value="finops">FinOps</option>
+            <option value="devsecops">DevSecOps</option>
+            <option value="secops-siem">SecOps / SIEM</option>
+            <option value="ai-automation">AI Automation</option>
+            <option value="ai-evaluator">AI Evaluator</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">Diseño 1-página (Typst)</label>
+          <select id="tailor-ats-layout" class="w-full bg-canvas hairline rounded-lg px-2.5 py-1.5 text-xs text-zinc-200">
+            <option value="">Automático según ángulo</option>
+            <option value="editorial">Editorial (Swiss Split)</option>
+            <option value="bento">Bento (KPI + Timeline)</option>
+            <option value="tech-banner">Tech Banner (2x2 Grid)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] text-zinc-400 mb-1">Descripción completa del puesto o instrucciones extra (opcional)</label>
+        <textarea id="tailor-ats-extra" rows="4"
+                  placeholder="Pega aquí la JD completa si la ficha tiene solo un resumen, o pega recomendaciones de Espejo Crítico (ej: enfatizar Kubernetes, FinOps, Terraform sin inventar herramientas)..."
+                  class="w-full bg-canvas hairline rounded-xl p-2.5 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-indigo-500"></textarea>
+      </div>
+
+      <div id="tailor-ats-report" class="hidden bg-canvas hairline rounded-xl p-3.5 space-y-2.5 text-xs"></div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 hairline-t">
+        <button type="button" onclick="cerrarModalTailorAts()" class="px-3.5 py-1.5 text-xs rounded-lg bg-elevated hover:bg-zinc-800 text-zinc-300">Cerrar</button>
+        <button id="tailor-ats-run-btn" type="button" onclick="ejecutarTailorAts()"
+                class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white">
+          ✨ Recrear CV Optimizado (1 pág)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Motivo de Descarte -->
   <div id="descarte-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/75 backdrop-blur-[2px]" onclick="if (event.target === this) cerrarModalDescarte(true)">
     <div class="w-full max-w-md bg-surface hairline rounded-2xl p-5 shadow-2xl space-y-4">
@@ -1661,7 +1728,7 @@
       } catch {}
     }
 
-    const ROLE_KEYS = ["perfil-tracker", "buscador-ofertas", "adaptador-cv", "asistente-postulacion", "preparador-entrevistas", "espejo-critico"];
+    const ROLE_KEYS = ["perfil-tracker", "buscador-ofertas", "adaptador-cv", "cv-tailor-ats", "asistente-postulacion", "preparador-entrevistas", "espejo-critico"];
 
     function renderRolesMatrix(rolesCfg, rolesEf) {
       const wrap = document.getElementById("roles-matrix");
@@ -1710,6 +1777,7 @@
         "perfil-tracker": { provider: "openrouter", model: "openrouter/free" },
         "buscador-ofertas": { provider: "openrouter", model: "google/gemini-2.5-flash" },
         "adaptador-cv": { provider: "openrouter", model: "anthropic/claude-sonnet-4" },
+        "cv-tailor-ats": { provider: "openrouter", model: "google/gemini-2.5-pro" },
         "asistente-postulacion": { provider: "openrouter", model: "google/gemini-2.5-flash" },
         "preparador-entrevistas": { provider: "openrouter", model: "google/gemini-2.5-pro" },
         "espejo-critico": { provider: "openrouter", model: "google/gemini-2.5-pro" },
@@ -2402,6 +2470,90 @@ ${r.respuesta}
       const body = { estado, forzar: true };
       if (estado === "rechazada") body.nota = "Rechazada por la empresa";
       await ejecutarMovimiento(SELECTED.id, body);
+    }
+
+    let TAILOR_TARGET_ID = null;
+
+    function abrirModalTailorAts(ofertaIdOverride = null, extraHint = "") {
+      const targetId = ofertaIdOverride || SELECTED?.id;
+      if (!targetId) return toast("Selecciona una oferta primero", "err");
+      TAILOR_TARGET_ID = targetId;
+      const offer = (DATA.ofertas || []).find(o => o.id === targetId) || SELECTED;
+      document.getElementById("tailor-ats-title").textContent = offer
+        ? `${offer.empresa} — ${offer.cargo}`
+        : `Oferta ${targetId}`;
+      const lang = (offer?.idioma || "").toLowerCase().includes("esp") ? "es" : (document.getElementById("d-cv-idioma")?.value || "en");
+      document.getElementById("tailor-ats-idioma").value = lang;
+      const ang = offer?.angulo || document.getElementById("d-cv-angulo")?.value || "finops";
+      const angSel = document.getElementById("tailor-ats-angulo");
+      if ([...angSel.options].some(op => op.value === ang)) angSel.value = ang;
+      document.getElementById("tailor-ats-layout").value = "";
+      document.getElementById("tailor-ats-extra").value = extraHint || "";
+      const rep = document.getElementById("tailor-ats-report");
+      rep.classList.add("hidden");
+      rep.innerHTML = "";
+      document.getElementById("tailor-ats-modal").classList.remove("hidden");
+    }
+
+    function cerrarModalTailorAts() {
+      document.getElementById("tailor-ats-modal").classList.add("hidden");
+    }
+
+    async function ejecutarTailorAts() {
+      if (!TAILOR_TARGET_ID) return;
+      const btn = document.getElementById("tailor-ats-run-btn");
+      const rep = document.getElementById("tailor-ats-report");
+      const idioma = document.getElementById("tailor-ats-idioma").value;
+      const angulo = document.getElementById("tailor-ats-angulo").value;
+      const layout = document.getElementById("tailor-ats-layout").value || null;
+      const extra_context = document.getElementById("tailor-ats-extra").value || "";
+
+      btn.disabled = true;
+      btn.textContent = "Analizando JD y optimizando...";
+      toast("Ejecutando sastrería ATS con IA (puede tardar 10-20s)...");
+      try {
+        const r = await fetch(`/api/ofertas/${encodeURIComponent(TAILOR_TARGET_ID)}/tailor-cv-ats`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ idioma, angulo, layout, extra_context }),
+        });
+        const data = await r.json();
+        if (!r.ok) {
+          toast(data.detail || "Error optimizando CV ATS", "err");
+          return;
+        }
+        const ats = data.ats_report || {};
+        const cubiertas = (ats.keywords_cubiertas || []).map(k => `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[10px]">${escHtml(k)}</span>`).join(" ");
+        const brechas = (ats.brechas_reales_omitidas || []).map(k => `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-[10px]">${escHtml(k)}</span>`).join(" ");
+        const pdfUrl = data.pdf_path ? `/api/files/${encodeURI(data.pdf_path)}` : "#";
+
+        rep.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono font-semibold">Cobertura ATS: ${ats.cobertura_pct ?? "-"}%</span>
+              <span class="px-2 py-0.5 rounded ${data.pages === 1 ? "bg-emerald-500/20 text-emerald-300" : "bg-amber-500/20 text-amber-300"} font-mono">${data.pages || 1} página(s)</span>
+            </div>
+            <a href="${pdfUrl}" target="_blank" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-[11px]">Ver / Descargar PDF</a>
+          </div>
+          ${ats.notas_estrategia ? `<div class="text-zinc-300">${escHtml(ats.notas_estrategia)}</div>` : ""}
+          ${cubiertas ? `<div><div class="text-[10px] text-zinc-400 mb-1">Keywords ATS cubiertas (reales):</div><div class="flex flex-wrap gap-1">${cubiertas}</div></div>` : ""}
+          ${brechas ? `<div><div class="text-[10px] text-zinc-400 mb-1">Brechas reales de la JD (NO inventadas):</div><div class="flex flex-wrap gap-1">${brechas}</div></div>` : ""}
+        `;
+        rep.classList.remove("hidden");
+        await loadData();
+        toast("CV ATS optimizado y guardado en 1 página", "ok");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✨ Recrear CV Optimizado (1 pág)";
+      }
+    }
+
+    function abrirTailorDesdeEspejo() {
+      const oid = document.getElementById("espejo-oferta-select")?.value || "";
+      if (!oid) return toast("Selecciona una oferta en el Espejo primero", "err");
+      const msgs = [...document.querySelectorAll("#espejo-messages .bg-canvas")].map(el => el.innerText.trim()).filter(Boolean);
+      const hint = msgs.length ? `Recomendaciones de Espejo Crítico:\n${msgs[msgs.length - 1].slice(0, 1200)}` : "";
+      abrirModalTailorAts(oid, hint);
     }
 
     async function generarCvDrawer() {
@@ -3150,6 +3302,8 @@ ${r.respuesta}
 
     async function actualizarAnclaEspejo() {
       const oid = document.getElementById("espejo-oferta-select")?.value || "";
+      const btnTailorEspejo = document.getElementById("espejo-btn-tailor-ats");
+      if (btnTailorEspejo) btnTailorEspejo.classList.toggle("hidden", !oid);
       const rol = document.getElementById("espejo-rol-input")?.value || "";
       const qs = new URLSearchParams();
       if (oid) qs.set("oferta_id", oid);

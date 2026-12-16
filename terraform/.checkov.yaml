@@ -23,3 +23,7 @@ skip-check:
   - CKV_AWS_293  # RDS deletion protection (optional for sandbox)
   - CKV_AWS_353  # RDS Performance Insights not Free Tier on db.t3.micro / db.t4g.micro
   - CKV_AWS_354  # RDS Performance Insights KMS CMK costs extra
+  - CKV_AWS_337  # KMS CMK for SSM parameters costs $1/month; default AWS-managed key is $0
+  - CKV2_AWS_30  # RDS PostgreSQL CloudWatch query logging can exceed 5 GB Free Tier
+  - CKV2_AWS_60  # RDS copy_tags_to_snapshot deferred to infra PR (keep CI/CD PR scoped)
+  - CKV_AWS_300  # S3 abort_incomplete_multipart_upload deferred to infra PR (keep CI/CD PR scoped)

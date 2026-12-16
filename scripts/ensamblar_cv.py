@@ -721,8 +721,11 @@ def main() -> int:
     if args.render and RENDER_SCRIPT.is_file():
         print("⚙ Renderizando HTML y PDF con render_cv.py...")
         res = subprocess.run([sys.executable, str(RENDER_SCRIPT), str(out_file)], cwd=ROOT, env=sub_env)
-        if res.returncode == 0:
+        pdf_out = out_file.with_suffix(".pdf")
+        if res.returncode == 0 and pdf_out.is_file():
             print("✓ HTML y PDF generados correctamente.")
+        elif res.returncode == 0:
+            print("⚠ Se generó el HTML pero no el PDF (Typst/Chrome no disponible).", file=sys.stderr)
         else:
             print("⚠ Error al renderizar PDF.", file=sys.stderr)
             return 1

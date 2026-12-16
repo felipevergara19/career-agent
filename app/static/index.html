@@ -1436,6 +1436,20 @@
           ✨ Optimizar CV (ATS IA)
         </button>
       </div>
+      <div id="d-cv-status-bar" class="hidden bg-emerald-950/30 border border-emerald-500/30 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-emerald-400">📄</span>
+          <span id="d-cv-filename" class="font-mono text-[11px] text-emerald-200 truncate"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="verPdfEnVisor()" class="px-2.5 py-1 rounded-lg bg-elevated hover:bg-zinc-800 hairline text-zinc-200 text-[11px] font-medium">
+            👁 Ver PDF abajo
+          </button>
+          <a id="d-cv-open-btn" href="#" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-medium">
+            Abrir PDF ↗
+          </a>
+        </div>
+      </div>
     </div>
 
     <!-- 🤖 Asistente de Postulación (Screening Questions & Formulario) -->
@@ -2162,10 +2176,15 @@
       const pdf = cvPdfUrl(o.cv);
       document.getElementById("d-pdf-link").classList.toggle("hidden", !pdf);
       document.getElementById("d-pdf-wrap").classList.toggle("hidden", !pdf);
+      document.getElementById("d-cv-status-bar")?.classList.toggle("hidden", !pdf);
       if (pdf) {
         const busted = `${pdf}?t=${Date.now()}`;
         document.getElementById("d-pdf-link").href = busted;
         document.getElementById("d-pdf-frame").src = busted;
+        const openBtn = document.getElementById("d-cv-open-btn");
+        if (openBtn) openBtn.href = busted;
+        const fnEl = document.getElementById("d-cv-filename");
+        if (fnEl) fnEl.textContent = pdf.split("/").pop() || "cv.pdf";
       }
 
       // Preseleccionar idioma y ángulo del generador de CV según la oferta/CV actual (siempre modificable)
@@ -2472,13 +2491,36 @@ ${r.respuesta}
       await ejecutarMovimiento(SELECTED.id, body);
     }
 
+    function verPdfEnVisor() {
+      const wrap = document.getElementById("d-pdf-wrap");
+      if (!wrap || wrap.classList.contains("hidden")) return;
+      wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function actualizarVisorPdfDrawer(pdfPath) {
+      if (!pdfPath) return;
+      const base = pdfPath.startsWith("/api/files/") ? pdfPath : `/api/files/${encodeURI(pdfPath)}`;
+      const busted = `${base}?t=${Date.now()}`;
+      document.getElementById("d-pdf-link")?.classList.remove("hidden");
+      document.getElementById("d-pdf-wrap")?.classList.remove("hidden");
+      document.getElementById("d-cv-status-bar")?.classList.remove("hidden");
+      const link = document.getElementById("d-pdf-link");
+      if (link) link.href = busted;
+      const frame = document.getElementById("d-pdf-frame");
+      if (frame) frame.src = busted;
+      const openBtn = document.getElementById("d-cv-open-btn");
+      if (openBtn) openBtn.href = busted;
+      const fnEl = document.getElementById("d-cv-filename");
+      if (fnEl) fnEl.textContent = pdfPath.split("/").pop() || "cv.pdf";
+    }
+
     let TAILOR_TARGET_ID = null;
 
     function abrirModalTailorAts(ofertaIdOverride = null, extraHint = "") {
       const targetId = ofertaIdOverride || SELECTED?.id;
       if (!targetId) return toast("Selecciona una oferta primero", "err");
       TAILOR_TARGET_ID = targetId;
-      const offer = (DATA.ofertas || []).find(o => o.id === targetId) || SELECTED;
+      const offer = (OFERTAS || []).find(o => o.id === targetId) || SELECTED;
       document.getElementById("tailor-ats-title").textContent = offer
         ? `${offer.empresa} — ${offer.cargo}`
         : `Oferta ${targetId}`;
@@ -2525,7 +2567,7 @@ ${r.respuesta}
         const ats = data.ats_report || {};
         const cubiertas = (ats.keywords_cubiertas || []).map(k => `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[10px]">${escHtml(k)}</span>`).join(" ");
         const brechas = (ats.brechas_reales_omitidas || []).map(k => `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-[10px]">${escHtml(k)}</span>`).join(" ");
-        const pdfUrl = data.pdf_path ? `/api/files/${encodeURI(data.pdf_path)}` : "#";
+        const pdfUrl = data.pdf_path ? `/api/files/${encodeURI(data.pdf_path)}?t=${Date.now()}` : "#";
 
         rep.innerHTML = `
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2533,7 +2575,10 @@ ${r.respuesta}
               <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono font-semibold">Cobertura ATS: ${ats.cobertura_pct ?? "-"}%</span>
               <span class="px-2 py-0.5 rounded ${data.pages === 1 ? "bg-emerald-500/20 text-emerald-300" : "bg-amber-500/20 text-amber-300"} font-mono">${data.pages || 1} página(s)</span>
             </div>
-            <a href="${pdfUrl}" target="_blank" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-[11px]">Ver / Descargar PDF</a>
+            <div class="flex items-center gap-1.5">
+              ${SELECTED && SELECTED.id === TAILOR_TARGET_ID ? `<button type="button" onclick="cerrarModalTailorAts(); verPdfEnVisor();" class="px-3 py-1 rounded-lg bg-elevated hover:bg-zinc-800 hairline text-zinc-200 font-medium text-[11px]">Ver en panel</button>` : ""}
+              <a href="${pdfUrl}" target="_blank" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-[11px]">Ver / Descargar PDF ↗</a>
+            </div>
           </div>
           ${ats.notas_estrategia ? `<div class="text-zinc-300">${escHtml(ats.notas_estrategia)}</div>` : ""}
           ${cubiertas ? `<div><div class="text-[10px] text-zinc-400 mb-1">Keywords ATS cubiertas (reales):</div><div class="flex flex-wrap gap-1">${cubiertas}</div></div>` : ""}
@@ -2541,7 +2586,12 @@ ${r.respuesta}
         `;
         rep.classList.remove("hidden");
         await loadData();
+        if (data.pdf_path && SELECTED && SELECTED.id === TAILOR_TARGET_ID) {
+          actualizarVisorPdfDrawer(data.pdf_path);
+        }
         toast("CV ATS optimizado y guardado en 1 página", "ok");
+      } catch (err) {
+        toast("Error de conexión optimizando CV ATS: " + (err?.message || err), "err");
       } finally {
         btn.disabled = false;
         btn.textContent = "✨ Recrear CV Optimizado (1 pág)";
@@ -2567,14 +2617,25 @@ ${r.respuesta}
       }
       toast(`Ensamblando CV PDF (${idioma.toUpperCase()} · ${angulo})...`);
       try {
-        const r = await fetch(`/api/ofertas/${encodeURIComponent(SELECTED.id)}/generar-cv`, {
+        const targetId = SELECTED.id;
+        const r = await fetch(`/api/ofertas/${encodeURIComponent(targetId)}/generar-cv`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ idioma, angulo }),
         });
-        if (!r.ok) return toast("Error generando CV: " + await r.text(), "err");
+        let data = null;
+        try { data = await r.json(); } catch (_) {}
+        if (!r.ok) {
+          return toast("Error generando CV: " + (data?.detail || await r.text()), "err");
+        }
         await loadData();
+        if (data?.pdf_path && SELECTED && SELECTED.id === targetId) {
+          actualizarVisorPdfDrawer(data.pdf_path);
+        }
+        verPdfEnVisor();
         toast(`CV PDF (${idioma.toUpperCase()}) generado y actualizado`, "ok");
+      } catch (err) {
+        toast("Error de conexión generando CV: " + (err?.message || err), "err");
       } finally {
         if (btn) {
           btn.disabled = false;

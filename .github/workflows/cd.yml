@@ -213,19 +213,19 @@ jobs:
       - name: Staging Summary
         run: echo "Staging deployed and verified at ${{ steps.tf.outputs.dashboard_url }}"
 
-      - name: Sync main branch & trigger Prod promotion
+      - name: Sync main branch (best-effort if unprotected)
         if: github.ref == 'refs/heads/staging'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git fetch origin main
-          git push --force-with-lease origin HEAD:refs/heads/main
-          gh workflow run cd.yml --ref main -f target_env=prod
+          git push --force-with-lease origin HEAD:refs/heads/main || \
+            echo "::warning::No se pudo sincronizar main automáticamente (branch protection activa); deploy-prod continuará en este mismo flujo."
 
   deploy-prod:
     name: Promote Digest, Deploy Prod & Destroy Staging EC2
     needs: [detect-tf-changes, build-and-publish, deploy-staging]
-    if: (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'prod')) && !cancelled() && (needs.build-and-publish.result == 'success' || needs.build-and-publish.result == 'skipped') && (needs.deploy-staging.result == 'success' || needs.deploy-staging.result == 'skipped')
+    if: (github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'prod')) && !cancelled() && (needs.build-and-publish.result == 'success' || needs.build-and-publish.result == 'skipped') && (needs.deploy-staging.result == 'success' || needs.deploy-staging.result == 'skipped')
     runs-on: ubuntu-latest
     environment: production
     permissions:

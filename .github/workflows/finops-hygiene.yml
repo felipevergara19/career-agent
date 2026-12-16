@@ -1,0 +1,64 @@
+name: FinOps Hygiene (Free Tier Guard)
+
+on:
+  schedule:
+    # Cada 6 horas para detener instancias de staging olvidadas y auditar EBS huérfanos
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+
+jobs:
+  finops-cleanup:
+    name: Stop Forgotten Staging EC2 & Audit Orphaned EBS
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Configure AWS Credentials (OIDC Staging Role)
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Stop Running Staging EC2 Instances (Project=career-agent)
+        run: |
+          IDS=$(aws ec2 describe-instances \
+            --region "${{ env.AWS_REGION }}" \
+            --filters "Name=tag:Project,Values=career-agent" \
+                      "Name=tag:Environment,Values=staging" \
+                      "Name=instance-state-name,Values=running" \
+            --query "Reservations[*].Instances[*].InstanceId" \
+            --output text)
+
+          if [ -n "${IDS}" ]; then
+            echo "Stopping staging instances: ${IDS}"
+            aws ec2 stop-instances --region "${{ env.AWS_REGION }}" --instance-ids ${IDS}
+            echo "### 🛑 FinOps Staging Auto-Stop" >> "$GITHUB_STEP_SUMMARY"
+            echo "Se detuvieron instancias de staging olvidadas: \`${IDS}\`" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No running staging instances found."
+            echo "### ✅ FinOps Staging Auto-Stop" >> "$GITHUB_STEP_SUMMARY"
+            echo "No hay instancias de staging corriendo." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Audit Unattached EBS Volumes (Project=career-agent)
+        run: |
+          ORPHANS=$(aws ec2 describe-volumes \
+            --region "${{ env.AWS_REGION }}" \
+            --filters "Name=tag:Project,Values=career-agent" "Name=status,Values=available" \
+            --query "Volumes[*].[VolumeId,Size,VolumeType]" \
+            --output text)
+          if [ -n "${ORPHANS}" ]; then
+            echo "::warning::Volúmenes EBS huérfanos detectados: ${ORPHANS}"
+            echo "⚠️ **Volúmenes EBS huérfanos (\`available\`):**" >> "$GITHUB_STEP_SUMMARY"
+            echo "\`\`\`text" >> "$GITHUB_STEP_SUMMARY"
+            echo "${ORPHANS}" >> "$GITHUB_STEP_SUMMARY"
+            echo "\`\`\`" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No orphaned EBS volumes found."
+          fi

@@ -1,0 +1,359 @@
+name: CI - Quality, Security, FinOps & AI Plan Review
+
+on:
+  pull_request:
+    branches: [staging, main]
+    paths-ignore:
+      - "*.md"
+      - "docs/**"
+      - "ofertas/**"
+      - "cvs-generados/**"
+      - "entrevistas/**"
+      - "postulaciones/**"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write
+  security-events: write
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  enforce-staging-before-main:
+    name: Enforce PR to main comes from staging
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify source branch is staging
+        run: |
+          if [ "${{ github.head_ref }}" != "staging" ]; then
+            echo "::error::PRs targeting 'main' must originate from 'staging' (got '${{ github.head_ref }}'). Please target 'staging' first."
+            exit 1
+          fi
+
+  changes:
+    name: Detect Changed Paths
+    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    outputs:
+      app: ${{ steps.filter.outputs.app }}
+      terraform: ${{ steps.filter.outputs.terraform }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Check changed files
+        id: filter
+        run: |
+          git fetch origin "${{ github.base_ref }}" --depth=1
+          CHANGED=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" || true)
+          if echo "$CHANGED" | grep -qE '^(app/|scripts/|tests/|perfil/empresas-target\.yaml|\.agents/|agentes\.yaml|Dockerfile|docker-compose.*\.yml|requirements\.txt|pyproject\.toml|\.github/workflows/ci\.yml)'; then
+            echo "app=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "app=false" >> "$GITHUB_OUTPUT"
+          fi
+          if echo "$CHANGED" | grep -qE '^(terraform/|\.github/workflows/ci\.yml)'; then
+            echo "terraform=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "terraform=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  app-quality:
+    name: App - Lint (Ruff), Tests (Pytest) & Audit (pip-audit)
+    needs: changes
+    if: always() && !cancelled() && (needs.changes.outputs.app == 'true' || github.actor == 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e45bc801028d9e # v5.6.0
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies & security tools
+        run: |
+          pip install -r requirements.txt
+          pip install pytest httpx ruff pip-audit
+
+      - name: Ruff Lint & Security Check
+        run: ruff check app/ scripts/ tests/
+
+      - name: Run Python smoke & security tests
+        run: PYTHONPATH=. pytest -q tests/
+
+      - name: Python dependency vulnerability audit
+        run: pip-audit -r requirements.txt
+
+  iac-security:
+    name: IaC & Secrets Security (Trivy, Checkov, TFLint)
+    needs: changes
+    if: needs.changes.outputs.terraform == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Terraform 1.10.5
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+
+      - name: Terraform Format & Validate
+        working-directory: terraform
+        run: |
+          terraform fmt -check -recursive
+          terraform init -backend=false -input=false
+          terraform validate -no-color
+
+      - name: Setup TFLint
+        uses: terraform-linters/setup-tflint@90f302c255ef959cbfb4bd10581afecdb7ece3e6 # v4
+
+      - name: Run TFLint
+        working-directory: terraform
+        run: |
+          tflint --init
+          tflint --config="${{ github.workspace }}/terraform/.tflint.hcl" --recursive
+
+      - name: Trivy Secret & IaC Misconfiguration Scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          scanners: "secret,misconfig"
+          severity: "HIGH,CRITICAL"
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Checkov Strict IaC Compliance Scan
+        uses: bridgecrewio/checkov-action@172e92467db810283fc976574dcdd08a704bc432 # v12
+        with:
+          directory: terraform
+          framework: terraform
+          config_file: terraform/.checkov.yaml
+          soft_fail: false
+
+  codeql:
+    name: SAST (CodeQL Python & JS/TS)
+    needs: changes
+    if: always() && !cancelled() && (needs.changes.outputs.app == 'true' || github.actor == 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    # Repositorios privados en GitHub Free no incluyen subida SARIF de GHAS; no bloquea el PR
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ["python", "javascript-typescript"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 # v3
+        with:
+          languages: ${{ matrix.language }}
+
+      - name: Perform CodeQL Analysis
+        continue-on-error: true
+        uses: github/codeql-action/analyze@bd1677e6543e453c6fa94c1e3b3227af5a7d69d6 # v3
+        with:
+          category: "/language:${{ matrix.language }}"
+
+  docker-verify:
+    name: Docker Build (GHA Cache) & Container Scan
+    needs: changes
+    if: always() && !cancelled() && (needs.changes.outputs.app == 'true' || github.actor == 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+
+      - name: Build image (no push, warm GHA cache)
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: career-agent:ci-check
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Trivy Container Vulnerability Scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: "career-agent:ci-check"
+          format: "table"
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
+          exit-code: "1"
+
+  terraform-plan:
+    name: Terraform Plan (OIDC Read-Only)
+    needs: changes
+    if: needs.changes.outputs.terraform == 'true' && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Configure AWS Credentials (OIDC Plan Role)
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ secrets.AWS_PLAN_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform 1.10.5
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+
+      - name: Plan Staging or Prod
+        id: plan
+        working-directory: terraform
+        env:
+          TF_VAR_allowed_cidr: ${{ secrets.ALLOWED_CIDR || '127.0.0.1/32' }}
+        run: |
+          TARGET_ENV="staging"
+          if [ "${{ github.base_ref }}" = "main" ]; then TARGET_ENV="prod"; fi
+          echo "target_env=${TARGET_ENV}" >> "$GITHUB_OUTPUT"
+          terraform init -reconfigure -backend-config="envs/${TARGET_ENV}.backend.hcl"
+          terraform plan -no-color -input=false -var-file="envs/${TARGET_ENV}.tfvars" > plan.txt 2>&1
+          cat plan.txt
+
+      - name: Upload Sanitized Plan Artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tf-plan-${{ github.run_id }}
+          path: terraform/plan.txt
+          retention-days: 5
+
+      - name: Comment Terraform Plan on PR
+        if: always()
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- career-agent-tf-plan -->';
+            const plan = fs.existsSync('terraform/plan.txt')
+              ? fs.readFileSync('terraform/plan.txt', 'utf8').slice(0, 45000)
+              : 'No plan output.';
+            const body = `${marker}\n### Terraform Plan (\`${{ steps.plan.outputs.target_env }}\` — \`${{ steps.plan.outcome }}\`)\n\n<details><summary>Ver Plan completo</summary>\n\n\`\`\`terraform\n${plan}\n\`\`\`\n\n</details>`;
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number,
+            });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner, repo: context.repo.repo, comment_id: existing.id, body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body,
+              });
+            }
+
+  finops-infracost:
+    name: FinOps - Infracost PR Estimate
+    needs: changes
+    if: needs.changes.outputs.terraform == 'true' && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+    steps:
+      - name: Checkout repository
+        if: env.INFRACOST_API_KEY != ''
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Infracost
+        if: env.INFRACOST_API_KEY != ''
+        uses: infracost/actions/setup@e9d6e6cd65e168e76b0de50ff9957d2fe8bb1832 # v3
+        with:
+          api-key: ${{ secrets.INFRACOST_API_KEY }}
+
+      - name: Generate Infracost Breakdown & Comment
+        if: env.INFRACOST_API_KEY != ''
+        working-directory: terraform
+        run: |
+          infracost breakdown --path=. --terraform-var-file=envs/staging.tfvars --format=json --out-file=/tmp/infracost.json
+          infracost comment github --path=/tmp/infracost.json --repo="${{ github.repository }}" --pull-request="${{ github.event.pull_request.number }}" --github-token="${{ secrets.GITHUB_TOKEN }}" --behavior=update
+
+  ai-plan-review:
+    name: AI Review - Terraform Plan Risk & FinOps (Isolated)
+    needs: terraform-plan
+    if: needs.terraform-plan.result == 'success' && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - name: Download Plan Artifact
+        if: env.GEMINI_API_KEY != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: tf-plan-${{ github.run_id }}
+
+      - name: Analyze Plan with Gemini Flash (No AWS Creds)
+        if: env.GEMINI_API_KEY != ''
+        id: ai
+        run: |
+          python3 - <<'PYEOF'
+          import json, os, urllib.request
+          plan = open("plan.txt", "r", encoding="utf-8", errors="ignore").read()[:25000]
+          prompt = (
+              "Eres un revisor DevSecOps y FinOps experto en AWS Free Tier. "
+              "Analiza brevemente en español este `terraform plan` y responde con máximo 5 bullets:\n"
+              "1) Riesgo de reemplazo destructivo (`forces replacement` / `destroy`),\n"
+              "2) Riesgos IAM / Security Group / exposición pública,\n"
+              "3) Impacto en AWS Free Tier ($0/mes, EBS 30GB, EC2 750h, 1 RDS micro en prod).\n\n"
+              f"PLAN:\n{plan}"
+          )
+          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={os.environ['GEMINI_API_KEY']}"
+          body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
+          req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              data = json.loads(resp.read().decode("utf-8"))
+          text = data["candidates"][0]["content"]["parts"][0]["text"]
+          with open("ai_review.md", "w", encoding="utf-8") as f:
+              f.write(text)
+          PYEOF
+
+      - name: Post AI Review Comment on PR
+        if: env.GEMINI_API_KEY != ''
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- career-agent-ai-plan-review -->';
+            const review = fs.readFileSync('ai_review.md', 'utf8');
+            const body = `${marker}\n### 🤖 AI Plan Review (DevSecOps & FinOps)\n\n${review}`;
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number,
+            });
+            const existing = comments.find((c) => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner, repo: context.repo.repo, comment_id: existing.id, body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body,
+              });
+            }

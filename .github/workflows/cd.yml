@@ -1,0 +1,321 @@
+name: CD - Build Once, Scan, SBOM & Deploy (Staging -> Prod)
+
+on:
+  push:
+    branches: [staging]
+    paths-ignore:
+      - "*.md"
+      - "docs/**"
+      - "ofertas/**"
+      - "cvs-generados/**"
+      - "entrevistas/**"
+      - "postulaciones/**"
+  workflow_dispatch:
+    inputs:
+      target_env:
+        description: "Target environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - prod
+
+concurrency:
+  group: cd-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  detect-tf-changes:
+    name: Detect Terraform Changes
+    runs-on: ubuntu-latest
+    outputs:
+      terraform: ${{ steps.tf_diff.outputs.terraform }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+
+      - name: Check if terraform/ changed
+        id: tf_diff
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
+          else
+            CHANGED=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" 2>/dev/null || git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
+          fi
+          if echo "$CHANGED" | grep -qE '^terraform/'; then
+            echo "terraform=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "terraform=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build-and-publish:
+    name: Build Once, Scan, SBOM & Push to Staging ECR
+    if: github.ref == 'refs/heads/staging' || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'staging')
+    runs-on: ubuntu-latest
+    environment: staging
+    outputs:
+      staging_image_tag: ${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}
+      staging_image_digest: ${{ steps.tf.outputs.ecr_url }}@${{ steps.push.outputs.digest }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Configure AWS Credentials (OIDC Staging Deploy Role)
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform 1.10.5
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+
+      - name: Ensure Staging ECR Exists (Terraform Apply)
+        id: tf
+        working-directory: terraform
+        run: |
+          terraform init -backend-config=envs/staging.backend.hcl
+          terraform apply -auto-approve -target=aws_ecr_repository.app -target=aws_ecr_lifecycle_policy.app -var-file=envs/staging.tfvars
+          echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+
+      - name: Build Image (GHA Cache, no push yet)
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          push: false
+          load: true
+          tags: |
+            ${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}
+            ${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Trivy Container Vulnerability Gate
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
+          format: "table"
+          severity: "CRITICAL,HIGH"
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Generate CycloneDX SBOM
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: "${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
+          format: "cyclonedx"
+          output: "sbom.cdx.json"
+
+      - name: Upload SBOM Artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: career-agent-sbom-${{ github.sha }}-${{ github.run_number }}
+          path: sbom.cdx.json
+          retention-days: 30
+
+      - name: Push Verified Image & Capture Immutable Digest
+        id: push
+        run: |
+          IMAGE_TAG="${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
+          SHA_TAG="${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}"
+          docker push "${IMAGE_TAG}"
+          docker push "${SHA_TAG}"
+          DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' "${IMAGE_TAG}" | cut -d'@' -f2)"
+          echo "digest=${DIGEST}" >> "$GITHUB_OUTPUT"
+
+  deploy-staging:
+    name: Deploy & Verify Staging (SSM + Auto-Promote)
+    needs: [detect-tf-changes, build-and-publish]
+    if: github.ref == 'refs/heads/staging' || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'staging')
+    runs-on: ubuntu-latest
+    environment: staging
+    permissions:
+      id-token: write
+      contents: write
+      actions: write
+    outputs:
+      instance_id: ${{ steps.tf.outputs.instance_id }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Configure AWS Credentials (OIDC Staging Deploy Role)
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform 1.10.5
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+
+      - name: Terraform Init & Apply (Staging)
+        id: tf
+        working-directory: terraform
+        env:
+          TF_VAR_allowed_cidr: ${{ secrets.ALLOWED_CIDR || '127.0.0.1/32' }}
+        run: |
+          terraform init -backend-config=envs/staging.backend.hcl
+          ENABLE_CF="false"
+          if [ -n "${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_STAGING }}" ]; then ENABLE_CF="true"; fi
+          if [ "${{ needs.detect-tf-changes.outputs.terraform }}" = "true" ]; then
+            terraform apply -auto-approve -var-file=envs/staging.tfvars \
+              -var="enable_cloudflare_tunnel=${ENABLE_CF}"
+          else
+            # Recrear solo la EC2 efímera de staging si fue destruida tras el último deploy a prod
+            terraform apply -auto-approve -target=aws_instance.app -var-file=envs/staging.tfvars \
+              -var="enable_cloudflare_tunnel=${ENABLE_CF}"
+          fi
+          echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
+          echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
+          echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
+          echo "dashboard_url=$(terraform output -raw dashboard_url)" >> "$GITHUB_OUTPUT"
+          echo "backups_bucket=$(terraform output -raw backups_bucket_name)" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy & Verify Staging via Unified SSM Script
+        env:
+          APP_ENV: staging
+          USE_RDS: "false"
+          BACKUPS_BUCKET: ${{ steps.tf.outputs.backups_bucket }}
+          INSTANCE_ID: ${{ steps.tf.outputs.instance_id }}
+          ECR_URL: ${{ steps.tf.outputs.ecr_url }}
+          SSM_PREFIX: ${{ steps.tf.outputs.ssm_prefix }}
+          IMAGE_URI: ${{ needs.build-and-publish.outputs.staging_image_digest }}
+          CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_STAGING }}
+          CF_ACCESS_TEAM_DOMAIN: ${{ vars.CF_ACCESS_TEAM_DOMAIN }}
+          CF_ACCESS_AUD: ${{ secrets.CF_ACCESS_AUD_STAGING }}
+          PRIMARY_OWNER_EMAIL: ${{ vars.PRIMARY_OWNER_EMAIL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: ./scripts/ci_deploy_ssm.sh
+
+      - name: Staging Summary
+        run: echo "Staging deployed and verified at ${{ steps.tf.outputs.dashboard_url }}"
+
+      - name: Sync main branch & trigger Prod promotion
+        if: github.ref == 'refs/heads/staging'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch origin main
+          git push --force-with-lease origin HEAD:refs/heads/main
+          gh workflow run cd.yml --ref main -f target_env=prod
+
+  deploy-prod:
+    name: Promote Digest, Deploy Prod & Destroy Staging EC2
+    needs: [detect-tf-changes, build-and-publish, deploy-staging]
+    if: (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'prod')) && !cancelled() && (needs.build-and-publish.result == 'success' || needs.build-and-publish.result == 'skipped') && (needs.deploy-staging.result == 'success' || needs.deploy-staging.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Configure AWS Credentials (OIDC Prod Deploy Role)
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform 1.10.5
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+
+      - name: Get Staging ECR URL
+        id: staging_tf
+        working-directory: terraform
+        run: |
+          terraform init -reconfigure -backend-config=envs/staging.backend.hcl
+          echo "staging_ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
+
+      - name: Terraform Init & Conditional Apply (Prod)
+        id: tf
+        working-directory: terraform
+        env:
+          TF_VAR_allowed_cidr: ${{ secrets.ALLOWED_CIDR || '127.0.0.1/32' }}
+        run: |
+          terraform init -reconfigure -backend-config=envs/prod.backend.hcl
+          ENABLE_CF="false"
+          if [ -n "${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_PROD }}" ]; then ENABLE_CF="true"; fi
+          if [ "${{ needs.detect-tf-changes.outputs.terraform }}" = "true" ] || ! terraform output -raw instance_id >/dev/null 2>&1; then
+            terraform apply -auto-approve -var-file=envs/prod.tfvars \
+              -var="enable_cloudflare_tunnel=${ENABLE_CF}"
+          else
+            echo "Skipping terraform apply in prod (no terraform/ changes)"
+          fi
+          echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
+          echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
+          echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
+          echo "dashboard_url=$(terraform output -raw dashboard_url)" >> "$GITHUB_OUTPUT"
+          echo "backups_bucket=$(terraform output -raw backups_bucket_name)" >> "$GITHUB_OUTPUT"
+
+      - name: Login to Amazon ECR
+        uses: aws-actions/amazon-ecr-login@4e2d8e39d7a39068ab482ed3757ebcfbe06f5e47 # v2
+
+      - name: Promote Verified Staging Image to Prod ECR (No Rebuild)
+        id: promote
+        run: |
+          SRC_IMAGE="${{ needs.build-and-publish.outputs.staging_image_digest }}"
+          if [ -z "${SRC_IMAGE}" ]; then
+            SRC_IMAGE="${{ steps.staging_tf.outputs.staging_ecr_url }}:${{ github.sha }}"
+          fi
+          PROD_TAG="${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
+          docker pull "${SRC_IMAGE}"
+          docker tag "${SRC_IMAGE}" "${PROD_TAG}"
+          docker push "${PROD_TAG}"
+          PROD_DIGEST="$(docker inspect --format='{{index .RepoDigests 0}}' "${PROD_TAG}" | cut -d'@' -f2)"
+          echo "prod_image=${{ steps.tf.outputs.ecr_url }}@${PROD_DIGEST}" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy & Verify Production via Unified SSM Script
+        env:
+          APP_ENV: prod
+          USE_RDS: "true"
+          BACKUPS_BUCKET: ${{ steps.tf.outputs.backups_bucket }}
+          INSTANCE_ID: ${{ steps.tf.outputs.instance_id }}
+          ECR_URL: ${{ steps.tf.outputs.ecr_url }}
+          SSM_PREFIX: ${{ steps.tf.outputs.ssm_prefix }}
+          IMAGE_URI: ${{ steps.promote.outputs.prod_image }}
+          CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_PROD }}
+          CF_ACCESS_TEAM_DOMAIN: ${{ vars.CF_ACCESS_TEAM_DOMAIN }}
+          CF_ACCESS_AUD: ${{ secrets.CF_ACCESS_AUD_PROD }}
+          PRIMARY_OWNER_EMAIL: ${{ vars.PRIMARY_OWNER_EMAIL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: ./scripts/ci_deploy_ssm.sh
+
+      - name: Production Summary
+        run: echo "Production deployed and verified at ${{ steps.tf.outputs.dashboard_url }}"
+
+      - name: FinOps - Destroy Staging EC2 & EBS to Preserve Free Tier Quota
+        if: always()
+        working-directory: terraform
+        run: |
+          terraform init -reconfigure -backend-config=envs/staging.backend.hcl
+          terraform destroy -auto-approve -target=aws_instance.app -var-file=envs/staging.tfvars || \
+            echo "Could not destroy staging EC2 (may already be destroyed)"

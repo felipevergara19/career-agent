@@ -1,0 +1,12 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "S"]
+ignore = [
+    "E501",  # line length handled progressively
+    "S101",  # assert used in pytest
+    "S603",  # subprocess calls in CLI scripts
+    "S607",  # partial executable path in CLI scripts (git, rclone, etc.)
+]

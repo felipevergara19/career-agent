@@ -6,7 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HOME=/tmp
 
 # Dependencias del sistema: Chromium para renderizar CVs HTML -> PDF y curl para healthchecks
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get install -y --no-install-recommends \
     chromium \
     curl \
     fonts-liberation \

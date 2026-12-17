@@ -1,8 +1,8 @@
-name: CD - Build Once, Scan, SBOM & Deploy (Staging -> Prod)
+name: CD - Decoupled Staging & Prod Deployments
 
 on:
   push:
-    branches: [staging]
+    branches: [staging, main]
     paths-ignore:
       - "*.md"
       - "docs/**"
@@ -20,9 +20,14 @@ on:
         options:
           - staging
           - prod
+      image_tag:
+        description: "Optional Staging ECR tag/SHA to promote to prod (defaults to commit SHA or latest)"
+        required: false
+        default: ""
+        type: string
 
 concurrency:
-  group: cd-${{ github.ref }}
+  group: cd-${{ github.ref }}-${{ inputs.target_env || 'auto' }}
   cancel-in-progress: false
 
 permissions:
@@ -34,34 +39,9 @@ env:
   TF_IN_AUTOMATION: "true"
 
 jobs:
-  detect-tf-changes:
-    name: Detect Terraform Changes
-    runs-on: ubuntu-latest
-    outputs:
-      terraform: ${{ steps.tf_diff.outputs.terraform }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 2
-
-      - name: Check if terraform/ changed
-        id: tf_diff
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
-          else
-            CHANGED=$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" 2>/dev/null || git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
-          fi
-          if echo "$CHANGED" | grep -qE '^terraform/'; then
-            echo "terraform=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "terraform=false" >> "$GITHUB_OUTPUT"
-          fi
-
   build-and-publish:
     name: Build Once, Scan, SBOM & Push to Staging ECR
-    if: github.ref == 'refs/heads/staging' || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'staging')
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/staging') || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'staging')
     runs-on: ubuntu-latest
     environment: staging
     outputs:
@@ -83,7 +63,7 @@ jobs:
           terraform_version: "1.10.5"
           terraform_wrapper: false
 
-      - name: Ensure Staging ECR Exists (Terraform Apply)
+      - name: Ensure Staging ECR Exists
         id: tf
         working-directory: terraform
         run: |
@@ -143,17 +123,11 @@ jobs:
           echo "digest=${DIGEST}" >> "$GITHUB_OUTPUT"
 
   deploy-staging:
-    name: Deploy & Verify Staging (SSM + Auto-Promote)
-    needs: [detect-tf-changes, build-and-publish]
-    if: github.ref == 'refs/heads/staging' || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'staging')
+    name: Start & Deploy Staging (SSM)
+    needs: [build-and-publish]
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/staging') || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'staging')
     runs-on: ubuntu-latest
     environment: staging
-    permissions:
-      id-token: write
-      contents: write
-      actions: write
-    outputs:
-      instance_id: ${{ steps.tf.outputs.instance_id }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -170,7 +144,7 @@ jobs:
           terraform_version: "1.10.5"
           terraform_wrapper: false
 
-      - name: Terraform Init & Apply (Staging)
+      - name: Terraform Init & Conditional Apply (Staging)
         id: tf
         working-directory: terraform
         env:
@@ -179,14 +153,24 @@ jobs:
           terraform init -backend-config=envs/staging.backend.hcl
           ENABLE_CF="false"
           if [ -n "${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_STAGING }}" ]; then ENABLE_CF="true"; fi
-          if [ "${{ needs.detect-tf-changes.outputs.terraform }}" = "true" ]; then
+
+          set +e
+          terraform plan -detailed-exitcode -input=false -no-color \
+            -var-file=envs/staging.tfvars \
+            -var="enable_cloudflare_tunnel=${ENABLE_CF}" >/dev/null
+          PLAN_EXIT=$?
+          set -e
+
+          if [ "${PLAN_EXIT}" -eq 2 ]; then
             terraform apply -auto-approve -var-file=envs/staging.tfvars \
               -var="enable_cloudflare_tunnel=${ENABLE_CF}"
+          elif [ "${PLAN_EXIT}" -eq 1 ]; then
+            echo "::error::Terraform plan failed in staging"
+            exit 1
           else
-            # Recrear solo la EC2 efímera de staging si fue destruida tras el último deploy a prod
-            terraform apply -auto-approve -target=aws_instance.app -var-file=envs/staging.tfvars \
-              -var="enable_cloudflare_tunnel=${ENABLE_CF}"
+            echo "Skipping terraform apply in staging (no infrastructure changes)"
           fi
+
           echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
           echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
           echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
@@ -211,20 +195,22 @@ jobs:
         run: ./scripts/ci_deploy_ssm.sh
 
       - name: Staging Summary
-        run: echo "Staging deployed and verified at ${{ steps.tf.outputs.dashboard_url }}"
+        run: |
+          echo "### ✅ Staging Deployed & Verified" >> "$GITHUB_STEP_SUMMARY"
+          echo "- URL: ${{ steps.tf.outputs.dashboard_url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Image: \`${{ needs.build-and-publish.outputs.staging_image_digest }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Siguiente paso: prueba staging y abre/mergea el PR \`staging -> main\` para desplegar a producción." >> "$GITHUB_STEP_SUMMARY"
 
   deploy-prod:
-    name: Promote Digest, Deploy Prod & Destroy Staging EC2
-    needs: [detect-tf-changes, build-and-publish, deploy-staging]
-    if: (github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'prod')) && !cancelled() && (needs.build-and-publish.result == 'success' || needs.build-and-publish.result == 'skipped') && (needs.deploy-staging.result == 'success' || needs.deploy-staging.result == 'skipped')
+    name: Promote Verified Image, Deploy Prod & Stop Staging EC2
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_dispatch' && inputs.target_env == 'prod')
     runs-on: ubuntu-latest
     environment: production
-    permissions:
-      id-token: write
-      contents: read
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
 
       - name: Configure AWS Credentials (OIDC Prod Deploy Role)
         uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
@@ -238,13 +224,6 @@ jobs:
           terraform_version: "1.10.5"
           terraform_wrapper: false
 
-      - name: Get Staging ECR URL
-        id: staging_tf
-        working-directory: terraform
-        run: |
-          terraform init -reconfigure -backend-config=envs/staging.backend.hcl
-          echo "staging_ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
-
       - name: Terraform Init & Conditional Apply (Prod)
         id: tf
         working-directory: terraform
@@ -254,12 +233,24 @@ jobs:
           terraform init -reconfigure -backend-config=envs/prod.backend.hcl
           ENABLE_CF="false"
           if [ -n "${{ secrets.CLOUDFLARE_TUNNEL_TOKEN_PROD }}" ]; then ENABLE_CF="true"; fi
-          if [ "${{ needs.detect-tf-changes.outputs.terraform }}" = "true" ] || ! terraform output -raw instance_id >/dev/null 2>&1; then
+
+          set +e
+          terraform plan -detailed-exitcode -input=false -no-color \
+            -var-file=envs/prod.tfvars \
+            -var="enable_cloudflare_tunnel=${ENABLE_CF}" >/dev/null
+          PLAN_EXIT=$?
+          set -e
+
+          if [ "${PLAN_EXIT}" -eq 2 ]; then
             terraform apply -auto-approve -var-file=envs/prod.tfvars \
               -var="enable_cloudflare_tunnel=${ENABLE_CF}"
+          elif [ "${PLAN_EXIT}" -eq 1 ]; then
+            echo "::error::Terraform plan failed in prod"
+            exit 1
           else
-            echo "Skipping terraform apply in prod (no terraform/ changes)"
+            echo "Skipping terraform apply in prod (no infrastructure changes)"
           fi
+
           echo "ecr_url=$(terraform output -raw ecr_repository_url)" >> "$GITHUB_OUTPUT"
           echo "instance_id=$(terraform output -raw instance_id)" >> "$GITHUB_OUTPUT"
           echo "ssm_prefix=$(terraform output -raw ssm_prefix)" >> "$GITHUB_OUTPUT"
@@ -272,11 +263,39 @@ jobs:
       - name: Promote Verified Staging Image to Prod ECR (No Rebuild)
         id: promote
         run: |
-          SRC_IMAGE="${{ needs.build-and-publish.outputs.staging_image_digest }}"
-          if [ -z "${SRC_IMAGE}" ]; then
-            SRC_IMAGE="${{ steps.staging_tf.outputs.staging_ecr_url }}:${{ github.sha }}"
+          STAGING_REPO="career-agent-staging"
+          STAGING_ECR_URL="$(aws ecr describe-repositories \
+            --region "${{ env.AWS_REGION }}" \
+            --repository-names "${STAGING_REPO}" \
+            --query "repositories[0].repositoryUri" \
+            --output text)"
+
+          TARGET_TAG="${{ inputs.image_tag }}"
+          if [ -z "${TARGET_TAG}" ]; then
+            if aws ecr describe-images --region "${{ env.AWS_REGION }}" --repository-name "${STAGING_REPO}" --image-ids imageTag="${{ github.sha }}" >/dev/null 2>&1; then
+              TARGET_TAG="${{ github.sha }}"
+            else
+              PARENT2="$(git rev-parse HEAD^2 2>/dev/null || true)"
+              if [ -n "${PARENT2}" ] && aws ecr describe-images --region "${{ env.AWS_REGION }}" --repository-name "${STAGING_REPO}" --image-ids imageTag="${PARENT2}" >/dev/null 2>&1; then
+                TARGET_TAG="${PARENT2}"
+              else
+                TARGET_TAG="$(aws ecr describe-images \
+                  --region "${{ env.AWS_REGION }}" \
+                  --repository-name "${STAGING_REPO}" \
+                  --query "sort_by(imageDetails[?imageTags!=null], &imagePushedAt)[-1].imageTags[0]" \
+                  --output text)"
+              fi
+            fi
           fi
+
+          if [ -z "${TARGET_TAG}" ] || [ "${TARGET_TAG}" = "None" ]; then
+            echo "::error::No se encontró ninguna imagen verificada en ${STAGING_REPO} para promover a prod."
+            exit 1
+          fi
+
+          SRC_IMAGE="${STAGING_ECR_URL}:${TARGET_TAG}"
           PROD_TAG="${{ steps.tf.outputs.ecr_url }}:${{ github.sha }}-${{ github.run_number }}"
+          echo "Promoting ${SRC_IMAGE} -> ${PROD_TAG}"
           docker pull "${SRC_IMAGE}"
           docker tag "${SRC_IMAGE}" "${PROD_TAG}"
           docker push "${PROD_TAG}"
@@ -300,49 +319,25 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: ./scripts/ci_deploy_ssm.sh
 
+      - name: FinOps - Stop Staging EC2 (Preserve Instance & Free Tier Quota)
+        if: success()
+        run: |
+          IDS="$(aws ec2 describe-instances \
+            --region "${{ env.AWS_REGION }}" \
+            --filters "Name=tag:Project,Values=career-agent" \
+                      "Name=tag:Environment,Values=staging" \
+                      "Name=instance-state-name,Values=running" \
+            --query "Reservations[*].Instances[*].InstanceId" \
+            --output text)"
+          if [ -n "${IDS}" ]; then
+            echo "Stopping staging EC2 instances: ${IDS}"
+            aws ec2 stop-instances --region "${{ env.AWS_REGION }}" --instance-ids ${IDS} >/dev/null
+          else
+            echo "No running staging EC2 instances to stop."
+          fi
+
       - name: Production Summary
-        run: echo "Production deployed and verified at ${{ steps.tf.outputs.dashboard_url }}"
-
-      - name: FinOps - Destroy Staging EC2 & EBS to Preserve Free Tier Quota
-        if: always()
-        working-directory: terraform
         run: |
-          terraform init -reconfigure -backend-config=envs/staging.backend.hcl
-          terraform destroy -auto-approve -target=aws_instance.app -var-file=envs/staging.tfvars || \
-            echo "Could not destroy staging EC2 (may already be destroyed)"
-
-  promote-main-pr:
-    name: Auto-Promote staging -> main (PR)
-    needs: [deploy-prod]
-    if: github.ref == 'refs/heads/staging' && needs.deploy-prod.result == 'success'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 0
-
-      - name: Create and auto-merge PR staging -> main
-        env:
-          GH_TOKEN: ${{ secrets.GH_PAT }}
-        run: |
-          if [ -z "${GH_TOKEN}" ]; then
-            echo "::warning::Secret GH_PAT no configurado. Crea un Fine-grained PAT (Contents + Pull requests R/W) como secret GH_PAT para automatizar el PR staging -> main."
-            exit 0
-          fi
-          git fetch origin main staging
-          AHEAD_COUNT=$(git rev-list --count origin/main..origin/staging)
-          if [ "${AHEAD_COUNT}" = "0" ]; then
-            echo "main ya está al día con staging."
-            exit 0
-          fi
-          PR_URL=$(gh pr list --base main --head staging --state open --json url --jq '.[0].url // empty')
-          if [ -z "${PR_URL}" ]; then
-            PR_URL=$(gh pr create \
-              --base main \
-              --head staging \
-              --title "chore(release): promote staging to main" \
-              --body "Promoción automática tras deploy exitoso en staging y prod (run #${{ github.run_number }}).")
-          fi
-          echo "PR activo: ${PR_URL}"
-          gh pr merge "${PR_URL}" --auto --merge || gh pr merge "${PR_URL}" --merge || true
+          echo "### 🚀 Production Deployed & Verified" >> "$GITHUB_STEP_SUMMARY"
+          echo "- URL: ${{ steps.tf.outputs.dashboard_url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Image: \`${{ steps.promote.outputs.prod_image }}\`" >> "$GITHUB_STEP_SUMMARY"

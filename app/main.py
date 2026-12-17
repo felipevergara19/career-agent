@@ -12,7 +12,7 @@ import subprocess
 import sys
 import threading
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Response, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel
 
@@ -264,6 +264,80 @@ def _sync_dbs_best_effort(tenant: TenantContext | None = None) -> None:
         _run_py("db_sync.py", "--all", tenant=tenant)
 
 
+_bg_sync_registry_lock = threading.Lock()
+_bg_sync_locks: dict[str, threading.Lock] = {}
+
+
+def _schedule_bg_sync(tenant: TenantContext) -> None:
+    """Ejecuta estado.py sincronizar + db_sync en background serializado por tenant."""
+    tid = tenant.tenant_id
+    with _bg_sync_registry_lock:
+        if tid not in _bg_sync_locks:
+            _bg_sync_locks[tid] = threading.Lock()
+        lock = _bg_sync_locks[tid]
+
+    def _worker() -> None:
+        with lock:
+            _run_py("estado.py", "sincronizar", tenant=tenant)
+            _sync_dbs_best_effort(tenant=tenant)
+
+    threading.Thread(target=_worker, daemon=True).start()
+
+
+def _leer_oferta_disco(oferta_id: str, tenant: TenantContext) -> dict | None:
+    res = _run_py("estado.py", "listar", "--json", tenant=tenant)
+    if res.returncode != 0:
+        return None
+    try:
+        items = json.loads(res.stdout or "[]")
+    except Exception:
+        return None
+    actual = next((o for o in items if o.get("id") == oferta_id or o.get("legacy_id") == oferta_id), None)
+    if actual is not None:
+        actual.setdefault("region_origen", _clasificar_region_oferta(actual))
+    return actual
+
+
+def _actualizar_oferta_pg_rapido(oferta: dict, tenant: TenantContext) -> None:
+    db_url = os.environ.get("DATABASE_URL", "").strip()
+    if not db_url or not oferta:
+        return
+    try:
+        import psycopg
+
+        cv_val = paths.strip_legacy_tenant_prefix(str(oferta["cv"])) if oferta.get("cv") else None
+        with psycopg.connect(db_url, connect_timeout=2) as conn:
+            conn.execute("SELECT set_config('app.current_tenant', %s, true)", (tenant.tenant_id,))
+            conn.execute(
+                """
+                UPDATE ofertas
+                SET estado = %s,
+                    angulo = %s,
+                    cv = %s,
+                    motivo_descarte = %s,
+                    notas = %s,
+                    fecha_postulacion = %s,
+                    actualizado = %s,
+                    updated_at = NOW()
+                WHERE id = %s AND tenant_id = %s
+                """,
+                (
+                    oferta.get("estado"),
+                    oferta.get("angulo"),
+                    cv_val,
+                    oferta.get("motivo_descarte"),
+                    oferta.get("notas"),
+                    oferta.get("fecha_postulacion"),
+                    oferta.get("actualizado"),
+                    oferta.get("id"),
+                    tenant.tenant_id,
+                ),
+            )
+            conn.commit()
+    except Exception:
+        pass
+
+
 def _neo4j_driver():
     neo_uri = os.environ.get("NEO4J_URI")
     if not neo_uri:
@@ -356,7 +430,9 @@ def get_me(tenant: TenantContext = Depends(get_current_tenant)):
 
 
 @app.get("/api/ofertas")
-def listar_ofertas(tenant: TenantContext = Depends(get_current_tenant)):
+def listar_ofertas(response: Response = None, tenant: TenantContext = Depends(get_current_tenant)):
+    if response is not None:
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
     db_url = os.environ.get("DATABASE_URL")
     if db_url:
         try:
@@ -397,9 +473,11 @@ def mover_oferta(oferta_id: str, body: MoverPayload, tenant: TenantContext = Dep
             res_cv = _run_py("ensamblar_cv.py", "--oferta", oferta_id, tenant=tenant)
             if res_cv.returncode != 0:
                 raise HTTPException(status_code=400, detail=res_cv.stderr or res_cv.stdout)
-            _run_py("estado.py", "sincronizar", tenant=tenant)
-            _sync_dbs_best_effort(tenant=tenant)
-            return {"ok": True, "auto_cv": True, "stdout": res_cv.stdout}
+            oferta_act = _leer_oferta_disco(oferta_id, tenant)
+            if oferta_act:
+                _actualizar_oferta_pg_rapido(oferta_act, tenant)
+            _schedule_bg_sync(tenant)
+            return {"ok": True, "auto_cv": True, "oferta": oferta_act, "stdout": res_cv.stdout}
 
     args = ["mover", oferta_id, body.estado]
     if body.forzar:
@@ -411,9 +489,11 @@ def mover_oferta(oferta_id: str, body: MoverPayload, tenant: TenantContext = Dep
     res = _run_py("estado.py", *args, tenant=tenant)
     if res.returncode != 0:
         raise HTTPException(status_code=400, detail=res.stderr or res.stdout)
-    _run_py("estado.py", "sincronizar", tenant=tenant)
-    _sync_dbs_best_effort(tenant=tenant)
-    return {"ok": True, "stdout": res.stdout}
+    oferta_act = _leer_oferta_disco(oferta_id, tenant)
+    if oferta_act:
+        _actualizar_oferta_pg_rapido(oferta_act, tenant)
+    _schedule_bg_sync(tenant)
+    return {"ok": True, "oferta": oferta_act, "stdout": res.stdout}
 
 
 @app.get("/api/ofertas/{oferta_id}/keyword-gap")

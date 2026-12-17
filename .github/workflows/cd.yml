@@ -345,4 +345,4 @@ jobs:
               --body "Promoción automática tras deploy exitoso en staging y prod (run #${{ github.run_number }}).")
           fi
           echo "PR activo: ${PR_URL}"
-          gh pr merge "${PR_URL}" --auto --rebase || gh pr merge "${PR_URL}" --rebase || true
+          gh pr merge "${PR_URL}" --auto --merge || gh pr merge "${PR_URL}" --merge || true

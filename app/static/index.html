@@ -1887,12 +1887,9 @@
       }
     }
 
-    async function loadData() {
-      const [ofertas, grafo] = await Promise.all([
-        fetch("/api/ofertas").then(x => x.json()),
-        fetch("/api/grafo/stats").then(x => x.json()),
-      ]);
-      OFERTAS = ofertas;
+    let LOAD_DATA_SEQ = 0;
+
+    function actualizarContadoresKpi(ofertas) {
       const ARCHIVADOS_SET = ["descartada", "rechazada", "sin_respuesta"];
       const activas = ofertas.filter(o => !ARCHIVADOS_SET.includes(o.estado));
       const archivadas = ofertas.filter(o => ARCHIVADOS_SET.includes(o.estado));
@@ -1902,6 +1899,17 @@
       document.getElementById("kpi-alta").textContent = activas.filter(o => o.prioridad === "alta").length;
       document.getElementById("kpi-cv").textContent = activas.filter(o => o.estado === "cv_generado").length;
       document.getElementById("kpi-post").textContent = activas.filter(o => o.estado === "postulado").length;
+    }
+
+    async function loadData() {
+      const seq = ++LOAD_DATA_SEQ;
+      const [ofertas, grafo] = await Promise.all([
+        fetch("/api/ofertas", { cache: "no-store" }).then(x => x.json()),
+        fetch("/api/grafo/stats", { cache: "no-store" }).then(x => x.json()),
+      ]);
+      if (seq !== LOAD_DATA_SEQ) return;
+      OFERTAS = ofertas;
+      actualizarContadoresKpi(ofertas);
 
       document.getElementById("g-nodos").textContent = grafo.nodos;
       document.getElementById("g-aristas").textContent = grafo.aristas;
@@ -1931,7 +1939,10 @@
       ev.dataTransfer.setData("text/plain", id);
       ev.currentTarget.classList.add("card-dragging");
     }
-    function onDragEnd(ev) { ev.currentTarget.classList.remove("card-dragging"); }
+    function onDragEnd(ev) {
+      ev.currentTarget.classList.remove("card-dragging");
+      DRAGGED_ID = null;
+    }
     function onDragOver(ev, isDanger = false) {
       ev.preventDefault();
       ev.currentTarget.classList.add(isDanger ? "drop-danger" : "drop-active");
@@ -1941,9 +1952,12 @@
       ev.preventDefault();
       ev.currentTarget.classList.remove("drop-active", "drop-danger");
       const id = ev.dataTransfer.getData("text/plain") || DRAGGED_ID;
+      DRAGGED_ID = null;
       if (!id) return;
+      const actual = OFERTAS.find(x => x.id === id);
+      if (actual && actual.estado === targetEstado) return;
       if (targetEstado === "descartada") {
-        const oferta = OFERTAS.find(x => x.id === id) || { id, empresa: "", cargo: id };
+        const oferta = actual || { id, empresa: "", cargo: id };
         abrirModalDescarte(oferta, (motivo) => ejecutarMovimiento(id, { estado: "descartada", motivo, forzar: true }));
         return;
       }
@@ -1954,18 +1968,61 @@
     }
 
     async function ejecutarMovimiento(id, body) {
+      const idx = OFERTAS.findIndex(o => o.id === id);
+      const snapshot = idx >= 0 ? { ...OFERTAS[idx] } : null;
+      if (idx >= 0) {
+        OFERTAS[idx] = {
+          ...OFERTAS[idx],
+          estado: body.estado,
+          ...(body.motivo ? { motivo_descarte: body.motivo } : {}),
+          ...(body.nota ? { notas: body.nota } : {}),
+        };
+        if (SELECTED && SELECTED.id === id) {
+          SELECTED = OFERTAS[idx];
+        }
+        actualizarContadoresKpi(OFERTAS);
+        renderBoard();
+        renderArchivo();
+      }
+
       toast(body.estado === "cv_generado" ? "Moviendo y preparando CV PDF..." : `Moviendo a ${body.estado}...`);
-      const r = await fetch(`/api/ofertas/${encodeURIComponent(id)}/mover`, {
-        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
-      });
-      if (!r.ok) {
-        toast("Error: " + await r.text(), "err");
-        await loadData();
+      try {
+        const r = await fetch(`/api/ofertas/${encodeURIComponent(id)}/mover`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+        });
+        let data = null;
+        try { data = await r.json(); } catch (_) {}
+        if (!r.ok) {
+          if (idx >= 0 && snapshot) {
+            OFERTAS[idx] = snapshot;
+            if (SELECTED && SELECTED.id === id) SELECTED = snapshot;
+            actualizarContadoresKpi(OFERTAS);
+            renderBoard();
+            renderArchivo();
+          }
+          toast("Error: " + (data?.detail || await r.text()), "err");
+          return false;
+        }
+        if (data?.oferta && idx >= 0) {
+          OFERTAS[idx] = { ...OFERTAS[idx], ...data.oferta };
+          actualizarContadoresKpi(OFERTAS);
+          renderBoard();
+          renderArchivo();
+        }
+        toast(body.estado === "descartada" ? "Oferta descartada" : `Movida a ${body.estado}`, "ok");
+        loadData();
+        return true;
+      } catch (err) {
+        if (idx >= 0 && snapshot) {
+          OFERTAS[idx] = snapshot;
+          if (SELECTED && SELECTED.id === id) SELECTED = snapshot;
+          actualizarContadoresKpi(OFERTAS);
+          renderBoard();
+          renderArchivo();
+        }
+        toast("Error de conexión: " + (err?.message || err), "err");
         return false;
       }
-      toast(body.estado === "descartada" ? "Oferta descartada" : `Movida a ${body.estado}`, "ok");
-      await loadData();
-      return true;
     }
 
     function renderArchivo() {
@@ -2648,8 +2705,8 @@ ${r.respuesta}
       if (!SELECTED) return;
       const targetId = SELECTED.id;
       abrirModalDescarte(SELECTED, async (motivo) => {
-        const ok = await ejecutarMovimiento(targetId, { estado: "descartada", motivo, forzar: true });
-        if (ok) closeDrawer();
+        closeDrawer();
+        await ejecutarMovimiento(targetId, { estado: "descartada", motivo, forzar: true });
       });
     }
 

@@ -225,26 +225,59 @@ def _cargar_perfil_y_logros(data_root: Path | None = None) -> tuple[dict, list[d
                     "descripcion": (lg.get("descripcion") or lg["titulo"]).strip(),
                 })
 
-            if not logros:
-                for exp in data.get("experiencias") or []:
-                    emp = exp.get("empresa") or "Experiencia"
-                    for bi, bullet in enumerate((exp.get("bullets") or [])[:4], 1):
-                        b_txt = str(bullet).strip()
-                        if not b_txt:
-                            continue
-                        sks = [
-                            s for s in skills_user
-                            if re.search(r"(?<![a-z0-9])" + re.escape(s) + r"(?![a-z0-9])", b_txt.lower())
-                        ]
-                        logros.append({
-                            "id": f"logro:{_slug(emp)}-{bi}",
-                            "titulo": b_txt[:110],
-                            "angulo": ((data.get("preferencias") or {}).get("areas") or [{}])[0].get("slug", "base"),
-                            "ahorro": emp,
-                            "skills": sks,
-                            "metricas": b_txt[:180],
-                            "descripcion": b_txt,
-                        })
+            # Combinar impact_log + bullets de experiencias activas + proyectos (sin perder novedades si impact_log no está vacío)
+            seen_titulos = {lg["titulo"].lower()[:60] for lg in logros if lg.get("titulo")}
+            default_area_slug = ((data.get("preferencias") or {}).get("areas") or [{}])[0].get("slug", "base")
+
+            for exp in data.get("experiencias") or []:
+                if not isinstance(exp, dict) or exp.get("incluir_en_cv") is False:
+                    continue
+                emp = exp.get("empresa") or "Experiencia"
+                for bi, bullet in enumerate(exp.get("bullets") or [], 1):
+                    b_txt = str(bullet).strip()
+                    if not b_txt:
+                        continue
+                    b_key = b_txt.lower()[:60]
+                    if b_key in seen_titulos:
+                        continue
+                    seen_titulos.add(b_key)
+                    sks = [
+                        s for s in skills_user
+                        if re.search(r"(?<![a-z0-9])" + re.escape(s) + r"(?![a-z0-9])", b_txt.lower())
+                    ]
+                    logros.append({
+                        "id": f"logro:{_slug(emp)}-{bi}",
+                        "titulo": b_txt[:110],
+                        "angulo": default_area_slug,
+                        "ahorro": emp,
+                        "skills": sks,
+                        "metricas": b_txt[:180],
+                        "descripcion": b_txt,
+                    })
+
+            for pi, proj in enumerate(data.get("proyectos") or [], 1):
+                if not isinstance(proj, dict) or proj.get("incluir_en_cv") is False:
+                    continue
+                p_name = str(proj.get("nombre") or "").strip()
+                if not p_name:
+                    continue
+                p_stack = [str(s).strip().lower() for s in (proj.get("stack") or []) if str(s).strip()]
+                p_angulos = [str(a).strip().lower() for a in (proj.get("angulos") or []) if str(a).strip()]
+                p_ang = p_angulos[0] if p_angulos else default_area_slug
+                highlights = [str(h).strip() for h in (proj.get("highlights") or []) if str(h).strip()]
+                desc = " | ".join(highlights) if highlights else p_name
+                p_key = p_name.lower()[:60]
+                if p_key not in seen_titulos:
+                    seen_titulos.add(p_key)
+                    logros.append({
+                        "id": f"logro:proyecto-{_slug(p_name, f'p-{pi}')}",
+                        "titulo": f"Proyecto: {p_name}",
+                        "angulo": p_ang,
+                        "ahorro": f"Repo / Proof of Work ({proj.get('fecha') or 'actual'})",
+                        "skills": p_stack,
+                        "metricas": highlights[0][:180] if highlights else "",
+                        "descripcion": desc,
+                    })
             return perfil_node, logros, list(dict.fromkeys(skills_user))
 
     return (

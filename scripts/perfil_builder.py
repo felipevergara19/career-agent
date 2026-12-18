@@ -129,7 +129,9 @@ DEFAULT_PERFIL: dict = {
         "aprendiendo": [],
     },
     "experiencias": [],
+    "proyectos": [],
     "impact_log": [],
+    "perfil_angulos": {},
     "educacion": [],
     "certificaciones": [],
     "preferencias": {
@@ -1003,6 +1005,9 @@ def calcular_completitud(perfil: dict, docs: list[dict] | None = None) -> dict:
     return {
         "porcentaje": score,
         "checks": checks,
+        "tiene_proyectos_publicos": bool(
+            [p for p in (perfil.get("proyectos") or []) if isinstance(p, dict) and p.get("nombre")]
+        ),
         "listo_para_match": checks["identidad"] and (checks["fuentes"] or checks["experiencia_o_skills"]),
     }
 
@@ -1129,7 +1134,8 @@ def render_perfil_maestro_md(perfil: dict) -> str:
         for exp in exps:
             emp = exp.get("empresa") or "Empresa"
             meta = " | ".join(p for p in [exp.get("rubro"), exp.get("periodo"), exp.get("ubicacion")] if p)
-            lines.append(f"### **{emp}**" + (f" *({meta})*" if meta else ""))
+            cv_flag = " *(Excluida del CV por relevancia)*" if exp.get("incluir_en_cv") is False else ""
+            lines.append(f"### **{emp}**" + (f" *({meta})*" if meta else "") + cv_flag)
             if exp.get("cargo"):
                 lines.append(f"- **Rol:** {exp['cargo']}")
             for b in exp.get("bullets") or []:
@@ -1138,7 +1144,24 @@ def render_perfil_maestro_md(perfil: dict) -> str:
     else:
         lines.append("- *(Agrega tus experiencias o sube tu CV/LinkedIn PDF para sintetizarlas)*\n")
 
-    lines.extend(["## 5. Impact Log (Logros Verificados para Neo4j GraphRAG)", ""])
+    proyectos = [p for p in (perfil.get("proyectos") or []) if isinstance(p, dict) and p.get("nombre")]
+    lines.extend(["## 5. Proyectos Técnicos / Proof of Work", ""])
+    if proyectos:
+        for proj in proyectos:
+            pname = proj["nombre"]
+            purl = proj.get("url") or ""
+            title_md = f"[{pname}]({purl})" if purl else pname
+            p_meta = " | ".join(p for p in [proj.get("fecha"), ", ".join(proj.get("angulos") or [])] if p)
+            lines.append(f"### **{title_md}**" + (f" *({p_meta})*" if p_meta else ""))
+            if proj.get("stack"):
+                lines.append(f"- **Stack:** {', '.join(proj['stack'])}")
+            for h in proj.get("highlights") or []:
+                lines.append(f"- {h}")
+            lines.append("")
+    else:
+        lines.append("- *(Sin proyectos públicos registrados aún)*\n")
+
+    lines.extend(["## 6. Impact Log (Logros Verificados para Neo4j GraphRAG)", ""])
     logros = perfil.get("impact_log") or []
     if logros:
         for lg in logros:
@@ -1150,7 +1173,7 @@ def render_perfil_maestro_md(perfil: dict) -> str:
     else:
         lines.append("- *(Sin logros estructurados aún)*")
 
-    lines.extend(["", "## 6. Educación y Certificaciones", ""])
+    lines.extend(["", "## 7. Educación y Certificaciones", ""])
     for ed in perfil.get("educacion") or []:
         if isinstance(ed, dict) and ed.get("titulo"):
             per = f" ({ed['periodo']})" if ed.get("periodo") else ""

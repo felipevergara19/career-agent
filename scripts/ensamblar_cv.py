@@ -22,6 +22,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import angulo_policy  # noqa: E402
 import paths  # noqa: E402
 
 ROOT = paths.CODE_ROOT
@@ -71,6 +72,13 @@ def _cargar_bloques_curados(perfil: dict, data_root: Path | None = None) -> dict
     prof_name = str((perfil.get("datos_personales") or {}).get("nombre") or "").strip().lower()
     if cand_name and prof_name and cand_name.split()[0] != prof_name.split()[0]:
         return None
+    sp = paths.perfil_dir(droot) / "perfil-estructurado.json"
+    if sp.is_file() and cv_bloques_path.stat().st_mtime < sp.stat().st_mtime:
+        print(
+            "[AVISO] perfil/cv-bloques.yaml es más antiguo que perfil/perfil-estructurado.json; "
+            "podría ocultar actualizaciones recientes.",
+            file=sys.stderr,
+        )
     return data
 
 
@@ -99,20 +107,22 @@ def _adaptar_con_ia_si_disponible(
     if prov["provider"] == "heuristica":
         return None
 
+    perfil_filtrado = angulo_policy.filtrar_perfil_por_angulo(perfil, angulo)
     idioma_txt = "English" if idioma == "en" else "Spanish (Español)"
     oferta_ctx = json.dumps(oferta_meta, ensure_ascii=False, indent=2) if oferta_meta else f"Base CV focused on area '{angulo}'"
     perfil_ctx = json.dumps(
         {
             "datos_personales": {
-                "nombre": (perfil.get("datos_personales") or {}).get("nombre"),
-                "idiomas": (perfil.get("datos_personales") or {}).get("idiomas"),
+                "nombre": (perfil_filtrado.get("datos_personales") or {}).get("nombre"),
+                "idiomas": (perfil_filtrado.get("datos_personales") or {}).get("idiomas"),
             },
-            "titular_principal": perfil.get("titular_principal"),
-            "resumen_profesional": perfil.get("resumen_profesional"),
-            "skills": perfil.get("skills"),
-            "experiencias": perfil.get("experiencias"),
-            "impact_log": perfil.get("impact_log"),
-            "certificaciones": perfil.get("certificaciones"),
+            "titular_principal": perfil_filtrado.get("titular_principal"),
+            "resumen_profesional": perfil_filtrado.get("resumen_profesional"),
+            "skills": perfil_filtrado.get("skills"),
+            "experiencias": perfil_filtrado.get("experiencias"),
+            "proyectos": perfil_filtrado.get("proyectos"),
+            "impact_log": perfil_filtrado.get("impact_log"),
+            "certificaciones": perfil_filtrado.get("certificaciones"),
         },
         ensure_ascii=False,
         indent=2,
@@ -315,7 +325,8 @@ def ensamblar_cv(
     data_root: Path | None = None,
 ) -> tuple[str, str]:
     droot = paths.get_data_root(data_root)
-    perfil = _cargar_perfil(droot)
+    perfil_raw = _cargar_perfil(droot)
+    perfil = angulo_policy.filtrar_perfil_por_angulo(perfil_raw, angulo)
     idioma = "en" if str(idioma).lower().startswith("en") else "es"
 
     ia_data = _adaptar_con_ia_si_disponible(perfil, oferta_meta, angulo, idioma) if usar_ia else None
@@ -418,6 +429,22 @@ def ensamblar_cv(
         b_md = "\n".join(f"- {b}" for b in bullets)
         exp_blocks.append("\n".join(p for p in (header, sub, b_md) if p))
 
+    proj_blocks = []
+    for proj in (perfil.get("proyectos") or [])[:2]:
+        if not isinstance(proj, dict) or not proj.get("nombre"):
+            continue
+        p_name = proj["nombre"]
+        p_url = proj.get("url") or ""
+        p_title = f"[{p_name}]({p_url})" if p_url else p_name
+        p_date = f" ({proj['fecha']})" if proj.get("fecha") else ""
+        p_lines = [f"### **{p_title}**{p_date}"]
+        if proj.get("stack"):
+            lbl_st = "Stack" if idioma == "en" else "Tecnologías"
+            p_lines.append(f"- **{lbl_st}:** {', '.join(proj['stack'][:8])}")
+        for h in (proj.get("highlights") or [])[:2]:
+            p_lines.append(f"- {h}")
+        proj_blocks.append("\n".join(p_lines))
+
     edu_lines = []
     for ed in perfil.get("educacion") or []:
         if isinstance(ed, dict) and ed.get("titulo"):
@@ -440,11 +467,13 @@ def ensamblar_cv(
         sec_summary = "## PROFESSIONAL SUMMARY"
         sec_skills = "## CORE SKILLS"
         sec_exp = "## PROFESSIONAL EXPERIENCE"
+        sec_proj = "## TECHNICAL PROJECTS"
         sec_edu = "## EDUCATION & CERTIFICATIONS"
     else:
         sec_summary = "## RESUMEN PROFESIONAL"
         sec_skills = "## COMPETENCIAS PRINCIPALES"
         sec_exp = "## EXPERIENCIA PROFESIONAL"
+        sec_proj = "## PROYECTOS TÉCNICOS"
         sec_edu = "## EDUCACIÓN Y CERTIFICACIONES"
 
     hoy = datetime.date.today().strftime("%Y-%m-%d")
@@ -466,6 +495,8 @@ def ensamblar_cv(
     md_parts.extend([contacto_line, "", "---", "", sec_summary, summary, "", sec_skills, *skills_lines, ""])
     if exp_blocks:
         md_parts.extend([sec_exp, "", "\n\n".join(exp_blocks), ""])
+    if proj_blocks:
+        md_parts.extend([sec_proj, "", "\n\n".join(proj_blocks), ""])
     if edu_lines:
         md_parts.extend([sec_edu, *edu_lines, ""])
 
@@ -502,6 +533,8 @@ def generar_material_base(
     angulo: str,
     perfil: dict | None = None,
     data_root: Path | None = None,
+    titular_override: str | None = None,
+    skills_override: list[str] | None = None,
 ) -> Path | None:
     """Genera postulaciones/material/<id>.md dentro de DATA_ROOT a 0 tokens,
     usando exclusivamente los datos reales del perfil del usuario activo."""
@@ -515,11 +548,15 @@ def generar_material_base(
     if mat_path.exists():
         return mat_path
 
-    perfil_data = perfil or _cargar_perfil(droot)
+    perfil_raw = perfil or _cargar_perfil(droot)
+    perfil_data = angulo_policy.filtrar_perfil_por_angulo(perfil_raw, angulo)
     dp = perfil_data.get("datos_personales") or {}
     pref = perfil_data.get("preferencias") or {}
     nombre = str(dp.get("nombre") or "Candidato").strip()
-    titular = str(perfil_data.get("titular_principal") or "Specialist").strip()
+    overrides = perfil_raw.get("perfil_angulos") if isinstance(perfil_raw.get("perfil_angulos"), dict) else {}
+    ang_norm = angulo_policy._norm_angulo(angulo)
+    ang_titular = (overrides.get(ang_norm) or {}).get("titular") if isinstance(overrides.get(ang_norm), dict) else None
+    titular = str(titular_override or ang_titular or perfil_data.get("titular_principal") or "Specialist").strip()
     ubicacion = str(dp.get("ubicacion") or dp.get("pais") or "Remote").strip()
     tz = str(dp.get("zona_horaria") or "").strip()
     ubic_txt = f"{ubicacion} ({tz})" if tz and tz not in ubicacion else ubicacion
@@ -534,7 +571,10 @@ def generar_material_base(
         for i in (dp.get("idiomas") or [])
         if isinstance(i, dict) and i.get("idioma")
     ) or ("English / Spanish" if idioma == "en" else "Español / Inglés")
-    skills_top = ", ".join(list((perfil_data.get("skills") or {}).get("avanzado") or [])[:5]) or titular
+    if skills_override:
+        skills_top = ", ".join(str(s).strip() for s in skills_override[:5] if str(s).strip()) or titular
+    else:
+        skills_top = ", ".join(list((perfil_data.get("skills") or {}).get("avanzado") or [])[:5]) or titular
 
     sal_min = pref.get("salario_min_usd")
     sal_obj = pref.get("salario_objetivo_usd")

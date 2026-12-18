@@ -138,7 +138,7 @@ Después del frontmatter, el cuerpo:
 1. Ejecuta `python3 scripts/estado.py validar` y corrige cualquier error de tus fichas.
 2. Ejecuta `python3 scripts/estado.py sincronizar` (regenera tracker, CSV, JSON y XLSX — **no edites `tracker.md` a mano**).
 3. Hand-off: el siguiente agente detecta trabajo con `python3 scripts/estado.py listar --prioridad alta --sin-cv`. En la corrida diaria, entrega esa lista para que `adaptador-cv` la procese (un agente por oferta si se corre en paralelo).
-4. Resumen final: tabla `id | país/región | empresa | cargo | salario estimado | score | prioridad | url` (**siempre incluir la columna de rango salarial estimado**).
+4. Resumen final: tabla `id | país/región | empresa | cargo | salario estimado | score | prioridad | url` (**siempre incluir la columna de rango salarial estimado**), destacando un **Top 5 quirúrgico recomendado** con ángulo sugerido y qué proyecto/repo adjuntar en el outreach.
 
 ---
 

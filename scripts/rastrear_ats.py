@@ -77,7 +77,8 @@ TITULO_AI_EVAL = ["ai trainer", "ai tutor", "ai evaluator", "ai rater", "rlhf", 
 
 # Términos de STACK: suman si aparecen en la descripción (nunca bastan solos para un título no técnico).
 STACK_KEYWORDS = ["aws", "finops", "cost explorer", r"\bcur\b", "savings plans", "reserved instances", "kubecost",
-                  "terraform", "kubernetes", r"\beks\b", "cloudwatch", "guardduty", "security hub", r"\biam\b",
+                  "terraform", "terragrunt", "checkov", "tflint", "ci/cd", "oidc", "docker", "fastapi",
+                  "kubernetes", r"\beks\b", "cloudwatch", "guardduty", "security hub", r"\biam\b",
                   "wazuh", "siem", "opensearch", "python", "boto3", "lambda", "eventbridge", "n8n", "llm",
                   "github actions", "devsecops", "incident response", "cloud cost", "cost optimization",
                   "rlhf", "prompt engineering", "model evaluation", "rubric", "data annotation"]
@@ -143,8 +144,8 @@ def obtener_keywords_dinamicas(foco: str = "todos") -> list[str]:
     for a in pref.get("areas") or []:
         if foco in ("", "todos") or (a.get("slug") or "").lower() == foco.lower():
             extra.extend(str(k).strip().lower() for k in (a.get("keywords") or []) if str(k).strip())
-    # Términos genéricos del perfil (python, llm, iam...) se usan como STACK, no como rol de título.
-    extra = [k for k in extra if k not in ("python", "llm", "rag", "boto3", "iam", "cur", "terraform")]
+    # Términos demasiado genéricos del perfil se usan como STACK, no como rol de título.
+    extra = [k for k in extra if k not in ("python", "llm", "rag", "boto3", "iam", "cur")]
     return list(dict.fromkeys([*base, *extra]))
 
 

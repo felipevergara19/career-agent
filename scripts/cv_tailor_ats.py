@@ -31,6 +31,7 @@ TYPST_SCRIPTS_DIR = ROOT / ".agents" / "skills" / "adaptador-cv" / "scripts"
 if str(TYPST_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(TYPST_SCRIPTS_DIR))
 
+import angulo_policy  # noqa: E402
 import ensamblar_cv  # noqa: E402
 import evaluador_ia  # noqa: E402
 import paths  # noqa: E402
@@ -175,6 +176,23 @@ def _build_tailored_markdown(
         b_md = "\n".join(f"- {b}" for b in bullets)
         exp_blocks.append("\n".join(p for p in (header, sub, b_md) if p))
 
+    projs = cv_data.get("proyectos") or perfil.get("proyectos") or []
+    proj_blocks: list[str] = []
+    for proj in projs[:2]:
+        if not isinstance(proj, dict) or not proj.get("nombre"):
+            continue
+        p_name = proj["nombre"]
+        p_url = proj.get("url") or ""
+        p_title = f"[{p_name}]({p_url})" if p_url else p_name
+        p_date = f" ({proj['fecha']})" if proj.get("fecha") else ""
+        p_lines = [f"### **{p_title}**{p_date}"]
+        if proj.get("stack"):
+            lbl_st = "Stack" if idioma == "en" else "Tecnologías"
+            p_lines.append(f"- **{lbl_st}:** {', '.join(str(s) for s in proj['stack'][:8])}")
+        for h in (proj.get("highlights") or [])[:2]:
+            p_lines.append(f"- {h}")
+        proj_blocks.append("\n".join(p_lines))
+
     edu_lines: list[str] = []
     for ed in perfil.get("educacion") or []:
         if isinstance(ed, dict) and ed.get("titulo"):
@@ -198,11 +216,13 @@ def _build_tailored_markdown(
         sec_summary = "## PROFESSIONAL SUMMARY"
         sec_skills = "## CORE TECHNICAL SKILLS"
         sec_exp = "## PROFESSIONAL EXPERIENCE"
+        sec_proj = "## TECHNICAL PROJECTS"
         sec_edu = "## EDUCATION & CERTIFICATIONS"
     else:
         sec_summary = "## RESUMEN PROFESIONAL"
         sec_skills = "## COMPETENCIAS PRINCIPALES"
         sec_exp = "## EXPERIENCIA PROFESIONAL"
+        sec_proj = "## PROYECTOS TÉCNICOS"
         sec_edu = "## EDUCACIÓN Y CERTIFICACIONES"
 
     hoy = datetime.date.today().strftime("%Y-%m-%d")
@@ -225,6 +245,8 @@ def _build_tailored_markdown(
     md_parts.extend([contacto_line, "", "---", "", sec_summary, summary, "", sec_skills, *skills_lines, ""])
     if exp_blocks:
         md_parts.extend([sec_exp, "", "\n\n".join(exp_blocks), ""])
+    if proj_blocks:
+        md_parts.extend([sec_proj, "", "\n\n".join(proj_blocks), ""])
     if edu_lines:
         md_parts.extend([sec_edu, *edu_lines, ""])
 
@@ -248,8 +270,11 @@ def _compactar_cv_data(cv_data: dict[str, Any], nivel: int = 1) -> dict[str, Any
             lim = max_bullets_first if idx == 0 else max_bullets_other
             exp["bullets"] = exp["bullets"][:lim]
 
-    if nivel >= 2 and isinstance(out.get("resumen"), str) and len(out["resumen"]) > 320:
-        out["resumen"] = out["resumen"][:315].rsplit(" ", 1)[0].rstrip(".,;") + "."
+    if nivel >= 2:
+        if isinstance(out.get("proyectos"), list):
+            out["proyectos"] = out["proyectos"][:1]
+        if isinstance(out.get("resumen"), str) and len(out["resumen"]) > 320:
+            out["resumen"] = out["resumen"][:315].rsplit(" ", 1)[0].rstrip(".,;") + "."
     return out
 
 
@@ -296,7 +321,8 @@ def tailor_cv_ats(
         idioma_str = str(oferta_meta.get("idioma", "")).lower()
         idioma_final = "en" if ("ingl" in idioma_str or "english" in idioma_str) else "es"
 
-    perfil = ensamblar_cv._cargar_perfil(droot)
+    perfil_raw = ensamblar_cv._cargar_perfil(droot)
+    perfil = angulo_policy.filtrar_perfil_por_angulo(perfil_raw, angulo_final)
     cv_previo_md = _cargar_cv_previo(oferta_meta, droot)
 
     idioma_txt = "English" if idioma_final == "en" else "Spanish (Español)"
@@ -310,6 +336,7 @@ def tailor_cv_ats(
             "resumen_profesional": perfil.get("resumen_profesional"),
             "skills": perfil.get("skills"),
             "experiencias": perfil.get("experiencias"),
+            "proyectos": perfil.get("proyectos"),
             "impact_log": perfil.get("impact_log"),
             "certificaciones": perfil.get("certificaciones"),
         },
@@ -386,6 +413,15 @@ Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
         cv_md, nombre_slug = _build_tailored_markdown(perfil, cv_data, angulo_final, idioma_final)
         pages = _contar_paginas_md(cv_md, angulo_final, layout)
 
+    dispersion = angulo_policy.auditar_dispersion_cv(
+        cv_data,
+        angulo_final,
+        overrides=perfil_raw.get("perfil_angulos") if isinstance(perfil_raw.get("perfil_angulos"), dict) else None,
+    )
+    if isinstance(ats_analysis, dict):
+        ats_analysis["pureza_angulo_pct"] = dispersion["pureza_angulo_pct"]
+        ats_analysis["fugas_detectadas"] = dispersion["fugas"]
+
     hoy = datetime.date.today().strftime("%Y-%m-%d")
     out_dir = paths.cvs_dir(droot) / hoy
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -406,12 +442,20 @@ Responde ÚNICAMENTE con un JSON válido con esta estructura exacta:
     except Exception:
         pass
 
+    tailored_skills = [
+        str(item)
+        for grp in (cv_data.get("skills") or [])
+        if isinstance(grp, dict)
+        for item in (grp.get("items") or [])
+    ]
     mat_path = ensamblar_cv.generar_material_base(
         oferta_meta,
         idioma_final,
         ensamblar_cv._slug(angulo_final, "base"),
         perfil=perfil,
         data_root=droot,
+        titular_override=str(cv_data.get("titular") or "").strip() or None,
+        skills_override=tailored_skills or None,
     )
     rel_cv = paths.rel_to_data(out_file, droot)
     rel_pdf = paths.rel_to_data(out_file.with_suffix(".pdf"), droot)

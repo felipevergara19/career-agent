@@ -27,6 +27,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+import angulo_policy  # noqa: E402
 import asistente_postulacion  # noqa: E402
 import estado  # noqa: E402
 import evaluador_ia  # noqa: E402
@@ -165,6 +166,12 @@ def construir_context_pack(
             "top_motivos_descarte": [{"motivo": m, "cantidad": c} for m, c in motivos_descarte.most_common(6)],
         }
 
+        proyectos_activos = [
+            p for p in (perfil.get("proyectos") or [])
+            if isinstance(p, dict) and p.get("nombre") and p.get("incluir_en_cv") is not False
+        ]
+        anos_cv = angulo_policy.calcular_anos_relevantes_cv(perfil.get("experiencias") or [])
+
         return {
             "candidato": {
                 "nombre": dp.get("nombre") or "Candidato",
@@ -173,6 +180,8 @@ def construir_context_pack(
                 "resumen": perfil.get("resumen_profesional") or "",
                 "skills": perfil.get("skills") or {},
                 "experiencias": perfil.get("experiencias") or [],
+                "anos_relevantes_cv": anos_cv,
+                "proyectos": proyectos_activos,
                 "impact_log": perfil.get("impact_log") or [],
                 "certificaciones": perfil.get("certificaciones") or [],
                 "preferencias": perfil.get("preferencias") or {},

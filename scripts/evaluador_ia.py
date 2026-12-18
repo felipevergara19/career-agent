@@ -377,7 +377,8 @@ def consultar_grafo_contexto(
                               AND coalesce(s.tenant_id, 'default') = $tid
                               AND toLower(s.nombre) IN $skills
                             RETURN l.id AS id, l.titulo AS titulo, l.ahorro AS ahorro,
-                                   l.angulo AS angulo, collect(DISTINCT s.nombre) AS skills_match
+                                   l.angulo AS angulo, l.descripcion AS descripcion,
+                                   l.metricas AS metricas, collect(DISTINCT s.nombre) AS skills_match
                             ORDER BY size(skills_match) DESC
                             LIMIT $limit
                             """,
@@ -448,20 +449,31 @@ def _construir_prompt(oferta: dict, logros_grafo: list[dict]) -> str:
     prp = _pref_path()
     pmp = _perfil_path()
     preferencias = prp.read_text(encoding="utf-8")[:5500] if prp.is_file() else ""
-    perfil = pmp.read_text(encoding="utf-8")[:5000] if pmp.is_file() else ""
     estructurado = _cargar_perfil_estructurado_safe()
-    if not perfil.strip() and estructurado:
+    if estructurado:
+        exps_activas = [
+            e for e in (estructurado.get("experiencias") or [])
+            if isinstance(e, dict) and e.get("incluir_en_cv") is not False
+        ]
+        proyectos_activos = [
+            p for p in (estructurado.get("proyectos") or [])
+            if isinstance(p, dict) and p.get("incluir_en_cv") is not False
+        ]
         perfil = json.dumps(
             {
                 "titular_principal": estructurado.get("titular_principal"),
                 "resumen_profesional": estructurado.get("resumen_profesional"),
                 "skills": estructurado.get("skills"),
-                "experiencias": estructurado.get("experiencias"),
+                "experiencias_activas_cv": exps_activas,
+                "proyectos_proof_of_work": proyectos_activos,
+                "impact_log": estructurado.get("impact_log"),
                 "certificaciones": estructurado.get("certificaciones"),
             },
             ensure_ascii=False,
             indent=2,
-        )[:5000]
+        )[:12000]
+    else:
+        perfil = pmp.read_text(encoding="utf-8")[:12000] if pmp.is_file() else ""
 
     pref_json = estructurado.get("preferencias") or {}
     rub = pref_json.get("rubrica") or {}
@@ -541,6 +553,8 @@ Responde ÚNICAMENTE con un objeto JSON válido (sin markdown ni texto extra) co
   "keywords": ["lista de 4-10 skills/keywords reales de la oferta"],
   "brechas": ["lista de brechas reales frente al perfil del candidato"],
   "logros_grafo_match": ["títulos exactos de los logros del grafo que calzan con esta oferta"],
+  "riesgo_filtro_ats": "bajo | medio | alto",
+  "recomendacion_aplicacion": "atacar | stretch_con_outreach | omitir",
   "resumen_ia": "2 frases concisas en español explicando exactamente por qué obtuvo este puntaje y si conviene postular."
 }}
 
@@ -1088,9 +1102,19 @@ def triaje_lote_ofertas(candidatas: list[dict], max_seleccion: int = 20, rol: st
     ) or titular
     exclusiones = ", ".join(pref.get("exclusiones") or []) or "roles de gestión/Manager o fuera de región"
 
+    skills_raw = estructurado.get("skills") or {}
+    skills_resumen = ", ".join(
+        list(skills_raw.get("avanzado") or [])[:15] + list(skills_raw.get("intermedio") or [])[:10]
+    )
+    proyectos_resumen = ", ".join(
+        f"{p.get('nombre')} ({'/'.join((p.get('stack') or [])[:4])})"
+        for p in (estructurado.get("proyectos") or [])
+        if isinstance(p, dict) and p.get("nombre") and p.get("incluir_en_cv") is not False
+    )
+
     items_compactos = []
     for idx, c in enumerate(candidatas[:55]):
-        desc_snip = re.sub(r"\s+", " ", (c.get("descripcion") or ""))[:340]
+        desc_snip = re.sub(r"\s+", " ", (c.get("descripcion") or ""))[:800]
         items_compactos.append({
             "idx": idx,
             "empresa": c.get("empresa", ""),
@@ -1107,6 +1131,8 @@ Perfil objetivo:
 - Seniority objetivo: `{sen_obj}`
 - Puestos buscados: {puestos}
 - Áreas y tecnologías clave: {areas_txt}
+- Skills reales (avanzado/intermedio): {skills_resumen or 'No especificadas'}
+- Proyectos técnicos públicos: {proyectos_resumen or 'Ninguno registrado'}
 - Exclusiones duras: {exclusiones}
 
 MEMORIA DE RECHAZO HISTÓRICA (evita estos mismos errores):
